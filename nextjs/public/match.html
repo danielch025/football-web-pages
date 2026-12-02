@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>单场详情 · 足球预测</title>
+<style>body{margin:0;background:#0c1710;color:#e8ecdf;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}main{max-width:640px;margin:0 auto;padding:48px 20px}a{color:#ffb43a}code{color:#ffb43a}</style>
+</head>
+<body>
+<main>
+<h1>单场详情</h1>
+<p id="match-state">正在跳转到新地址……</p>
+<p><a href="/football-web-pages/match/">进入单场入口</a></p>
+<p>请求的比赛编号：<code id="req-match-id">（未提供）</code></p>
+</main>
+<script>
+/* 旧 URL 兼容入口（Step 1，勘误 E2）。不是 HTTP 301：静态导出不支持服务端重定向。
+   映射：match.html（无参数）→ /match/；match.html?match_id=有效编号 → /match/{编号}/；
+   无效编号 → 显示安全错误，不跳转。校验规则与 src/match_detail.py validate_match_id()
+   一致（不含球队-联赛归属检查——静态页不内嵌 121 队注册表；归属由冻结在售清单保证：
+   不在清单中的编号在新站返回 404）。 */
+var BASE = "/football-web-pages";
+function validateMatchId(raw) {
+  if (typeof raw !== "string" || raw === "" || raw.length > 64) {
+    return { ok: false, reason: "比赛编号缺失或过长" };
+  }
+  if (/%[0-9A-Fa-f]{2}/.test(raw)) {
+    return { ok: false, reason: "比赛编号含未解码的转义序列（疑似双重编码）" };
+  }
+  if (/[\s\/\\]/.test(raw) || raw.indexOf("..") !== -1) {
+    return { ok: false, reason: "比赛编号含非法字符或路径穿越" };
+  }
+  var m = /^(ENG1|ESP1|ITA1|GER1|FRA1):(\d{4})-(\d{2}):(T\d{3}):(T\d{3})$/.exec(raw);
+  if (!m) {
+    return { ok: false, reason: "比赛编号格式应为 {联赛}:{赛季}:{主队编号}:{客队编号}" };
+  }
+  if (parseInt(m[3], 10) !== (parseInt(m[2], 10) + 1) % 100) {
+    return { ok: false, reason: "赛季不连续" };
+  }
+  var hn = parseInt(m[4].slice(1), 10), an = parseInt(m[5].slice(1), 10);
+  if (hn < 1 || hn > 121 || an < 1 || an > 121) {
+    return { ok: false, reason: "球队编号超出注册范围 T001–T121" };
+  }
+  if (m[4] === m[5]) {
+    return { ok: false, reason: "主客队编号相同" };
+  }
+  return { ok: true, reason: "" };
+}
+(function () {
+  var params = new URLSearchParams(location.search);
+  var matchId = params.get("match_id");
+  var stateEl = document.getElementById("match-state");
+  var idEl = document.getElementById("req-match-id");
+  if (matchId) {
+    /* Safe text echo only (textContent): never inserted as HTML. */
+    if (idEl) idEl.textContent = matchId;
+    var v = validateMatchId(matchId);
+    if (!v.ok) {
+      if (stateEl) stateEl.textContent = "比赛编号无效：" + v.reason + "。请从竞彩比赛列表重新选择。";
+      return;
+    }
+    location.replace(BASE + "/match/" + encodeURIComponent(matchId) + "/");
+  } else {
+    location.replace(BASE + "/match/");
+  }
+})();
+</script>
+</body>
+</html>

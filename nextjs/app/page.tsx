@@ -1,0 +1,228 @@
+// Step 6 — P1 首页 / (r2 §5 Step 6, §2.2; HOMEPAGE_CONTRACT v1.1).
+// Status overview assembled from the frozen contracts only: the three
+// status questions (official list usable? / model state? / blockers?),
+// today's on-sale matches (MatchCard/LiveTicker/CountUp assembly per
+// r2 §2.2 — TodayPortal is NOT used), and the shortcuts card. All
+// numbers and wording come from status.json + homepage_contract.json via
+// the Step 1 data layer; nothing is invented. With the current frozen
+// batch the status is DATA_NOT_READY and the list is empty, so the page
+// shows the empty state and the real reason — no matches, no odds, no
+// scores, no probabilities, no recommendations. When the status becomes
+// DATA_READY with fixtures on sale, the same page shows the matchday
+// groups instead (no code change needed).
+//
+// Two deliberate omissions, both recorded in STEP6_COMPLETION_REPORT.md:
+// - The v9 page's "完整集成只在 B2/B10 的 P0 阻断解除……" sentence is
+//   in no frozen contract, so it is not rendered. It belongs in a
+//   contract revision, not hardcoded copy.
+// - The v9 page's runtime fetch of data/status.json (banner on change)
+//   is not reproduced: the static export serves no data/status.json at
+//   runtime, and r2 §3.3 freshness disclosure (batch id, data date,
+//   build time in the footer) is the mechanism instead.
+// LiveClock is kept on this page (it rendered only on the Step 0
+// placeholder before; r2 §2.2 maps it to the site-wide top clock).
+import Link from "next/link";
+import { getFrozenData } from "@/lib/contracts";
+import { groupFixturesByMatchday } from "@/lib/matchday";
+import { CountUp } from "./components/CountUp";
+import { LiveClock } from "./components/LiveClock";
+import { LiveTicker } from "./components/LiveTicker";
+import { PortalMatchday } from "./components/PortalMatchday";
+
+/** Contract shortcut page number → new Next.js route (r2 §4.2).
+ *  The contract still carries the v9-era hrefs (matches.html etc.);
+ *  internal navigation uses the new routes, and the .html compat pages
+ *  point at the same routes. A shortcut page with no mapping here fails
+ *  the build instead of rendering a dead link. */
+const SHORTCUT_ROUTES: Record<number, string> = {
+  2: "/matches/",
+  3: "/match/",
+  4: "/picks/",
+  5: "/history/",
+  6: "/model/",
+};
+
+/** Status banner copy, keyed on the frozen status enum (v9 banner
+ *  wording). These are fixed UI sentences for the four known states,
+ *  not data — the data (status, reason, date, counts) comes from the
+ *  frozen batch and is shown alongside. */
+function bannerFor(status: string): { big: string; text: string } {
+  switch (status) {
+    case "DATA_NOT_READY":
+      return {
+        big: "官方清单暂未接通",
+        text: "今日官方在售清单不可用，无法展示任何在售比赛与预测。",
+      };
+    case "SOURCE_UNAVAILABLE":
+      return {
+        big: "状态不可用",
+        text: "官方数据源不可达，无法确认今日清单状态。",
+      };
+    case "STALE_LIST":
+      return {
+        big: "清单已过期",
+        text: "官方在售清单已过期，预测已拒绝展示，等清单刷新后再看。",
+      };
+    case "DATA_READY":
+      return {
+        big: "官方清单已接通",
+        text: "官方在售清单已接通，今日在售比赛见下方。",
+      };
+    default:
+      return {
+        big: "状态不可用",
+        text: "数据状态未知，无法确认今日清单状态。",
+      };
+  }
+}
+
+export default function HomePage() {
+  const { status, fixtures, batch, homepage, dataReady } = getFrozenData();
+  const banner = bannerFor(status.status);
+  const groups = groupFixturesByMatchday(fixtures);
+  const shortcuts = homepage.shortcuts.map((s) => {
+    const href = SHORTCUT_ROUTES[s.page];
+    if (!href) {
+      throw new Error(`homepage shortcut page ${s.page} (${s.label}) has no route mapping`);
+    }
+    return { ...s, href };
+  });
+
+  return (
+    <main>
+      <h1>首页</h1>
+      <p>演练版（非生产）· 数据以冻结合同为准，不展示任何未冻结的预测。</p>
+
+      <section>
+        <p>
+          <LiveClock />
+        </p>
+        <p>
+          <b>{banner.big}</b>
+        </p>
+        <p>{banner.text}</p>
+        <p>
+          数据状态：<b>{status.status}</b>
+          {status.reason ? `（${status.reason}）` : ""}
+        </p>
+        <p>
+          数据日期：{status.date} · 冻结批次：{batch.batch_id} · 在售 {fixtures.length} 场
+        </p>
+        {dataReady && (
+          <p>
+            <Link href="/matches/">前往竞彩比赛列表</Link>
+          </p>
+        )}
+      </section>
+
+      <section>
+        <h2>今日场次</h2>
+        {fixtures.length > 0 && <LiveTicker fixtures={fixtures} />}
+        {fixtures.length === 0 && <p>当前没有在售比赛。</p>}
+        {groups.map((g) => (
+          <PortalMatchday
+            key={g.key}
+            fixtures={g.fixtures}
+            title={g.title}
+            description={`${g.fixtures.length} 场 · 按体彩编号排序`}
+          />
+        ))}
+      </section>
+
+      <section>
+        <h2>{homepage.listUsable.question}</h2>
+        <table className="data">
+          <tbody>
+            <tr>
+              <th>清单状态</th>
+              <td>
+                {homepage.listUsable.status}（{homepage.listUsable.answer}）
+              </td>
+            </tr>
+            <tr>
+              <th>已核验在售场次</th>
+              <td>
+                <CountUp end={homepage.listUsable.verifiedOnSaleMatches} /> 场
+              </td>
+            </tr>
+            <tr>
+              <th>原因</th>
+              <td>{homepage.listUsable.reason}</td>
+            </tr>
+            <tr>
+              <th>清单有效期</th>
+              <td>{homepage.freshness.listValidityHours} 小时</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>{homepage.listUsable.wordingSentence}</p>
+        <p>{homepage.freshness.businessRuleNote}</p>
+      </section>
+
+      <section>
+        <h2>{homepage.modelState.question}</h2>
+        <table className="data">
+          <tbody>
+            <tr>
+              <th>当前模型</th>
+              <td>{homepage.modelState.currentModel}</td>
+            </tr>
+            <tr>
+              <th>候选模型</th>
+              <td>{homepage.modelState.candidate}</td>
+            </tr>
+            <tr>
+              <th>融合轨道与半全场</th>
+              <td>{homepage.modelState.tracks}</td>
+            </tr>
+            <tr>
+              <th>历史回测</th>
+              <td>
+                {homepage.modelState.verifiedHistory.label}{" "}
+                {homepage.modelState.verifiedHistory.rate}
+                （样本：{homepage.modelState.verifiedHistory.sample}；
+                {homepage.modelState.verifiedHistory.note}）
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <p>{homepage.modelState.verifiedHistory.source}</p>
+      </section>
+
+      <section>
+        <h2>{homepage.blockers.question}</h2>
+        <table className="data">
+          <tbody>
+            {homepage.blockers.remaining.map((b) => (
+              <tr key={b.id}>
+                <th>{b.id}</th>
+                <td>
+                  {b.status}（{b.note}）
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p>{homepage.blockers.liftedNote}</p>
+      </section>
+
+      <section>
+        <h2>去其他页面</h2>
+        <p>
+          {shortcuts.map((s, i) => (
+            <span key={s.page}>
+              {i > 0 ? " · " : ""}
+              <Link href={s.href}>{s.label}</Link>
+            </span>
+          ))}
+        </p>
+        <h3>页面规则</h3>
+        <ul>
+          {homepage.rules.map((r) => (
+            <li key={r}>{r}</li>
+          ))}
+        </ul>
+      </section>
+    </main>
+  );
+}

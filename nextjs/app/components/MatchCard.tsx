@@ -1,0 +1,53 @@
+import Link from "next/link";
+import type { Fixture } from "@/lib/fixtures";
+import { logoFor } from "@/lib/data";
+import { Kickoff } from "./Kickoff";
+
+// Step 1: probabilities come from the frozen contract (Fixture.probabilities,
+// WDL pure-model track M0) — never recomputed. lib/model.matchProb is not
+// imported here. When the frozen entry carries no probabilities, the card
+// shows "暂无冻结概率" instead of a probability bar (no invented numbers).
+export function MatchCard({ f }: { f: Fixture }) {
+  const p = f.probabilities?.wdl.pure_model ?? null;
+  const homeLogo = logoFor(f.home.team_id);
+  const awayLogo = logoFor(f.away.team_id);
+  return (
+    <Link href={`/match/${encodeURIComponent(f.slug)}/`} className="matchcard">
+      <div className="mc-top mono">
+        <span>{f.league.name} · 体彩 {f.sporttery_number}</span>
+        <Kickoff iso={f.kickoff_time} />
+      </div>
+      <div className="mc-teams">
+        <span className="mc-team">
+          {homeLogo && /* eslint-disable-next-line @next/next/no-img-element */
+            <img src={homeLogo} width={24} height={24} alt="" style={{ objectFit: "contain" }} />}
+          {f.home.name}
+        </span>
+        <span className="mc-vs mono">vs</span>
+        <span className="mc-team away">
+          {f.away.name}
+          {awayLogo && /* eslint-disable-next-line @next/next/no-img-element */
+            <img src={awayLogo} width={24} height={24} alt="" style={{ objectFit: "contain" }} />}
+        </span>
+      </div>
+      {p ? (
+        <>
+          <div className="probbar" style={{ height: 8 }} aria-hidden>
+            <span className="h" style={{ width: `${(p.home * 100).toFixed(1)}%` }} />
+            <span className="d" style={{ width: `${(p.draw * 100).toFixed(1)}%` }} />
+            <span className="a" style={{ width: `${(p.away * 100).toFixed(1)}%` }} />
+          </div>
+          <div className="mc-odds mono tnum" aria-label="各结果冻结概率（纯模型）">
+            <span><small>主胜</small><b style={{ color: "var(--accent)" }}>{(p.home * 100).toFixed(0)}%</b></span>
+            <span><small>平局</small><b style={{ color: "var(--ink-soft)" }}>{(p.draw * 100).toFixed(0)}%</b></span>
+            <span><small>客胜</small><b style={{ color: "var(--loss)" }}>{(p.away * 100).toFixed(0)}%</b></span>
+          </div>
+        </>
+      ) : (
+        <div className="mc-odds mono tnum">
+          <span><small>暂无冻结概率（无数据）</small></span>
+        </div>
+      )}
+    </Link>
+  );
+}

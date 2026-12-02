@@ -1,0 +1,67 @@
+{
+  "manifest": "FONTS_MANIFEST v1",
+  "note": "Only the latin subset is localised. Site text is Chinese (system CJK fallback) + Latin; the other Google Fonts subsets (cyrillic, greek, vietnamese, latin-ext) are unused by our content. next/font/local cannot express unicode-range, so one file per weight is the correct form.",
+  "fonts": [
+    {
+      "family": "Barlow Condensed",
+      "weight": "500",
+      "style": "normal",
+      "file": "barlow-condensed-500-latin.woff2",
+      "sha256": "31ff5e6e96a096fde4d78bc838719e69b093db2d0b062b96e423c065a6d1b2b1",
+      "subset": "latin",
+      "source": "Google Fonts (next/font/google download, Step 1 build output out/_next/static/media/); identity verified via built CSS @font-face family/weight/unicode-range"
+    },
+    {
+      "family": "Barlow Condensed",
+      "weight": "600",
+      "style": "normal",
+      "file": "barlow-condensed-600-latin.woff2",
+      "sha256": "5bc49d41f32810a114765314392332ce2acae2276635eee265a50319a12c1b49",
+      "subset": "latin",
+      "source": "Google Fonts (next/font/google download, Step 1 build output out/_next/static/media/); identity verified via built CSS @font-face family/weight/unicode-range"
+    },
+    {
+      "family": "Barlow Condensed",
+      "weight": "700",
+      "style": "normal",
+      "file": "barlow-condensed-700-latin.woff2",
+      "sha256": "e3e520cb7468f2efd60bc2ce96694567c3312f4ef414fffbe605e3ad146b24e6",
+      "subset": "latin",
+      "source": "Google Fonts (next/font/google download, Step 1 build output out/_next/static/media/); identity verified via built CSS @font-face family/weight/unicode-range"
+    },
+    {
+      "family": "IBM Plex Mono",
+      "weight": "400",
+      "style": "normal",
+      "file": "ibm-plex-mono-400-latin.woff2",
+      "sha256": "52de70091213c9eab340e2a7ac59e7b6b2b94e089bf69ef38479b22cfde4274c",
+      "subset": "latin",
+      "source": "Google Fonts (next/font/google download, Step 1 build output out/_next/static/media/); identity verified via built CSS @font-face family/weight/unicode-range"
+    },
+    {
+      "family": "IBM Plex Mono",
+      "weight": "600",
+      "style": "normal",
+      "file": "ibm-plex-mono-600-latin.woff2",
+      "sha256": "5b7716398b823c97f0553b4d0d45bdba9b8a6efe73c429d3fc1cbceadd64adb0",
+      "subset": "latin",
+      "source": "Google Fonts (next/font/google download, Step 1 build output out/_next/static/media/); identity verified via built CSS @font-face family/weight/unicode-range"
+    }
+  ],
+  "licenses": [
+    {
+      "family": "Barlow Condensed",
+      "file": "barlow-condensed-OFL.txt",
+      "sha256": "046ee27d8bddc6b6ee08eee53c96dbf3ec1f6df561644e018507dd8ffcb11d31",
+      "license": "SIL Open Font License 1.1",
+      "source": "@fontsource 5.3.0 package LICENSE (OFL-1.1 text with font copyright headers)"
+    },
+    {
+      "family": "IBM Plex Mono",
+      "file": "ibm-plex-mono-OFL.txt",
+      "sha256": "23b0a9d0c6d3f140a0b77e483c5cfa6bba574325ef5cb189ed9f2fec4884533f",
+      "license": "SIL Open Font License 1.1",
+      "source": "@fontsource 5.3.0 package LICENSE (OFL-1.1 text with font copyright headers)"
+    }
+  ]
+}
