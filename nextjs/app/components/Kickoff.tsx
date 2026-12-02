@@ -1,15 +1,38 @@
 "use client";
-// Kickoff time in the visitor's timezone (UTC until hydration).
+// Kickoff time, ALWAYS in Beijing time (Asia/Shanghai) — r2 §2.2 / B5.
+// This fix is pulled forward from Step 2 (same rationale as the LiveClock
+// fix in the Step 0.5 closure): the Step 1 match pages display kickoff
+// times, and they must not depend on the visitor's device timezone.
+// The format uses an explicit timeZone + zh-CN locale, so the server
+// prerender and the client hydration produce the identical string (no
+// hydration mismatch, no UTC placeholder flash).
+// Step 2: the Countdown unit labels are Chinese (天/时/分/秒); the countdown
+// itself is a duration (target minus now), so it is timezone-independent.
 import { useEffect, useState } from "react";
 
+const TIME_ZONE = "Asia/Shanghai";
+
+function formatKickoff(iso: string, style?: "long" | "time"): string {
+  const d = new Date(iso);
+  if (style === "time") {
+    return new Intl.DateTimeFormat("zh-CN", {
+      timeZone: TIME_ZONE,
+      hour: "2-digit",
+      minute: "2-digit",
+    }).format(d);
+  }
+  return new Intl.DateTimeFormat("zh-CN", {
+    timeZone: TIME_ZONE,
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(d);
+}
+
 export function Kickoff({ iso, style }: { iso: string; style?: "long" | "time" }) {
-  const [txt, setTxt] = useState(() => iso.slice(0, 16).replace("T", " ") + " UTC");
-  useEffect(() => {
-    const d = new Date(iso);
-    setTxt(style === "time"
-      ? d.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" })
-      : d.toLocaleString(undefined, { weekday: "short", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }));
-  }, [iso, style]);
+  const [txt] = useState(() => `${formatKickoff(iso, style)} 北京时间`);
   return <span className="tnum">{txt}</span>;
 }
 
@@ -32,10 +55,10 @@ export function Countdown({ target, label }: { target: string; label: string }) 
   );
   return (
     <span style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>
-      {seg(d, "days")}<span style={{ color: "var(--faint)" }}>:</span>
-      {seg(h, "hrs")}<span style={{ color: "var(--faint)" }}>:</span>
-      {seg(m, "min")}<span style={{ color: "var(--faint)" }}>:</span>
-      {seg(s, "sec")}
+      {seg(d, "天")}<span style={{ color: "var(--faint)" }}>:</span>
+      {seg(h, "时")}<span style={{ color: "var(--faint)" }}>:</span>
+      {seg(m, "分")}<span style={{ color: "var(--faint)" }}>:</span>
+      {seg(s, "秒")}
     </span>
   );
 }

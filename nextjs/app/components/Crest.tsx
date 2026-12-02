@@ -1,6 +1,11 @@
 import { logoFor } from "@/lib/data";
 
-// Real club crest from API-Football media CDN; monogram fallback if unmapped.
+// Crest renders the team-name monogram fallback. logoFor (lib/data.ts) looks
+// the team up in the 121-team map; every team has logo: undefined (no
+// confirmed logo source — API-Sports media.api-sports.io is NOT inherited),
+// so the <img> branch below is currently unreachable and the monogram is
+// what renders. The branch stays so a future confirmed local logo needs only
+// a map change, never a component change.
 const SIZES = { sm: 20, md: 26, xl: 56 } as const;
 
 function blueHue(slug: string): number {

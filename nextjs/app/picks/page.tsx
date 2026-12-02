@@ -1,0 +1,91 @@
+// Step 5 — P4 推荐页 /picks/ (r2 §5 Step 5, §2.2 ParlayBuilder, B1;
+// PICKS_CONTRACT v1.1; template v2 改动 7 第 4–5 条).
+// The page shows a recommendation only when ALL five hard gates pass
+// (GATE_OFFICIAL_LIST / GATE_IDENTITY / GATE_OFFICIAL_ODDS /
+// GATE_FORMAL_FREEZE / GATE_ADMITTED_MODEL) and the frozen status is
+// DATA_READY with fixtures on sale. Until then it shows only the empty
+// state and the blocker list (contract when_gates_unmet): no
+// recommendations, no rankings, no parlays, no steady picks, no simulated
+// tickets, no replay data presented as today's picks. The ParlayBuilder
+// below is a calculator only — it never issues a recommendation by
+// itself, and its legs come from frozen fixtures only.
+import Link from "next/link";
+import { getFrozenData } from "@/lib/contracts";
+import { fixtureToParlayFixture } from "@/lib/parlay-calculator";
+import { ParlayBuilder } from "@/app/components/ParlayBuilder";
+
+export default function PicksPage() {
+  const { status, fixtures, batch, picks, dataReady } = getFrozenData();
+  const gatesMet =
+    picks.hardGates.length === 5 && picks.hardGates.every((g) => g.status === "MET");
+  const showBuilder = dataReady && fixtures.length > 0 && gatesMet;
+  const parlayFixtures = showBuilder ? fixtures.map((f) => fixtureToParlayFixture(f)) : [];
+
+  return (
+    <main>
+      <h1>推荐</h1>
+      <p>
+        数据状态：<b>{status.status}</b>
+        {status.reason ? `（${status.reason}）` : ""}
+      </p>
+      <p>
+        数据日期：{status.date} · 冻结批次：{batch.batch_id} · 在售 {fixtures.length} 场 ·
+        可发布推荐 {picks.publishableRecommendations} 条
+      </p>
+      <p>推荐状态：{picks.recommendationStatus}</p>
+
+      {!showBuilder && (
+        <>
+          <p>
+            {picks.abstentionReason ??
+              "当前没有可发布的推荐。"}
+          </p>
+          <p>{picks.whenGatesUnmet}</p>
+          <h2>阻断清单</h2>
+          <ul>
+            {picks.blockers.map((b) => (
+              <li key={b.id}>
+                {b.id}（{b.note}）：{b.status}
+              </li>
+            ))}
+          </ul>
+          <h2>五硬门槛（推荐准入）</h2>
+          <ul>
+            {picks.hardGates.map((g) => (
+              <li key={g.id}>
+                {g.gate}：{g.status}
+              </li>
+            ))}
+          </ul>
+          <h2>概率轨道</h2>
+          <p>
+            全部五门通过后，唯一可用轨道为
+            {picks.permittedTrackAfterAllGatesMet ?? "未定"}（纯模型）；当前已准入轨道：
+            {picks.admittedNow.length === 0 ? "无" : picks.admittedNow.join("、")}。
+            四轨（纯模型 M0 / 市场隐含 M1 / 融合 M2 / 融合 M3）分开记录、分开呈现，绝不混用。
+          </p>
+          <h2>规则</h2>
+          <ul>
+            {picks.rules.map((r) => (
+              <li key={r}>{r}</li>
+            ))}
+          </ul>
+        </>
+      )}
+
+      {showBuilder && (
+        <>
+          <p>
+            五硬门槛已全部通过，当前唯一可用轨道为纯模型 M0。下方为串关计算器（只作计算器，不直接给推荐）：
+            腿只能从 A 档选，每腿期望须大于 0，二串期望须大于 +10%，联合校准命中率须 ≥ 30%。
+          </p>
+          <ParlayBuilder fixtures={parlayFixtures} />
+        </>
+      )}
+
+      <p>
+        <Link href="/">返回首页</Link>
+      </p>
+    </main>
+  );
+}

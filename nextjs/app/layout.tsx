@@ -11,21 +11,48 @@
 //  5. Footer link lists replaced with our six pages (/, /matches/, /match/,
 //     /picks/, /history/, /model/) and the attribution line
 //     "界面基于 theopenmodel（MIT）" added (r2 §7.3).
-//  6. MainNav is rendered WITHOUT snapshot props (they are optional in the
-//     verbatim-copied component); its link items are still the base ones and
-//     are replaced with our six pages in Step 2 (r2 §2.2).
-//  7. Fonts stay on next/font/google for Step 0 (build-time download). Font
-//     localisation via next/font/local with pinned font-file SHAs is a Step 2
-//     item (r2 §7.1); Step 0.5 verifies the font chain.
+//  6. MainNav (Step 2, r2 §2.2): six pages in Chinese; the base's snapshot
+//     props, marketing CTA and English links are gone (see MainNav.tsx).
+//  7. Fonts are localised in Step 2 (r2 §7.1): next/font/local reads the five
+//     latin-subset woff2 files in app/fonts/ (pinned SHAs in
+//     app/fonts/fonts-manifest.json + OFL license texts). The build no longer
+//     downloads fonts from Google Fonts at build time. Only the latin subset
+//     is localised: site text is Chinese (system CJK fallback) + Latin; the
+//     other Google Fonts subsets (cyrillic, greek, vietnamese, latin-ext) are
+//     unused by our content, and next/font/local cannot express unicode-range.
+//     CSS variables --font-plex / --font-barlow are unchanged, so globals.css
+//     needs no change.
+//  8. Step 1 data layer (r2 §3.2/§3.3): the footer shows the frozen batch
+//     id, the batch-manifest SHA (short), the data state, the data date and
+//     the page build time on every page, so stale data can never pass as
+//     current. The build time is labelled as such — it is never presented
+//     as the data's update time (contracts: display only the official value
+//     for data freshness, never build/system time).
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Barlow_Condensed, IBM_Plex_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { ScrollFx } from "./components/ScrollFx";
 import { MainNav } from "./components/MainNav";
+import { getFrozenData } from "@/lib/contracts";
 import "./globals.css";
 
-const plex = IBM_Plex_Mono({ weight: ["400", "600"], subsets: ["latin"], variable: "--font-plex", display: "swap" });
-const barlow = Barlow_Condensed({ weight: ["500", "600", "700"], subsets: ["latin"], variable: "--font-barlow", display: "swap" });
+const plex = localFont({
+  src: [
+    { path: "./fonts/ibm-plex-mono-400-latin.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/ibm-plex-mono-600-latin.woff2", weight: "600", style: "normal" },
+  ],
+  variable: "--font-plex",
+  display: "swap",
+});
+const barlow = localFont({
+  src: [
+    { path: "./fonts/barlow-condensed-500-latin.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/barlow-condensed-600-latin.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/barlow-condensed-700-latin.woff2", weight: "700", style: "normal" },
+  ],
+  variable: "--font-barlow",
+  display: "swap",
+});
 
 const SITE = "https://danielch025.github.io/football-web-pages";
 
@@ -40,6 +67,18 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  // Frozen batch disclosure (r2 §3.2/§3.3), evaluated once at build time.
+  const { status, batch } = getFrozenData();
+  const buildTime = new Intl.DateTimeFormat("zh-CN", {
+    timeZone: "Asia/Shanghai",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false,
+  }).format(new Date());
   return (
     <html lang="zh-CN" className={`${plex.variable} ${barlow.variable}`}>
       <body>
@@ -65,13 +104,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <p style={{ margin: 0, fontSize: 12.5, color: "var(--muted)" }}>
                 界面基于 theopenmodel（MIT）。仅作足球统计预测展示，不是投注或投资建议。
               </p>
+              <p style={{ margin: "10px 0 0", fontSize: 12.5, color: "var(--muted)" }}>
+                冻结批次 {batch.batch_id} · 清单 SHA {batch.manifest_sha256.slice(0, 12)}… ·
+                数据状态 {status.status} · 数据日期 {status.date} · 页面构建时间 {buildTime}（北京时间）
+              </p>
             </div>
             <div>
               <h4>六页</h4>
               <ul>
                 <li><Link href="/">首页</Link></li>
-                <li><Link href="/matches/">竞彩比赛列表</Link></li>
-                <li><Link href="/match/">单场详情</Link></li>
+                <li><Link href="/matches/">在售</Link></li>
+                <li><Link href="/match/">单场</Link></li>
                 <li><Link href="/picks/">推荐</Link></li>
                 <li><Link href="/history/">历史</Link></li>
                 <li><Link href="/model/">模型</Link></li>

@@ -1,13 +1,13 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import type { Fixture } from "@/lib/fixtures";
-import { matchProb } from "@/lib/model";
 import { Crest } from "./Crest";
 import { Kickoff } from "./Kickoff";
 
-function roundLabel(round: string) {
-  return round.replace("Regular Season - ", "Matchday ");
-}
-
+// Step 3：概率取冻结合同（Fixture.probabilities，胜平负纯模型 M0），不重算。
+// lib/model.matchProb 不在此引入。无冻结概率的场次显示“暂无冻结概率”。
+// 文案中文；空状态与“查看全部”链接由调用方控制（在售列表页不显示指向
+// 自身的链接；空状态默认只说当前没有在售比赛，不链向不存在的页面）。
 function probabilityClass(value: number, leader: number) {
   return value === leader ? "portal-match-probability is-leading" : "portal-match-probability";
 }
@@ -16,10 +16,16 @@ export function PortalMatchday({
   fixtures,
   title,
   description,
+  showAllLink = true,
+  emptyState,
 }: {
   fixtures: Fixture[];
   title: string;
   description: string;
+  /** 在售列表页本身已是全部，不再显示指向自身的链接（默认显示）。 */
+  showAllLink?: boolean;
+  /** 空列表时显示的内容；未传时显示默认中文空状态。 */
+  emptyState?: ReactNode;
 }) {
   return (
     <section className="portal-section portal-matchday" data-reveal id="upcoming-predictions" aria-labelledby="portal-matchday-title">
@@ -28,71 +34,84 @@ export function PortalMatchday({
           <h2 id="portal-matchday-title">{title}</h2>
           <p>{description}</p>
         </div>
-        <Link className="portal-section-link" href="/matches/">
-          See all predictions <span aria-hidden>→</span>
-        </Link>
+        {showAllLink && (
+          <Link className="portal-section-link" href="/matches/">
+            查看全部在售 <span aria-hidden>→</span>
+          </Link>
+        )}
       </header>
 
-      <aside className="portal-probability-guide" aria-label="How to read the prediction percentages">
+      <aside className="portal-probability-guide" aria-label="如何读概率百分比">
         <div>
           <span className="portal-probability-guide-number">60%</span>
-          <p>means the model expects that result about 6 times in 10 similar matches.</p>
+          <p>表示在 10 场类似比赛中，该结果约出现 6 次（冻结纯模型概率）。</p>
         </div>
         <div>
-          <span>All three results</span>
-          <p>Home-team win, draw and away-team win always add up to 100%.</p>
+          <span>三个结果</span>
+          <p>主胜、平局、客胜三项概率相加恒为 100%。</p>
         </div>
         <div>
-          <span>Most likely ≠ certain</span>
-          <p>The highest percentage is our best estimate, not a promise.</p>
+          <span>最可能 ≠ 一定</span>
+          <p>最高的一项只是当前最可能的估计，不是保证。</p>
         </div>
-        <Link href="/guide/">Read the simple guide <span aria-hidden>→</span></Link>
       </aside>
 
       {fixtures.length > 0 ? (
         <ol className="portal-match-list">
           {fixtures.map((fixture) => {
-            const probability = matchProb(fixture.home.elo, fixture.away.elo);
-            const leader = Math.max(probability.home, probability.draw, probability.away);
+            const p = fixture.probabilities?.wdl.pure_model ?? null;
+            const leader = p ? Math.max(p.home, p.draw, p.away) : 0;
 
             return (
-              <li key={fixture.id}>
-                <Link className="portal-match-row" href={`/match/${fixture.slug}/`}>
+              <li key={fixture.match_id}>
+                <Link className="portal-match-row" href={`/match/${encodeURIComponent(fixture.slug)}/`}>
                   <article>
                     <div className="portal-match-meta">
                       <span>{fixture.league.name}</span>
-                      <span>{roundLabel(fixture.round)}</span>
-                      <Kickoff iso={fixture.date} style="time" />
+                      <span>体彩 {fixture.sporttery_number}</span>
+                      <span>在售</span>
+                      <Kickoff iso={fixture.kickoff_time} style="time" />
+                      {fixture.sale_cutoff ? (
+                        <span>
+                          截止 <Kickoff iso={fixture.sale_cutoff} style="time" />
+                        </span>
+                      ) : (
+                        <span>截止时间未冻结</span>
+                      )}
                     </div>
 
                     <div className="portal-match-teams">
                       <span className="portal-match-team">
-                        <Crest club={fixture.home.club} slug={fixture.home.slug} />
-                        <strong>{fixture.home.club}</strong>
+                        <Crest club={fixture.home.name} slug={fixture.home.team_id} />
+                        <strong>{fixture.home.name}</strong>
                       </span>
                       <span className="portal-match-versus">vs</span>
                       <span className="portal-match-team is-away">
-                        <Crest club={fixture.away.club} slug={fixture.away.slug} />
-                        <strong>{fixture.away.club}</strong>
+                        <Crest club={fixture.away.name} slug={fixture.away.team_id} />
+                        <strong>{fixture.away.name}</strong>
                       </span>
                     </div>
 
-                    <dl className="portal-match-probabilities" aria-label={`Estimated chances: ${fixture.home.club} win, draw, or ${fixture.away.club} win`}>
-                      <div className={probabilityClass(probability.home, leader)}>
-                        <dt title={`${fixture.home.club} wins`}>{fixture.home.club}</dt>
-                        <dd>{(probability.home * 100).toFixed(1)}%</dd>
-                      </div>
-                      <div className={probabilityClass(probability.draw, leader)}>
-                        <dt title="Draw: neither team wins">Draw</dt>
-                        <dd>{(probability.draw * 100).toFixed(1)}%</dd>
-                      </div>
-                      <div className={probabilityClass(probability.away, leader)}>
-                        <dt title={`${fixture.away.club} wins`}>{fixture.away.club}</dt>
-                        <dd>{(probability.away * 100).toFixed(1)}%</dd>
-                      </div>
-                    </dl>
+                    {p ? (
+                      <dl className="portal-match-probabilities" aria-label={`冻结概率：${fixture.home.name}胜、平局、${fixture.away.name}胜`}>
+                        <div className={probabilityClass(p.home, leader)}>
+                          <dt title={`${fixture.home.name}获胜`}>{fixture.home.name}</dt>
+                          <dd>{(p.home * 100).toFixed(1)}%</dd>
+                        </div>
+                        <div className={probabilityClass(p.draw, leader)}>
+                          <dt title="平局：双方均未获胜">平局</dt>
+                          <dd>{(p.draw * 100).toFixed(1)}%</dd>
+                        </div>
+                        <div className={probabilityClass(p.away, leader)}>
+                          <dt title={`${fixture.away.name}获胜`}>{fixture.away.name}</dt>
+                          <dd>{(p.away * 100).toFixed(1)}%</dd>
+                        </div>
+                      </dl>
+                    ) : (
+                      <p className="portal-match-probabilities">暂无冻结概率（无数据）</p>
+                    )}
 
-                    <span className="portal-match-open" aria-hidden>See why →</span>
+                    <span className="portal-match-open" aria-hidden>查看详情 →</span>
                   </article>
                 </Link>
               </li>
@@ -100,11 +119,12 @@ export function PortalMatchday({
           })}
         </ol>
       ) : (
-        <div className="portal-empty-state">
-          <h3>No matches are scheduled yet</h3>
-          <p>We&apos;ll add them as soon as official league schedules are available.</p>
-          <Link href="/leagues/">Explore the leagues</Link>
-        </div>
+        emptyState ?? (
+          <div className="portal-empty-state">
+            <h3>当前没有在售比赛</h3>
+            <p>官方在售清单暂未接通，或当前没有可展示的在售比赛。</p>
+          </div>
+        )
       )}
     </section>
   );

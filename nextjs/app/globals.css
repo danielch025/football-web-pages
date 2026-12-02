@@ -1062,6 +1062,10 @@ header.site > .inner > .live-clock { padding-left: 16px; border-left: 1px solid 
 .matrix-heading img { border: 1px solid var(--rule-strong); }
 .matrix-heading a { color: var(--accent); text-decoration: none; font-family: var(--font-mono); font-size: 10px; }
 .matrix-table-scroll { overflow-x: auto; }
+/* Step 7 (B8): wide tables scroll inside their container; the page itself
+   never stretches. Headers stay on one line via table.data th
+   white-space: nowrap above. */
+.table-scroll { overflow-x: auto; }
 .forecast-matrix table.data th { padding-top: 18px; padding-bottom: 12px; border-color: var(--rule); font-size: 8.5px; }
 .forecast-matrix table.data td { padding-block: 13px; background: transparent !important; border-color: var(--rule); }
 .forecast-matrix table.data tbody tr { transition: background .25s ease, transform .25s ease; }

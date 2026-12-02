@@ -13,3 +13,7 @@
 *.local
 
 *.tsbuildinfo
+
+# Step 1 build gate: stash dir for app/match/[slug]/ while the frozen list
+# is empty (scripts/build-with-gating.mjs). Never commit a stash.
+ /.route-stash/

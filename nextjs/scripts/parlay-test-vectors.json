@@ -1,0 +1,1027 @@
+{
+ "calibrate_cases": [
+  {
+   "id": "c1-pool",
+   "model": {
+    "home": 0.5,
+    "draw": 0.3,
+    "away": 0.2
+   },
+   "market": {
+    "home": 0.4,
+    "draw": 0.3,
+    "away": 0.3
+   },
+   "expected": {
+    "triple": {
+     "home": 0.43605019505572395,
+     "draw": 0.3010767949197246,
+     "away": 0.2628730100245514
+    },
+    "market_missing": false
+   }
+  },
+  {
+   "id": "c2-fallback-no-market",
+   "model": {
+    "home": 0.6,
+    "draw": 0.25,
+    "away": 0.15
+   },
+   "market": null,
+   "expected": {
+    "triple": {
+     "home": 0.568,
+     "draw": 0.25,
+     "away": 0.182
+    },
+    "market_missing": true
+   }
+  },
+  {
+   "id": "c3-cap",
+   "model": {
+    "home": 0.8,
+    "draw": 0.1,
+    "away": 0.1
+   },
+   "market": {
+    "home": 0.6,
+    "draw": 0.2,
+    "away": 0.2
+   },
+   "expected": {
+    "triple": {
+     "home": 0.6818230380628819,
+     "draw": 0.15908848096855907,
+     "away": 0.15908848096855907
+    },
+    "market_missing": false
+   }
+  },
+  {
+   "id": "c4-cap-exempt",
+   "model": {
+    "home": 0.82,
+    "draw": 0.1,
+    "away": 0.08
+   },
+   "market": {
+    "home": 0.8,
+    "draw": 0.12,
+    "away": 0.08
+   },
+   "expected": {
+    "triple": {
+     "home": 0.8073304052065232,
+     "draw": 0.11265504870510669,
+     "away": 0.08001454608837008
+    },
+    "market_missing": false
+   }
+  },
+  {
+   "id": "c5-zero-model",
+   "model": {
+    "home": 0.0,
+    "draw": 0.5,
+    "away": 0.5
+   },
+   "market": {
+    "home": 0.1,
+    "draw": 0.45,
+    "away": 0.45
+   },
+   "expected": {
+    "triple": {
+     "home": 0.00018148327368351638,
+     "draw": 0.49990925836315825,
+     "away": 0.49990925836315825
+    },
+    "market_missing": false
+   }
+  }
+ ],
+ "tier_cases": [
+  {
+   "id": "t01-A",
+   "p_cal": 0.6,
+   "delta_points": 5,
+   "amplifier_count": 1,
+   "flips": 0,
+   "on_sale": true,
+   "not_started": true,
+   "expected": "A"
+  },
+  {
+   "id": "t02-unrated-amp-unknown",
+   "p_cal": 0.6,
+   "delta_points": 5,
+   "amplifier_count": null,
+   "flips": 0,
+   "on_sale": true,
+   "not_started": true,
+   "expected": "UNRATED"
+  },
+  {
+   "id": "t03-unrated-flips-unknown",
+   "p_cal": 0.6,
+   "delta_points": 5,
+   "amplifier_count": 1,
+   "flips": null,
+   "on_sale": true,
+   "not_started": true,
+   "expected": "UNRATED"
+  },
+  {
+   "id": "t04-C-low-pcal",
+   "p_cal": 0.45,
+   "delta_points": 5,
+   "amplifier_count": 1,
+   "flips": 0,
+   "on_sale": true,
+   "not_started": true,
+   "expected": "C"
+  },
+  {
+   "id": "t05-C-big-delta",
+   "p_cal": 0.6,
+   "delta_points": 20,
+   "amplifier_count": 1,
+   "flips": 0,
+   "on_sale": true,
+   "not_started": true,
+   "expected": "C"
+  },
+  {
+   "id": "t06-B-pcal-band",
+   "p_cal": 0.52,
+   "delta_points": 5,
+   "amplifier_count": 1,
+   "flips": 0,
+   "on_sale": true,
+   "not_started": true,
+   "expected": "B"
+  },
+  {
+   "id": "t07-B-delta-band",
+   "p_cal": 0.6,
+   "delta_points": 10,
+   "amplifier_count": 1,
+   "flips": 0,
+   "on_sale": true,
+   "not_started": true,
+   "expected": "B"
+  },
+  {
+   "id": "t08-B-amp-3",
+   "p_cal": 0.6,
+   "delta_points": 5,
+   "amplifier_count": 3,
+   "flips": 0,
+   "on_sale": true,
+   "not_started": true,
+   "expected": "B"
+  },
+  {
+   "id": "t09-C-amp-4",
+   "p_cal": 0.6,
+   "delta_points": 5,
+   "amplifier_count": 4,
+   "flips": 0,
+   "on_sale": true,
+   "not_started": true,
+   "expected": "C"
+  },
+  {
+   "id": "t10-C-flips-2",
+   "p_cal": 0.6,
+   "delta_points": 5,
+   "amplifier_count": 1,
+   "flips": 2,
+   "on_sale": true,
+   "not_started": true,
+   "expected": "C"
+  },
+  {
+   "id": "t11-C-not-on-sale",
+   "p_cal": 0.6,
+   "delta_points": 5,
+   "amplifier_count": 1,
+   "flips": 0,
+   "on_sale": false,
+   "not_started": true,
+   "expected": "C"
+  },
+  {
+   "id": "t12-unrated-no-pcal",
+   "p_cal": null,
+   "delta_points": 5,
+   "amplifier_count": 1,
+   "flips": 0,
+   "on_sale": true,
+   "not_started": true,
+   "expected": "UNRATED"
+  },
+  {
+   "id": "t13-unrated-delta-unknown",
+   "p_cal": 0.6,
+   "delta_points": null,
+   "amplifier_count": 1,
+   "flips": 0,
+   "on_sale": true,
+   "not_started": true,
+   "expected": "UNRATED"
+  },
+  {
+   "id": "t14-B-pcal-only",
+   "p_cal": 0.52,
+   "delta_points": null,
+   "amplifier_count": null,
+   "flips": null,
+   "on_sale": true,
+   "not_started": true,
+   "expected": "B"
+  },
+  {
+   "id": "t15-unrated-one-flip",
+   "p_cal": 0.6,
+   "delta_points": 5,
+   "amplifier_count": 1,
+   "flips": 1,
+   "on_sale": true,
+   "not_started": true,
+   "expected": "UNRATED"
+  },
+  {
+   "id": "t16-C-started",
+   "p_cal": 0.6,
+   "delta_points": 5,
+   "amplifier_count": 1,
+   "flips": 0,
+   "on_sale": true,
+   "not_started": false,
+   "expected": "C"
+  },
+  {
+   "id": "t17-B-neg-delta-band",
+   "p_cal": 0.6,
+   "delta_points": -12,
+   "amplifier_count": 1,
+   "flips": 0,
+   "on_sale": true,
+   "not_started": true,
+   "expected": "B"
+  }
+ ],
+ "parlay_cases": [
+  {
+   "id": "p01-main-two-legs",
+   "legs": [
+    {
+     "match_id": "M1",
+     "p_cal": 0.6,
+     "p_model": 0.62,
+     "p_market": 0.55,
+     "odds": 2.0,
+     "tier": "A"
+    },
+    {
+     "match_id": "M2",
+     "p_cal": 0.6,
+     "p_model": 0.58,
+     "p_market": 0.6,
+     "odds": 2.0,
+     "tier": "A"
+    }
+   ],
+   "expected": {
+    "status": "CALCULATED",
+    "verdict": "MAIN",
+    "combined_prob": 0.36,
+    "combined_odds": 4.0,
+    "ev": 0.43999999999999995,
+    "discount_factor": 1.0,
+    "discounted_pairs": 0,
+    "leg_evs": [
+     0.19999999999999996,
+     0.19999999999999996
+    ]
+   }
+  },
+  {
+   "id": "p02-leg-ev-negative",
+   "legs": [
+    {
+     "match_id": "M1",
+     "p_cal": 0.4,
+     "p_model": 0.42,
+     "p_market": 0.4,
+     "odds": 2.0,
+     "tier": "A"
+    },
+    {
+     "match_id": "M2",
+     "p_cal": 0.6,
+     "p_model": 0.58,
+     "p_market": 0.6,
+     "odds": 2.0,
+     "tier": "A"
+    }
+   ],
+   "expected": {
+    "status": "CALCULATED",
+    "verdict": "NOT_MAIN",
+    "combined_prob": 0.24,
+    "combined_odds": 4.0,
+    "ev": -0.040000000000000036,
+    "discount_factor": 1.0,
+    "discounted_pairs": 0,
+    "leg_evs": [
+     -0.19999999999999996,
+     0.19999999999999996
+    ]
+   }
+  },
+  {
+   "id": "p03-combined-ev-below-10pct",
+   "legs": [
+    {
+     "match_id": "M1",
+     "p_cal": 0.6,
+     "p_model": 0.62,
+     "p_market": 0.6,
+     "odds": 1.7,
+     "tier": "A"
+    },
+    {
+     "match_id": "M2",
+     "p_cal": 0.6,
+     "p_model": 0.58,
+     "p_market": 0.6,
+     "odds": 1.7,
+     "tier": "A"
+    }
+   ],
+   "expected": {
+    "status": "CALCULATED",
+    "verdict": "NOT_MAIN",
+    "combined_prob": 0.36,
+    "combined_odds": 2.8899999999999997,
+    "ev": 0.04039999999999977,
+    "discount_factor": 1.0,
+    "discounted_pairs": 0,
+    "leg_evs": [
+     0.020000000000000018,
+     0.020000000000000018
+    ]
+   }
+  },
+  {
+   "id": "p04-combined-prob-below-30",
+   "legs": [
+    {
+     "match_id": "M1",
+     "p_cal": 0.5,
+     "p_model": 0.52,
+     "p_market": 0.5,
+     "odds": 2.5,
+     "tier": "A"
+    },
+    {
+     "match_id": "M2",
+     "p_cal": 0.5,
+     "p_model": 0.48,
+     "p_market": 0.5,
+     "odds": 2.5,
+     "tier": "A"
+    }
+   ],
+   "expected": {
+    "status": "CALCULATED",
+    "verdict": "NOT_MAIN",
+    "combined_prob": 0.25,
+    "combined_odds": 6.25,
+    "ev": 0.5625,
+    "discount_factor": 1.0,
+    "discounted_pairs": 0,
+    "leg_evs": [
+     0.25,
+     0.25
+    ]
+   }
+  },
+  {
+   "id": "p05-same-match",
+   "legs": [
+    {
+     "match_id": "M1",
+     "p_cal": 0.6,
+     "p_model": 0.62,
+     "p_market": 0.55,
+     "odds": 2.0,
+     "tier": "A"
+    },
+    {
+     "match_id": "M1",
+     "p_cal": 0.6,
+     "p_model": 0.58,
+     "p_market": 0.6,
+     "odds": 2.0,
+     "tier": "A"
+    }
+   ],
+   "expected": {
+    "status": "NOT_CALCULABLE",
+    "reason": "same match twice"
+   }
+  },
+  {
+   "id": "p06-handicap-no-prob",
+   "legs": [
+    {
+     "match_id": "M1",
+     "p_cal": null,
+     "p_model": null,
+     "p_market": null,
+     "odds": 2.0,
+     "tier": "A"
+    },
+    {
+     "match_id": "M2",
+     "p_cal": 0.6,
+     "p_model": 0.58,
+     "p_market": 0.6,
+     "odds": 2.0,
+     "tier": "A"
+    }
+   ],
+   "expected": {
+    "status": "NOT_CALCULABLE",
+    "reason": "missing p_cal"
+   }
+  },
+  {
+   "id": "p07-invalid-odds-low",
+   "legs": [
+    {
+     "match_id": "M1",
+     "p_cal": 0.6,
+     "p_model": 0.62,
+     "p_market": 0.55,
+     "odds": 1.0,
+     "tier": "A"
+    },
+    {
+     "match_id": "M2",
+     "p_cal": 0.6,
+     "p_model": 0.58,
+     "p_market": 0.6,
+     "odds": 2.0,
+     "tier": "A"
+    }
+   ],
+   "expected": {
+    "status": "NOT_CALCULABLE",
+    "reason": "bad odds"
+   }
+  },
+  {
+   "id": "p08-invalid-odds-101",
+   "legs": [
+    {
+     "match_id": "M1",
+     "p_cal": 0.6,
+     "p_model": 0.62,
+     "p_market": 0.55,
+     "odds": 1.01,
+     "tier": "A"
+    },
+    {
+     "match_id": "M2",
+     "p_cal": 0.6,
+     "p_model": 0.58,
+     "p_market": 0.6,
+     "odds": 2.0,
+     "tier": "A"
+    }
+   ],
+   "expected": {
+    "status": "NOT_CALCULABLE",
+    "reason": "bad odds"
+   }
+  },
+  {
+   "id": "p09-prob-zero",
+   "legs": [
+    {
+     "match_id": "M1",
+     "p_cal": 0.0,
+     "p_model": 0.02,
+     "p_market": 0.01,
+     "odds": 2.0,
+     "tier": "A"
+    },
+    {
+     "match_id": "M2",
+     "p_cal": 0.6,
+     "p_model": 0.58,
+     "p_market": 0.6,
+     "odds": 2.0,
+     "tier": "A"
+    }
+   ],
+   "expected": {
+    "status": "NOT_CALCULABLE",
+    "reason": "bad p_cal"
+   }
+  },
+  {
+   "id": "p10-prob-one",
+   "legs": [
+    {
+     "match_id": "M1",
+     "p_cal": 1.0,
+     "p_model": 0.98,
+     "p_market": 0.97,
+     "odds": 2.0,
+     "tier": "A"
+    },
+    {
+     "match_id": "M2",
+     "p_cal": 0.6,
+     "p_model": 0.58,
+     "p_market": 0.6,
+     "odds": 2.0,
+     "tier": "A"
+    }
+   ],
+   "expected": {
+    "status": "NOT_CALCULABLE",
+    "reason": "bad p_cal"
+   }
+  },
+  {
+   "id": "p11-discount-pair",
+   "legs": [
+    {
+     "match_id": "M1",
+     "p_cal": 0.6,
+     "p_model": 0.65,
+     "p_market": 0.55,
+     "odds": 2.0,
+     "tier": "A"
+    },
+    {
+     "match_id": "M2",
+     "p_cal": 0.6,
+     "p_model": 0.67,
+     "p_market": 0.55,
+     "odds": 2.0,
+     "tier": "A"
+    }
+   ],
+   "expected": {
+    "status": "CALCULATED",
+    "verdict": "MAIN",
+    "combined_prob": 0.34199999999999997,
+    "combined_odds": 4.0,
+    "ev": 0.3679999999999999,
+    "discount_factor": 0.95,
+    "discounted_pairs": 1,
+    "leg_evs": [
+     0.19999999999999996,
+     0.19999999999999996
+    ]
+   }
+  },
+  {
+   "id": "p12-discount-opposite",
+   "legs": [
+    {
+     "match_id": "M1",
+     "p_cal": 0.6,
+     "p_model": 0.65,
+     "p_market": 0.55,
+     "odds": 2.0,
+     "tier": "A"
+    },
+    {
+     "match_id": "M2",
+     "p_cal": 0.6,
+     "p_model": 0.43,
+     "p_market": 0.55,
+     "odds": 2.0,
+     "tier": "A"
+    }
+   ],
+   "expected": {
+    "status": "CALCULATED",
+    "verdict": "MAIN",
+    "combined_prob": 0.36,
+    "combined_odds": 4.0,
+    "ev": 0.43999999999999995,
+    "discount_factor": 1.0,
+    "discounted_pairs": 0,
+    "leg_evs": [
+     0.19999999999999996,
+     0.19999999999999996
+    ]
+   }
+  },
+  {
+   "id": "p13-discount-one-below-8",
+   "legs": [
+    {
+     "match_id": "M1",
+     "p_cal": 0.6,
+     "p_model": 0.65,
+     "p_market": 0.55,
+     "odds": 2.0,
+     "tier": "A"
+    },
+    {
+     "match_id": "M2",
+     "p_cal": 0.6,
+     "p_model": 0.6,
+     "p_market": 0.55,
+     "odds": 2.0,
+     "tier": "A"
+    }
+   ],
+   "expected": {
+    "status": "CALCULATED",
+    "verdict": "MAIN",
+    "combined_prob": 0.36,
+    "combined_odds": 4.0,
+    "ev": 0.43999999999999995,
+    "discount_factor": 1.0,
+    "discounted_pairs": 0,
+    "leg_evs": [
+     0.19999999999999996,
+     0.19999999999999996
+    ]
+   }
+  },
+  {
+   "id": "p14-three-legs-ev-0-to-10",
+   "legs": [
+    {
+     "match_id": "M1",
+     "p_cal": 0.7,
+     "p_model": 0.7,
+     "p_market": 0.68,
+     "odds": 1.45,
+     "tier": "A"
+    },
+    {
+     "match_id": "M2",
+     "p_cal": 0.7,
+     "p_model": 0.7,
+     "p_market": 0.68,
+     "odds": 1.45,
+     "tier": "A"
+    },
+    {
+     "match_id": "M3",
+     "p_cal": 0.7,
+     "p_model": 0.7,
+     "p_market": 0.68,
+     "odds": 1.45,
+     "tier": "A"
+    }
+   ],
+   "expected": {
+    "status": "CALCULATED",
+    "verdict": "MAIN",
+    "combined_prob": 0.3429999999999999,
+    "combined_odds": 3.048625,
+    "ev": 0.04567837499999983,
+    "discount_factor": 1.0,
+    "discounted_pairs": 0,
+    "leg_evs": [
+     0.014999999999999902,
+     0.014999999999999902,
+     0.014999999999999902
+    ]
+   }
+  },
+  {
+   "id": "p15-tier-B-leg",
+   "legs": [
+    {
+     "match_id": "M1",
+     "p_cal": 0.6,
+     "p_model": 0.62,
+     "p_market": 0.55,
+     "odds": 2.0,
+     "tier": "B"
+    },
+    {
+     "match_id": "M2",
+     "p_cal": 0.6,
+     "p_model": 0.58,
+     "p_market": 0.6,
+     "odds": 2.0,
+     "tier": "A"
+    }
+   ],
+   "expected": {
+    "status": "CALCULATED",
+    "verdict": "NOT_MAIN",
+    "combined_prob": 0.36,
+    "combined_odds": 4.0,
+    "ev": 0.43999999999999995,
+    "discount_factor": 1.0,
+    "discounted_pairs": 0,
+    "leg_evs": [
+     0.19999999999999996,
+     0.19999999999999996
+    ]
+   }
+  },
+  {
+   "id": "p16-tier-C-leg",
+   "legs": [
+    {
+     "match_id": "M1",
+     "p_cal": 0.6,
+     "p_model": 0.62,
+     "p_market": 0.55,
+     "odds": 2.0,
+     "tier": "C"
+    },
+    {
+     "match_id": "M2",
+     "p_cal": 0.6,
+     "p_model": 0.58,
+     "p_market": 0.6,
+     "odds": 2.0,
+     "tier": "A"
+    }
+   ],
+   "expected": {
+    "status": "CALCULATED",
+    "verdict": "NOT_MAIN",
+    "combined_prob": 0.36,
+    "combined_odds": 4.0,
+    "ev": 0.43999999999999995,
+    "discount_factor": 1.0,
+    "discounted_pairs": 0,
+    "leg_evs": [
+     0.19999999999999996,
+     0.19999999999999996
+    ]
+   }
+  },
+  {
+   "id": "p17-tier-unrated-leg",
+   "legs": [
+    {
+     "match_id": "M1",
+     "p_cal": 0.6,
+     "p_model": 0.62,
+     "p_market": 0.55,
+     "odds": 2.0,
+     "tier": "UNRATED"
+    },
+    {
+     "match_id": "M2",
+     "p_cal": 0.6,
+     "p_model": 0.58,
+     "p_market": 0.6,
+     "odds": 2.0,
+     "tier": "A"
+    }
+   ],
+   "expected": {
+    "status": "CALCULATED",
+    "verdict": "NOT_MAIN",
+    "combined_prob": 0.36,
+    "combined_odds": 4.0,
+    "ev": 0.43999999999999995,
+    "discount_factor": 1.0,
+    "discounted_pairs": 0,
+    "leg_evs": [
+     0.19999999999999996,
+     0.19999999999999996
+    ]
+   }
+  },
+  {
+   "id": "p18-single-leg",
+   "legs": [
+    {
+     "match_id": "M1",
+     "p_cal": 0.6,
+     "p_model": 0.62,
+     "p_market": 0.55,
+     "odds": 2.0,
+     "tier": "A"
+    }
+   ],
+   "expected": {
+    "status": "NOT_CALCULABLE",
+    "reason": "single leg"
+   }
+  },
+  {
+   "id": "p19-empty",
+   "legs": [],
+   "expected": {
+    "status": "NOT_CALCULABLE",
+    "reason": "empty"
+   }
+  },
+  {
+   "id": "p20-discount-three-pairs",
+   "legs": [
+    {
+     "match_id": "M1",
+     "p_cal": 0.7,
+     "p_model": 0.72,
+     "p_market": 0.62,
+     "odds": 1.6,
+     "tier": "A"
+    },
+    {
+     "match_id": "M2",
+     "p_cal": 0.7,
+     "p_model": 0.72,
+     "p_market": 0.62,
+     "odds": 1.6,
+     "tier": "A"
+    },
+    {
+     "match_id": "M3",
+     "p_cal": 0.7,
+     "p_model": 0.72,
+     "p_market": 0.62,
+     "odds": 1.6,
+     "tier": "A"
+    }
+   ],
+   "expected": {
+    "status": "CALCULATED",
+    "verdict": "NOT_MAIN",
+    "combined_prob": 0.2940796249999999,
+    "combined_odds": 4.096000000000001,
+    "ev": 0.20455014399999993,
+    "discount_factor": 0.8573749999999999,
+    "discounted_pairs": 3,
+    "leg_evs": [
+     0.11999999999999988,
+     0.11999999999999988,
+     0.11999999999999988
+    ]
+   }
+  },
+  {
+   "id": "p21-odds-null",
+   "legs": [
+    {
+     "match_id": "M1",
+     "p_cal": 0.6,
+     "p_model": 0.62,
+     "p_market": 0.55,
+     "odds": null,
+     "tier": "A"
+    },
+    {
+     "match_id": "M2",
+     "p_cal": 0.6,
+     "p_model": 0.58,
+     "p_market": 0.6,
+     "odds": 2.0,
+     "tier": "A"
+    }
+   ],
+   "expected": {
+    "status": "NOT_CALCULABLE",
+    "reason": "missing odds"
+   }
+  },
+  {
+   "id": "p22-combined-prob-boundary-30",
+   "legs": [
+    {
+     "match_id": "M1",
+     "p_cal": 0.6,
+     "p_model": 0.62,
+     "p_market": 0.6,
+     "odds": 2.0,
+     "tier": "A"
+    },
+    {
+     "match_id": "M2",
+     "p_cal": 0.5,
+     "p_model": 0.52,
+     "p_market": 0.5,
+     "odds": 2.2,
+     "tier": "A"
+    }
+   ],
+   "expected": {
+    "status": "CALCULATED",
+    "verdict": "MAIN",
+    "combined_prob": 0.3,
+    "combined_odds": 4.4,
+    "ev": 0.32000000000000006,
+    "discount_factor": 1.0,
+    "discounted_pairs": 0,
+    "leg_evs": [
+     0.19999999999999996,
+     0.10000000000000009
+    ]
+   }
+  },
+  {
+   "id": "p23-eight-legs",
+   "legs": [
+    {
+     "match_id": "M1",
+     "p_cal": 0.9,
+     "p_model": 0.9,
+     "p_market": 0.88,
+     "odds": 1.2,
+     "tier": "A"
+    },
+    {
+     "match_id": "M2",
+     "p_cal": 0.9,
+     "p_model": 0.9,
+     "p_market": 0.88,
+     "odds": 1.2,
+     "tier": "A"
+    },
+    {
+     "match_id": "M3",
+     "p_cal": 0.9,
+     "p_model": 0.9,
+     "p_market": 0.88,
+     "odds": 1.2,
+     "tier": "A"
+    },
+    {
+     "match_id": "M4",
+     "p_cal": 0.9,
+     "p_model": 0.9,
+     "p_market": 0.88,
+     "odds": 1.2,
+     "tier": "A"
+    },
+    {
+     "match_id": "M5",
+     "p_cal": 0.9,
+     "p_model": 0.9,
+     "p_market": 0.88,
+     "odds": 1.2,
+     "tier": "A"
+    },
+    {
+     "match_id": "M6",
+     "p_cal": 0.9,
+     "p_model": 0.9,
+     "p_market": 0.88,
+     "odds": 1.2,
+     "tier": "A"
+    },
+    {
+     "match_id": "M7",
+     "p_cal": 0.9,
+     "p_model": 0.9,
+     "p_market": 0.88,
+     "odds": 1.2,
+     "tier": "A"
+    },
+    {
+     "match_id": "M8",
+     "p_cal": 0.9,
+     "p_model": 0.9,
+     "p_market": 0.88,
+     "odds": 1.2,
+     "tier": "A"
+    }
+   ],
+   "expected": {
+    "status": "CALCULATED",
+    "verdict": "MAIN",
+    "combined_prob": 0.43046721000000016,
+    "combined_odds": 4.299816959999999,
+    "ev": 0.8509302102818821,
+    "discount_factor": 1.0,
+    "discounted_pairs": 0,
+    "leg_evs": [
+     0.08000000000000007,
+     0.08000000000000007,
+     0.08000000000000007,
+     0.08000000000000007,
+     0.08000000000000007,
+     0.08000000000000007,
+     0.08000000000000007,
+     0.08000000000000007
+    ]
+   }
+  }
+ ]
+}

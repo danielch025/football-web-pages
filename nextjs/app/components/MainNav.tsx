@@ -4,24 +4,27 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
-// The nav is the clearest statement of what this site is for, so it leads with the
-// question only we answer — how a club's season ends — rather than with live scores and
-// news, which FlashForm-style apps do far better and which invited exactly the comparison
-// we lose. Scores and news still exist; they are no longer what we claim to be.
+// Step 2 (r2 §2.2): navigation is our six pages, in Chinese. Replaces the
+// base's seven English links and its marketing call-to-action (which pointed
+// at a route that does not exist).
+// Removed: the marketing CTA, the snapshot props + drawer-only snapshot link
+// (frozen snapshots are wired in Step 7; until then there is no snapshot
+// link), and the narrow-viewport collapse set (six short Chinese labels fit
+// the desktop bar; the mobile drawer handles narrow screens).
+// Active-link detection is basePath-safe: Next.js 15.5.29's usePathname()
+// returns the pathname with basePath stripped (app-router.js applies
+// removeBasePath), so comparing against "/" / "/matches/" etc. is correct
+// on the live Pages site (basePath "/football-web-pages") as well as locally.
 const LINKS = [
-  { href: "/", label: "Today" },
-  { href: "/leagues/", label: "Season outlook" },
-  { href: "/matches/", label: "Predictions" },
-  { href: "/record/", label: "Track record" },
-  { href: "/data/", label: "Free data" },
-  { href: "/tools/", label: "Tools" },
-  { href: "/guide/", label: "How it works" },
+  { href: "/", label: "首页" },
+  { href: "/matches/", label: "在售" },
+  { href: "/match/", label: "单场" },
+  { href: "/picks/", label: "推荐" },
+  { href: "/history/", label: "历史" },
+  { href: "/model/", label: "模型" },
 ];
 
-// On desktop these lower-priority links collapse first; on mobile all show in the drawer.
-const COMPACT = new Set(["/tools/", "/guide/", "/data/"]);
-
-export function MainNav({ snapshotHref, snapshotLabel }: { snapshotHref?: string; snapshotLabel?: string } = {}) {
+export function MainNav() {
   const pathname = usePathname();
   const currentPath = pathname.replace(/\/$/, "");
   const [open, setOpen] = useState(false);
@@ -47,7 +50,7 @@ export function MainNav({ snapshotHref, snapshotLabel }: { snapshotHref?: string
       <button
         type="button"
         className="nav-toggle"
-        aria-label={open ? "Close menu" : "Open menu"}
+        aria-label={open ? "关闭菜单" : "打开菜单"}
         aria-expanded={open}
         aria-controls="primary-nav"
         onClick={() => setOpen((v) => !v)}
@@ -55,25 +58,19 @@ export function MainNav({ snapshotHref, snapshotLabel }: { snapshotHref?: string
         <span className={`nav-toggle-bars${open ? " is-open" : ""}`} aria-hidden><i /><i /><i /></span>
       </button>
 
-      {open && <button type="button" className="nav-scrim" aria-label="Close menu" onClick={() => setOpen(false)} />}
+      {open && <button type="button" className="nav-scrim" aria-label="关闭菜单" onClick={() => setOpen(false)} />}
 
-      <nav id="primary-nav" className={`main${open ? " is-open" : ""}`} aria-label="Primary navigation">
+      <nav id="primary-nav" className={`main${open ? " is-open" : ""}`} aria-label="主导航">
         {LINKS.map((link) => (
           <Link
             key={link.href}
             href={link.href}
-            className={`${COMPACT.has(link.href) ? "hide-sm " : ""}${isActive(link.href) ? "is-active" : ""}`.trim()}
+            className={isActive(link.href) ? "is-active" : ""}
             aria-current={isActive(link.href) ? "page" : undefined}
           >
             {link.label}
           </Link>
         ))}
-        <Link href="/#live" className="cta">Try a prediction <span aria-hidden>↗</span></Link>
-        {snapshotHref && snapshotLabel && (
-          <Link href={snapshotHref} className="drawer-only nav-snapshot">
-            Forecast saved <time>{snapshotLabel}</time>
-          </Link>
-        )}
       </nav>
     </>
   );

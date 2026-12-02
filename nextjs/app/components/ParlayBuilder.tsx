@@ -1,136 +1,137 @@
+// Step 5 — ParlayBuilder (r2 §2.2, B1; template v2 改动 7 第 4–5 条).
+// Rewritten from the base shell: Chinese, 体彩串关口径 (胜平负 + 让球
+// 混合), payout from frozen 体彩 odds. The calculation kernel lives in
+// lib/parlay-calculator.ts and is independently verified (TS + Python
+// reference on shared vectors); this file is only the interactive shell:
+// fixture list, leg selection, slip display. It never computes a number
+// itself beyond calling evaluateParlay.
+//
+// Rules visible in the UI:
+// - One leg per match (two legs on the same match are never multiplied
+//   as independent events); at most 8 legs.
+// - Legs show their calibrated probability (校准概率 p_cal), 体彩赔率
+//   and steady-pick tier (A/B/C/未定档). A leg without a frozen
+//   probability or odd shows "无数据" and cannot be evaluated — WDL
+//   probabilities are never substituted for handicap (B2).
+// - The combined number is labelled "模型估计命中概率", never a verified
+//   hit rate. A slip is "主推" only when every leg EV > 0, the combined
+//   EV clears the bar (+10% for 2 legs, > 0 for 3+), the combined
+//   calibrated hit probability is ≥ 30%, and every leg is tier A.
+// - The user's own slip is kept in localStorage (renamed key; the base
+//   key and the ?add= deep-link are gone — Step 4 removed the links that
+//   fed it). Only a calculator, never a recommendation.
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import {
+  evaluateParlay,
+  legEV,
+  type ParlayFixtureView,
+  type ParlayLegInput,
+} from "@/lib/parlay-calculator";
+import { Kickoff } from "@/app/components/Kickoff";
 
-export interface ParlayFixture {
-  id: number;
-  slug: string;
-  date: string;
-  leagueSlug: string;
-  leagueName: string;
-  home: string;
-  away: string;
-  probs: {
-    home: number;
-    draw: number;
-    away: number;
-    over25: number;
-    btts: number;
-  };
-}
-
-type PickKey = keyof ParlayFixture["probs"];
-
-const PICK_LABELS: Record<PickKey, (f: ParlayFixture) => string> = {
-  home: (f) => `${f.home} win`,
-  draw: () => "Draw",
-  away: (f) => `${f.away} win`,
-  over25: () => "Over 2.5 goals",
-  btts: () => "Both teams score",
-};
+const PARLAY_STORAGE_KEY = "football-web-parlay-legs-v1";
+const MAX_LEGS = 8;
 
 interface SelectedLeg {
-  fixture: ParlayFixture;
-  pick: PickKey;
-  label: string;
-  prob: number;
+  fixture: ParlayFixtureView;
+  leg: ParlayLegInput;
 }
 
-const PARLAY_STORAGE_KEY = "tom_parlay_legs_v1";
-const VALID_PICKS = new Set<PickKey>(["home", "draw", "away", "over25", "btts"]);
+function legKey(fixture: ParlayFixtureView, leg: ParlayLegInput): string {
+  return `${fixture.slug}|${leg.play}|${leg.selection}`;
+}
 
-export function ParlayBuilder({ fixtures }: { fixtures: ParlayFixture[] }) {
+function tierLabel(tier: ParlayLegInput["tier"]): string {
+  return tier === "UNRATED" ? "未定档" : `${tier} 档`;
+}
+
+export function ParlayBuilder({ fixtures }: { fixtures: ParlayFixtureView[] }) {
   const [leagueFilter, setLeagueFilter] = useState<string>("all");
   const [legs, setLegs] = useState<SelectedLeg[]>([]);
   const [hydrated, setHydrated] = useState(false);
-  const [bookParlayOdds, setBookParlayOdds] = useState<string>("");
+
+  const legByKey = useMemo(() => {
+    const map = new Map<string, SelectedLeg["leg"]>();
+    const fixtureByKey = new Map<string, ParlayFixtureView>();
+    for (const f of fixtures) {
+      for (const leg of f.legs) {
+        map.set(legKey(f, leg), leg);
+        fixtureByKey.set(legKey(f, leg), f);
+      }
+    }
+    return { map, fixtureByKey };
+  }, [fixtures]);
 
   useEffect(() => {
-    const byId = new Map(fixtures.map((f) => [f.id, f]));
     const restored: SelectedLeg[] = [];
     try {
       const raw = localStorage.getItem(PARLAY_STORAGE_KEY);
       if (raw) {
-        const parsed = JSON.parse(raw) as { id: number; pick: PickKey }[];
-        for (const item of parsed) {
-          const fx = byId.get(item.id);
-          if (fx && VALID_PICKS.has(item.pick) && !restored.some((l) => l.fixture.id === fx.id)) {
-            restored.push({ fixture: fx, pick: item.pick, label: PICK_LABELS[item.pick](fx), prob: fx.probs[item.pick] });
+        const parsed = JSON.parse(raw) as string[];
+        for (const key of parsed) {
+          const leg = legByKey.map.get(key);
+          const fixture = legByKey.fixtureByKey.get(key);
+          if (leg && fixture && !restored.some((l) => l.fixture.slug === fixture.slug)) {
+            restored.push({ fixture, leg });
           }
         }
       }
-    } catch { /* ignore storage errors */ }
-
-    const params = new URLSearchParams(window.location.search);
-    const addParam = params.get("add");
-    if (addParam) {
-      const [idStr, pickStr] = addParam.split(":");
-      const fx = byId.get(Number(idStr));
-      const pick = pickStr as PickKey;
-      if (fx && VALID_PICKS.has(pick)) {
-        const idx = restored.findIndex((l) => l.fixture.id === fx.id);
-        const leg: SelectedLeg = { fixture: fx, pick, label: PICK_LABELS[pick](fx), prob: fx.probs[pick] };
-        if (idx >= 0) restored[idx] = leg;
-        else if (restored.length < 8) restored.push(leg);
-      }
+    } catch {
+      /* ignore storage errors */
     }
-    if (restored.length > 0) setLegs(restored);
+    if (restored.length > 0) setLegs(restored.slice(0, MAX_LEGS));
     setHydrated(true);
-  }, [fixtures]);
+  }, [legByKey]);
 
   useEffect(() => {
     if (!hydrated) return;
     try {
       localStorage.setItem(
         PARLAY_STORAGE_KEY,
-        JSON.stringify(legs.map((l) => ({ id: l.fixture.id, pick: l.pick })))
+        JSON.stringify(legs.map((l) => legKey(l.fixture, l.leg))),
       );
-    } catch { /* ignore storage errors */ }
+    } catch {
+      /* ignore storage errors */
+    }
   }, [legs, hydrated]);
 
   const leagues = useMemo(() => {
     const map = new Map<string, string>();
-    for (const f of fixtures) map.set(f.leagueSlug, f.leagueName);
-    return Array.from(map.entries());
+    for (const f of fixtures) map.set(f.leagueName, f.leagueName);
+    return Array.from(map.keys());
   }, [fixtures]);
 
   const visible = useMemo(
-    () => (leagueFilter === "all" ? fixtures : fixtures.filter((f) => f.leagueSlug === leagueFilter)),
-    [fixtures, leagueFilter]
+    () => (leagueFilter === "all" ? fixtures : fixtures.filter((f) => f.leagueName === leagueFilter)),
+    [fixtures, leagueFilter],
   );
 
-  function toggleLeg(fixture: ParlayFixture, pick: PickKey) {
+  function toggleLeg(fixture: ParlayFixtureView, leg: ParlayLegInput) {
     setLegs((prev) => {
-      const existing = prev.find((l) => l.fixture.id === fixture.id);
-      if (existing && existing.pick === pick) {
-        return prev.filter((l) => l.fixture.id !== fixture.id);
+      const existing = prev.find((l) => l.fixture.slug === fixture.slug);
+      if (existing && existing.leg.selection === leg.selection && existing.leg.play === leg.play) {
+        return prev.filter((l) => l.fixture.slug !== fixture.slug);
       }
-      const nextLeg: SelectedLeg = {
-        fixture,
-        pick,
-        label: PICK_LABELS[pick](fixture),
-        prob: fixture.probs[pick],
-      };
+      const next: SelectedLeg = { fixture, leg };
       if (existing) {
-        return prev.map((l) => (l.fixture.id === fixture.id ? nextLeg : l));
+        return prev.map((l) => (l.fixture.slug === fixture.slug ? next : l));
       }
-      if (prev.length >= 8) return prev;
-      return [...prev, nextLeg];
+      if (prev.length >= MAX_LEGS) return prev;
+      return [...prev, next];
     });
   }
 
-  const combinedProb = legs.length > 0 ? legs.reduce((acc, l) => acc * l.prob, 1) : 0;
-  const fairOdds = combinedProb > 0.0001 ? 1 / combinedProb : 0;
-  const oneInN = combinedProb > 0.0001 ? Math.round(1 / combinedProb) : 0;
-
-  const parsedBook = Number(bookParlayOdds);
-  const hasBook = bookParlayOdds.trim() !== "" && Number.isFinite(parsedBook) && parsedBook > 1.01;
-  const ev = hasBook && legs.length > 0 ? combinedProb * parsedBook - 1 : null;
+  const evaluation = useMemo(
+    () => evaluateParlay(legs.map((l) => l.leg)),
+    [legs],
+  );
 
   return (
     <div>
-      <div className="scenario-tabs" role="tablist" aria-label="Filter fixtures by league">
+      <div className="scenario-tabs" role="tablist" aria-label="按联赛筛选">
         <button
           type="button"
           role="tab"
@@ -138,18 +139,18 @@ export function ParlayBuilder({ fixtures }: { fixtures: ParlayFixture[] }) {
           onClick={() => setLeagueFilter("all")}
           style={leagueFilter === "all" ? { color: "var(--accent)", boxShadow: "inset 0 -2px 0 var(--accent)" } : undefined}
         >
-          ALL LEAGUES ({fixtures.length})
+          全部联赛（{fixtures.length}）
         </button>
-        {leagues.map(([slug, name]) => (
+        {leagues.map((name) => (
           <button
-            key={slug}
+            key={name}
             type="button"
             role="tab"
-            aria-selected={leagueFilter === slug}
-            onClick={() => setLeagueFilter(slug)}
-            style={leagueFilter === slug ? { color: "var(--accent)", boxShadow: "inset 0 -2px 0 var(--accent)" } : undefined}
+            aria-selected={leagueFilter === name}
+            onClick={() => setLeagueFilter(name)}
+            style={leagueFilter === name ? { color: "var(--accent)", boxShadow: "inset 0 -2px 0 var(--accent)" } : undefined}
           >
-            {name.toUpperCase()}
+            {name}
           </button>
         ))}
       </div>
@@ -157,39 +158,37 @@ export function ParlayBuilder({ fixtures }: { fixtures: ParlayFixture[] }) {
       <div className="parlay-grid">
         <section>
           <span className="eyebrow plain" style={{ display: "block", marginBottom: 12 }}>
-            01 · Select up to 8 upcoming fixtures
+            01 · 每场比赛最多选 1 腿，最多选 {MAX_LEGS} 腿
           </span>
           <div className="parlay-list">
             {visible.map((f) => {
-              const activeLeg = legs.find((l) => l.fixture.id === f.id);
+              const activeLeg = legs.find((l) => l.fixture.slug === f.slug)?.leg;
               return (
-                <div key={f.id} className="parlay-row">
+                <div key={f.slug} className="parlay-row">
                   <div className="parlay-row-head">
-                    <Link href={`/match/${f.slug}/`} className="parlay-row-title">
-                      {f.home} vs {f.away}
+                    <Link href={`/match/${encodeURIComponent(f.slug)}/`} className="parlay-row-title">
+                      {f.matchLabel}
                     </Link>
                     <span className="parlay-row-meta">
-                      {f.leagueName} · {f.date.slice(0, 10)}
+                      {f.leagueName} · 体彩编号 {f.sportteryNumber} · 开球{" "}
+                      <Kickoff iso={f.kickoffTime} style="time" />
                     </span>
                   </div>
                   <div className="parlay-picks">
-                    {(["home", "draw", "away", "over25", "btts"] as PickKey[]).map((pk) => {
-                      const selected = activeLeg?.pick === pk;
-                      const prob = f.probs[pk];
-                      const shortLabel =
-                        pk === "home" ? "Home" :
-                        pk === "draw" ? "Draw" :
-                        pk === "away" ? "Away" :
-                        pk === "over25" ? "Over 2.5" : "BTTS";
+                    {f.legs.map((leg) => {
+                      const selected = activeLeg?.play === leg.play && activeLeg?.selection === leg.selection;
+                      const noData = leg.pCal === null || leg.odds === null;
                       return (
                         <button
-                          key={pk}
+                          key={`${leg.play}-${leg.selection}`}
                           type="button"
-                          onClick={() => toggleLeg(f, pk)}
+                          onClick={() => toggleLeg(f, leg)}
                           className={`parlay-pick-btn tnum${selected ? " is-selected" : ""}`}
+                          aria-label={`${leg.selection}，校准概率${leg.pCal === null ? "无数据" : `${(leg.pCal * 100).toFixed(1)}%`}，${tierLabel(leg.tier)}`}
                         >
-                          <span>{shortLabel}</span>
-                          <b>{(prob * 100).toFixed(0)}%</b>
+                          <span>{leg.selection}</span>
+                          <b>{noData ? "无数据" : `${(leg.pCal as number * 100).toFixed(0)}%`}</b>
+                          <span>{tierLabel(leg.tier)}</span>
                         </button>
                       );
                     })}
@@ -202,93 +201,90 @@ export function ParlayBuilder({ fixtures }: { fixtures: ParlayFixture[] }) {
 
         <aside className="parlay-slip">
           <div className="parlay-slip-head">
-            <span className="eyebrow plain">02 · Reality check ({legs.length}/8)</span>
+            <span className="eyebrow plain">02 · 串关核算（{legs.length}/{MAX_LEGS} 腿）</span>
             {legs.length > 0 && (
               <button
                 type="button"
-                onClick={() => { setLegs([]); setBookParlayOdds(""); }}
+                onClick={() => setLegs([])}
                 className="parlay-clear-btn"
               >
-                Clear all
+                全部清除
               </button>
             )}
           </div>
 
           {legs.length === 0 ? (
             <p style={{ fontSize: 13.5, color: "var(--muted)", marginTop: 14, marginBottom: 0 }}>
-              Pick 2 or more outcomes on the left to calculate the true combined probability, break-even fair accumulator odds, and how often that slip actually lands.
+              在左侧选 2 腿或更多，算出联合校准命中率（模型估计命中概率）、体彩赔付与期望值。主推串只认 A 档腿，且每腿期望须大于 0。
             </p>
           ) : (
             <>
               <div className="parlay-legs">
-                {legs.map((l) => (
-                  <div key={l.fixture.id} className="parlay-leg">
-                    <span>
-                      <b className="parlay-leg-label">{l.label}</b>
-                      <span className="parlay-leg-match">
-                        {l.fixture.home} vs {l.fixture.away}
+                {legs.map(({ fixture, leg }) => {
+                  const ev = legEV(leg.pCal, leg.odds);
+                  return (
+                    <div key={legKey(fixture, leg)} className="parlay-leg">
+                      <span>
+                        <b className="parlay-leg-label">{leg.selection}</b>
+                        <span className="parlay-leg-match">
+                          {fixture.matchLabel} · 体彩编号 {fixture.sportteryNumber} · {tierLabel(leg.tier)}
+                        </span>
                       </span>
-                    </span>
-                    <span className="mono tnum" style={{ fontWeight: 600, fontSize: 13 }}>
-                      {(l.prob * 100).toFixed(1)}%
-                    </span>
-                  </div>
-                ))}
+                      <span className="mono tnum" style={{ fontWeight: 600, fontSize: 13 }}>
+                        {leg.pCal === null ? "无数据" : `${(leg.pCal * 100).toFixed(1)}%`}
+                        {leg.odds !== null && ` · ${leg.odds.toFixed(2)}`}
+                        {ev !== null && ` · 期望 ${(ev * 100).toFixed(1)}%`}
+                      </span>
+                    </div>
+                  );
+                })}
               </div>
 
-              <div className="parlay-summary">
-                <div className="parlay-kpi">
-                  <span className="parlay-kpi-label">True hit probability</span>
-                  <strong className="parlay-kpi-big tnum">{(combinedProb * 100).toFixed(1)}%</strong>
+              {evaluation.status === "NOT_CALCULABLE" ? (
+                <div style={{ marginTop: 14, fontSize: 13.5, color: "var(--ink-soft)" }}>
+                  <p style={{ margin: 0 }}>无法计算这张串关：</p>
+                  <ul style={{ margin: "6px 0 0", paddingLeft: 18 }}>
+                    {evaluation.reasons.map((r) => (
+                      <li key={r}>{r}</li>
+                    ))}
+                  </ul>
                 </div>
-                <div className="parlay-kpi">
-                  <span className="parlay-kpi-label">Fair parlay odds</span>
-                  <strong className="parlay-kpi-val tnum">{fairOdds.toFixed(2)}</strong>
-                </div>
-                <div style={{ fontSize: 12.5, color: "var(--ink-soft)", paddingTop: 4, borderTop: "1px solid var(--rule)" }}>
-                  At these model probabilities, this {legs.length}-leg accumulator lands roughly{" "}
-                  <b style={{ color: "var(--ink)" }}>1 in {Math.max(1, oneInN)} times</b>.
-                </div>
-              </div>
-
-              <div style={{ marginTop: 14 }}>
-                <label
-                  htmlFor="book-parlay-odds"
-                  className="mono"
-                  style={{ display: "block", fontSize: 10.5, letterSpacing: ".06em", color: "var(--muted)", marginBottom: 6 }}
-                >
-                  COMPARE BOOKMAKER PARLAY ODDS (DECIMAL)
-                </label>
-                <input
-                  id="book-parlay-odds"
-                  type="number"
-                  step="0.05"
-                  min="1.05"
-                  placeholder={`Fair: ${fairOdds.toFixed(2)}`}
-                  value={bookParlayOdds}
-                  onChange={(e) => setBookParlayOdds(e.target.value)}
-                  className="parlay-input tnum"
-                />
-                {ev != null && (
-                  <div
-                    className="mono tnum"
-                    style={{
-                      marginTop: 9,
-                      fontSize: 12.5,
-                      fontWeight: 600,
-                      color: ev > 0 ? "var(--win)" : "var(--loss)",
-                    }}
-                  >
-                    Expected value: {ev >= 0 ? "+" : ""}{(ev * 100).toFixed(1)}%{" "}
-                    {ev > 0 ? "— beats fair odds" : "— below fair odds"}
+              ) : (
+                <>
+                  <div className="parlay-summary">
+                    <div className="parlay-kpi">
+                      <span className="parlay-kpi-label">模型估计命中概率</span>
+                      <strong className="parlay-kpi-big tnum">{(evaluation.combinedProb * 100).toFixed(1)}%</strong>
+                    </div>
+                    <div className="parlay-kpi">
+                      <span className="parlay-kpi-label">体彩串关赔率</span>
+                      <strong className="parlay-kpi-val tnum">{evaluation.combinedOdds.toFixed(2)}</strong>
+                    </div>
+                    <div className="parlay-kpi">
+                      <span className="parlay-kpi-label">串关期望值</span>
+                      <strong className="parlay-kpi-val tnum">
+                        {evaluation.ev >= 0 ? "+" : ""}{(evaluation.ev * 100).toFixed(1)}%
+                      </strong>
+                    </div>
+                    <div style={{ fontSize: 12.5, color: "var(--ink-soft)", paddingTop: 4, borderTop: "1px solid var(--rule)" }}>
+                      {evaluation.verdict === "MAIN" ? "符合主推串条件。" : "不作主推。"}
+                      {evaluation.discountedPairs > 0 && (
+                        <> 联合命中概率已按同类错误折扣 ×{evaluation.discountFactor.toFixed(4)}。</>
+                      )}
+                    </div>
+                    <ul style={{ fontSize: 12.5, color: "var(--ink-soft)", margin: "8px 0 0", paddingLeft: 18 }}>
+                      {evaluation.reasons.map((r) => (
+                        <li key={r}>{r}</li>
+                      ))}
+                    </ul>
                   </div>
-                )}
-              </div>
+                </>
+              )}
             </>
           )}
 
           <p className="foot-src" style={{ marginTop: 16 }}>
-            Adding legs multiplies uncertainty rapidly — even three 70% favourites only land together 34% of the time.
+            只作计算器，不直接给推荐。模型估计命中概率是模型估计值，未经验证；期望值为正不保证赢球。腿越多，不确定性放大越快——三腿各 70% 也只有约 34% 联合命中。
           </p>
         </aside>
       </div>
