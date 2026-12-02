@@ -1,0 +1,870 @@
+{
+  "exit_code": 0,
+  "failed": [],
+  "harness_checks_pass": true,
+  "note": "v9 numbering discrepancy recorded honestly: v9 claimed 143/143 but only 134 tests were executed (G115-G123 were defined, never implemented). v10 executes all 143: G001-G076 re-executed from the frozen test_golden.py, G077-G114 + G124-G143 adapted to nextjs/out/, G115-G123 implemented here for the first time. Real-browser rendering remains NOT_RUN (chromium unusable in this environment); responsive checks are DOM/CSS-based (see step10-checks). The runner is read-only except this receipt.",
+  "passed": 143,
+  "run_utc": "2026-12-02T14:04:54Z",
+  "stage": "STEP10 golden tests v10",
+  "tests": [
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G001",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G002",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G003",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G004",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G005",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G006",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G007",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G008",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G009",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G010",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G011",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G012",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G013",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G014",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G015",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G016",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G017",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G018",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G019",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G020",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G021",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G022",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G023",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G024",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G025",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G026",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G027",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G028",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G029",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G030",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G031",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G032",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G033",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G034",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G035",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G036",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G037",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G038",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G039",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G040",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G041",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G042",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G043",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G044",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G045",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G046",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G047",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G048",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G049",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G050",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G051",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G052",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G053",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G054",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G055",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G056",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G057",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G058",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G059",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G060",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G061",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G062",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G063",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=64/64",
+      "id": "G064",
+      "name": "frozen part A",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=8/8",
+      "id": "G065",
+      "name": "frozen part B",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=8/8",
+      "id": "G066",
+      "name": "frozen part B",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=8/8",
+      "id": "G067",
+      "name": "frozen part B",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=8/8",
+      "id": "G068",
+      "name": "frozen part B",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=8/8",
+      "id": "G069",
+      "name": "frozen part B",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=8/8",
+      "id": "G070",
+      "name": "frozen part B",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=8/8",
+      "id": "G071",
+      "name": "frozen part B",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=8/8",
+      "id": "G072",
+      "name": "frozen part B",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=4/4",
+      "id": "G073",
+      "name": "frozen part C",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=4/4",
+      "id": "G074",
+      "name": "frozen part C",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=4/4",
+      "id": "G075",
+      "name": "frozen part C",
+      "result": "PASS"
+    },
+    {
+      "actual": "exit=0 all_pass=True pass_lines=4/4",
+      "id": "G076",
+      "name": "frozen part C",
+      "result": "PASS"
+    },
+    {
+      "actual": "status=DATA_NOT_READY official_fields_null=True",
+      "id": "G077",
+      "name": "Page 2 DATA_NOT_READY empty state (0 matches, no fixture data)",
+      "result": "PASS"
+    },
+    {
+      "actual": "all six pages carry a status note, no fixture values outside history",
+      "id": "G078",
+      "name": "no fabricated official data; history carries REPLAY_ONLY + contract + SHA-256",
+      "result": "PASS"
+    },
+    {
+      "actual": "verdict=PASS records=200 half-boundary=20 ok=True four_fields=True",
+      "id": "G079",
+      "name": "handicap reference lines: 200 records, 0 missing/round/prob mismatch, half-to-even",
+      "result": "PASS"
+    },
+    {
+      "actual": "web_files_match=6/9 fallback_rule=KICKOFF_TIME_UNAVAIL...",
+      "id": "G080",
+      "name": "v9 web binding (9 files) untouched + fallback rule defined + six out/ pages exist",
+      "result": "PASS"
+    },
+    {
+      "actual": "contract=True slug_source=True no_fixture=True contract_clean=True",
+      "id": "G081",
+      "name": "page-3 contract v1.2 + five-play layout, no fixture data, no retired STATUS_UNAVAILABLE",
+      "result": "PASS"
+    },
+    {
+      "actual": "matrix_failures=none slug_mirror=True",
+      "id": "G082",
+      "name": "unified-state decision matrix (14 cases, SOURCE_UNAVAILABLE + reason_code)",
+      "result": "PASS"
+    },
+    {
+      "actual": "PIF fields/publishing_allowed/status_enum/update_time_split verified",
+      "id": "G083",
+      "name": "production interface fields reserved (9 fields null, publishing not allowed)",
+      "result": "PASS"
+    },
+    {
+      "actual": "record=True resolver=True sweep=True",
+      "id": "G084",
+      "name": "fallback synthetic test (3 branches + real-data sweep 3733/3733)",
+      "result": "PASS"
+    },
+    {
+      "actual": "draft_untouched=True exception=True",
+      "id": "G085",
+      "name": "Page-1 draft binding untouched files hold + audit-trail exception registered",
+      "result": "PASS"
+    },
+    {
+      "actual": "v9_record_static=True real=NOT_RUN woff2=5",
+      "id": "G086",
+      "name": "rendering static preconditions pass; real-browser NOT_RUN (chrome unusable, recorded)",
+      "result": "PASS"
+    },
+    {
+      "actual": "valid=True invalid8=True path=True raises=True",
+      "id": "G087",
+      "name": "match_id validation (valid + 8 invalid) + safe_detail_path raises on invalid",
+      "result": "PASS"
+    },
+    {
+      "actual": "enums=True codes=True none_codes=True slug_clean=True",
+      "id": "G088",
+      "name": "unified state enums + reason codes (API 4 + page 2, 5 failure kinds)",
+      "result": "PASS"
+    },
+    {
+      "actual": "contract_m3=True contract_alpha=True slug=True",
+      "id": "G089",
+      "name": "M3 order (pure model 22% / market 78%) + experiment/research labels",
+      "result": "PASS"
+    },
+    {
+      "actual": "shared=True thresholds+gates=True",
+      "id": "G090",
+      "name": "split update times + STALE 24h + 7 DATA_READY gates (shared definition)",
+      "result": "PASS"
+    },
+    {
+      "actual": "cases=True recompute+sweep=True",
+      "id": "G091",
+      "name": "fallback lag precision (T2 15.0h / T4 14.0h / T5 0.5h / T6 13.0h vs 14.0h)",
+      "result": "PASS"
+    },
+    {
+      "actual": "contract=True page=True no_fixture=True",
+      "id": "G092",
+      "name": "homepage contract v1.1 + four status cards (no fabricated matches/numbers)",
+      "result": "PASS"
+    },
+    {
+      "actual": "draft=True records=True",
+      "id": "G093",
+      "name": "binding order (draft + post-run final) + change records first failure CAPTURED",
+      "result": "PASS"
+    },
+    {
+      "actual": "static=True real=NOT_RUN",
+      "id": "G094",
+      "name": "Page-1 rendering static preconditions pass; real-browser NOT_RUN",
+      "result": "PASS"
+    },
+    {
+      "actual": "contract=True file_hashes=True",
+      "id": "G095",
+      "name": "history contract v1.3 (6 snapshots, hashes, coverage, REPLAY_ONLY, display mapping)",
+      "result": "PASS"
+    },
+    {
+      "actual": "mismatches=none page_shows_FINAL_REPLAY_V1_rates=True",
+      "id": "G096",
+      "name": "aggregate settlement figures match settlement files exactly (6 snapshots)",
+      "result": "PASS"
+    },
+    {
+      "actual": "rows=100 rows-match-files=True sums+sample-row=True",
+      "id": "G097",
+      "name": "per-match listing matches freeze + settlement files (100 rows, credit sums equal metrics)",
+      "result": "PASS"
+    },
+    {
+      "actual": "contract_v1=0.35 page_shows_35.0%=True",
+      "id": "G098",
+      "name": "half-full research annex (35.0% both arms, research only, not in main settlement table)",
+      "result": "PASS"
+    },
+    {
+      "actual": "page + contract both state the RFC 3161 gap and the replay-only caveat",
+      "id": "G099",
+      "name": "RFC 3161 missing + replay caveats honestly recorded",
+      "result": "PASS"
+    },
+    {
+      "actual": "first_failure=CAPTURED failed=['G078', 'G081', 'G082', 'G083', 'G085']",
+      "id": "G100",
+      "name": "G078 rule change recorded (old/new/diff/first failure CAPTURED)",
+      "result": "PASS"
+    },
+    {
+      "actual": "hashes=True record-captured=True no-own-hash=True v4-unchanged=True v4-hold=True",
+      "id": "G101",
+      "name": "binding order (draft + post-run final v5 + receipt)",
+      "result": "PASS"
+    },
+    {
+      "actual": "static=True real=NOT_RUN",
+      "id": "G102",
+      "name": "Page-5 rendering static preconditions pass; real-browser NOT_RUN",
+      "result": "PASS"
+    },
+    {
+      "actual": "cases=True normalize=True registry=True csv=True",
+      "id": "G103",
+      "name": "team-league membership hard check (121 teams, 5 leagues, registry cross-check)",
+      "result": "PASS"
+    },
+    {
+      "actual": "cases=True contracts_identical=True",
+      "id": "G104",
+      "name": "dual freshness (either stale => STALE_LIST; official missing => UNCONFIRMED; 24h fresh)",
+      "result": "PASS"
+    },
+    {
+      "actual": "record=True distinct=True",
+      "id": "G105",
+      "name": "EXPECTATION_REPAIR_RUN_NOT_RETAINED registered separately from the G078 exception",
+      "result": "PASS"
+    },
+    {
+      "actual": "direct sentence + V1/M0 label present, removed phrase absent",
+      "id": "G106",
+      "name": "homepage wording: '今天 0 场比赛' removed, direct sentence present, 48.88% labelled V1/M0",
+      "result": "PASS"
+    },
+    {
+      "actual": "contract=True page=True (prohibition in English; 只作计算器 in page source)",
+      "id": "G107",
+      "name": "picks contract v1.1 + DATA_NOT_READY refuse-recommendation empty state",
+      "result": "PASS"
+    },
+    {
+      "actual": "updates=True old_files=True",
+      "id": "G108",
+      "name": "change records complete: 8 expectation updates + 12 new tests, first failures CAPTURED",
+      "result": "PASS"
+    },
+    {
+      "actual": "draft=True records=True no_own=True v4=True v4_hold=True",
+      "id": "G109",
+      "name": "binding order v5 (Page-6 draft + final + receipt; 35 v4-unchanged hold)",
+      "result": "PASS"
+    },
+    {
+      "actual": "static=True real=NOT_RUN",
+      "id": "G110",
+      "name": "Page-4 rendering static preconditions pass; real-browser NOT_RUN",
+      "result": "PASS"
+    },
+    {
+      "actual": "fields=15 linkage_present=True",
+      "id": "G111",
+      "name": "history record fields (15: 14 GPT + simulated_as_of_utc) + snapshot SHA-256 linkage",
+      "result": "PASS"
+    },
+    {
+      "actual": "recompute=PASS max_diff_brier=4.7e-05 bootstrap_seed=20261202",
+      "id": "G112",
+      "name": "supplementary metrics: score31 Brier/LogLoss recomputed (diff < 0.001) + TG/handicap RPS, Bet365 reference line",
+      "result": "PASS"
+    },
+    {
+      "actual": "Wilson + 1.96 + 10000 + 20261202 on the history page and in the contract",
+      "id": "G113",
+      "name": "95% interval method disclosed (Wilson / mean ± 1.96 SD/√n / paired bootstrap B=10000 seed 20261202)",
+      "result": "PASS"
+    },
+    {
+      "actual": "per_match_thead=1 cols=9 anchors=100",
+      "id": "G114",
+      "name": "per-match table: 9 columns, internal vs sporttery ids separated, snapshot per row, 100 anchors",
+      "result": "PASS"
+    },
+    {
+      "actual": "contract=MODEL_QUALITY_CONTRACT v=1.0 verdict=NOT_PROMOTED",
+      "id": "G115",
+      "name": "quality contract v1.0 (V1 current / V1.1 candidate, metric definitions, prospective first, NOT_PROMOTED)",
+      "result": "PASS"
+    },
+    {
+      "actual": "V1 M0 0.4888 credit=978.0 n=2001 handicap_n=1996",
+      "id": "G116",
+      "name": "2001-match backtest table == source files (WDL 48.88%/978/2001, RPS 0.2136, LogLoss 1.0278)",
+      "result": "PASS"
+    },
+    {
+      "actual": "V1_over=10/10 V1.1_under=9/10",
+      "id": "G117",
+      "name": "calibration deciles (V1 10/10 over, V1.1 9 under 1 over, MAE 0.0803/0.0451, diagnostic only)",
+      "result": "PASS"
+    },
+    {
+      "actual": "p=0.3157 counts=770/208/230/793",
+      "id": "G118",
+      "name": "V1.1 promotion thresholds (McNemar p=0.3157, 770/208/230/793, net +22; NOT_PROMOTED)",
+      "result": "PASS"
+    },
+    {
+      "actual": "snapshots=6 FINAL_REPLAY_V1 M0=0.51 CI=[0.4135, 0.6058]",
+      "id": "G119",
+      "name": "100-match replay separated (6 snapshots, FINAL_REPLAY_V1 M0 51.0% [41.35, 60.58], not evidence)",
+      "result": "PASS"
+    },
+    {
+      "actual": "forbidden_words_absent=True pilot_2348_absent=True fixture_history_only=True",
+      "id": "G120",
+      "name": "no fabricated wording (no future-accuracy/promoted claims, no pilot numbers, no fixture values outside history)",
+      "result": "PASS"
+    },
+    {
+      "actual": "draft 16 (records excluded) + final 64 (19 documented post-v5 changes excluded, all match v9) + receipt exists",
+      "id": "G121",
+      "name": "binding order v5 (Page-6 draft 16 files + final v5 64 files + receipt)",
+      "result": "PASS"
+    },
+    {
+      "actual": "static=True real=NOT_RUN",
+      "id": "G122",
+      "name": "Page-6 rendering static preconditions pass; real-browser NOT_RUN",
+      "result": "PASS"
+    },
+    {
+      "actual": "updates=True old_files=True amendment=True",
+      "id": "G123",
+      "name": "change records complete (7 updates + G078_PAGE6_MODEL amendment + first failures CAPTURED + old snapshots)",
+      "result": "PASS"
+    },
+    {
+      "actual": "contract v1.0 + prospective section before 48.88% on the model page + renamed link",
+      "id": "G124",
+      "name": "quality contract v1.0 (renamed, per-play definitions, prospective first, promotion thresholds)",
+      "result": "PASS"
+    },
+    {
+      "actual": "stale-wins + UNCONFIRMED + model PIF freshness == detail PIF freshness",
+      "id": "G125",
+      "name": "dual freshness priority (fetch stale wins, official missing UNCONFIRMED) + single shared source",
+      "result": "PASS"
+    },
+    {
+      "actual": "rounds=True known=True receipt=True separate=True",
+      "id": "G126",
+      "name": "audit exception for Page-4 debug rounds registered separately (6 rounds, NOT_RETAINED, 114/114 receipt)",
+      "result": "PASS"
+    },
+    {
+      "actual": "sha=True method=True diffs=10 exclude=7 half_full=True",
+      "id": "G127",
+      "name": "paired-bootstrap stats file (all cross-checks PASS, 10 diffs, 7 exclude 0, half-full computed)",
+      "result": "PASS"
+    },
+    {
+      "actual": "renamed contract link + 未晋升/仍是候选 + replay-not-evidence + half-full research-only",
+      "id": "G128",
+      "name": "model page shows verified history only (renamed link, V1.1 candidate not promoted, replay not evidence)",
+      "result": "PASS"
+    },
+    {
+      "actual": "updates=True old_files=True",
+      "id": "G129",
+      "name": "change records complete: 7 expectation updates + 8 new tests, first failures CAPTURED, G114 NOT_APPLICABLE",
+      "result": "PASS"
+    },
+    {
+      "actual": "source=True refuse rc=1 g078_unchanged=True proof=True",
+      "id": "G130",
+      "name": "Page-1 builder refactor: guards refuse rebuild on the real tree + A/B proof IDENTICAL",
+      "result": "PASS"
+    },
+    {
+      "actual": "static=True real=NOT_RUN rebuild_repro=PASS",
+      "id": "G131",
+      "name": "Page-6 rendering static preconditions + Next.js build idempotent (reproducibility PASS)",
+      "result": "PASS"
+    },
+    {
+      "actual": "table=True unchanged_hold=True",
+      "id": "G132",
+      "name": "v5 binding inheritance: v4=53, v5=64, unchanged 44 + modified 9 + new 11 = 64, dropped 0",
+      "result": "PASS"
+    },
+    {
+      "actual": "recomputed_p=0.3157 recorded_p=0.3157",
+      "id": "G133",
+      "name": "McNemar rebuildable: both 770, V1-only 208, V1.1-only 230, neither 793, discordant 438, p=0.3157",
+      "result": "PASS"
+    },
+    {
+      "actual": "table=True six_cross_checks=True",
+      "id": "G134",
+      "name": "G129/G131 traceability table: duties named per test; six paired-bootstrap cross-check groups named, all PASS",
+      "result": "PASS"
+    },
+    {
+      "actual": "recomputed=True record=True",
+      "id": "G135",
+      "name": "100-match replay is a subset of the 2001-match backtest (100/100, 0 outside)",
+      "result": "PASS"
+    },
+    {
+      "actual": "contract diagnostic_only + page prohibition (whitespace-normalised)",
+      "id": "G136",
+      "name": "calibration wording: diagnostic estimation permitted; fitting/applying a recalibrator on the same 2001 set prohibited",
+      "result": "PASS"
+    },
+    {
+      "actual": "4 files match v9 binding SHAs (migration touched nothing there)",
+      "id": "G137",
+      "name": "v9 history page + contract + render check + G078 record byte-identical to the v9 binding",
+      "result": "PASS"
+    },
+    {
+      "actual": "hashes=True functions=True diff=True",
+      "id": "G138",
+      "name": "Page-6 build-script loss accident record complete (968-line backups, 614-line tail, 1913-line script, 15/25 functions, 1330-line diff)",
+      "result": "PASS"
+    },
+    {
+      "actual": "files=8 v5_unchanged=54",
+      "id": "G139",
+      "name": "close-out draft binding: hashes match, v5_unchanged_checked 54, supersedes = 9-file close-out set, receipt PENDING_POST_RUN",
+      "result": "PASS"
+    },
+    {
+      "actual": "rc=2 v3_unchanged=True",
+      "id": "G140",
+      "name": "Page-5 old bind refuses (non-zero + REFUSED, v3 binding byte-identical)",
+      "result": "PASS"
+    },
+    {
+      "actual": "exception_id=TEST_AUTHORING_FAILURE_OUTPUT_NOT_RETAINED_G134_G138",
+      "id": "G141",
+      "name": "G134/G138 first-failure-output NOT_RETAINED exception registered as its own record",
+      "result": "PASS"
+    },
+    {
+      "actual": "page5=51 closeout=54 diff=['data/processed/render_check_page5.json', 'data/processed/test_rule_change_g078.json', 'web/data/history_contract.json'] record=True",
+      "id": "G142",
+      "name": "Page-5 51/54 counts reconciled (3-file difference: render_check_page5, test_rule_change_g078, history_contract)",
+      "result": "PASS"
+    },
+    {
+      "actual": "record=True page_fixed=True legacy_items=2 status=LEGACY_ITEM_REGISTERED",
+      "id": "G143",
+      "name": "Page-5 stale text registered as legacy item; v10 history page shows contract version 1.3 (no stale 1.0)",
+      "result": "PASS"
+    }
+  ],
+  "total": 143
+}

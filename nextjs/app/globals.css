@@ -11,7 +11,7 @@
   --ink: #f2ede0;
   --ink-soft: #c9c6b4;
   --muted: #99a08b;
-  --faint: #6e7a67;
+  --faint: #7a8774; /* Step 10: was #6e7a67 (4.05:1, below WCAG AA 4.5:1 for the 10-10.5px metadata text that uses it); lightened to 4.84:1 vs --paper, hierarchy faint < muted (6.77:1) preserved */
   --rule: #22352a;
   --rule-strong: #375243;
   --rule-dark: #f2ede024;

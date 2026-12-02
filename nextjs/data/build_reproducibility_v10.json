@@ -1,0 +1,48 @@
+{
+  "differing_files": [
+    "404.html",
+    "404/index.html",
+    "history/index.html",
+    "history/index.txt",
+    "index.html",
+    "index.txt",
+    "match/index.html",
+    "match/index.txt",
+    "matches/index.html",
+    "matches/index.txt",
+    "model/index.html",
+    "model/index.txt",
+    "picks/index.html",
+    "picks/index.txt"
+  ],
+  "differing_files_detail": {
+    "404.html": "html-visible-text-identical",
+    "404/index.html": "html-visible-text-identical",
+    "history/index.html": "html-visible-text-identical",
+    "history/index.txt": "txt-identical-after-buildid+time-strip",
+    "index.html": "html-visible-text-identical",
+    "index.txt": "txt-identical-after-buildid+time-strip",
+    "match/index.html": "html-visible-text-identical",
+    "match/index.txt": "txt-identical-after-buildid+time-strip",
+    "matches/index.html": "html-visible-text-identical",
+    "matches/index.txt": "txt-identical-after-buildid+time-strip",
+    "model/index.html": "html-visible-text-identical",
+    "model/index.txt": "txt-identical-after-buildid+time-strip",
+    "picks/index.html": "html-visible-text-identical",
+    "picks/index.txt": "txt-identical-after-buildid+time-strip"
+  },
+  "files_after": 51,
+  "files_before": 51,
+  "only_in_after": [],
+  "only_in_before": [],
+  "pages_visible_text_identical": {
+    "history/index.html": true,
+    "index.html": true,
+    "match/index.html": true,
+    "matches/index.html": true,
+    "model/index.html": true,
+    "picks/index.html": true
+  },
+  "record": "BUILD_REPRODUCIBILITY_V10",
+  "verdict": "PASS"
+}
