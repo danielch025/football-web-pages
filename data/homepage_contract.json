@@ -2,6 +2,16 @@
   "basis": "GPT verification of Page 3 (2026-12-02 02:36): next page is Page 1 homepage, starting from the official data status overview and model running state.",
   "changelog": [
     {
+      "basis": "First real prediction batch pred-2026-12-02 (capture v26-20261202-224530-2ea300, 9 fixtures).",
+      "changes": [
+        "official_list_usable is now DATA_READY / 可用 with 12 verified on-sale matches (9 five-league predicted, 3 cup matches uncovered); wording rule updated to state the 12/9 split.",
+        "B2 and B10 lifted from blockers.remaining (see lifted_note for evidence); remaining blockers are B8b and RFC_3161.",
+        "Contract state is now REAL_PREDICTION (single-day batch, user-verified, no three-day verification)."
+      ],
+      "date": "2026-12-02",
+      "version": "1.2"
+    },
+    {
       "basis": "GPT verification of Page 1 (2026-12-02 02:55), Page-1 wording fixes.",
       "changes": [
         "Removed the phrase '今天 0 场比赛' entirely, including from the negative sentence; the page now writes directly '已核验在售场次为 0 场，当前无法确认官方实际在售比赛总数。'.",
@@ -23,19 +33,9 @@
   "contract_id": "HOMEPAGE_CONTRACT",
   "four_questions": {
     "blockers": {
-      "lifted_note": "B7 多源历史完整性已解除（B7_MULTI_SOURCE_HISTORICAL_COMPLETENESS_PASS）。",
+      "lifted_note": "B7 多源历史完整性已解除（B7_MULTI_SOURCE_HISTORICAL_COMPLETENESS_PASS）。B2 体彩官方在售清单已解除（v2.6 探针 2026-12-02 开发验收 A/B/C 通过，批次 v26-20261202-224530-2ea300）。B10 体彩自动化使用权限已确认（用户 2026-12-02 14:21 决定：完整官方响应体存入私有 COS 属探针授权范围）。",
       "question": "还剩哪些阻断？",
       "remaining": [
-        {
-          "id": "B2",
-          "note": "体彩官方在售清单（国内节点）",
-          "status": "未解除"
-        },
-        {
-          "id": "B10",
-          "note": "体彩自动化使用权限",
-          "status": "未解除"
-        },
         {
           "id": "B8b",
           "note": "模型验证（V1.1 仍是候选）",
@@ -62,12 +62,12 @@
       }
     },
     "official_list_usable": {
-      "answer": "不可用",
+      "answer": "可用",
       "question": "今天官方清单是否可用？",
-      "reason": "B2 体彩清单不可达 / B10 自动化权限待定（国内节点待定）",
-      "status": "DATA_NOT_READY",
-      "verified_on_sale_matches": 0,
-      "wording_rule": "Write '已核验在售场次为 0 场，当前无法确认官方实际在售比赛总数。'. Never write '0 matches today' in any form -- 0 means zero VERIFIED on-sale matches, not zero matches played today."
+      "reason": "官方清单已接通（v2.6 探针，批次 v26-20261202-224530-2ea300，官方最后更新 2026-12-02 20:20:03）；在售 12 场，其中 9 场五大联赛已出预测，3 场杯赛暂未覆盖。",
+      "status": "DATA_READY",
+      "verified_on_sale_matches": 12,
+      "wording_rule": "Write '已核验在售场次为 12 场，其中 9 场五大联赛已出预测，3 场杯赛暂未覆盖；官方清单共 24 场，另 12 场未开售。'. The count is verified ON-SALE matches (12), not predicted matches (9) and not matches played today. Never write the predicted count as the on-sale count."
     }
   },
   "interface": "PLAY_LAYER_INTERFACE_STEP7 v1.0",
@@ -147,6 +147,6 @@
       "page": 6
     }
   ],
-  "state": "REPLAY_ONLY_NON_PRODUCTION",
-  "version": "1.1"
+  "state": "REAL_PREDICTION",
+  "version": "1.2"
 }

@@ -2,6 +2,17 @@
   "basis": "GPT verification of Page 5 (2026-12-02 03:07): next page is Page 4 picks; contract first (12 record fields, four-track boundaries), then the DATA_NOT_READY refuse-recommendation empty state.",
   "changelog": [
     {
+      "basis": "First real prediction batch pred-2026-12-02 (capture v26-20261202-224530-2ea300, 9 fixtures).",
+      "changes": [
+        "current_state is now DATA_READY with 12 verified on-sale matches; official_list_usable true; recommendations stay NOT_OPEN with 0 publishable.",
+        "GATE_OFFICIAL_LIST / GATE_IDENTITY / GATE_OFFICIAL_ODDS are MET (evidence: v2.6 dev acceptance A/B/C + this batch's 1:1 identity check + complete five-play odds for the 12 on-sale matches); GATE_FORMAL_FREEZE (no RFC 3161 timestamp) and GATE_ADMITTED_MODEL remain UNMET, so no recommendation is issued.",
+        "B2 lifted (已解除), B10 confirmed (已确认) in the blocker list; B8b and RFC_3161 unchanged.",
+        "Contract state is now REAL_PREDICTION (single-day batch, user-verified, no three-day verification)."
+      ],
+      "date": "2026-12-02",
+      "version": "1.2"
+    },
+    {
       "basis": "Page-6 stage (GPT Page-4 verification item 6).",
       "changes": [
         "track_admission added: M0 is the only permitted track once all five hard gates are met; admitted_now is empty (all gates UNMET); M0 is not 'already admitted'."
@@ -12,17 +23,17 @@
   ],
   "contract_id": "PICKS_CONTRACT",
   "current_state": {
-    "abstention_reason": "DATA_NOT_READY: no valid official on-sale list (B2 sporttery list unreachable / B10 automation permission pending).",
+    "abstention_reason": "正式冻结未完成（GATE_FORMAL_FREEZE：无 RFC 3161 可信时间戳；GATE_ADMITTED_MODEL：模型准入流程未完成）。官方清单与赔率已接通，9 场预测见在售列表与单场页；推荐仍不开。",
     "blockers": [
       {
         "id": "B2",
         "note": "体彩官方在售清单（国内节点）",
-        "status": "未解除"
+        "status": "已解除"
       },
       {
         "id": "B10",
         "note": "体彩自动化使用权限",
-        "status": "未解除"
+        "status": "已确认"
       },
       {
         "id": "B8b",
@@ -35,12 +46,12 @@
         "status": "未就绪"
       }
     ],
-    "official_list_usable": false,
+    "official_list_usable": true,
     "publishable_recommendations": 0,
     "recommendation_status": "NOT_OPEN",
     "recommendations_open": false,
-    "status": "DATA_NOT_READY",
-    "verified_on_sale_matches": 0
+    "status": "DATA_READY",
+    "verified_on_sale_matches": 12
   },
   "explanation_risk_structure": {
     "fields": [
@@ -78,17 +89,17 @@
     {
       "gate": "Official on-sale list available (B2 lifted: the domestic node really returns and verifies the official JSON).",
       "id": "GATE_OFFICIAL_LIST",
-      "status": "UNMET"
+      "status": "MET"
     },
     {
       "gate": "Internal match_id and sporttery_match_id match uniquely, one entry each (official identity unique matching verified).",
       "id": "GATE_IDENTITY",
-      "status": "UNMET"
+      "status": "MET"
     },
     {
       "gate": "Official odds complete for all five plays, and the official handicap line comes from the official list (not a Bet365 reference line).",
       "id": "GATE_OFFICIAL_ODDS",
-      "status": "UNMET"
+      "status": "MET"
     },
     {
       "gate": "Formal freeze (EARLY/FINAL, full-precision probabilities + SHA-256) with an RFC 3161 trusted timestamp obtained at the real freeze moment.",
@@ -154,31 +165,31 @@
   },
   "record_fields": [
     {
-      "current_state": "No record (DATA_NOT_READY).",
+      "current_state": "No recommendation record (NOT_OPEN).",
       "field": "match_id",
       "null_rule": "Internal stable ID {LEAGUE_ID}:{season}:{home_id}:{away_id}. Never null in a recommendation record; no record exists at all in the empty state.",
       "type": "string"
     },
     {
-      "current_state": "Null (no official list).",
+      "current_state": "Null (no recommendation record; official list connected).",
       "field": "sporttery_match_id",
       "null_rule": "Official on-sale number (e.g. '001'). Null when no official list is connected (DATA_NOT_READY). Never derived from the internal match_id.",
       "type": "string | null"
     },
     {
-      "current_state": "Null (no official list).",
+      "current_state": "Null (no recommendation record; official list connected, 9 fixtures ON_SALE).",
       "field": "sale_status",
       "null_rule": "ON_SALE only when the official list confirms the match is on sale; NOT_OPEN when the official list confirms it is not on sale; null when there is no official list to confirm either way.",
       "type": "enum: ON_SALE | NOT_OPEN | null"
     },
     {
-      "current_state": "Null (no official list).",
+      "current_state": "Null (no recommendation record; kickoff times in status.json fixtures).",
       "field": "kickoff_utc",
       "null_rule": "Per-match kickoff time from the official list. Null when there is no official list.",
       "type": "string (ISO-8601 UTC) | null"
     },
     {
-      "current_state": "Null (no official list).",
+      "current_state": "Null (no recommendation record; list lastUpdateTime 2026-12-02 20:20:03, see status.json detail).",
       "field": "official_last_update_time",
       "null_rule": "Official lastUpdateTime from the sporttery interface. Null when the official interface gives no lastUpdateTime (then freshness is UNCONFIRMED, do not publish). Never build/system time.",
       "type": "string (ISO-8601 UTC) | null"
@@ -208,7 +219,7 @@
       "type": "enum: NOT_OPEN | EMPTY | PUBLISHED | ABSTAINED"
     },
     {
-      "current_state": "DATA_NOT_READY: no valid official on-sale list (B2 sporttery list unreachable / B10 automation permission pending).",
+      "current_state": "正式冻结未完成（GATE_FORMAL_FREEZE：无 RFC 3161 可信时间戳；GATE_ADMITTED_MODEL：模型准入流程未完成）。官方清单与赔率已接通，9 场预测见在售列表与单场页；推荐仍不开。",
       "field": "abstention_reason",
       "null_rule": "Why no recommendation is published for this match (or why the page is empty). Null only when a recommendation is PUBLISHED.",
       "type": "string | null"
@@ -233,7 +244,7 @@
     "Tracks are never mixed in one recommendation; M1 is a market-implied reference, not a pure-model probability.",
     "Half-full stays research-only and never enters a recommendation."
   ],
-  "state": "REPLAY_ONLY_NON_PRODUCTION",
+  "state": "REAL_PREDICTION",
   "state_machine": {
     "api_states": [
       "DATA_NOT_READY",
@@ -259,15 +270,15 @@
     "gates": [
       {
         "id": "GATE_OFFICIAL_LIST",
-        "status": "UNMET"
+        "status": "MET"
       },
       {
         "id": "GATE_IDENTITY",
-        "status": "UNMET"
+        "status": "MET"
       },
       {
         "id": "GATE_OFFICIAL_ODDS",
-        "status": "UNMET"
+        "status": "MET"
       },
       {
         "id": "GATE_FORMAL_FREEZE",
@@ -278,9 +289,9 @@
         "status": "UNMET"
       }
     ],
-    "note": "M0 is the only permitted track once ALL five hard gates are met; it is NOT already admitted. admitted_now is empty because all five gates are UNMET.",
+    "note": "M0 is the only permitted track once ALL five hard gates are met; it is NOT already admitted. admitted_now is empty because not all five gates are MET (GATE_FORMAL_FREEZE and GATE_ADMITTED_MODEL remain UNMET).",
     "permitted_track_after_all_gates_met": "M0"
   },
-  "version": "1.1",
+  "version": "1.2",
   "when_gates_unmet": "The page shows only the empty state and the blocker list. No recommendations, rankings, parlays or steady picks are shown; no simulated tickets are issued; replay data is never presented as today's picks; historical hit rates are never presented as future accuracy."
 }
