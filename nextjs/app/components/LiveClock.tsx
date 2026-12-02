@@ -3,7 +3,11 @@
 import { useEffect, useState } from "react";
 
 function timeNow() {
+  // Step 0.5 closure (B5, 2026-12-02): fixed to Asia/Shanghai. The previous
+  // `undefined` locale used the browser's local timezone, so the clock showed
+  // UTC/Denver time instead of Beijing time outside China.
   return new Intl.DateTimeFormat(undefined, {
+    timeZone: "Asia/Shanghai",
     hour: "2-digit",
     minute: "2-digit",
     second: "2-digit",

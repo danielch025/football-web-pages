@@ -1,0 +1,55 @@
+# Step 0.5 gate 4 — build-only workflow.
+# Uploads the static export as an artifact for download + local verification.
+# NEVER deploys: no deploy-pages step, no Pages source change.
+# Prepared locally 2026-12-02 for parent review; NOT pushed (push needs separate approval).
+name: nextjs-export-build
+
+on:
+  push:
+    branches: [migration/nextjs-step0]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: nextjs/package-lock.json
+
+      - name: Install dependencies (frozen lockfile)
+        working-directory: nextjs
+        run: npm ci
+
+      - name: Verify frozen JSON contracts
+        # Repo-root data/*.json are the v9 frozen contracts (5) + status.json.
+        # The 90-file binding manifest (audit_web_binding_full_v9.json) lives
+        # outside this repo and is verified locally, not in CI.
+        run: |
+          python3 - <<'EOF'
+          import json, pathlib, sys
+          files = sorted(pathlib.Path("data").glob("*.json"))
+          assert len(files) == 6, f"expected 6 frozen JSON files, got {len(files)}"
+          for p in files:
+              json.load(open(p))
+              print("ok", p)
+          print("frozen JSON: 6/6 parse OK")
+          EOF
+
+      - name: Static build
+        working-directory: nextjs
+        run: npm run build
+
+      - name: Upload static export artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nextjs-export
+          path: nextjs/out/
+          retention-days: 7
