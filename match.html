@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>单场详情 · 临界 Football Intelligence</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+<h1>临界 · Football Intelligence</h1>
+<p>网页版足球预测 · 演练版（非生产）· 移动优先</p>
+</header>
+<nav class="pages" aria-label="六页导航"><a href="index.html" aria-current="page">首页</a><a href="matches.html">竞彩比赛列表</a><a href="match.html">单场详情</a><a href="picks.html">推荐</a><a href="history.html">历史冻结与结算</a><a href="model.html">模型表现与数据状态</a></nav>
+<main>
+<div class="empty" id="match-state">
+<p class="big">本场比赛暂无数据</p>
+<p>官方在售清单暂未接通，无法确认这场比赛是否在售、也无法展示预测。</p>
+<p><span class="code">DATA_NOT_READY</span></p>
+<p class="muted">原因：B2 体彩清单不可达 / B10 自动化权限待定</p>
+<p class="muted"><a href="matches.html">返回竞彩比赛列表</a></p>
+</div>
+<div class="card">
+<h2>比赛身份（全部为空状态）</h2>
+<table class="fields">
+<tr><th>请求的比赛编号</th><td id="req-match-id">未选择</td></tr>
+<tr><th>内部比赛编号</th><td>无数据</td></tr>
+<tr><th>体彩编号</th><td>无数据（DATA_NOT_READY）</td></tr>
+<tr><th>联赛</th><td>无数据</td></tr>
+<tr><th>球队</th><td>无数据</td></tr>
+<tr><th>开球时间</th><td>无数据</td></tr>
+<tr><th>是否在售</th><td>无数据</td></tr>
+<tr><th>官方赔率</th><td>无数据</td></tr>
+<tr><th>官方让球线</th><td>无数据</td></tr>
+<tr><th>销售截止时间</th><td>无数据</td></tr>
+<tr><th>更新时间</th><td>无数据（官方 lastUpdateTime 缺失；更新时间分 official_last_update_time / last_successful_fetch_at / server_generated_at 三项，均无官方值，不用构建/系统时间冒充）</td></tr>
+<tr><th>可用状态</th><td>DATA_NOT_READY</td></tr>
+</table>
+<p class="muted">内部比赛编号与体彩编号是两个不同的标识，绝不互相冒充；
+只有内部编号与体彩编号同时与官方在售清单同一条目对应时，才会展示比赛。
+请求的比赛编号先校验格式（无效即身份不匹配），只作安全文本回显。
+请求的比赛编号还须通过球队–联赛归属检查（两队均属于所写联赛当赛季注册表）；
+此检查在服务端/Python 逻辑中执行，静态原型页面不内嵌注册表，
+DATA_READY 分支仍失败关闭。</p>
+</div>
+<div class="card">
+<h2>胜平负（四轨道分开）</h2>
+<table class="fields">
+<tr><th>M0 纯模型</th><td>无数据</td></tr>
+<tr><th>M1 市场隐含</th><td>无数据（市场隐含概率，不是纯模型概率）</td></tr>
+<tr><th>M2 融合 50/50</th><td>无数据（实验参数：纯模型 50% / 市场 50%，实验基线，非推荐权重）</td></tr>
+<tr><th>M3 融合 22/78</th><td>无数据（实验参数：纯模型 22% / 市场 78%，按预注册与代码 0.22×M0 + 0.78×M1；实验，非推荐权重）</td></tr>
+</table>
+</div>
+<div class="card">
+<h2>让球</h2>
+<table class="fields">
+<tr><th>官方让球线</th><td>无数据（DATA_NOT_READY；官方让球线只能来自官方在售清单）</td></tr>
+<tr><th>Bet365 参考线</th><td>无数据（研究参考线：Bet365 收盘让球线四舍五入取整，不是官方体彩让球线）</td></tr>
+<tr><th>让球概率</th><td>无数据</td></tr>
+</table>
+</div>
+<div class="card">
+<h2>比分（31 类）</h2>
+<table class="fields">
+<tr><th>头名比分</th><td>无数据</td></tr>
+<tr><th>头名概率</th><td>无数据</td></tr>
+<tr><th>前三比分</th><td>无数据</td></tr>
+</table>
+<p class="muted">头名/前三按全部 31 类概率排名，“其它”类可作头名。</p>
+</div>
+<div class="card">
+<h2>总进球（8 档）</h2>
+<table class="fields">
+<tr><th>头名档位</th><td>无数据</td></tr>
+<tr><th>头名概率</th><td>无数据</td></tr>
+</table>
+<p class="muted">8 档：0、1、2、3、4、5、6、7+。</p>
+</div>
+<div class="card">
+<h2>半全场 <span class="badge">只作研究</span></h2>
+<table class="fields">
+<tr><th>头名组合</th><td>无数据</td></tr>
+<tr><th>头名概率</th><td>无数据</td></tr>
+</table>
+<p class="muted">研究模型：统一上半场占比拆分（α 主 0.4594、α 客 0.4397 是研究参数，
+预热数据拟合的上半场占比，不是比赛预测），带额外上半场拆分假设，
+不是直接从全场矩阵推导；不进正式推荐，不进主结算表。</p>
+</div>
+<div class="card">
+<h2>数据契约与空状态规则</h2>
+<p class="muted">路由 <code>/match/{match_id}</code>（静态原型为
+<code>match.html?match_id={match_id}</code>，生产映射为 Next.js
+<code>/match/[match_id]</code>）。接口层状态：DATA_NOT_READY /
+SOURCE_UNAVAILABLE / STALE_LIST / DATA_READY；页面层状态：无选中 /
+身份不匹配。接口失败显示 SOURCE_UNAVAILABLE（附 reason_code：
+HTTP_500 / REQUEST_TIMEOUT / INVALID_JSON / MISSING_STATUS /
+UNKNOWN_STATUS），绝不伪装成已确认的 DATA_NOT_READY。无选中只在
+DATA_READY 后才适用，否则 DATA_NOT_READY 优先。契约见
+<code>data/match_detail_contract.json</code>（版本 1.2）。</p>
+</div>
+<script>
+/* Page-3 state machine. Mirrors decide_state() and validate_match_id()
+   in src/match_detail.py (same branch labels, same order, same reason
+   codes). Fail-closed at every step. */
+function validateMatchId(raw) {
+  if (typeof raw !== "string" || raw === "" || raw.length > 64) {
+    return {ok: false, reason: "比赛编号缺失或过长"};
+  }
+  if (/%[0-9A-Fa-f]{2}/.test(raw)) {
+    return {ok: false, reason: "比赛编号含未解码的转义序列（疑似双重编码）"};
+  }
+  if (/[\s\/\\]/.test(raw) || raw.indexOf("..") !== -1) {
+    return {ok: false, reason: "比赛编号含非法字符或路径穿越"};
+  }
+  var m = /^(ENG1|ESP1|ITA1|GER1|FRA1):(\d{4})-(\d{2}):(T\d{3}):(T\d{3})$/.exec(raw);
+  if (!m) {
+    return {ok: false, reason: "比赛编号格式应为 {联赛}:{赛季}:{主队编号}:{客队编号}"};
+  }
+  if (parseInt(m[3], 10) !== (parseInt(m[2], 10) + 1) % 100) {
+    return {ok: false, reason: "赛季不连续"};
+  }
+  var hn = parseInt(m[4].slice(1), 10), an = parseInt(m[5].slice(1), 10);
+  if (hn < 1 || hn > 121 || an < 1 || an > 121) {
+    return {ok: false, reason: "球队编号超出注册范围 T001–T121"};
+  }
+  if (m[4] === m[5]) {
+    return {ok: false, reason: "主客队编号相同"};
+  }
+  return {ok: true, reason: ""};
+}
+function decideState(fetchOutcome, statusObj, matchId) {
+  if (fetchOutcome === "http_error") {
+    return {state: "SOURCE_UNAVAILABLE", reason: "接口返回 HTTP 错误", reasonCode: "HTTP_500"};
+  }
+  if (fetchOutcome === "timeout") {
+    return {state: "SOURCE_UNAVAILABLE", reason: "接口请求超时（10 秒）", reasonCode: "REQUEST_TIMEOUT"};
+  }
+  if (fetchOutcome === "bad_json") {
+    return {state: "SOURCE_UNAVAILABLE", reason: "接口返回不是合法 JSON", reasonCode: "INVALID_JSON"};
+  }
+  if (fetchOutcome === "missing_status") {
+    return {state: "SOURCE_UNAVAILABLE", reason: "接口返回缺少状态字段", reasonCode: "MISSING_STATUS"};
+  }
+  if (fetchOutcome !== "ok") {
+    return {state: "SOURCE_UNAVAILABLE", reason: "接口失败（未知原因）", reasonCode: "UNKNOWN_STATUS"};
+  }
+  if (!statusObj || typeof statusObj.status !== "string") {
+    return {state: "SOURCE_UNAVAILABLE", reason: "接口返回缺少状态字段", reasonCode: "MISSING_STATUS"};
+  }
+  if (statusObj.status === "DATA_NOT_READY") {
+    return {state: "DATA_NOT_READY", reason: "官方在售清单暂未接通（B2/B10 仍阻断）", reasonCode: null};
+  }
+  if (statusObj.status === "SOURCE_UNAVAILABLE") {
+    return {state: "SOURCE_UNAVAILABLE", reason: "官方数据源不可达", reasonCode: "UNKNOWN_STATUS"};
+  }
+  if (statusObj.status === "STALE_LIST") {
+    return {state: "STALE_LIST", reason: "官方在售清单已过期", reasonCode: null};
+  }
+  if (statusObj.status === "DATA_READY") {
+    if (!matchId) {
+      return {state: "NO_SELECTION", reason: "未选择比赛", reasonCode: null};
+    }
+    var v = validateMatchId(matchId);
+    if (!v.ok) {
+      return {state: "IDENTITY_MISMATCH", reason: "比赛编号无效：" + v.reason, reasonCode: null};
+    }
+    var found = (statusObj.matches || []).some(function (m) {
+      return m && m.match_id === matchId;
+    });
+    if (!found) {
+      return {state: "IDENTITY_MISMATCH", reason: "请求的比赛编号不在官方在售清单内", reasonCode: null};
+    }
+    return {state: "DATA_READY", reason: "身份已确认", reasonCode: null};
+  }
+  return {state: "SOURCE_UNAVAILABLE", reason: "接口返回未知状态值", reasonCode: "UNKNOWN_STATUS"};
+}
+function showBox(html) {
+  document.getElementById("match-state").innerHTML = html;
+}
+function boxFor(decision) {
+  var map = {
+    "NO_SELECTION": ["未选择比赛", "请先从竞彩比赛列表选择一场比赛。", "NO_SELECTION"],
+    "DATA_NOT_READY": ["本场比赛暂无数据", "官方在售清单暂未接通，无法确认这场比赛是否在售、也无法展示预测。", "DATA_NOT_READY"],
+    "SOURCE_UNAVAILABLE": ["状态不可用", "单场详情数据接口不可用，无法确认比赛状态。", "SOURCE_UNAVAILABLE"],
+    "STALE_LIST": ["清单已过期", "官方在售清单已过期，预测已拒绝展示，等清单刷新后再看。", "STALE_LIST"],
+    "IDENTITY_MISMATCH": ["身份不匹配，拒绝展示预测", "请求的比赛编号与官方在售清单对不上，不展示任何预测。", "IDENTITY_MISMATCH"]
+  };
+  var m = map[decision.state] || map["SOURCE_UNAVAILABLE"];
+  var html = "<p class=\"big\">" + m[0] + "</p><p>" + m[1] + "</p>" +
+    "<p><span class=\"code\">" + m[2] + "</span></p>" +
+    "<p class=\"muted\">原因：" + decision.reason + "</p>";
+  if (decision.reasonCode) {
+    html += "<p class=\"muted\">reason_code：" + decision.reasonCode + "</p>";
+  }
+  html += "<p class=\"muted\"><a href=\"matches.html\">返回竞彩比赛列表</a></p>";
+  return html;
+}
+var params = new URLSearchParams(location.search);
+var matchId = params.get("match_id");
+if (matchId) {
+  /* Safe text echo only (textContent): the value is never inserted as
+     HTML and never concatenated into a file path without validation. */
+  document.getElementById("req-match-id").textContent = matchId;
+}
+if (location.protocol.indexOf("http") === 0) {
+  var ctrl = new AbortController();
+  var timer = setTimeout(function () { ctrl.abort(); }, 10000);
+  fetch("data/status.json", { signal: ctrl.signal }).then(function (r) {
+    clearTimeout(timer);
+    if (!r.ok) {
+      showBox(boxFor(decideState("http_error", null, matchId))); return null;
+    }
+    return r.json().then(function (s) { return s; }, function () { return "__BAD_JSON__"; });
+  }).then(function (s) {
+    if (s === null) { return; }
+    if (s === "__BAD_JSON__") {
+      showBox(boxFor(decideState("bad_json", null, matchId))); return;
+    }
+    var d = decideState("ok", s, matchId);
+    if (d.state === "DATA_READY") {
+      /* Identity confirmed, but the match-detail endpoint does not exist
+         yet in this stage: fail closed instead of rendering anything.
+         The path is built only from the validated id. */
+      fetch("data/match_detail/" + encodeURIComponent(matchId) + ".json").then(function (r2) {
+        if (!r2.ok) {
+          showBox(boxFor({state: "SOURCE_UNAVAILABLE", reason: "单场详情数据接口尚未接通", reasonCode: "UNKNOWN_STATUS"}));
+        }
+      }).catch(function () {
+        showBox(boxFor({state: "SOURCE_UNAVAILABLE", reason: "单场详情数据接口尚未接通", reasonCode: "UNKNOWN_STATUS"}));
+      });
+      return;
+    }
+    showBox(boxFor(d));
+  }).catch(function (e) {
+    clearTimeout(timer);
+    if (e && e.name === "AbortError") {
+      showBox(boxFor(decideState("timeout", null, matchId)));
+    } else {
+      showBox(boxFor(decideState("http_error", null, matchId)));
+    }
+  });
+}
+/* file:// open cannot reach the interface at all: the static content above
+   (the true current DATA_NOT_READY state) stays as-is. */
+</script>
+
+</main>
+<footer>
+<p>状态：演练版，非生产。V1.1 仍是候选，不晋升；B8b 未解除，B2/B10 仍阻断。
+官方在售清单未接通前，竞彩页只显示 DATA_NOT_READY，绝不编造在售场次。</p>
+</footer>
+</body>
+</html>

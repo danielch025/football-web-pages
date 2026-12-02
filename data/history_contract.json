@@ -1,0 +1,1377 @@
+{
+  "basis": "GPT main plan, six-page build order: Page 2 list -> Page 3 match detail -> Page 1 homepage -> Page 5 history freeze & settlement. Settlement linkage from Step 6 / Step 6.1 (REPLAY_ONLY).",
+  "changelog": [
+    {
+      "basis": "Page-6 stage (GPT Page-4 verification item 5).",
+      "changes": [
+        "per_match_listing.display_mapping added: the 9 display columns of the per-match table mapped explicitly to the 10 record fields (对阵 <- [home, away]); score31_top3 has no per-row column."
+      ],
+      "date": "2026-12-02",
+      "version": "1.3"
+    },
+    {
+      "basis": "GPT verification of Page 5 (2026-12-02 03:07), follow-ups (1)(2)(3).",
+      "changes": [
+        "Record fields: all 14 contract fields listed with type/null rules (record_fields), plus simulated_as_of_utc for simulated time points; settlement linkage defined as source_snapshot_id + source_snapshot_sha256 (settlement_linkage), with the current replay file-level linkage stated honestly (frozen files NOT rewritten).",
+        "Supplementary metrics: score31 Brier/LogLoss (already in the settlement files and displayed; now explicitly recorded with a recomputation check from the frozen files) plus total-goals 8-band RPS and handicap RPS computed read-only from the frozen files (paired bootstrap 95% CIs, B=10000, seed 20261202); handicap labelled Bet365 closing reference line, not the official sporttery handicap line.",
+        "Confidence intervals disclosed (confidence_intervals): Wilson for hit rates, mean +/- 1.96*SD/sqrt(n) for the frozen mean metrics, paired bootstrap for the new RPS values; sampling unit = match, n=100 per snapshot."
+      ],
+      "date": "2026-12-02",
+      "version": "1.2"
+    },
+    {
+      "basis": "GPT verification of Page 1 (2026-12-02 02:55), dual freshness semantics Q1(d).",
+      "changes": [
+        "STALE_LIST freshness is now the dual check (fetch freshness AND official update time; official_last_update_time missing -> UNCONFIRMED, do not publish). 24 hours is a business rule, not a historically validated optimal threshold. Production interface fields otherwise unchanged; snapshots, metrics and per-match rows untouched."
+      ],
+      "date": "2026-12-02",
+      "version": "1.1"
+    },
+    {
+      "basis": "Page-5 stage (preregistration 2026-12-02 02:50 CST).",
+      "changes": [
+        "Initial contract (6 freeze snapshots, aggregate settlement table, per-match listing, half-full research annex)."
+      ],
+      "date": "2026-12-02",
+      "version": "1.0"
+    }
+  ],
+  "confidence_intervals": {
+    "hit_rates": {
+      "applies_to": [
+        "WDL hit rate (all tracks)",
+        "score31 top-1/top-3 hit rate",
+        "total-goals top-1 hit rate",
+        "handicap hit rate"
+      ],
+      "method": "Wilson score interval, 95%",
+      "n_per_snapshot": 100,
+      "sampling_unit": "match",
+      "seed": null,
+      "seed_note": "Deterministic; no resampling, no seed."
+    },
+    "mean_metrics_frozen": {
+      "applies_to": [
+        "WDL RPS / LogLoss / Brier (all tracks)",
+        "score31 Brier / LogLoss"
+      ],
+      "method": "mean +/- 1.96 * SD / sqrt(n), 95%",
+      "n_per_snapshot": 100,
+      "note": "Method used by the frozen Step 6 / 6.1 settlement files (see the Step 6 delivery report). Frozen files are NOT rewritten; GPT's paired-bootstrap prescription below applies to newly computed metrics and to future formal settlement.",
+      "sampling_unit": "match",
+      "seed": null,
+      "seed_note": "Deterministic; no resampling, no seed."
+    },
+    "not_independent_evidence_note": "n=100, the same 1A sample for all six snapshots; FINAL_REPLAY = FINAL (same probabilities), NOT two independent verifications. Intervals describe sampling uncertainty of this replay sample only.",
+    "supplementary_rps_bootstrap": {
+      "applies_to": [
+        "total-goals 8-band RPS",
+        "handicap RPS"
+      ],
+      "method": "Per-snapshot paired bootstrap, percentile interval 2.5% / 97.5%, 95%",
+      "n_per_snapshot": 100,
+      "n_resamples": 10000,
+      "paired": "The same resample index set is used for both supplementary RPS metrics of a snapshot, so cross-metric comparisons stay paired.",
+      "prescription_source": "GPT verification of Page 5 (2026-12-02 03:07), Q2: RPS / LogLoss / Brier use per-snapshot paired bootstrap.",
+      "sampling_unit": "match (resample the 100 matches with replacement)",
+      "seed": 20261202
+    }
+  },
+  "contract_id": "HISTORY_CONTRACT",
+  "cross_checks": {
+    "manifests": {
+      "step6": "e11c7d264eae033a9fa1a3fe3a601db1a68768f94677430d9f1144a728b276c1",
+      "step6_1": "56bf4c8503eed0c85dd4353972afbbf2f46c669f9c939c0d98054072e3d8a63e"
+    },
+    "rehearsal_1a": {
+      "file": "data/rehearsal/freeze_rehearsal_100.json",
+      "freeze_coverage": "100/100",
+      "limitation": "The rehearsal file stores 4-decimal probabilities; the rescore under the GPT rule is a coverage/method check, not a new full-precision result.",
+      "settlement_coverage": "100/100",
+      "sha256": "ab5f0a77564ca7d321751bb21ac5e359142fdae85d81a86ad48bff57681010ce",
+      "wdl_hit_rate_both_calibres": "51.0%"
+    },
+    "reproduction_audit_6_1": {
+      "file": "data/processed/audit_repro_6_1.json",
+      "max_deviation": 0.0,
+      "scope": "6 snapshots, 600 records, full 9x9 matrix cell by cell",
+      "verdict": "PASS"
+    }
+  },
+  "data_endpoints": {
+    "contract": "web/data/history_contract.json",
+    "freeze_files": "data/freeze/step6/*.json, data/freeze/step6.1/*.json (read-only)",
+    "settlement_files": "data/freeze/step6/settlement_*.json, data/freeze/step6.1/settlement_*.json (read-only)",
+    "status": "web/data/status.json"
+  },
+  "half_full_research": {
+    "note": "Research annex only; not part of the main play settlement. Unified first-half share split, alpha_home=0.4594, alpha_away=0.4397 (research parameters, warm-up fit), not derived directly from the full-time matrix. Never a formal recommendation.",
+    "status": "RESEARCH_ONLY",
+    "v1": {
+      "n_with_actual_ht": 100,
+      "top1_credit_split": 35.0,
+      "top1_hit_rate": 0.35
+    },
+    "v1_1": {
+      "n_with_actual_ht": 100,
+      "top1_credit_split": 35.0,
+      "top1_hit_rate": 0.35
+    }
+  },
+  "interface": "PLAY_LAYER_INTERFACE_STEP7 v1.0",
+  "per_match_listing": {
+    "columns": [
+      "date",
+      "match_id_internal",
+      "sporttery_match_id",
+      "snapshot_id",
+      "home",
+      "away",
+      "actual_score",
+      "wdl_m0_hit",
+      "score31_top1_hit",
+      "total_goals_top1_hit"
+    ],
+    "credit_sums": {
+      "score31_top1": 12.0,
+      "score31_top3": 28.0,
+      "total_goals_top1": 20.0,
+      "wdl_m0": 51.0
+    },
+    "display_mapping": {
+      "display_columns": [
+        "日期",
+        "内部编号",
+        "体彩编号",
+        "快照编号",
+        "对阵",
+        "实际比分",
+        "胜平负 M0",
+        "比分头名",
+        "总进球头名"
+      ],
+      "mapping": {
+        "体彩编号": [
+          "sporttery_match_id"
+        ],
+        "内部编号": [
+          "match_id_internal"
+        ],
+        "实际比分": [
+          "actual_score"
+        ],
+        "对阵": [
+          "home",
+          "away"
+        ],
+        "快照编号": [
+          "snapshot_id"
+        ],
+        "总进球头名": [
+          "total_goals_top1_hit"
+        ],
+        "日期": [
+          "date"
+        ],
+        "比分头名": [
+          "score31_top1_hit"
+        ],
+        "胜平负 M0": [
+          "wdl_m0_hit"
+        ]
+      },
+      "notes": [
+        "9 display columns map to 10 record fields: 对阵 merges home + away (\"主队 vs 客队\"); every other display column maps to exactly one record field.",
+        "score31_top3_hit is NOT a record field and has NO display column: the per-match rows show the top-1 hit only; the top-3 credit sum (28.0) is an aggregate in credit_sums, not a per-row value.",
+        "体彩编号 shows '无数据（未接通官方清单）' for every replay row: sporttery_match_id is null (no official list connected); it is never derived from the internal match_id.",
+        "The page's rendered table (web/history.html, 9 columns, 100 row anchors) is authoritative; this mapping documents it, it does not change the page. (Known follow-up, not fixed here: the Page-5 builder's per_match_table_html/template still render a 7-column table without row anchors, so the Page-5 builder can no longer regenerate history.html faithfully; do not re-run it.)"
+      ]
+    },
+    "exact_ties": 0,
+    "n_rows": 100,
+    "note": "Per-match credits sum to the aggregate metrics above (verified at build time). Exact ties 0 in this batch; the 1/k split-credit rule is implemented but untriggered. Each row carries its snapshot_id (FINAL_REPLAY_V1) and a row anchor id for detail tracking. The sporttery_match_id column is null for every replay row: no official list is connected (DATA_NOT_READY), so no official number exists; it is never derived from the internal match_id.",
+    "snapshot_id": "FINAL_REPLAY_V1"
+  },
+  "production_interface_fields": {
+    "data_ready_gates": [
+      "official interface call succeeds",
+      "returned JSON is complete (all expected fields present)",
+      "official sporttery numbers are valid",
+      "internal match_id and sporttery_match_id match uniquely, one entry each",
+      "odds fields for all five plays are present",
+      "sale status and sale cutoff time are confirmable",
+      "list is within its validity period (see freshness_thresholds)"
+    ],
+    "fields": {
+      "cache_state": null,
+      "data_source": null,
+      "failure_reason": null,
+      "freshness": null,
+      "last_successful_fetch_at": null,
+      "official_last_update_time": null,
+      "official_list_version": null,
+      "publishing_allowed": false,
+      "server_generated_at": null
+    },
+    "freshness_thresholds": {
+      "business_rule_note": "24 hours is a business rule, not a historically validated optimal threshold. It has not been fitted or validated on historical data; do not present it as an optimal or measured value.",
+      "list_validity_hours": 24,
+      "official_time_missing": {
+        "note": "Conservative unconfirmed state; do not publish.",
+        "publishing_allowed": false,
+        "state": "UNCONFIRMED"
+      },
+      "rule": "Dual check (GPT Page-1 verification Q1(d)). BOTH must hold for the list to be FRESH: (1) fetch freshness: now <= last_successful_fetch_at + 24h; (2) official freshness: now <= official_last_update_time + 24h. If either age exceeds 24h -> STALE_LIST (history viewable, publishing barred, predictions refused). If official_last_update_time is missing (null) -> UNCONFIRMED: the list's official freshness cannot be confirmed, do not publish, however fresh the fetch is. Repeatedly fetching the same old list does NOT refresh official freshness.",
+      "when_stale": {
+        "history_viewable": true,
+        "predictions_refused": true,
+        "publishing_barred": true
+      }
+    },
+    "note": "Same reserved field list as the Page-3 contract v1.1 and the homepage contract (single source in src/web_build_page1.py). Defined here, NOT live in this static prototype.",
+    "status_enum": [
+      "DATA_NOT_READY",
+      "SOURCE_UNAVAILABLE",
+      "STALE_LIST",
+      "DATA_READY"
+    ]
+  },
+  "record_fields": [
+    {
+      "current_replay_state": "Present in every snapshot (6/6).",
+      "field": "snapshot_id",
+      "null_rule": "Never null. Stable id of the freeze snapshot (e.g. FINAL_REPLAY_V1); settlement linkage key together with snapshot_sha256.",
+      "type": "string"
+    },
+    {
+      "current_replay_state": "Present in every record (600/600).",
+      "field": "match_id",
+      "null_rule": "Never null in a freeze/settlement record. Internal stable ID {LEAGUE_ID}:{season}:{home_id}:{away_id} (e.g. ENG1:2026-27:T024:T027).",
+      "type": "string"
+    },
+    {
+      "current_replay_state": "Null in every replay record (600/600): no official list connected.",
+      "field": "sporttery_match_id",
+      "null_rule": "Official on-sale number (e.g. '001'). Null when no official list is connected (DATA_NOT_READY). Never derived from the internal match_id, an ESPN schedule, or replay data.",
+      "type": "string | null"
+    },
+    {
+      "current_replay_state": "Present in every snapshot (V1 x3, V1.1 x3).",
+      "field": "model_version",
+      "null_rule": "Never null. INTERNAL_ELO_V1 (current) or INTERNAL_ELO_V1.1 (candidate, NOT promoted).",
+      "type": "string"
+    },
+    {
+      "current_replay_state": "Present in every WDL record (600/600).",
+      "field": "probability_track",
+      "null_rule": "Never null for a WDL record. M0 = current V1 pure model; M1 = market-implied reference (not a pure-model probability); M2 = 50/50 fusion experiment; M3 = 22/78 fusion experiment.",
+      "type": "enum: M0 | M1 | M2 | M3"
+    },
+    {
+      "current_replay_state": "EARLY x2, FINAL x2, FINAL_REPLAY x2.",
+      "field": "freeze_type",
+      "null_rule": "Never null. Formal OFFICIAL_FINAL exists only with a real sale cutoff + RFC 3161 timestamp; FINAL_REPLAY is a replay, never a formal freeze.",
+      "type": "enum: EARLY | FINAL | FINAL_REPLAY"
+    },
+    {
+      "current_replay_state": "Step 6 snapshots: 2026-12-01T17:49:46Z; Step 6.1 snapshots: 2026-12-01T18:04:42Z (manifest build_utc; freeze files themselves carry no build time, by design, so they stay byte-deterministic).",
+      "field": "frozen_at_utc",
+      "null_rule": "The ACTUAL generation time of the freeze file (manifest build_utc). Never a simulated time; never null for a frozen snapshot.",
+      "type": "string (ISO-8601 UTC)"
+    },
+    {
+      "current_replay_state": "Present per match (600/600): freeze_cutoff = kickoff_utc for FINAL_REPLAY (kickoff-ordered replay), cutoff-day Elo for Step 6 FINAL.",
+      "field": "simulated_as_of_utc",
+      "null_rule": "The simulated pre-match time point a replay pretends to be at (per-match freeze_cutoff). Null for a real-time formal freeze (no simulation). Required (non-null) for every REPLAY_ONLY record.",
+      "type": "string (ISO-8601 UTC) | null"
+    },
+    {
+      "current_replay_state": "Present in every record (3733/3733 training matches; 0 missing in the 600 replay records).",
+      "field": "kickoff_utc",
+      "null_rule": "Per-match kickoff time (OpenFootball date+time local -> UTC via the league IANA timezone). Null only if the source has no time field (then the KICKOFF_TIME_UNAVAILABLE -> PREVIOUS_DAY_ELO_FALLBACK rule applies).",
+      "type": "string (ISO-8601 UTC)"
+    },
+    {
+      "current_replay_state": "'full' for all 6 snapshots; '4-decimal' only for the 1A rehearsal cross-check file.",
+      "field": "probability_precision",
+      "null_rule": "Never null. 'full' = full-precision probabilities stored; '4-decimal' = the 1A rehearsal file limitation (coverage/method check only, not a new full-precision result). Formal freezes must store full precision.",
+      "type": "string: full | 4-decimal"
+    },
+    {
+      "current_replay_state": "Present in every snapshot (6/6, recorded in this contract and in the manifests).",
+      "field": "snapshot_sha256",
+      "null_rule": "Never null. SHA-256 of the freeze file; settlement linkage key together with snapshot_id.",
+      "type": "string (64 hex chars)"
+    },
+    {
+      "current_replay_state": "MISSING for all 6 snapshots (replay-accepted, production-not-accepted).",
+      "field": "timestamp_status",
+      "null_rule": "Never null. Production requires RFC3161_PRESENT obtained at the real freeze moment; if the timestamp service fails the result is OFFICIAL_FINAL_NOT_ISSUED, never LOCAL_TIME_ACCEPTED.",
+      "type": "enum: RFC3161_PRESENT | MISSING"
+    },
+    {
+      "current_replay_state": "SETTLED for all 6 snapshots (100/100 each).",
+      "field": "settlement_status",
+      "null_rule": "Never null. SETTLED once the match has a final result and the settlement record is written.",
+      "type": "enum: PENDING | SETTLED | NOT_SETTLEABLE"
+    },
+    {
+      "current_replay_state": "ESPN scoreboard cross-check + OpenFootball full-time score (replay).",
+      "field": "result_source",
+      "null_rule": "Never null once settled. Source of the actual result; formal settlement requires official results (regular 90 minutes).",
+      "type": "string"
+    },
+    {
+      "current_replay_state": "Null in the current replay settlement files (no settled_at_utc field stored); the settlement computation ran in the same Step 6 / 6.1 runs as the manifests (build_utc above). Frozen files are NOT rewritten to add it.",
+      "field": "settled_at_utc",
+      "null_rule": "When the settlement was computed. Null until settled; formal settlement must record it.",
+      "type": "string (ISO-8601 UTC) | null"
+    }
+  ],
+  "replay_fixture_data_rule": {
+    "basis": "G078 rule change recorded in data/processed/test_rule_change_g078.json (amendments, Page-5 stage).",
+    "rule": "history.html is the ONLY page allowed to show replay fixture data (canonical team names, match_ids, actual scores). Every replay section is labelled REPLAY_ONLY, sourced from the freeze/settlement files listed above, with the source file SHA-256 shown. The other five pages still show no fixture data at all."
+  },
+  "rfc3161": {
+    "note": "No RFC 3161 trusted timestamp. Accepted for this REPLAY_ONLY rehearsal (pre-match nature is guaranteed by method: cutoff-day Elo, no post-match information). NOT accepted for production: a production freeze must obtain a timestamp from a trusted timestamp authority at the real freeze moment; if the service fails the result is OFFICIAL_FINAL_NOT_ISSUED, never LOCAL_TIME_ACCEPTED. Local build time is recorded only in the manifests, never presented as a trusted timestamp.",
+    "status": "MISSING"
+  },
+  "sample": {
+    "date_range": [
+      "2026-09-12",
+      "2026-09-20"
+    ],
+    "definition": "Last 100 rows of walkforward_v1_predictions.csv sorted by (date, match_id), same sample as the 1A rehearsal and Step 6.",
+    "n_matches": 100,
+    "state": "REPLAY_ONLY",
+    "warning": "Replay rehearsal data, NOT a formal jingcai freeze (OFFICIAL_FINAL), NOT today's on-sale matches. Hit rates on n=100 are a freeze-engineering settlement-linkage demonstration, NOT model promotion evidence; always show the 95% interval with the rate."
+  },
+  "settlement_linkage": {
+    "current_replay_state": "The six replay settlement files link at FILE level, not per record: each settlement file carries settlement_id + freeze_file + freeze_sha256, and this contract's snapshot registry records source_snapshot_id (= snapshot_id) + source_snapshot_sha256 (= freeze_sha256) per snapshot. Per-record source_snapshot_id / source_snapshot_sha256 fields do NOT exist in the current replay settlement files; the frozen files are NOT rewritten to add them (no re-running snapshots).",
+    "per_snapshot": [
+      {
+        "settlement_file": "settlement_step6_EARLY_V1.json",
+        "settlement_sha256": "6ca2b0f8d63f3fa662435938935613c65646fe93edc0805b34222bf9603c98b1",
+        "snapshot_id": "EARLY_V1",
+        "source_snapshot_sha256": "1a417ada65b668e47cd61ededc8629538091506b6dc6098b0ab2c0bf83becbf2"
+      },
+      {
+        "settlement_file": "settlement_step6_EARLY_V1.1.json",
+        "settlement_sha256": "d0eac1235cab1e69f27702c886dee0122614be78bb579a41f65bfa1bf05cad80",
+        "snapshot_id": "EARLY_V1.1",
+        "source_snapshot_sha256": "4535f88a48c86ef0b3a594945452ee1f9712fc738c6b4b975852b6f493fd7ea6"
+      },
+      {
+        "settlement_file": "settlement_step6_FINAL_V1.json",
+        "settlement_sha256": "956ef9a6253eaa1a71978ff883ab3fd2a4f7f573b5b04a2eb68f11e77a726aca",
+        "snapshot_id": "FINAL_V1",
+        "source_snapshot_sha256": "53fb8e6394de958c4af4bbe1ffad0c08618e1731ca51ac28d15f6280933a3979"
+      },
+      {
+        "settlement_file": "settlement_step6_FINAL_V1.1.json",
+        "settlement_sha256": "7f7e5182c36bcb52be2f892e44771384b55f80a4c5593b4f695fa5b34434337b",
+        "snapshot_id": "FINAL_V1.1",
+        "source_snapshot_sha256": "28a36ab262462c472624c424b54c2d6cfbffbd1891c8e05a41aa00df0274c731"
+      },
+      {
+        "settlement_file": "settlement_step6_1_FINAL_REPLAY_V1.json",
+        "settlement_sha256": "4409100ffac1815c3e239473784e867e82026ea50ce06c9ae67de7da6f3e5bb0",
+        "snapshot_id": "FINAL_REPLAY_V1",
+        "source_snapshot_sha256": "cbc6332ff43208ffdcc4127ad59e6a1b347f62dcf837791f162ff4812dfcc53c"
+      },
+      {
+        "settlement_file": "settlement_step6_1_FINAL_REPLAY_V1.1.json",
+        "settlement_sha256": "983502ac945212acf308c75484abd8e44ae8881749dc5f9f183c47f247912cbc",
+        "snapshot_id": "FINAL_REPLAY_V1.1",
+        "source_snapshot_sha256": "dc2ddf303fca1cec5d754d8dc8a48f038df6129c0d5f47237e20646b42404099"
+      }
+    ],
+    "rule": "A settlement record is linked to its freeze snapshot by source_snapshot_id + source_snapshot_sha256 (never by match name). Formal freezes MUST carry both fields in every settlement record."
+  },
+  "snapshots": [
+    {
+      "freeze_coverage": "100/100",
+      "freeze_file": "freeze_step6_EARLY_V1.json",
+      "freeze_sha256": "1a417ada65b668e47cd61ededc8629538091506b6dc6098b0ab2c0bf83becbf2",
+      "metrics": {
+        "M0_pure_model": {
+          "brier": [
+            0.5945,
+            0.535,
+            0.654
+          ],
+          "hit_ci95": [
+            0.4135,
+            0.6058
+          ],
+          "hit_credit_split": 51.0,
+          "hit_rate": 0.51,
+          "logloss": [
+            0.9976,
+            0.9117,
+            1.0834
+          ],
+          "n": 100,
+          "rps": [
+            0.2034,
+            0.1768,
+            0.23
+          ]
+        },
+        "score31": {
+          "brier": [
+            0.9353,
+            0.9205,
+            0.9502
+          ],
+          "logloss": [
+            2.9115,
+            2.7479,
+            3.0752
+          ],
+          "n": 100,
+          "top1_ci95": [
+            0.07,
+            0.1981
+          ],
+          "top1_credit_split": 12.0,
+          "top1_hit_rate": 0.12,
+          "top3_ci95": [
+            0.1927,
+            0.3643
+          ],
+          "top3_hit_rate": 0.27,
+          "top3_hits": 27
+        },
+        "total_goals_8": {
+          "n": 100,
+          "top1_ci95": [
+            0.1334,
+            0.2888
+          ],
+          "top1_credit_split": 20.0,
+          "top1_hit_rate": 0.2
+        }
+      },
+      "model_version": "INTERNAL_ELO_V1",
+      "n_not_available": 0,
+      "settlement_coverage": "100/100",
+      "settlement_file": "settlement_step6_EARLY_V1.json",
+      "settlement_sha256": "6ca2b0f8d63f3fa662435938935613c65646fe93edc0805b34222bf9603c98b1",
+      "snapshot_id": "EARLY_V1",
+      "snapshot_kind": "EARLY"
+    },
+    {
+      "freeze_coverage": "100/100",
+      "freeze_file": "freeze_step6_EARLY_V1.1.json",
+      "freeze_sha256": "4535f88a48c86ef0b3a594945452ee1f9712fc738c6b4b975852b6f493fd7ea6",
+      "metrics": {
+        "M0_pure_model": {
+          "brier": [
+            0.5824,
+            0.5295,
+            0.6354
+          ],
+          "hit_ci95": [
+            0.4135,
+            0.6058
+          ],
+          "hit_credit_split": 51.0,
+          "hit_rate": 0.51,
+          "logloss": [
+            0.9832,
+            0.9073,
+            1.0591
+          ],
+          "n": 100,
+          "rps": [
+            0.1987,
+            0.175,
+            0.2225
+          ]
+        },
+        "score31": {
+          "brier": [
+            0.9309,
+            0.9172,
+            0.9446
+          ],
+          "logloss": [
+            2.8898,
+            2.7417,
+            3.0378
+          ],
+          "n": 100,
+          "top1_ci95": [
+            0.0625,
+            0.1863
+          ],
+          "top1_credit_split": 11.0,
+          "top1_hit_rate": 0.11,
+          "top3_ci95": [
+            0.2367,
+            0.4166
+          ],
+          "top3_hit_rate": 0.32,
+          "top3_hits": 32
+        },
+        "total_goals_8": {
+          "n": 100,
+          "top1_ci95": [
+            0.1334,
+            0.2888
+          ],
+          "top1_credit_split": 20.0,
+          "top1_hit_rate": 0.2
+        }
+      },
+      "model_version": "INTERNAL_ELO_V1.1",
+      "n_not_available": 0,
+      "settlement_coverage": "100/100",
+      "settlement_file": "settlement_step6_EARLY_V1.1.json",
+      "settlement_sha256": "d0eac1235cab1e69f27702c886dee0122614be78bb579a41f65bfa1bf05cad80",
+      "snapshot_id": "EARLY_V1.1",
+      "snapshot_kind": "EARLY"
+    },
+    {
+      "freeze_coverage": "100/100",
+      "freeze_file": "freeze_step6_FINAL_V1.json",
+      "freeze_sha256": "53fb8e6394de958c4af4bbe1ffad0c08618e1731ca51ac28d15f6280933a3979",
+      "metrics": {
+        "M0_pure_model": {
+          "brier": [
+            0.5976,
+            0.5376,
+            0.6576
+          ],
+          "hit_ci95": [
+            0.4135,
+            0.6058
+          ],
+          "hit_credit_split": 51.0,
+          "hit_rate": 0.51,
+          "logloss": [
+            1.0018,
+            0.9153,
+            1.0882
+          ],
+          "n": 100,
+          "rps": [
+            0.2049,
+            0.1781,
+            0.2317
+          ]
+        },
+        "M1_market_implied": {
+          "brier": [
+            0.5813,
+            0.5172,
+            0.6454
+          ],
+          "hit_ci95": [
+            0.3846,
+            0.5768
+          ],
+          "hit_credit_split": 48.0,
+          "hit_rate": 0.48,
+          "logloss": [
+            0.9748,
+            0.8838,
+            1.0659
+          ],
+          "n": 100,
+          "rps": [
+            0.1973,
+            0.1715,
+            0.2231
+          ]
+        },
+        "M2_fusion_50_50": {
+          "brier": [
+            0.5787,
+            0.5212,
+            0.6362
+          ],
+          "hit_ci95": [
+            0.4038,
+            0.5962
+          ],
+          "hit_credit_split": 50.0,
+          "hit_rate": 0.5,
+          "logloss": [
+            0.9731,
+            0.8918,
+            1.0543
+          ],
+          "n": 100,
+          "rps": [
+            0.1961,
+            0.1723,
+            0.2199
+          ]
+        },
+        "M3_fusion_22_78": {
+          "brier": [
+            0.5775,
+            0.5173,
+            0.6378
+          ],
+          "hit_ci95": [
+            0.4135,
+            0.6058
+          ],
+          "hit_credit_split": 51.0,
+          "hit_rate": 0.51,
+          "logloss": [
+            0.9704,
+            0.8854,
+            1.0554
+          ],
+          "n": 100,
+          "rps": [
+            0.1955,
+            0.1712,
+            0.2199
+          ]
+        },
+        "handicap": {
+          "hit_ci95": [
+            0.3467,
+            0.5377
+          ],
+          "hit_credit_split": 44.0,
+          "hit_rate": 0.44,
+          "n": 100
+        },
+        "score31": {
+          "brier": [
+            0.9354,
+            0.9205,
+            0.9503
+          ],
+          "logloss": [
+            2.9133,
+            2.7491,
+            3.0775
+          ],
+          "n": 100,
+          "top1_ci95": [
+            0.07,
+            0.1981
+          ],
+          "top1_credit_split": 12.0,
+          "top1_hit_rate": 0.12,
+          "top3_ci95": [
+            0.2014,
+            0.3749
+          ],
+          "top3_hit_rate": 0.28,
+          "top3_hits": 28
+        },
+        "total_goals_8": {
+          "n": 100,
+          "top1_ci95": [
+            0.1334,
+            0.2888
+          ],
+          "top1_credit_split": 20.0,
+          "top1_hit_rate": 0.2
+        }
+      },
+      "model_version": "INTERNAL_ELO_V1",
+      "n_not_available": 0,
+      "settlement_coverage": "100/100",
+      "settlement_file": "settlement_step6_FINAL_V1.json",
+      "settlement_sha256": "956ef9a6253eaa1a71978ff883ab3fd2a4f7f573b5b04a2eb68f11e77a726aca",
+      "snapshot_id": "FINAL_V1",
+      "snapshot_kind": "FINAL"
+    },
+    {
+      "freeze_coverage": "100/100",
+      "freeze_file": "freeze_step6_FINAL_V1.1.json",
+      "freeze_sha256": "28a36ab262462c472624c424b54c2d6cfbffbd1891c8e05a41aa00df0274c731",
+      "metrics": {
+        "M0_pure_model": {
+          "brier": [
+            0.5864,
+            0.5331,
+            0.6397
+          ],
+          "hit_ci95": [
+            0.4038,
+            0.5962
+          ],
+          "hit_credit_split": 50.0,
+          "hit_rate": 0.5,
+          "logloss": [
+            0.9881,
+            0.9119,
+            1.0643
+          ],
+          "n": 100,
+          "rps": [
+            0.2006,
+            0.1767,
+            0.2245
+          ]
+        },
+        "M1_market_implied": {
+          "brier": [
+            0.5813,
+            0.5172,
+            0.6454
+          ],
+          "hit_ci95": [
+            0.3846,
+            0.5768
+          ],
+          "hit_credit_split": 48.0,
+          "hit_rate": 0.48,
+          "logloss": [
+            0.9748,
+            0.8838,
+            1.0659
+          ],
+          "n": 100,
+          "rps": [
+            0.1973,
+            0.1715,
+            0.2231
+          ]
+        },
+        "M2_fusion_50_50": {
+          "brier": [
+            0.5787,
+            0.5223,
+            0.635
+          ],
+          "hit_ci95": [
+            0.3942,
+            0.5865
+          ],
+          "hit_credit_split": 49.0,
+          "hit_rate": 0.49,
+          "logloss": [
+            0.9743,
+            0.8943,
+            1.0543
+          ],
+          "n": 100,
+          "rps": [
+            0.1966,
+            0.1729,
+            0.2202
+          ]
+        },
+        "M3_fusion_22_78": {
+          "brier": [
+            0.5789,
+            0.5187,
+            0.639
+          ],
+          "hit_ci95": [
+            0.4135,
+            0.6058
+          ],
+          "hit_credit_split": 51.0,
+          "hit_rate": 0.51,
+          "logloss": [
+            0.9728,
+            0.8874,
+            1.0582
+          ],
+          "n": 100,
+          "rps": [
+            0.1964,
+            0.1718,
+            0.221
+          ]
+        },
+        "handicap": {
+          "hit_ci95": [
+            0.3561,
+            0.5476
+          ],
+          "hit_credit_split": 45.0,
+          "hit_rate": 0.45,
+          "n": 100
+        },
+        "score31": {
+          "brier": [
+            0.9313,
+            0.9176,
+            0.9449
+          ],
+          "logloss": [
+            2.8911,
+            2.744,
+            3.0382
+          ],
+          "n": 100,
+          "top1_ci95": [
+            0.0625,
+            0.1863
+          ],
+          "top1_credit_split": 11.0,
+          "top1_hit_rate": 0.11,
+          "top3_ci95": [
+            0.2367,
+            0.4166
+          ],
+          "top3_hit_rate": 0.32,
+          "top3_hits": 32
+        },
+        "total_goals_8": {
+          "n": 100,
+          "top1_ci95": [
+            0.1334,
+            0.2888
+          ],
+          "top1_credit_split": 20.0,
+          "top1_hit_rate": 0.2
+        }
+      },
+      "model_version": "INTERNAL_ELO_V1.1",
+      "n_not_available": 0,
+      "settlement_coverage": "100/100",
+      "settlement_file": "settlement_step6_FINAL_V1.1.json",
+      "settlement_sha256": "7f7e5182c36bcb52be2f892e44771384b55f80a4c5593b4f695fa5b34434337b",
+      "snapshot_id": "FINAL_V1.1",
+      "snapshot_kind": "FINAL"
+    },
+    {
+      "freeze_coverage": "100/100",
+      "freeze_file": "freeze_step6_1_FINAL_REPLAY_V1.json",
+      "freeze_sha256": "cbc6332ff43208ffdcc4127ad59e6a1b347f62dcf837791f162ff4812dfcc53c",
+      "metrics": {
+        "M0_pure_model": {
+          "brier": [
+            0.5976,
+            0.5376,
+            0.6576
+          ],
+          "hit_ci95": [
+            0.4135,
+            0.6058
+          ],
+          "hit_credit_split": 51.0,
+          "hit_rate": 0.51,
+          "logloss": [
+            1.0018,
+            0.9153,
+            1.0882
+          ],
+          "n": 100,
+          "rps": [
+            0.2049,
+            0.1781,
+            0.2317
+          ]
+        },
+        "M1_market_implied": {
+          "brier": [
+            0.5813,
+            0.5172,
+            0.6454
+          ],
+          "hit_ci95": [
+            0.3846,
+            0.5768
+          ],
+          "hit_credit_split": 48.0,
+          "hit_rate": 0.48,
+          "logloss": [
+            0.9748,
+            0.8838,
+            1.0659
+          ],
+          "n": 100,
+          "rps": [
+            0.1973,
+            0.1715,
+            0.2231
+          ]
+        },
+        "M2_fusion_50_50": {
+          "brier": [
+            0.5787,
+            0.5212,
+            0.6362
+          ],
+          "hit_ci95": [
+            0.4038,
+            0.5962
+          ],
+          "hit_credit_split": 50.0,
+          "hit_rate": 0.5,
+          "logloss": [
+            0.9731,
+            0.8918,
+            1.0543
+          ],
+          "n": 100,
+          "rps": [
+            0.1961,
+            0.1723,
+            0.2199
+          ]
+        },
+        "M3_fusion_22_78": {
+          "brier": [
+            0.5775,
+            0.5173,
+            0.6378
+          ],
+          "hit_ci95": [
+            0.4135,
+            0.6058
+          ],
+          "hit_credit_split": 51.0,
+          "hit_rate": 0.51,
+          "logloss": [
+            0.9704,
+            0.8854,
+            1.0554
+          ],
+          "n": 100,
+          "rps": [
+            0.1955,
+            0.1712,
+            0.2199
+          ]
+        },
+        "handicap": {
+          "hit_ci95": [
+            0.3467,
+            0.5377
+          ],
+          "hit_credit_split": 44.0,
+          "hit_rate": 0.44,
+          "n": 100
+        },
+        "score31": {
+          "brier": [
+            0.9354,
+            0.9205,
+            0.9503
+          ],
+          "logloss": [
+            2.9133,
+            2.7491,
+            3.0775
+          ],
+          "n": 100,
+          "top1_ci95": [
+            0.07,
+            0.1981
+          ],
+          "top1_credit_split": 12.0,
+          "top1_hit_rate": 0.12,
+          "top3_ci95": [
+            0.2014,
+            0.3749
+          ],
+          "top3_hit_rate": 0.28,
+          "top3_hits": 28
+        },
+        "total_goals_8": {
+          "n": 100,
+          "top1_ci95": [
+            0.1334,
+            0.2888
+          ],
+          "top1_credit_split": 20.0,
+          "top1_hit_rate": 0.2
+        }
+      },
+      "model_version": "INTERNAL_ELO_V1",
+      "n_not_available": 0,
+      "settlement_coverage": "100/100",
+      "settlement_file": "settlement_step6_1_FINAL_REPLAY_V1.json",
+      "settlement_sha256": "4409100ffac1815c3e239473784e867e82026ea50ce06c9ae67de7da6f3e5bb0",
+      "snapshot_id": "FINAL_REPLAY_V1",
+      "snapshot_kind": "FINAL_REPLAY"
+    },
+    {
+      "freeze_coverage": "100/100",
+      "freeze_file": "freeze_step6_1_FINAL_REPLAY_V1.1.json",
+      "freeze_sha256": "dc2ddf303fca1cec5d754d8dc8a48f038df6129c0d5f47237e20646b42404099",
+      "metrics": {
+        "M0_pure_model": {
+          "brier": [
+            0.5864,
+            0.5331,
+            0.6397
+          ],
+          "hit_ci95": [
+            0.4038,
+            0.5962
+          ],
+          "hit_credit_split": 50.0,
+          "hit_rate": 0.5,
+          "logloss": [
+            0.9881,
+            0.9119,
+            1.0643
+          ],
+          "n": 100,
+          "rps": [
+            0.2006,
+            0.1767,
+            0.2245
+          ]
+        },
+        "M1_market_implied": {
+          "brier": [
+            0.5813,
+            0.5172,
+            0.6454
+          ],
+          "hit_ci95": [
+            0.3846,
+            0.5768
+          ],
+          "hit_credit_split": 48.0,
+          "hit_rate": 0.48,
+          "logloss": [
+            0.9748,
+            0.8838,
+            1.0659
+          ],
+          "n": 100,
+          "rps": [
+            0.1973,
+            0.1715,
+            0.2231
+          ]
+        },
+        "M2_fusion_50_50": {
+          "brier": [
+            0.5787,
+            0.5223,
+            0.635
+          ],
+          "hit_ci95": [
+            0.3942,
+            0.5865
+          ],
+          "hit_credit_split": 49.0,
+          "hit_rate": 0.49,
+          "logloss": [
+            0.9743,
+            0.8943,
+            1.0543
+          ],
+          "n": 100,
+          "rps": [
+            0.1966,
+            0.1729,
+            0.2202
+          ]
+        },
+        "M3_fusion_22_78": {
+          "brier": [
+            0.5789,
+            0.5187,
+            0.639
+          ],
+          "hit_ci95": [
+            0.4135,
+            0.6058
+          ],
+          "hit_credit_split": 51.0,
+          "hit_rate": 0.51,
+          "logloss": [
+            0.9728,
+            0.8874,
+            1.0582
+          ],
+          "n": 100,
+          "rps": [
+            0.1964,
+            0.1718,
+            0.221
+          ]
+        },
+        "handicap": {
+          "hit_ci95": [
+            0.3561,
+            0.5476
+          ],
+          "hit_credit_split": 45.0,
+          "hit_rate": 0.45,
+          "n": 100
+        },
+        "score31": {
+          "brier": [
+            0.9313,
+            0.9176,
+            0.9449
+          ],
+          "logloss": [
+            2.8911,
+            2.744,
+            3.0382
+          ],
+          "n": 100,
+          "top1_ci95": [
+            0.0625,
+            0.1863
+          ],
+          "top1_credit_split": 11.0,
+          "top1_hit_rate": 0.11,
+          "top3_ci95": [
+            0.2367,
+            0.4166
+          ],
+          "top3_hit_rate": 0.32,
+          "top3_hits": 32
+        },
+        "total_goals_8": {
+          "n": 100,
+          "top1_ci95": [
+            0.1334,
+            0.2888
+          ],
+          "top1_credit_split": 20.0,
+          "top1_hit_rate": 0.2
+        }
+      },
+      "model_version": "INTERNAL_ELO_V1.1",
+      "n_not_available": 0,
+      "settlement_coverage": "100/100",
+      "settlement_file": "settlement_step6_1_FINAL_REPLAY_V1.1.json",
+      "settlement_sha256": "983502ac945212acf308c75484abd8e44ae8881749dc5f9f183c47f247912cbc",
+      "snapshot_id": "FINAL_REPLAY_V1.1",
+      "snapshot_kind": "FINAL_REPLAY"
+    }
+  ],
+  "state": "REPLAY_ONLY_NON_PRODUCTION",
+  "supplementary_metrics": {
+    "bootstrap": {
+      "applies_to": [
+        "total-goals 8-band RPS",
+        "handicap RPS"
+      ],
+      "method": "Per-snapshot paired bootstrap, percentile interval 2.5% / 97.5%, 95%",
+      "n_resamples": 10000,
+      "paired": "The same resample index set is used for both supplementary RPS metrics of a snapshot.",
+      "sampling_unit": "match (resample the 100 matches with replacement)",
+      "seed": 20261202
+    },
+    "method": {
+      "handicap_rps": "Ranked probability score over the 3 ordered handicap classes away-covers < push < home-covers: probabilities [p_away, p_draw, p_home] from the freeze file handicap record, actual class from the settlement file handicap.actual (A/D/H). The handicap line is the Bet365 closing reference line rounded to an integer, NOT the official sporttery handicap line.",
+      "score31_brier": "Mean over matches of sum over 31 classes of (p - onehot)^2; recomputed from the freeze file score31.probs and the settlement actual_class31.",
+      "score31_logloss": "Mean over matches of -log(p_actual_class); recomputed the same way.",
+      "total_goals_rps": "Ranked probability score over the 8 ordered total-goals bands 0,1,2,3,4,5,6,7+: RPS = 1/(K-1) * sum of squared CDF differences, K=8; probabilities from the freeze file total_goals_8.probs, actual band from the settlement file."
+    },
+    "note": "Read-only supplementary metrics computed from the six frozen freeze/settlement files (GPT Page-5 verification follow-up 2). The frozen files are NOT modified and the snapshots are NOT re-run; score31 Brier/LogLoss were already in the settlement files and already displayed, and are only re-verified here by recomputation.",
+    "per_snapshot": [
+      {
+        "handicap_rps": {
+          "reason": "EARLY snapshot: the freeze file handicap is null and the settlement file carries no handicap actuals (closing lines must not impersonate early lines).",
+          "status": "NOT_AVAILABLE"
+        },
+        "score31": {
+          "brier_frozen": 0.9353,
+          "brier_recomputed": 0.935347,
+          "logloss_frozen": 2.9115,
+          "logloss_recomputed": 2.911538,
+          "note": "Already in the settlement file and already displayed in the aggregate table above; recorded here explicitly with a recomputation check."
+        },
+        "snapshot_id": "EARLY_V1",
+        "total_goals_rps": {
+          "ci95_bootstrap": [
+            0.11893,
+            0.157122
+          ],
+          "n": 100,
+          "value": 0.137529
+        }
+      },
+      {
+        "handicap_rps": {
+          "reason": "EARLY snapshot: the freeze file handicap is null and the settlement file carries no handicap actuals (closing lines must not impersonate early lines).",
+          "status": "NOT_AVAILABLE"
+        },
+        "score31": {
+          "brier_frozen": 0.9309,
+          "brier_recomputed": 0.9309,
+          "logloss_frozen": 2.8898,
+          "logloss_recomputed": 2.889762,
+          "note": "Already in the settlement file and already displayed in the aggregate table above; recorded here explicitly with a recomputation check."
+        },
+        "snapshot_id": "EARLY_V1.1",
+        "total_goals_rps": {
+          "ci95_bootstrap": [
+            0.116784,
+            0.152395
+          ],
+          "n": 100,
+          "value": 0.134106
+        }
+      },
+      {
+        "handicap_rps": {
+          "ci95_bootstrap": [
+            0.202174,
+            0.258988
+          ],
+          "line_note": "Bet365 closing handicap line rounded to an integer (research reference only, NOT the official sporttery handicap line; official handicap is DATA_NOT_READY).",
+          "n": 100,
+          "value": 0.229748
+        },
+        "score31": {
+          "brier_frozen": 0.9354,
+          "brier_recomputed": 0.935413,
+          "logloss_frozen": 2.9133,
+          "logloss_recomputed": 2.913293,
+          "note": "Already in the settlement file and already displayed in the aggregate table above; recorded here explicitly with a recomputation check."
+        },
+        "snapshot_id": "FINAL_V1",
+        "total_goals_rps": {
+          "ci95_bootstrap": [
+            0.118857,
+            0.157071
+          ],
+          "n": 100,
+          "value": 0.137492
+        }
+      },
+      {
+        "handicap_rps": {
+          "ci95_bootstrap": [
+            0.206512,
+            0.253897
+          ],
+          "line_note": "Bet365 closing handicap line rounded to an integer (research reference only, NOT the official sporttery handicap line; official handicap is DATA_NOT_READY).",
+          "n": 100,
+          "value": 0.22967
+        },
+        "score31": {
+          "brier_frozen": 0.9313,
+          "brier_recomputed": 0.931282,
+          "logloss_frozen": 2.8911,
+          "logloss_recomputed": 2.891117,
+          "note": "Already in the settlement file and already displayed in the aggregate table above; recorded here explicitly with a recomputation check."
+        },
+        "snapshot_id": "FINAL_V1.1",
+        "total_goals_rps": {
+          "ci95_bootstrap": [
+            0.116889,
+            0.152447
+          ],
+          "n": 100,
+          "value": 0.134125
+        }
+      },
+      {
+        "handicap_rps": {
+          "ci95_bootstrap": [
+            0.202174,
+            0.258988
+          ],
+          "line_note": "Bet365 closing handicap line rounded to an integer (research reference only, NOT the official sporttery handicap line; official handicap is DATA_NOT_READY).",
+          "n": 100,
+          "value": 0.229748
+        },
+        "score31": {
+          "brier_frozen": 0.9354,
+          "brier_recomputed": 0.935413,
+          "logloss_frozen": 2.9133,
+          "logloss_recomputed": 2.913293,
+          "note": "Already in the settlement file and already displayed in the aggregate table above; recorded here explicitly with a recomputation check."
+        },
+        "snapshot_id": "FINAL_REPLAY_V1",
+        "total_goals_rps": {
+          "ci95_bootstrap": [
+            0.118857,
+            0.157071
+          ],
+          "n": 100,
+          "value": 0.137492
+        }
+      },
+      {
+        "handicap_rps": {
+          "ci95_bootstrap": [
+            0.206512,
+            0.253897
+          ],
+          "line_note": "Bet365 closing handicap line rounded to an integer (research reference only, NOT the official sporttery handicap line; official handicap is DATA_NOT_READY).",
+          "n": 100,
+          "value": 0.22967
+        },
+        "score31": {
+          "brier_frozen": 0.9313,
+          "brier_recomputed": 0.931282,
+          "logloss_frozen": 2.8911,
+          "logloss_recomputed": 2.891117,
+          "note": "Already in the settlement file and already displayed in the aggregate table above; recorded here explicitly with a recomputation check."
+        },
+        "snapshot_id": "FINAL_REPLAY_V1.1",
+        "total_goals_rps": {
+          "ci95_bootstrap": [
+            0.116889,
+            0.152447
+          ],
+          "n": 100,
+          "value": 0.134125
+        }
+      }
+    ],
+    "record_id": "SUPPLEMENTARY_METRICS_HISTORY",
+    "score31_recomputation_check": {
+      "max_abs_diff_brier": 4.7e-05,
+      "max_abs_diff_logloss": 3.8e-05,
+      "tolerance": 0.001,
+      "verdict": "PASS"
+    },
+    "source_files": [
+      {
+        "freeze_file": "freeze_step6_EARLY_V1.json",
+        "freeze_sha256": "1a417ada65b668e47cd61ededc8629538091506b6dc6098b0ab2c0bf83becbf2",
+        "settlement_file": "settlement_step6_EARLY_V1.json",
+        "settlement_sha256": "6ca2b0f8d63f3fa662435938935613c65646fe93edc0805b34222bf9603c98b1",
+        "snapshot_id": "EARLY_V1"
+      },
+      {
+        "freeze_file": "freeze_step6_EARLY_V1.1.json",
+        "freeze_sha256": "4535f88a48c86ef0b3a594945452ee1f9712fc738c6b4b975852b6f493fd7ea6",
+        "settlement_file": "settlement_step6_EARLY_V1.1.json",
+        "settlement_sha256": "d0eac1235cab1e69f27702c886dee0122614be78bb579a41f65bfa1bf05cad80",
+        "snapshot_id": "EARLY_V1.1"
+      },
+      {
+        "freeze_file": "freeze_step6_FINAL_V1.json",
+        "freeze_sha256": "53fb8e6394de958c4af4bbe1ffad0c08618e1731ca51ac28d15f6280933a3979",
+        "settlement_file": "settlement_step6_FINAL_V1.json",
+        "settlement_sha256": "956ef9a6253eaa1a71978ff883ab3fd2a4f7f573b5b04a2eb68f11e77a726aca",
+        "snapshot_id": "FINAL_V1"
+      },
+      {
+        "freeze_file": "freeze_step6_FINAL_V1.1.json",
+        "freeze_sha256": "28a36ab262462c472624c424b54c2d6cfbffbd1891c8e05a41aa00df0274c731",
+        "settlement_file": "settlement_step6_FINAL_V1.1.json",
+        "settlement_sha256": "7f7e5182c36bcb52be2f892e44771384b55f80a4c5593b4f695fa5b34434337b",
+        "snapshot_id": "FINAL_V1.1"
+      },
+      {
+        "freeze_file": "freeze_step6_1_FINAL_REPLAY_V1.json",
+        "freeze_sha256": "cbc6332ff43208ffdcc4127ad59e6a1b347f62dcf837791f162ff4812dfcc53c",
+        "settlement_file": "settlement_step6_1_FINAL_REPLAY_V1.json",
+        "settlement_sha256": "4409100ffac1815c3e239473784e867e82026ea50ce06c9ae67de7da6f3e5bb0",
+        "snapshot_id": "FINAL_REPLAY_V1"
+      },
+      {
+        "freeze_file": "freeze_step6_1_FINAL_REPLAY_V1.1.json",
+        "freeze_sha256": "dc2ddf303fca1cec5d754d8dc8a48f038df6129c0d5f47237e20646b42404099",
+        "settlement_file": "settlement_step6_1_FINAL_REPLAY_V1.1.json",
+        "settlement_sha256": "983502ac945212acf308c75484abd8e44ae8881749dc5f9f183c47f247912cbc",
+        "snapshot_id": "FINAL_REPLAY_V1.1"
+      }
+    ]
+  },
+  "updated_at_rule": "Updated time is split into official_last_update_time / last_successful_fetch_at / server_generated_at. Display only the official value when present. Never build/system time. All three are null here, so the page shows '无数据'.",
+  "version": "1.3"
+}

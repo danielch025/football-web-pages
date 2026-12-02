@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>历史冻结与结算 · 临界 Football Intelligence</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+<h1>临界 · Football Intelligence</h1>
+<p>网页版足球预测 · 演练版（非生产）· 移动优先</p>
+</header>
+<nav class="pages" aria-label="六页导航"><a href="index.html">首页</a><a href="matches.html">竞彩比赛列表</a><a href="match.html">单场详情</a><a href="picks.html">推荐</a><a href="history.html" aria-current="page">历史冻结与结算</a><a href="model.html">模型表现与数据状态</a></nav>
+<main>
+<div class="empty" id="history-state">
+<p class="big">历史冻结与结算（重放演练）</p>
+<p><span class="code">REPLAY_ONLY</span></p>
+<p>本页展示的是步骤 6 / 步骤 6.1 的重放演练冻结记录与结算，样本 100 场（2026-09-12 至 2026-09-20）。</p>
+<p>这不是正式竞彩冻结，不是今日在售场次；命中率是冻结工程的结算关联演示，不是模型表现或推广证据。</p>
+<p class="muted">官方在售清单当前状态：<span class="code">DATA_NOT_READY</span>（B2 体彩清单不可达 / B10 自动化权限待定）；历史冻结记录仍可查看。</p>
+<p class="muted">更新时间：无数据（官方 lastUpdateTime 缺失；更新时间分 official_last_update_time / last_successful_fetch_at / server_generated_at 三项，均无官方值，不用构建/系统时间冒充）</p>
+</div>
+<div class="card">
+<h2>快照清单（6 份，冻结覆盖率与结算覆盖率均为 100/100）</h2>
+<table class="fields">
+<tr><th>快照</th><th>模型版本</th><th>冻结文件（SHA-256 前 8 位）</th><th>结算文件（SHA-256 前 8 位）</th><th>冻结覆盖</th><th>结算覆盖</th></tr>
+<tr><td>EARLY_V1</td><td>INTERNAL_ELO_V1</td><td>freeze_step6_EARLY_V1.json（1a417ada…）</td><td>settlement_step6_EARLY_V1.json（6ca2b0f8…）</td><td>100/100</td><td>100/100</td></tr>
+<tr><td>EARLY_V1.1</td><td>INTERNAL_ELO_V1.1（候选）</td><td>freeze_step6_EARLY_V1.1.json（4535f88a…）</td><td>settlement_step6_EARLY_V1.1.json（d0eac123…）</td><td>100/100</td><td>100/100</td></tr>
+<tr><td>FINAL_V1</td><td>INTERNAL_ELO_V1</td><td>freeze_step6_FINAL_V1.json（53fb8e63…）</td><td>settlement_step6_FINAL_V1.json（956ef9a6…）</td><td>100/100</td><td>100/100</td></tr>
+<tr><td>FINAL_V1.1</td><td>INTERNAL_ELO_V1.1（候选）</td><td>freeze_step6_FINAL_V1.1.json（28a36ab2…）</td><td>settlement_step6_FINAL_V1.1.json（7f7e5182…）</td><td>100/100</td><td>100/100</td></tr>
+<tr><td>FINAL_REPLAY_V1</td><td>INTERNAL_ELO_V1</td><td>freeze_step6_1_FINAL_REPLAY_V1.json（cbc6332f…）</td><td>settlement_step6_1_FINAL_REPLAY_V1.json（4409100f…）</td><td>100/100</td><td>100/100</td></tr>
+<tr><td>FINAL_REPLAY_V1.1</td><td>INTERNAL_ELO_V1.1（候选）</td><td>freeze_step6_1_FINAL_REPLAY_V1.1.json（dc2ddf30…）</td><td>settlement_step6_1_FINAL_REPLAY_V1.1.json（983502ac…）</td><td>100/100</td><td>100/100</td></tr>
+</table>
+<p class="muted">样本：walkforward_v1_predictions.csv 按（日期，比赛编号）排序的最后 100 行，2026-09-12 至 2026-09-20，与 1A 演练同一样本。EARLY 截止日 = 比赛日 − 7 天；FINAL_REPLAY 截止为每场真实开球 UTC（步骤 6.1 时间边界修复）。完整 SHA-256 见契约 data/history_contract.json（版本 1.0）与步骤 6 / 步骤 6.1 清单。</p>
+</div>
+<div class="card">
+<h2>汇总结算表（6 份快照，数字全部取自结算文件）</h2>
+<p class="muted">胜平负命中率用全精度概率判取最大值、精确平局拆分计分 1/k（本批 100 场精确平局 0 次，规则已实现但未触发）。M1 是市场隐含概率，不是纯模型概率；M2/M3 是实验参数，不是推荐权重。命中率一律带 95% 区间——n=100，单看 51.0% 这类数字不能当模型表现。</p>
+<h3>EARLY_V1（INTERNAL_ELO_V1）</h3>
+<table class="fields">
+<tr><th>玩法</th><th>命中率（95% 区间）</th><th>RPS（均值 [区间]）</th><th>对数损失（均值 [区间]）</th><th>Brier（均值 [区间]）</th></tr>
+<tr><th>M0 纯模型</th><td>51.0%（41.35%–60.58%）</td><td>0.2034 [0.1768, 0.2300]</td><td>0.9976 [0.9117, 1.0834]</td><td>0.5945 [0.5350, 0.6540]</td></tr>
+<tr><th>M1 市场隐含</th><td colspan="4">NOT_AVAILABLE（无截止日时点的存档市场赔率，收盘赔率不得冒充早期赔率）</td></tr>
+<tr><th>M2 融合 50/50（实验基线）</th><td colspan="4">NOT_AVAILABLE（无截止日时点的存档市场赔率，收盘赔率不得冒充早期赔率）</td></tr>
+<tr><th>M3 融合 22/78（实验）</th><td colspan="4">NOT_AVAILABLE（无截止日时点的存档市场赔率，收盘赔率不得冒充早期赔率）</td></tr>
+<tr><th>比分 31 类头名</th><td>12.0%（7.00%–19.81%）</td><td>—</td><td>2.9115 [2.7479, 3.0752]</td><td>0.9353 [0.9205, 0.9502]</td></tr>
+<tr><th>比分 31 类前三</th><td>27.0%（19.27%–36.43%）</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>总进球 8 档头名</th><td>20.0%（13.34%–28.88%）</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>让球</th><td colspan="4">NOT_AVAILABLE（EARLY 快照无让球；无截止日时点的存档让球线）</td></tr>
+</table>
+<p class="muted">结算文件 settlement_step6_EARLY_V1.json（SHA-256 6ca2b0f8…）；冻结文件 freeze_step6_EARLY_V1.json（SHA-256 1a417ada…）。比分头名/前三按全部 31 类概率排名；胜平负命中率用全精度概率判取最大值、精确平局拆分计分 1/k（本批 100 场精确平局 0 次，规则已实现但未触发）。</p>
+<h3>EARLY_V1.1（INTERNAL_ELO_V1.1）</h3>
+<table class="fields">
+<tr><th>玩法</th><th>命中率（95% 区间）</th><th>RPS（均值 [区间]）</th><th>对数损失（均值 [区间]）</th><th>Brier（均值 [区间]）</th></tr>
+<tr><th>M0 纯模型</th><td>51.0%（41.35%–60.58%）</td><td>0.1987 [0.1750, 0.2225]</td><td>0.9832 [0.9073, 1.0591]</td><td>0.5824 [0.5295, 0.6354]</td></tr>
+<tr><th>M1 市场隐含</th><td colspan="4">NOT_AVAILABLE（无截止日时点的存档市场赔率，收盘赔率不得冒充早期赔率）</td></tr>
+<tr><th>M2 融合 50/50（实验基线）</th><td colspan="4">NOT_AVAILABLE（无截止日时点的存档市场赔率，收盘赔率不得冒充早期赔率）</td></tr>
+<tr><th>M3 融合 22/78（实验）</th><td colspan="4">NOT_AVAILABLE（无截止日时点的存档市场赔率，收盘赔率不得冒充早期赔率）</td></tr>
+<tr><th>比分 31 类头名</th><td>11.0%（6.25%–18.63%）</td><td>—</td><td>2.8898 [2.7417, 3.0378]</td><td>0.9309 [0.9172, 0.9446]</td></tr>
+<tr><th>比分 31 类前三</th><td>32.0%（23.67%–41.66%）</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>总进球 8 档头名</th><td>20.0%（13.34%–28.88%）</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>让球</th><td colspan="4">NOT_AVAILABLE（EARLY 快照无让球；无截止日时点的存档让球线）</td></tr>
+</table>
+<p class="muted">结算文件 settlement_step6_EARLY_V1.1.json（SHA-256 d0eac123…）；冻结文件 freeze_step6_EARLY_V1.1.json（SHA-256 4535f88a…）。比分头名/前三按全部 31 类概率排名；胜平负命中率用全精度概率判取最大值、精确平局拆分计分 1/k（本批 100 场精确平局 0 次，规则已实现但未触发）。</p>
+<h3>FINAL_V1（INTERNAL_ELO_V1）</h3>
+<table class="fields">
+<tr><th>玩法</th><th>命中率（95% 区间）</th><th>RPS（均值 [区间]）</th><th>对数损失（均值 [区间]）</th><th>Brier（均值 [区间]）</th></tr>
+<tr><th>M0 纯模型</th><td>51.0%（41.35%–60.58%）</td><td>0.2049 [0.1781, 0.2317]</td><td>1.0018 [0.9153, 1.0882]</td><td>0.5976 [0.5376, 0.6576]</td></tr>
+<tr><th>M1 市场隐含</th><td>48.0%（38.46%–57.68%）</td><td>0.1973 [0.1715, 0.2231]</td><td>0.9748 [0.8838, 1.0659]</td><td>0.5813 [0.5172, 0.6454]</td></tr>
+<tr><th>M2 融合 50/50（实验基线）</th><td>50.0%（40.38%–59.62%）</td><td>0.1961 [0.1723, 0.2199]</td><td>0.9731 [0.8918, 1.0543]</td><td>0.5787 [0.5212, 0.6362]</td></tr>
+<tr><th>M3 融合 22/78（实验）</th><td>51.0%（41.35%–60.58%）</td><td>0.1955 [0.1712, 0.2199]</td><td>0.9704 [0.8854, 1.0554]</td><td>0.5775 [0.5173, 0.6378]</td></tr>
+<tr><th>比分 31 类头名</th><td>12.0%（7.00%–19.81%）</td><td>—</td><td>2.9133 [2.7491, 3.0775]</td><td>0.9354 [0.9205, 0.9503]</td></tr>
+<tr><th>比分 31 类前三</th><td>28.0%（20.14%–37.49%）</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>总进球 8 档头名</th><td>20.0%（13.34%–28.88%）</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>让球</th><td>44.0%（34.67%–53.77%）</td><td colspan="3">—</td></tr>
+</table>
+<p class="muted">结算文件 settlement_step6_FINAL_V1.json（SHA-256 956ef9a6…）；冻结文件 freeze_step6_FINAL_V1.json（SHA-256 53fb8e63…）。比分头名/前三按全部 31 类概率排名；胜平负命中率用全精度概率判取最大值、精确平局拆分计分 1/k（本批 100 场精确平局 0 次，规则已实现但未触发）。</p>
+<h3>FINAL_V1.1（INTERNAL_ELO_V1.1）</h3>
+<table class="fields">
+<tr><th>玩法</th><th>命中率（95% 区间）</th><th>RPS（均值 [区间]）</th><th>对数损失（均值 [区间]）</th><th>Brier（均值 [区间]）</th></tr>
+<tr><th>M0 纯模型</th><td>50.0%（40.38%–59.62%）</td><td>0.2006 [0.1767, 0.2245]</td><td>0.9881 [0.9119, 1.0643]</td><td>0.5864 [0.5331, 0.6397]</td></tr>
+<tr><th>M1 市场隐含</th><td>48.0%（38.46%–57.68%）</td><td>0.1973 [0.1715, 0.2231]</td><td>0.9748 [0.8838, 1.0659]</td><td>0.5813 [0.5172, 0.6454]</td></tr>
+<tr><th>M2 融合 50/50（实验基线）</th><td>49.0%（39.42%–58.65%）</td><td>0.1966 [0.1729, 0.2202]</td><td>0.9743 [0.8943, 1.0543]</td><td>0.5787 [0.5223, 0.6350]</td></tr>
+<tr><th>M3 融合 22/78（实验）</th><td>51.0%（41.35%–60.58%）</td><td>0.1964 [0.1718, 0.2210]</td><td>0.9728 [0.8874, 1.0582]</td><td>0.5789 [0.5187, 0.6390]</td></tr>
+<tr><th>比分 31 类头名</th><td>11.0%（6.25%–18.63%）</td><td>—</td><td>2.8911 [2.7440, 3.0382]</td><td>0.9313 [0.9176, 0.9449]</td></tr>
+<tr><th>比分 31 类前三</th><td>32.0%（23.67%–41.66%）</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>总进球 8 档头名</th><td>20.0%（13.34%–28.88%）</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>让球</th><td>45.0%（35.61%–54.76%）</td><td colspan="3">—</td></tr>
+</table>
+<p class="muted">结算文件 settlement_step6_FINAL_V1.1.json（SHA-256 7f7e5182…）；冻结文件 freeze_step6_FINAL_V1.1.json（SHA-256 28a36ab2…）。比分头名/前三按全部 31 类概率排名；胜平负命中率用全精度概率判取最大值、精确平局拆分计分 1/k（本批 100 场精确平局 0 次，规则已实现但未触发）。</p>
+<h3>FINAL_REPLAY_V1（INTERNAL_ELO_V1）</h3>
+<table class="fields">
+<tr><th>玩法</th><th>命中率（95% 区间）</th><th>RPS（均值 [区间]）</th><th>对数损失（均值 [区间]）</th><th>Brier（均值 [区间]）</th></tr>
+<tr><th>M0 纯模型</th><td>51.0%（41.35%–60.58%）</td><td>0.2049 [0.1781, 0.2317]</td><td>1.0018 [0.9153, 1.0882]</td><td>0.5976 [0.5376, 0.6576]</td></tr>
+<tr><th>M1 市场隐含</th><td>48.0%（38.46%–57.68%）</td><td>0.1973 [0.1715, 0.2231]</td><td>0.9748 [0.8838, 1.0659]</td><td>0.5813 [0.5172, 0.6454]</td></tr>
+<tr><th>M2 融合 50/50（实验基线）</th><td>50.0%（40.38%–59.62%）</td><td>0.1961 [0.1723, 0.2199]</td><td>0.9731 [0.8918, 1.0543]</td><td>0.5787 [0.5212, 0.6362]</td></tr>
+<tr><th>M3 融合 22/78（实验）</th><td>51.0%（41.35%–60.58%）</td><td>0.1955 [0.1712, 0.2199]</td><td>0.9704 [0.8854, 1.0554]</td><td>0.5775 [0.5173, 0.6378]</td></tr>
+<tr><th>比分 31 类头名</th><td>12.0%（7.00%–19.81%）</td><td>—</td><td>2.9133 [2.7491, 3.0775]</td><td>0.9354 [0.9205, 0.9503]</td></tr>
+<tr><th>比分 31 类前三</th><td>28.0%（20.14%–37.49%）</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>总进球 8 档头名</th><td>20.0%（13.34%–28.88%）</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>让球</th><td>44.0%（34.67%–53.77%）</td><td colspan="3">—</td></tr>
+</table>
+<p class="muted">结算文件 settlement_step6_1_FINAL_REPLAY_V1.json（SHA-256 4409100f…）；冻结文件 freeze_step6_1_FINAL_REPLAY_V1.json（SHA-256 cbc6332f…）。比分头名/前三按全部 31 类概率排名；胜平负命中率用全精度概率判取最大值、精确平局拆分计分 1/k（本批 100 场精确平局 0 次，规则已实现但未触发）。</p>
+<h3>FINAL_REPLAY_V1.1（INTERNAL_ELO_V1.1）</h3>
+<table class="fields">
+<tr><th>玩法</th><th>命中率（95% 区间）</th><th>RPS（均值 [区间]）</th><th>对数损失（均值 [区间]）</th><th>Brier（均值 [区间]）</th></tr>
+<tr><th>M0 纯模型</th><td>50.0%（40.38%–59.62%）</td><td>0.2006 [0.1767, 0.2245]</td><td>0.9881 [0.9119, 1.0643]</td><td>0.5864 [0.5331, 0.6397]</td></tr>
+<tr><th>M1 市场隐含</th><td>48.0%（38.46%–57.68%）</td><td>0.1973 [0.1715, 0.2231]</td><td>0.9748 [0.8838, 1.0659]</td><td>0.5813 [0.5172, 0.6454]</td></tr>
+<tr><th>M2 融合 50/50（实验基线）</th><td>49.0%（39.42%–58.65%）</td><td>0.1966 [0.1729, 0.2202]</td><td>0.9743 [0.8943, 1.0543]</td><td>0.5787 [0.5223, 0.6350]</td></tr>
+<tr><th>M3 融合 22/78（实验）</th><td>51.0%（41.35%–60.58%）</td><td>0.1964 [0.1718, 0.2210]</td><td>0.9728 [0.8874, 1.0582]</td><td>0.5789 [0.5187, 0.6390]</td></tr>
+<tr><th>比分 31 类头名</th><td>11.0%（6.25%–18.63%）</td><td>—</td><td>2.8911 [2.7440, 3.0382]</td><td>0.9313 [0.9176, 0.9449]</td></tr>
+<tr><th>比分 31 类前三</th><td>32.0%（23.67%–41.66%）</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>总进球 8 档头名</th><td>20.0%（13.34%–28.88%）</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>让球</th><td>45.0%（35.61%–54.76%）</td><td colspan="3">—</td></tr>
+</table>
+<p class="muted">结算文件 settlement_step6_1_FINAL_REPLAY_V1.1.json（SHA-256 983502ac…）；冻结文件 freeze_step6_1_FINAL_REPLAY_V1.1.json（SHA-256 dc2ddf30…）。比分头名/前三按全部 31 类概率排名；胜平负命中率用全精度概率判取最大值、精确平局拆分计分 1/k（本批 100 场精确平局 0 次，规则已实现但未触发）。</p>
+</div>
+<div class="card">
+<h2>补充指标与 95% 区间方法</h2>
+<p class="muted">本卡为 GPT 第 5 页验证后续补记（2026-12-02）：比分 31 类 Brier/对数损失六份快照均已在上方汇总结算表展示（结算文件原值；本轮从已冻结文件重算核对，最大偏差 Brier 0.0000、对数损失 0.0000，容差 0.001，通过）；总进球 8 档 RPS 与让球 RPS 为本轮从已冻结文件只读算出，未重跑快照。</p>
+<table class="fields">
+<tr><th>快照</th><th>总进球 8 档 RPS（自助法 95% 区间）</th><th>让球 RPS（自助法 95% 区间）</th><th>让球线说明</th></tr>
+<tr><th>EARLY_V1</th><td>0.1375 [0.1189, 0.1571]</td><td>NOT_AVAILABLE</td><td>EARLY 快照无让球</td></tr>
+<tr><th>EARLY_V1.1</th><td>0.1341 [0.1168, 0.1524]</td><td>NOT_AVAILABLE</td><td>EARLY 快照无让球</td></tr>
+<tr><th>FINAL_V1</th><td>0.1375 [0.1189, 0.1571]</td><td>0.2297 [0.2022, 0.2590]</td><td>Bet365 收盘参考线</td></tr>
+<tr><th>FINAL_V1.1</th><td>0.1341 [0.1169, 0.1524]</td><td>0.2297 [0.2065, 0.2539]</td><td>Bet365 收盘参考线</td></tr>
+<tr><th>FINAL_REPLAY_V1</th><td>0.1375 [0.1189, 0.1571]</td><td>0.2297 [0.2022, 0.2590]</td><td>Bet365 收盘参考线</td></tr>
+<tr><th>FINAL_REPLAY_V1.1</th><td>0.1341 [0.1169, 0.1524]</td><td>0.2297 [0.2065, 0.2539]</td><td>Bet365 收盘参考线</td></tr>
+</table>
+<p class="muted">让球线为 Bet365 收盘让球参考线（四舍五入取整），不是官方体彩让球线；官方让球仍为 DATA_NOT_READY。让球 RPS 按客让/走盘/主让三类有序排名概率分数计算。</p>
+<p class="muted">95% 区间方法：命中率类用 Wilson 区间（抽样单位=场，n=100/快照，确定性方法、无种子）；已冻结的均值类指标（胜平负 RPS/对数损失/Brier、比分 Brier/对数损失）用均值 ± 1.96×标准差/√n（冻结文件原口径，不追改）；新增的两个 RPS 用每快照配对自助法（百分位 2.5%/97.5%，重抽样 10000 次、种子 20261202、抽样单位=场，同一快照的两个指标共用同一重抽样索引集以保持配对）。n=100，六份快照为同一 1A 样本；FINAL_REPLAY = FINAL（同一概率），不是两次独立验证。</p>
+</div>
+<div class="card">
+<h2>逐场清单：FINAL_REPLAY_V1（100 场）</h2>
+<p class="muted">重放演练逐场记录：冻结预测与实际赛果的逐场核对。逐场计分之和：胜平负 M0 51.0、比分头名 12.0、比分前三 28.0、总进球头名 20.0，与汇总结算表一致。</p>
+<table class="fields">
+<tr><th>日期</th><th>内部编号</th><th>体彩编号</th><th>快照编号</th><th>对阵</th><th>实际比分</th><th>胜平负 M0</th><th>比分头名</th><th>总进球头名</th></tr>
+<tr id="row-FINAL_REPLAY_V1-ENG1:2026-27:T024:T027"><td>2026-09-12</td><td>ENG1:2026-27:T024:T027</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>AFC Bournemouth vs Brentford FC</td><td>2-2</td><td>未命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ENG1:2026-27:T026:T043"><td>2026-09-12</td><td>ENG1:2026-27:T026:T043</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Aston Villa FC vs Nottingham Forest FC</td><td>1-2</td><td>未命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ENG1:2026-27:T030:T035"><td>2026-09-12</td><td>ENG1:2026-27:T030:T035</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Chelsea FC vs Hull City AFC</td><td>2-2</td><td>未命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ENG1:2026-27:T032:T036"><td>2026-09-12</td><td>ENG1:2026-27:T032:T036</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Crystal Palace FC vs Ipswich Town FC</td><td>2-3</td><td>未命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ENG1:2026-27:T039:T034"><td>2026-09-12</td><td>ENG1:2026-27:T039:T034</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Liverpool FC vs Fulham FC</td><td>0-0</td><td>未命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ENG1:2026-27:T045:T025"><td>2026-09-12</td><td>ENG1:2026-27:T045:T025</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Sunderland AFC vs Arsenal FC</td><td>0-2</td><td>命中</td><td>未命中</td><td>命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ENG1:2026-27:T046:T033"><td>2026-09-12</td><td>ENG1:2026-27:T046:T033</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Tottenham Hotspur FC vs Everton FC</td><td>0-0</td><td>未命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ESP1:2026-27:T049:T054"><td>2026-09-12</td><td>ESP1:2026-27:T049:T054</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Athletic Club vs Elche CF</td><td>1-1</td><td>未命中</td><td>命中</td><td>命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ESP1:2026-27:T050:T062"><td>2026-09-12</td><td>ESP1:2026-27:T050:T062</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>CA Osasuna vs RCD Espanyol de Barcelona</td><td>0-2</td><td>未命中</td><td>未命中</td><td>命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ESP1:2026-27:T066:T064"><td>2026-09-12</td><td>ESP1:2026-27:T066:T064</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Real Madrid CF vs Rayo Vallecano de Madrid</td><td>4-1</td><td>命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ESP1:2026-27:T068:T053"><td>2026-09-12</td><td>ESP1:2026-27:T068:T053</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Real Racing Club de Santander vs Deportivo Alavés</td><td>2-1</td><td>命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-FRA1:2026-27:T075:T087"><td>2026-09-12</td><td>FRA1:2026-27:T075:T087</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>AJ Auxerre vs OGC Nice</td><td>1-0</td><td>命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-FRA1:2026-27:T080:T097"><td>2026-09-12</td><td>FRA1:2026-27:T080:T097</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>FC Lorient vs Toulouse FC</td><td>2-2</td><td>未命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-FRA1:2026-27:T083:T078"><td>2026-09-12</td><td>FRA1:2026-27:T083:T078</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Le Havre AC vs Angers SCO</td><td>0-0</td><td>未命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-FRA1:2026-27:T090:T088"><td>2026-09-12</td><td>FRA1:2026-27:T090:T088</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Paris FC vs Olympique Lyonnais</td><td>0-0</td><td>未命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-FRA1:2026-27:T092:T076"><td>2026-09-12</td><td>FRA1:2026-27:T092:T076</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>RC Strasbourg Alsace vs AS Monaco FC</td><td>1-1</td><td>未命中</td><td>命中</td><td>命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-GER1:2026-27:T002:T019"><td>2026-09-12</td><td>GER1:2026-27:T002:T019</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>1. FC Köln vs SV Werder Bremen</td><td>1-1</td><td>未命中</td><td>命中</td><td>命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-GER1:2026-27:T004:T008"><td>2026-09-12</td><td>GER1:2026-27:T004:T008</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>1. FSV Mainz 05 vs Eintracht Frankfurt</td><td>1-3</td><td>未命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-GER1:2026-27:T006:T017"><td>2026-09-12</td><td>GER1:2026-27:T006:T017</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Borussia Dortmund vs SC Paderborn 07</td><td>3-0</td><td>命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-GER1:2026-27:T009:T005"><td>2026-09-12</td><td>GER1:2026-27:T009:T005</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>FC Augsburg vs Bayer 04 Leverkusen</td><td>2-2</td><td>未命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-GER1:2026-27:T016:T007"><td>2026-09-12</td><td>GER1:2026-27:T016:T007</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>SC Freiburg vs Borussia Mönchengladbach</td><td>5-0</td><td>命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-GER1:2026-27:T020:T021"><td>2026-09-12</td><td>GER1:2026-27:T020:T021</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>TSG 1899 Hoffenheim vs VfB Stuttgart</td><td>2-1</td><td>命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ITA1:2026-27:T103:T105"><td>2026-09-12</td><td>ITA1:2026-27:T103:T105</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Atalanta BC vs Cagliari Calcio</td><td>1-2</td><td>未命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ITA1:2026-27:T110:T109"><td>2026-09-12</td><td>ITA1:2026-27:T110:T109</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Genoa CFC vs Frosinone Calcio</td><td>1-1</td><td>未命中</td><td>命中</td><td>命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ITA1:2026-27:T114:T098"><td>2026-09-12</td><td>ITA1:2026-27:T114:T098</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>SS Lazio vs AC Milan</td><td>2-2</td><td>未命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ENG1:2026-27:T031:T028"><td>2026-09-13</td><td>ENG1:2026-27:T031:T028</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Coventry City FC vs Brighton & Hove Albion FC</td><td>0-5</td><td>未命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ENG1:2026-27:T041:T040"><td>2026-09-13</td><td>ENG1:2026-27:T041:T040</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Manchester United FC vs Manchester City FC</td><td>0-1</td><td>未命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ESP1:2026-27:T056:T061"><td>2026-09-13</td><td>ESP1:2026-27:T056:T061</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Getafe CF vs RC Deportivo La Coruña</td><td>1-1</td><td>未命中</td><td>命中</td><td>命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ESP1:2026-27:T058:T055"><td>2026-09-13</td><td>ESP1:2026-27:T058:T055</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Levante UD vs FC Barcelona</td><td>2-4</td><td>命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ESP1:2026-27:T060:T059"><td>2026-09-13</td><td>ESP1:2026-27:T060:T059</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>RC Celta de Vigo vs Málaga CF</td><td>1-1</td><td>未命中</td><td>命中</td><td>命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ESP1:2026-27:T069:T052"><td>2026-09-13</td><td>ESP1:2026-27:T069:T052</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Real Sociedad de Fútbol vs Club Atlético de Madrid</td><td>0-3</td><td>未命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-FRA1:2026-27:T084:T093"><td>2026-09-13</td><td>FRA1:2026-27:T084:T093</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Le Mans FC vs Racing Club de Lens</td><td>2-2</td><td>未命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-FRA1:2026-27:T085:T079"><td>2026-09-13</td><td>FRA1:2026-27:T085:T079</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Lille OSC vs ES Troyes AC</td><td>2-0</td><td>命中</td><td>命中</td><td>命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-FRA1:2026-27:T094:T091"><td>2026-09-13</td><td>FRA1:2026-27:T094:T091</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Stade Brestois 29 vs Paris Saint-Germain FC</td><td>0-1</td><td>命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-GER1:2026-27:T015:T013"><td>2026-09-13</td><td>GER1:2026-27:T015:T013</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>RB Leipzig vs Hamburger SV</td><td>5-0</td><td>命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-GER1:2026-27:T018:T010"><td>2026-09-13</td><td>GER1:2026-27:T018:T010</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>SV 07 Elversberg vs FC Bayern München</td><td>1-2</td><td>命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ITA1:2026-27:T115:T104"><td>2026-09-13</td><td>ITA1:2026-27:T115:T104</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>SSC Napoli vs Bologna FC 1909</td><td>1-0</td><td>命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ITA1:2026-27:T118:T099"><td>2026-09-13</td><td>ITA1:2026-27:T118:T099</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>US Lecce vs AC Monza</td><td>3-2</td><td>命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ITA1:2026-27:T119:T112"><td>2026-09-13</td><td>ITA1:2026-27:T119:T112</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>US Sassuolo Calcio vs Juventus FC</td><td>3-2</td><td>命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ENG1:2026-27:T037:T042"><td>2026-09-14</td><td>ENG1:2026-27:T037:T042</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Leeds United FC vs Newcastle United FC</td><td>4-1</td><td>命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ESP1:2026-27:T074:T065"><td>2026-09-14</td><td>ESP1:2026-27:T074:T065</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Villarreal CF vs Real Betis Balompié</td><td>1-2</td><td>未命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ITA1:2026-27:T106:T113"><td>2026-09-14</td><td>ITA1:2026-27:T106:T113</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Como 1907 vs Parma Calcio 1913</td><td>2-1</td><td>命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ITA1:2026-27:T108:T120"><td>2026-09-14</td><td>ITA1:2026-27:T108:T120</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>FC Internazionale Milano vs Udinese Calcio</td><td>5-3</td><td>命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ITA1:2026-27:T116:T102"><td>2026-09-14</td><td>ITA1:2026-27:T116:T102</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Torino FC vs AS Roma</td><td>0-2</td><td>命中</td><td>未命中</td><td>命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ESP1:2026-27:T053:T073"><td>2026-09-15</td><td>ESP1:2026-27:T053:T073</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Deportivo Alavés vs Valencia CF</td><td>0-1</td><td>未命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ESP1:2026-27:T054:T066"><td>2026-09-15</td><td>ESP1:2026-27:T054:T066</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Elche CF vs Real Madrid CF</td><td>2-3</td><td>命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ESP1:2026-27:T064:T062"><td>2026-09-15</td><td>ESP1:2026-27:T064:T062</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Rayo Vallecano de Madrid vs RCD Espanyol de Barcelona</td><td>2-1</td><td>命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ESP1:2026-27:T052:T050"><td>2026-09-16</td><td>ESP1:2026-27:T052:T050</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Club Atlético de Madrid vs CA Osasuna</td><td>4-0</td><td>命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ESP1:2026-27:T055:T068"><td>2026-09-16</td><td>ESP1:2026-27:T055:T068</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>FC Barcelona vs Real Racing Club de Santander</td><td>7-2</td><td>命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ESP1:2026-27:T061:T071"><td>2026-09-16</td><td>ESP1:2026-27:T061:T071</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>RC Deportivo La Coruña vs Sevilla FC</td><td>0-1</td><td>未命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ESP1:2026-27:T059:T074"><td>2026-09-17</td><td>ESP1:2026-27:T059:T074</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Málaga CF vs Villarreal CF</td><td>1-3</td><td>未命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ESP1:2026-27:T065:T056"><td>2026-09-17</td><td>ESP1:2026-27:T065:T056</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Real Betis Balompié vs Getafe CF</td><td>1-0</td><td>命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ENG1:2026-27:T027:T030"><td>2026-09-18</td><td>ENG1:2026-27:T027:T030</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Brentford FC vs Chelsea FC</td><td>3-0</td><td>命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ESP1:2026-27:T062:T054"><td>2026-09-18</td><td>ESP1:2026-27:T062:T054</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>RCD Espanyol de Barcelona vs Elche CF</td><td>1-3</td><td>未命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-FRA1:2026-27:T076:T093"><td>2026-09-18</td><td>FRA1:2026-27:T076:T093</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>AS Monaco FC vs Racing Club de Lens</td><td>2-1</td><td>命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-GER1:2026-27:T010:T003"><td>2026-09-18</td><td>GER1:2026-27:T010:T003</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>FC Bayern München vs 1. FC Union Berlin</td><td>7-0</td><td>命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ITA1:2026-27:T099:T119"><td>2026-09-18</td><td>ITA1:2026-27:T099:T119</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>AC Monza vs US Sassuolo Calcio</td><td>2-1</td><td>命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ENG1:2026-27:T028:T025"><td>2026-09-19</td><td>ENG1:2026-27:T028:T025</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Brighton & Hove Albion FC vs Arsenal FC</td><td>3-0</td><td>未命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ENG1:2026-27:T033:T036"><td>2026-09-19</td><td>ENG1:2026-27:T033:T036</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Everton FC vs Ipswich Town FC</td><td>1-0</td><td>命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ENG1:2026-27:T042:T035"><td>2026-09-19</td><td>ENG1:2026-27:T042:T035</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Newcastle United FC vs Hull City AFC</td><td>2-1</td><td>命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ENG1:2026-27:T043:T031"><td>2026-09-19</td><td>ENG1:2026-27:T043:T031</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Nottingham Forest FC vs Coventry City FC</td><td>0-1</td><td>未命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ENG1:2026-27:T046:T026"><td>2026-09-19</td><td>ENG1:2026-27:T046:T026</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Tottenham Hotspur FC vs Aston Villa FC</td><td>2-3</td><td>未命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ESP1:2026-27:T049:T053"><td>2026-09-19</td><td>ESP1:2026-27:T049:T053</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Athletic Club vs Deportivo Alavés</td><td>0-0</td><td>未命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ESP1:2026-27:T050:T064"><td>2026-09-19</td><td>ESP1:2026-27:T050:T064</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>CA Osasuna vs Rayo Vallecano de Madrid</td><td>1-1</td><td>未命中</td><td>命中</td><td>命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ESP1:2026-27:T060:T068"><td>2026-09-19</td><td>ESP1:2026-27:T060:T068</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>RC Celta de Vigo vs Real Racing Club de Santander</td><td>5-0</td><td>命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ESP1:2026-27:T071:T055"><td>2026-09-19</td><td>ESP1:2026-27:T071:T055</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Sevilla FC vs FC Barcelona</td><td>1-3</td><td>命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-FRA1:2026-27:T078:T079"><td>2026-09-19</td><td>FRA1:2026-27:T078:T079</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Angers SCO vs ES Troyes AC</td><td>2-0</td><td>命中</td><td>未命中</td><td>命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-FRA1:2026-27:T084:T080"><td>2026-09-19</td><td>FRA1:2026-27:T084:T080</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Le Mans FC vs FC Lorient</td><td>2-1</td><td>命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-FRA1:2026-27:T088:T095"><td>2026-09-19</td><td>FRA1:2026-27:T088:T095</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Olympique Lyonnais vs Stade Rennais FC 1901</td><td>4-0</td><td>命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-FRA1:2026-27:T090:T092"><td>2026-09-19</td><td>FRA1:2026-27:T090:T092</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Paris FC vs RC Strasbourg Alsace</td><td>2-1</td><td>命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-FRA1:2026-27:T097:T083"><td>2026-09-19</td><td>FRA1:2026-27:T097:T083</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Toulouse FC vs Le Havre AC</td><td>3-2</td><td>命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-GER1:2026-27:T007:T004"><td>2026-09-19</td><td>GER1:2026-27:T007:T004</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Borussia Mönchengladbach vs 1. FSV Mainz 05</td><td>3-4</td><td>未命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-GER1:2026-27:T008:T016"><td>2026-09-19</td><td>GER1:2026-27:T008:T016</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Eintracht Frankfurt vs SC Freiburg</td><td>2-2</td><td>未命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-GER1:2026-27:T013:T002"><td>2026-09-19</td><td>GER1:2026-27:T013:T002</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Hamburger SV vs 1. FC Köln</td><td>2-1</td><td>命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-GER1:2026-27:T019:T009"><td>2026-09-19</td><td>GER1:2026-27:T019:T009</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>SV Werder Bremen vs FC Augsburg</td><td>3-2</td><td>命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-GER1:2026-27:T021:T006"><td>2026-09-19</td><td>GER1:2026-27:T021:T006</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>VfB Stuttgart vs Borussia Dortmund</td><td>0-1</td><td>未命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ITA1:2026-27:T102:T108"><td>2026-09-19</td><td>ITA1:2026-27:T102:T108</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>AS Roma vs FC Internazionale Milano</td><td>2-2</td><td>未命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ITA1:2026-27:T104:T116"><td>2026-09-19</td><td>ITA1:2026-27:T104:T116</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Bologna FC 1909 vs Torino FC</td><td>1-1</td><td>未命中</td><td>命中</td><td>命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ITA1:2026-27:T120:T105"><td>2026-09-19</td><td>ITA1:2026-27:T120:T105</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Udinese Calcio vs Cagliari Calcio</td><td>0-1</td><td>未命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ITA1:2026-27:T121:T114"><td>2026-09-19</td><td>ITA1:2026-27:T121:T114</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Venezia FC vs SS Lazio</td><td>0-2</td><td>命中</td><td>未命中</td><td>命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ENG1:2026-27:T024:T039"><td>2026-09-20</td><td>ENG1:2026-27:T024:T039</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>AFC Bournemouth vs Liverpool FC</td><td>0-1</td><td>未命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ENG1:2026-27:T034:T041"><td>2026-09-20</td><td>ENG1:2026-27:T034:T041</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Fulham FC vs Manchester United FC</td><td>1-1</td><td>未命中</td><td>命中</td><td>命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ENG1:2026-27:T037:T032"><td>2026-09-20</td><td>ENG1:2026-27:T037:T032</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Leeds United FC vs Crystal Palace FC</td><td>0-0</td><td>未命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ENG1:2026-27:T040:T045"><td>2026-09-20</td><td>ENG1:2026-27:T040:T045</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Manchester City FC vs Sunderland AFC</td><td>5-3</td><td>命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ESP1:2026-27:T052:T066"><td>2026-09-20</td><td>ESP1:2026-27:T052:T066</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Club Atlético de Madrid vs Real Madrid CF</td><td>2-1</td><td>命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ESP1:2026-27:T056:T059"><td>2026-09-20</td><td>ESP1:2026-27:T056:T059</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Getafe CF vs Málaga CF</td><td>1-0</td><td>命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ESP1:2026-27:T061:T065"><td>2026-09-20</td><td>ESP1:2026-27:T061:T065</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>RC Deportivo La Coruña vs Real Betis Balompié</td><td>1-1</td><td>未命中</td><td>命中</td><td>命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ESP1:2026-27:T073:T069"><td>2026-09-20</td><td>ESP1:2026-27:T073:T069</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Valencia CF vs Real Sociedad de Fútbol</td><td>2-3</td><td>未命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ESP1:2026-27:T074:T058"><td>2026-09-20</td><td>ESP1:2026-27:T074:T058</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Villarreal CF vs Levante UD</td><td>3-1</td><td>命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-FRA1:2026-27:T075:T094"><td>2026-09-20</td><td>FRA1:2026-27:T075:T094</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>AJ Auxerre vs Stade Brestois 29</td><td>2-1</td><td>命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-FRA1:2026-27:T087:T085"><td>2026-09-20</td><td>FRA1:2026-27:T087:T085</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>OGC Nice vs Lille OSC</td><td>2-1</td><td>未命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-FRA1:2026-27:T089:T091"><td>2026-09-20</td><td>FRA1:2026-27:T089:T091</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Olympique de Marseille vs Paris Saint-Germain FC</td><td>1-2</td><td>未命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-GER1:2026-27:T005:T015"><td>2026-09-20</td><td>GER1:2026-27:T005:T015</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Bayer 04 Leverkusen vs RB Leipzig</td><td>2-0</td><td>命中</td><td>未命中</td><td>命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-GER1:2026-27:T011:T018"><td>2026-09-20</td><td>GER1:2026-27:T011:T018</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>FC Schalke 04 vs SV 07 Elversberg</td><td>0-0</td><td>未命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-GER1:2026-27:T017:T020"><td>2026-09-20</td><td>GER1:2026-27:T017:T020</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>SC Paderborn 07 vs TSG 1899 Hoffenheim</td><td>3-1</td><td>命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ITA1:2026-27:T098:T118"><td>2026-09-20</td><td>ITA1:2026-27:T098:T118</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>AC Milan vs US Lecce</td><td>3-0</td><td>命中</td><td>未命中</td><td>未命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ITA1:2026-27:T101:T115"><td>2026-09-20</td><td>ITA1:2026-27:T101:T115</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>ACF Fiorentina vs SSC Napoli</td><td>1-1</td><td>未命中</td><td>命中</td><td>命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ITA1:2026-27:T109:T106"><td>2026-09-20</td><td>ITA1:2026-27:T109:T106</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Frosinone Calcio vs Como 1907</td><td>2-0</td><td>命中</td><td>未命中</td><td>命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ITA1:2026-27:T112:T103"><td>2026-09-20</td><td>ITA1:2026-27:T112:T103</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Juventus FC vs Atalanta BC</td><td>2-0</td><td>命中</td><td>未命中</td><td>命中</td></tr>
+<tr id="row-FINAL_REPLAY_V1-ITA1:2026-27:T113:T110"><td>2026-09-20</td><td>ITA1:2026-27:T113:T110</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Parma Calcio 1913 vs Genoa CFC</td><td>2-1</td><td>命中</td><td>未命中</td><td>未命中</td></tr>
+</table>
+</div>
+<div class="card">
+<h2>半全场研究附录 <span class="badge">只作研究</span></h2>
+<table class="fields">
+<tr><th>模型</th><th>头名命中率</th><th>场次</th></tr>
+<tr><td>V1</td><td>35.0%（35.0/100）</td><td>100 场均有实际半场比分</td></tr>
+<tr><td>V1.1（候选）</td><td>35.0%（35.0/100）</td><td>100 场均有实际半场比分</td></tr>
+</table>
+<p class="muted">研究模型：统一上半场占比拆分（α 主 0.4594、α 客 0.4397 是研究参数，预热数据拟合的上半场占比，不是比赛预测），带额外上半场拆分假设，不是直接从全场矩阵推导；不进正式推荐，不进主结算表。</p>
+</div>
+<div class="card">
+<h2>交叉核对与可信时间戳</h2>
+<table class="fields">
+<tr><th>1A 演练文件</th><td>data/rehearsal/freeze_rehearsal_100.json（SHA-256 ab5f0a77…81010ce），冻结 100/100、结算 100/100，胜平负命中率 51.0%（旧取最大值口径与 GPT 规则重算一致）。局限：文件存 4 位小数概率，重算不是全精度重算，不能证明全精度下精确平局为 0。</td></tr>
+<tr><th>完整复现审计（步骤 6.1）</th><td>6 份快照、600 条记录逐条重算，完整 9×9 矩阵逐格核对，最大偏差 0.0；概率和最大偏差 5.55e-16；不匹配 0 项。审计记录 data/processed/audit_repro_6_1.json，结论 PASS。</td></tr>
+<tr><th>RFC 3161 可信时间戳</th><td>缺失，演练接受、生产不接受。本批重放的赛前性靠方法保证（截止日前的 Elo 状态、无赛后信息），不靠时间戳；本地构建时间只记在清单里，绝不冒充可信时间戳。生产冻结须在真实冻结时刻向可信时间戳机构申请，失败则 OFFICIAL_FINAL_NOT_ISSUED，绝不接受本地时间代替。</td></tr>
+</table>
+</div>
+<div class="card">
+<h2>数据契约与状态规则</h2>
+<p class="muted">契约见 <code>data/history_contract.json</code>（版本 1.0）。接口层状态：DATA_NOT_READY /
+SOURCE_UNAVAILABLE / STALE_LIST / DATA_READY；页面层状态：无选中 / 身份不匹配。接口失败显示
+SOURCE_UNAVAILABLE（附 reason_code：HTTP_500 / REQUEST_TIMEOUT / INVALID_JSON / MISSING_STATUS /
+UNKNOWN_STATUS），绝不伪装成已确认的 DATA_NOT_READY。历史冻结记录在任何状态下均可查看；
+STALE_LIST 时历史可查看、发布禁止。本页是六页中唯一展示重放比赛数据的页面——仅限
+REPLAY_ONLY 标注下的历史冻结/结算内容，数据来源为冻结/结算文件且附 SHA-256；其余五页仍不展示任何比赛数据。</p>
+</div>
+<script>
+/* Page-5 state: the static replay tables above are frozen files, so
+   they stay viewable whatever the live list state is. The fetch only
+   re-checks status.json; any failure shows a SOURCE_UNAVAILABLE banner
+   with a reason_code, never disguised as confirmed DATA_NOT_READY. */
+function showBanner(html) {
+  document.getElementById("history-state").innerHTML = html;
+}
+if (location.protocol.indexOf("http") === 0) {
+  var ctrl = new AbortController();
+  var timer = setTimeout(function () { ctrl.abort(); }, 10000);
+  fetch("data/status.json", { signal: ctrl.signal }).then(function (r) {
+    clearTimeout(timer);
+    if (!r.ok) {
+      showBanner("<p class=\"big\">状态不可用</p><p>数据接口返回 HTTP 错误，无法确认今日清单状态；下方重放历史仍可查看。</p>" +
+        "<p><span class=\"code\">SOURCE_UNAVAILABLE</span></p>" +
+        "<p class=\"muted\">reason_code：HTTP_500</p>");
+      return null;
+    }
+    return r.json().then(function (s) { return s; }, function () { return "__BAD_JSON__"; });
+  }).then(function (s) {
+    if (s === null) { return; }
+    if (s === "__BAD_JSON__") {
+      showBanner("<p class=\"big\">状态不可用</p><p>数据接口返回不是合法 JSON，无法确认今日清单状态；下方重放历史仍可查看。</p>" +
+        "<p><span class=\"code\">SOURCE_UNAVAILABLE</span></p>" +
+        "<p class=\"muted\">reason_code：INVALID_JSON</p>");
+      return;
+    }
+    if (!s || typeof s.status !== "string") {
+      showBanner("<p class=\"big\">状态不可用</p><p>数据接口返回缺少状态字段，无法确认今日清单状态；下方重放历史仍可查看。</p>" +
+        "<p><span class=\"code\">SOURCE_UNAVAILABLE</span></p>" +
+        "<p class=\"muted\">reason_code：MISSING_STATUS</p>");
+      return;
+    }
+    if (s.status === "DATA_NOT_READY") { return; /* static replay is current */ }
+    if (s.status === "SOURCE_UNAVAILABLE") {
+      showBanner("<p class=\"big\">状态不可用</p><p>官方数据源不可达，无法确认今日清单状态；下方重放历史仍可查看。</p>" +
+        "<p><span class=\"code\">SOURCE_UNAVAILABLE</span></p>" +
+        "<p class=\"muted\">reason_code：UNKNOWN_STATUS</p>");
+      return;
+    }
+    if (s.status === "STALE_LIST") {
+      showBanner("<p class=\"big\">清单已过期</p><p>官方在售清单已过期，预测已拒绝展示；下方重放历史仍可查看。</p>" +
+        "<p><span class=\"code\">STALE_LIST</span></p>");
+      return;
+    }
+    if (s.status === "DATA_READY") {
+      showBanner("<p class=\"big\">官方清单状态已变化</p><p>官方清单状态变为 DATA_READY；下方仍是重放历史（2026-09-12 至 2026-09-20），不是今日在售，请前往竞彩比赛列表查看最新状态。</p>" +
+        "<p><span class=\"code\">DATA_READY</span></p>" +
+        "<p class=\"muted\"><a href=\"matches.html\">前往竞彩比赛列表</a></p>");
+      return;
+    }
+    showBanner("<p class=\"big\">状态不可用</p><p>数据接口返回未知状态值，无法确认今日清单状态；下方重放历史仍可查看。</p>" +
+      "<p><span class=\"code\">SOURCE_UNAVAILABLE</span></p>" +
+      "<p class=\"muted\">reason_code：UNKNOWN_STATUS</p>");
+  }).catch(function (e) {
+    clearTimeout(timer);
+    if (e && e.name === "AbortError") {
+      showBanner("<p class=\"big\">状态不可用</p><p>数据接口请求超时（10 秒），无法确认今日清单状态；下方重放历史仍可查看。</p>" +
+        "<p><span class=\"code\">SOURCE_UNAVAILABLE</span></p>" +
+        "<p class=\"muted\">reason_code：REQUEST_TIMEOUT</p>");
+    } else {
+      showBanner("<p class=\"big\">状态不可用</p><p>数据接口请求失败，无法确认今日清单状态；下方重放历史仍可查看。</p>" +
+        "<p><span class=\"code\">SOURCE_UNAVAILABLE</span></p>" +
+        "<p class=\"muted\">reason_code：HTTP_500</p>");
+    }
+  });
+}
+/* file:// open cannot reach the interface at all: the static content above
+   (the true current DATA_NOT_READY state) stays as-is. */
+</script>
+</main>
+<footer>
+<p>状态：演练版，非生产。V1.1 仍是候选，不晋升；B8b 未解除，B2/B10 仍阻断。
+官方在售清单未接通前，竞彩页只显示 DATA_NOT_READY，绝不编造在售场次。</p>
+</footer>
+</body>
+</html>

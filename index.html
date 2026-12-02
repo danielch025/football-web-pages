@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>首页 · 临界 Football Intelligence</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+<h1>临界 · Football Intelligence</h1>
+<p>网页版足球预测 · 演练版（非生产）· 移动优先</p>
+</header>
+<nav class="pages" aria-label="六页导航"><a href="index.html" aria-current="page">首页</a><a href="matches.html">竞彩比赛列表</a><a href="match.html">单场详情</a><a href="picks.html">推荐</a><a href="history.html">历史冻结与结算</a><a href="model.html">模型表现与数据状态</a></nav>
+<main>
+<div class="empty" id="home-state">
+<p class="big">官方清单暂未接通</p>
+<p>今日官方在售清单不可用，无法展示任何在售比赛与预测。</p>
+<p><span class="code">DATA_NOT_READY</span></p>
+<p class="muted">原因：B2 体彩清单不可达 / B10 自动化权限待定（国内节点待定）</p>
+</div>
+<div class="card">
+<h2>今天官方清单是否可用？</h2>
+<table class="fields">
+<tr><th>清单状态</th><td>DATA_NOT_READY（不可用）</td></tr>
+<tr><th>已核验在售场次</th><td>0 场</td></tr>
+<tr><th>原因</th><td>B2 体彩清单不可达 / B10 自动化权限待定</td></tr>
+</table>
+<p class="muted">已核验在售场次为 0 场，当前无法确认官方实际在售比赛总数。
+在官方清单接通并逐场核验之前，本页不展示任何比赛。</p>
+</div>
+<div class="card">
+<h2>模型状态如何？</h2>
+<table class="fields">
+<tr><th>当前模型</th><td>INTERNAL_ELO_V1</td></tr>
+<tr><th>候选模型</th><td>INTERNAL_ELO_V1.1（候选，未晋升）</td></tr>
+<tr><th>融合轨道</th><td>M2 / M3 为研究（实验参数，非推荐权重）</td></tr>
+<tr><th>半全场</th><td>只作研究，不进正式推荐</td></tr>
+<tr><th>历史回测</th><td>V1/M0 纯模型历史命中率 48.88%（978/2001 场；样本：2025-26 赛季 1751 场 + 2026-27 赛季截至 2026-09-20 的 250 场，2025-08-15 至 2026-09-20；阶段 1C 验证；历史回测数字，不是预测；仅凭命中率不能代表模型整体质量——概率分数、校准与样本量见第 6 页模型质量监控）</td></tr>
+</table>
+</div>
+<div class="card">
+<h2>还剩哪些阻断？</h2>
+<table class="fields">
+<tr><th>B2</th><td>未解除（体彩官方在售清单，国内节点待定）</td></tr>
+<tr><th>B10</th><td>未解除（体彩自动化使用权限）</td></tr>
+<tr><th>B8b</th><td>未解除（模型验证；V1.1 仍是候选）</td></tr>
+<tr><th>RFC 3161</th><td>未就绪（可信时间戳链路）</td></tr>
+</table>
+<p class="muted">已解除：B7 多源历史完整性（B7_MULTI_SOURCE_HISTORICAL_COMPLETENESS_PASS）。
+完整集成只在 B2/B10 的 P0 阻断解除、官方编号与赔率及让球线核验通过、
+真实销售截止时间建立、生产冻结与 RFC 3161 可信时间戳链路通过后才能进行。</p>
+</div>
+<div class="card">
+<h2>去其他页面</h2>
+<p><a href="matches.html">竞彩比赛列表</a> · <a href="match.html">单场详情</a> ·
+<a href="history.html">历史冻结与结算</a> · <a href="picks.html">推荐</a> ·
+<a href="model.html">模型表现与数据状态</a></p>
+<p class="muted">第 2 页只实现 DATA_NOT_READY 空状态；第 3 页只实现数据契约与空状态；
+第 4 页只实现数据契约与空状态；第 5 页为历史冻结与结算（重放演练）；第 6 页为模型质量监控（数据契约与历史数字）。契约见 <code>data/homepage_contract.json</code>（版本 1.1）。</p>
+</div>
+<script>
+/* Homepage state: static content above is the true current state
+   (DATA_NOT_READY). The fetch only re-checks the same status.json the
+   other pages use; any change shows a banner and marks the static
+   cards as possibly stale. Fail-closed at every step. */
+function showBanner(html) {
+  document.getElementById("home-state").innerHTML = html;
+}
+if (location.protocol.indexOf("http") === 0) {
+  var ctrl = new AbortController();
+  var timer = setTimeout(function () { ctrl.abort(); }, 10000);
+  fetch("data/status.json", { signal: ctrl.signal }).then(function (r) {
+    clearTimeout(timer);
+    if (!r.ok) {
+      showBanner("<p class=\"big\">状态不可用</p><p>数据接口返回 HTTP 错误，无法确认今日清单状态。</p>" +
+        "<p><span class=\"code\">SOURCE_UNAVAILABLE</span></p>" +
+        "<p class=\"muted\">reason_code：HTTP_500</p>");
+      return null;
+    }
+    return r.json().then(function (s) { return s; }, function () { return "__BAD_JSON__"; });
+  }).then(function (s) {
+    if (s === null) { return; }
+    if (s === "__BAD_JSON__") {
+      showBanner("<p class=\"big\">状态不可用</p><p>数据接口返回不是合法 JSON，无法确认今日清单状态。</p>" +
+        "<p><span class=\"code\">SOURCE_UNAVAILABLE</span></p>" +
+        "<p class=\"muted\">reason_code：INVALID_JSON</p>");
+      return;
+    }
+    if (!s || typeof s.status !== "string") {
+      showBanner("<p class=\"big\">状态不可用</p><p>数据接口返回缺少状态字段，无法确认今日清单状态。</p>" +
+        "<p><span class=\"code\">SOURCE_UNAVAILABLE</span></p>" +
+        "<p class=\"muted\">reason_code：MISSING_STATUS</p>");
+      return;
+    }
+    if (s.status === "DATA_NOT_READY") { return; /* static cards are current */ }
+    if (s.status === "SOURCE_UNAVAILABLE") {
+      showBanner("<p class=\"big\">状态不可用</p><p>官方数据源不可达，无法确认今日清单状态。</p>" +
+        "<p><span class=\"code\">SOURCE_UNAVAILABLE</span></p>" +
+        "<p class=\"muted\">reason_code：UNKNOWN_STATUS</p>");
+      return;
+    }
+    if (s.status === "STALE_LIST") {
+      showBanner("<p class=\"big\">清单已过期</p><p>官方在售清单已过期，预测已拒绝展示，等清单刷新后再看。</p>" +
+        "<p><span class=\"code\">STALE_LIST</span></p>");
+      return;
+    }
+    if (s.status === "DATA_READY") {
+      showBanner("<p class=\"big\">官方清单状态已变化</p><p>官方清单状态变为 DATA_READY，本页静态总览可能过期，请前往竞彩比赛列表查看最新状态。</p>" +
+        "<p><span class=\"code\">DATA_READY</span></p>" +
+        "<p class=\"muted\"><a href=\"matches.html\">前往竞彩比赛列表</a></p>");
+      return;
+    }
+    showBanner("<p class=\"big\">状态不可用</p><p>数据接口返回未知状态值，无法确认今日清单状态。</p>" +
+      "<p><span class=\"code\">SOURCE_UNAVAILABLE</span></p>" +
+      "<p class=\"muted\">reason_code：UNKNOWN_STATUS</p>");
+  }).catch(function (e) {
+    clearTimeout(timer);
+    if (e && e.name === "AbortError") {
+      showBanner("<p class=\"big\">状态不可用</p><p>数据接口请求超时（10 秒），无法确认今日清单状态。</p>" +
+        "<p><span class=\"code\">SOURCE_UNAVAILABLE</span></p>" +
+        "<p class=\"muted\">reason_code：REQUEST_TIMEOUT</p>");
+    } else {
+      showBanner("<p class=\"big\">状态不可用</p><p>数据接口请求失败，无法确认今日清单状态。</p>" +
+        "<p><span class=\"code\">SOURCE_UNAVAILABLE</span></p>" +
+        "<p class=\"muted\">reason_code：HTTP_500</p>");
+    }
+  });
+}
+/* file:// open cannot reach the interface at all: the static content above
+   (the true current DATA_NOT_READY state) stays as-is. */
+</script>
+
+</main>
+<footer>
+<p>状态：演练版，非生产。V1.1 仍是候选，不晋升；B8b 未解除，B2/B10 仍阻断。
+官方在售清单未接通前，竞彩页只显示 DATA_NOT_READY，绝不编造在售场次。</p>
+</footer>
+</body>
+</html>

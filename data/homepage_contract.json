@@ -1,0 +1,152 @@
+{
+  "basis": "GPT verification of Page 3 (2026-12-02 02:36): next page is Page 1 homepage, starting from the official data status overview and model running state.",
+  "changelog": [
+    {
+      "basis": "GPT verification of Page 1 (2026-12-02 02:55), Page-1 wording fixes.",
+      "changes": [
+        "Removed the phrase '今天 0 场比赛' entirely, including from the negative sentence; the page now writes directly '已核验在售场次为 0 场，当前无法确认官方实际在售比赛总数。'.",
+        "Historical backtest 48.88% is labelled 'V1/M0 纯模型历史命中率' with the sample definition (2025-26 season 1751 matches + 2026-27 season 250 matches to 2026-09-20, 2025-08-15 to 2026-09-20) and the note that hit rate alone does not represent overall model quality (probability scores, calibration and sample size belong on the quality page).",
+        "STALE_LIST freshness is now the dual check (fetch freshness AND official update time; see freshness_thresholds)."
+      ],
+      "date": "2026-12-02",
+      "version": "1.1"
+    },
+    {
+      "basis": "Page-1 stage (preregistration 2026-12-02 02:40 CST).",
+      "changes": [
+        "Initial contract (four status-overview questions, 5 shortcuts, shared production fields)."
+      ],
+      "date": "2026-12-02",
+      "version": "1.0"
+    }
+  ],
+  "contract_id": "HOMEPAGE_CONTRACT",
+  "four_questions": {
+    "blockers": {
+      "lifted_note": "B7 多源历史完整性已解除（B7_MULTI_SOURCE_HISTORICAL_COMPLETENESS_PASS）。",
+      "question": "还剩哪些阻断？",
+      "remaining": [
+        {
+          "id": "B2",
+          "note": "体彩官方在售清单（国内节点）",
+          "status": "未解除"
+        },
+        {
+          "id": "B10",
+          "note": "体彩自动化使用权限",
+          "status": "未解除"
+        },
+        {
+          "id": "B8b",
+          "note": "模型验证（V1.1 仍是候选）",
+          "status": "未解除"
+        },
+        {
+          "id": "RFC_3161",
+          "note": "可信时间戳链路",
+          "status": "未就绪"
+        }
+      ]
+    },
+    "model_state": {
+      "candidate": "INTERNAL_ELO_V1.1 (candidate, NOT promoted)",
+      "current_model": "INTERNAL_ELO_V1",
+      "question": "模型状态如何？",
+      "tracks": "M2/M3 are research (experiment parameters, not recommended weights); half-full is research-only",
+      "verified_history": {
+        "label": "V1/M0 纯模型历史命中率",
+        "note": "Historical backtest only, not a prediction. Hit rate alone does not represent overall model quality -- probability scores, calibration and sample size belong on the quality page.",
+        "sample": "2025-26 season 1751 matches + 2026-27 season 250 matches to 2026-09-20; 2025-08-15 to 2026-09-20; same sample definition as the corresponding freeze report",
+        "source": "Stage 1C verification (GPT, 2026-12-02 01:33)",
+        "v1_wdl_hit_rate": "48.88% (978/2001 matches)"
+      }
+    },
+    "official_list_usable": {
+      "answer": "不可用",
+      "question": "今天官方清单是否可用？",
+      "reason": "B2 体彩清单不可达 / B10 自动化权限待定（国内节点待定）",
+      "status": "DATA_NOT_READY",
+      "verified_on_sale_matches": 0,
+      "wording_rule": "Write '已核验在售场次为 0 场，当前无法确认官方实际在售比赛总数。'. Never write '0 matches today' in any form -- 0 means zero VERIFIED on-sale matches, not zero matches played today."
+    }
+  },
+  "interface": "PLAY_LAYER_INTERFACE_STEP7 v1.0",
+  "production_interface_fields": {
+    "data_ready_gates": [
+      "official interface call succeeds",
+      "returned JSON is complete (all expected fields present)",
+      "official sporttery numbers are valid",
+      "internal match_id and sporttery_match_id match uniquely, one entry each",
+      "odds fields for all five plays are present",
+      "sale status and sale cutoff time are confirmable",
+      "list is within its validity period (see freshness_thresholds)"
+    ],
+    "fields": {
+      "cache_state": null,
+      "data_source": null,
+      "failure_reason": null,
+      "freshness": null,
+      "last_successful_fetch_at": null,
+      "official_last_update_time": null,
+      "official_list_version": null,
+      "publishing_allowed": false,
+      "server_generated_at": null
+    },
+    "freshness_thresholds": {
+      "business_rule_note": "24 hours is a business rule, not a historically validated optimal threshold. It has not been fitted or validated on historical data; do not present it as an optimal or measured value.",
+      "list_validity_hours": 24,
+      "official_time_missing": {
+        "note": "Conservative unconfirmed state; do not publish.",
+        "publishing_allowed": false,
+        "state": "UNCONFIRMED"
+      },
+      "rule": "Dual check (GPT Page-1 verification Q1(d)). BOTH must hold for the list to be FRESH: (1) fetch freshness: now <= last_successful_fetch_at + 24h; (2) official freshness: now <= official_last_update_time + 24h. If either age exceeds 24h -> STALE_LIST (history viewable, publishing barred, predictions refused). If official_last_update_time is missing (null) -> UNCONFIRMED: the list's official freshness cannot be confirmed, do not publish, however fresh the fetch is. Repeatedly fetching the same old list does NOT refresh official freshness.",
+      "when_stale": {
+        "history_viewable": true,
+        "predictions_refused": true,
+        "publishing_barred": true
+      }
+    },
+    "note": "Same reserved field list as the Page-3 contract v1.1 (single source in src/web_build_page1.py). Defined here, NOT live in this static prototype.",
+    "status_enum": [
+      "DATA_NOT_READY",
+      "SOURCE_UNAVAILABLE",
+      "STALE_LIST",
+      "DATA_READY"
+    ]
+  },
+  "rules": [
+    "Never show fabricated matches, prediction numbers, or unverified statistics.",
+    "0 verified on-sale matches must never be written as '0 matches today'.",
+    "All four cards show the true current state; when the status.json state changes, the page shows a banner and the static cards are marked as possibly stale."
+  ],
+  "shortcuts": [
+    {
+      "href": "matches.html",
+      "label": "竞彩比赛列表",
+      "page": 2
+    },
+    {
+      "href": "match.html",
+      "label": "单场详情",
+      "page": 3
+    },
+    {
+      "href": "history.html",
+      "label": "历史冻结与结算",
+      "page": 5
+    },
+    {
+      "href": "picks.html",
+      "label": "推荐",
+      "page": 4
+    },
+    {
+      "href": "model.html",
+      "label": "模型表现与数据状态",
+      "page": 6
+    }
+  ],
+  "state": "REPLAY_ONLY_NON_PRODUCTION",
+  "version": "1.1"
+}

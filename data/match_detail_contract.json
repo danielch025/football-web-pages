@@ -1,0 +1,231 @@
+{
+  "api_states": {
+    "DATA_NOT_READY": {
+      "condition": "status.json says DATA_NOT_READY (current state).",
+      "render": "Empty state DATA_NOT_READY whatever match_id was requested; no match data shown. Takes priority over NO_SELECTION."
+    },
+    "DATA_READY": {
+      "condition": "All hard DATA_READY gates pass (see data_ready_gates).",
+      "render": "Five plays from the frozen matrix, tracks kept separate. Unreachable in this stage: no DATA_READY data and no match-detail endpoint exist yet; the page fails closed to SOURCE_UNAVAILABLE there."
+    },
+    "SOURCE_UNAVAILABLE": {
+      "condition": "Interface failure (see failure_mapping).",
+      "render": "Empty state SOURCE_UNAVAILABLE with the reason_code shown. Never disguised as the confirmed DATA_NOT_READY state."
+    },
+    "STALE_LIST": {
+      "condition": "status.json says STALE_LIST (dual freshness check failed: fetch age > 24h OR official age > 24h). If official_last_update_time is missing, the state is UNCONFIRMED, not FRESH.",
+      "render": "Stale-list warning; predictions refused until the list is refreshed. History remains viewable; publishing is barred."
+    }
+  },
+  "changelog": [
+    {
+      "basis": "GPT verification of Page 1 (2026-12-02 02:55), Page-3 remaining items Q1(b)(d).",
+      "changes": [
+        "Team-league membership hard check: both team ids must belong to league_team_registry[league_id] for the stated season (registry generated from data/processed/team_registry.csv, 121 teams; season validity included); enforced in src/match_detail.py validate_match_id (Python/server-side only -- the static page does not embed the registry); on failure -> IDENTITY_MISMATCH.",
+        "STALE_LIST freshness is now a dual check: fetch freshness AND official update time; official_last_update_time missing -> UNCONFIRMED (do not publish). 24 hours is a business rule, not a historically validated optimal threshold."
+      ],
+      "date": "2026-12-02",
+      "version": "1.2"
+    },
+    {
+      "basis": "GPT verification of Page 3 (2026-12-02 02:36), conditions Q1-Q3.",
+      "changes": [
+        "Unified state scheme: API layer DATA_NOT_READY / SOURCE_UNAVAILABLE / STALE_LIST / DATA_READY; page layer NO_SELECTION / IDENTITY_MISMATCH. Interface failures return SOURCE_UNAVAILABLE + reason_code (HTTP_500 / REQUEST_TIMEOUT / INVALID_JSON / MISSING_STATUS / UNKNOWN_STATUS). The old STATUS_UNAVAILABLE label is retired (it was used in contract v1.0 section 2 and the Page-3 JS, with no mapping to the production enum).",
+        "match_id validation rules added (format, league registry, season arithmetic, team range T001-T121, single decode, no path traversal, safe text echo only); invalid match_id -> IDENTITY_MISMATCH.",
+        "NO_SELECTION applies only once the API state is DATA_READY; otherwise DATA_NOT_READY takes priority.",
+        "Update time split into official_last_update_time / last_successful_fetch_at / server_generated_at.",
+        "STALE_LIST freshness thresholds added (list_validity_hours 24; history viewable, publishing barred when stale). Hard DATA_READY gates listed.",
+        "M3 22/78 order stated explicitly (pure model 22% / market 78%, per code 0.22*M0 + 0.78*M1); M2/M3 and alpha_home/alpha_away labelled experiment/research parameters, not match predictions."
+      ],
+      "date": "2026-12-02",
+      "version": "1.1"
+    },
+    {
+      "basis": "Page-3 stage (preregistration 2026-12-02 02:24 CST).",
+      "changes": [
+        "Initial contract (route, identity rules, six states, five-play layout, reserved production fields)."
+      ],
+      "date": "2026-12-02",
+      "version": "1.0"
+    }
+  ],
+  "contract_id": "MATCH_DETAIL_CONTRACT",
+  "data_endpoints": {
+    "contract": "web/data/match_detail_contract.json",
+    "match_detail_future": "data/match_detail/{match_id}.json -- NOT built in this stage; the DATA_READY branch fails closed to SOURCE_UNAVAILABLE until it exists. The path is built only from a validated match_id (safe_detail_path).",
+    "status": "web/data/status.json"
+  },
+  "failure_mapping": {
+    "HTTP_500": {
+      "api_state": "SOURCE_UNAVAILABLE",
+      "trigger": "interface returned an HTTP error status"
+    },
+    "INVALID_JSON": {
+      "api_state": "SOURCE_UNAVAILABLE",
+      "trigger": "interface response is not valid JSON"
+    },
+    "MISSING_STATUS": {
+      "api_state": "SOURCE_UNAVAILABLE",
+      "trigger": "interface response has no status field"
+    },
+    "REQUEST_TIMEOUT": {
+      "api_state": "SOURCE_UNAVAILABLE",
+      "trigger": "interface request timed out (10 s)"
+    },
+    "UNKNOWN_STATUS": {
+      "api_state": "SOURCE_UNAVAILABLE",
+      "trigger": "interface returned an unknown status value"
+    }
+  },
+  "five_plays_layout": {
+    "half_full": {
+      "fields": [
+        "top",
+        "top_p"
+      ],
+      "note": "Research model with an extra first-half split assumption (unified first-half share split, alpha_home=0.4594, alpha_away=0.4397, warm-up fit), not derived directly from the full-time matrix. alpha_home/alpha_away are research parameters, not match predictions. Never a formal recommendation; never in the main settlement table.",
+      "status": "RESEARCH_ONLY",
+      "values_now": "无数据"
+    },
+    "handicap": {
+      "fields": [
+        "official_handicap_line",
+        "bet365_reference_line"
+      ],
+      "note": "Official line and Bet365 reference line are shown in separate rows. The reference line is the Bet365 closing AH line rounded with Python round() (half-to-even); it is a RESEARCH reference line, not the official sporttery line. Official handicap play is DATA_NOT_READY.",
+      "values_now": "无数据"
+    },
+    "score_31": {
+      "fields": [
+        "top1",
+        "top1_p",
+        "top3",
+        "top3_probs"
+      ],
+      "note": "Top1/Top3 rank all 31 class probabilities; an 'other' class can be top1.",
+      "values_now": "无数据"
+    },
+    "total_goals_8": {
+      "fields": [
+        "top",
+        "top_p"
+      ],
+      "note": "8 bands: 0, 1, 2, 3, 4, 5, 6, 7+.",
+      "values_now": "无数据"
+    },
+    "win_draw_lose": {
+      "fields": [
+        "M0_pure_model",
+        "M1_market_implied",
+        "M2_fusion_50_50",
+        "M3_fusion_22_78"
+      ],
+      "note": "Four tracks shown separately with their labels on every probability. M1 is market-implied, NOT a pure model probability. M2/M3 are experiment parameters, not match predictions and not recommended weights: M2 = pure model 50% / market 50% (experimental baseline); M3 = pure model 22% / market 78% (per code 0.22*M0 + 0.78*M1, experimental).",
+      "values_now": "无数据"
+    }
+  },
+  "identity_rules": [
+    "Internal match_id and sporttery_match_id are different identifiers; the page shows both fields separately and never substitutes one for the other.",
+    "A match is shown only when its internal match_id AND its sporttery_match_id both match the same entry in the official on-sale list.",
+    "If the requested match_id is invalid, absent from the official list, or the list entry has no official number, the page refuses to show any prediction (IDENTITY_MISMATCH).",
+    "No match is ever shown from replay data, an ESPN schedule, or a stale list.",
+    "Both team ids must belong to the stated league's registry for the stated season (team-league membership hard check); a syntactically valid id with a team from another league or another season is IDENTITY_MISMATCH."
+  ],
+  "interface": "PLAY_LAYER_INTERFACE_STEP7 v1.0",
+  "page_states": {
+    "IDENTITY_MISMATCH": {
+      "condition": "API state is DATA_READY and the requested match_id is invalid, not in the official list, or the list entry has no official number.",
+      "render": "Empty state '身份不匹配，拒绝展示预测'; no prediction shown."
+    },
+    "NO_SELECTION": {
+      "condition": "API state is DATA_READY and no ?match_id= parameter was given.",
+      "render": "Empty state '未选择比赛' with a link back to Page 2; no prediction shown. Does NOT apply while DATA_NOT_READY (DATA_NOT_READY takes priority)."
+    }
+  },
+  "production_interface_fields": {
+    "data_ready_gates": [
+      "official interface call succeeds",
+      "returned JSON is complete (all expected fields present)",
+      "official sporttery numbers are valid",
+      "internal match_id and sporttery_match_id match uniquely, one entry each",
+      "odds fields for all five plays are present",
+      "sale status and sale cutoff time are confirmable",
+      "list is within its validity period (see freshness_thresholds)"
+    ],
+    "fields": {
+      "cache_state": null,
+      "data_source": null,
+      "failure_reason": null,
+      "freshness": null,
+      "last_successful_fetch_at": null,
+      "official_last_update_time": null,
+      "official_list_version": null,
+      "publishing_allowed": false,
+      "server_generated_at": null
+    },
+    "freshness_thresholds": {
+      "business_rule_note": "24 hours is a business rule, not a historically validated optimal threshold. It has not been fitted or validated on historical data; do not present it as an optimal or measured value.",
+      "list_validity_hours": 24,
+      "official_time_missing": {
+        "note": "Conservative unconfirmed state; do not publish.",
+        "publishing_allowed": false,
+        "state": "UNCONFIRMED"
+      },
+      "rule": "Dual check (GPT Page-1 verification Q1(d)). BOTH must hold for the list to be FRESH: (1) fetch freshness: now <= last_successful_fetch_at + 24h; (2) official freshness: now <= official_last_update_time + 24h. If either age exceeds 24h -> STALE_LIST (history viewable, publishing barred, predictions refused). If official_last_update_time is missing (null) -> UNCONFIRMED: the list's official freshness cannot be confirmed, do not publish, however fresh the fetch is. Repeatedly fetching the same old list does NOT refresh official freshness.",
+      "when_stale": {
+        "history_viewable": true,
+        "predictions_refused": true,
+        "publishing_barred": true
+      }
+    },
+    "note": "Reserved field list for the production FastAPI status interface (GPT framework + Page-3 verification). Defined here, NOT live in this static prototype: every value is null and publishing is not allowed until B2/B10 lift.",
+    "status_enum": [
+      "DATA_NOT_READY",
+      "SOURCE_UNAVAILABLE",
+      "STALE_LIST",
+      "DATA_READY"
+    ],
+    "update_time_split": {
+      "last_successful_fetch_at": "when this system last successfully fetched the official list (null: never)",
+      "official_last_update_time": "official lastUpdateTime from the sporttery interface (null: no official value)",
+      "rule": "Display only official_last_update_time as the update time. Never use build/system time as an official time.",
+      "server_generated_at": "when this status payload was generated by the server (null in the static prototype; never presented as an official time)"
+    }
+  },
+  "routing": {
+    "match_id_internal": {
+      "format": "{LEAGUE_ID}:{season}:{home_id}:{away_id}",
+      "format_example": "ENG1:2026-27:{home_id}:{away_id}",
+      "note": "Internal stable ID from the team registry (T001-T121). Contains ':'; URL-encode it in path segments. Never display it as the official sporttery number.",
+      "validation": {
+        "decode": "exactly once; a value still containing a %XX escape after one decode is rejected (double-encoded)",
+        "echo": "safe text only (textContent in JS); never inserted as HTML, never concatenated into a file path without validation",
+        "endpoint_path": "safe_detail_path() in src/match_detail.py: validates first, then percent-encodes the validated id",
+        "forbidden": "path separators (/ \\), '..', whitespace, control characters",
+        "league_codes": [
+          "ENG1",
+          "ESP1",
+          "ITA1",
+          "GER1",
+          "FRA1"
+        ],
+        "max_length": 64,
+        "on_invalid": "IDENTITY_MISMATCH, refuse to show any prediction",
+        "season_rule": "YYYY-YY, YY == (YYYY + 1) mod 100",
+        "team_id_range": "T001-T121, home != away",
+        "team_league_membership": "both team ids must belong to league_team_registry[league_id] for the stated season (registry generated from data/processed/team_registry.csv, 121 teams; season validity included); enforced in src/match_detail.py validate_match_id (Python/server-side only -- the static page does not embed the registry); on failure -> IDENTITY_MISMATCH"
+      }
+    },
+    "production": "/match/[match_id] (Next.js)",
+    "route": "/match/{match_id}",
+    "sporttery_match_id": {
+      "format": "official on-sale number, e.g. '001'",
+      "note": "Only from the official on-sale list. Null with DATA_NOT_READY; never derived from the internal ID, an ESPN schedule, or replay data.",
+      "value": null
+    },
+    "static_prototype": "match.html?match_id={match_id}"
+  },
+  "state": "REPLAY_ONLY_NON_PRODUCTION",
+  "updated_at_rule": "Updated time is split into official_last_update_time / last_successful_fetch_at / server_generated_at. Display only the official value when present. Never build/system time. All three are null here, so the page shows '无数据'. Freshness is a dual check (see freshness_thresholds): official_last_update_time missing means UNCONFIRMED, do not publish.",
+  "version": "1.2"
+}

@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-02",
+  "detail": "No valid official sporttery on-sale list for the requested date. Never fabricated from ESPN schedules or replay data; no stale list is presented as currently on sale.",
+  "fields_checked": [
+    "sporttery_number",
+    "league",
+    "teams",
+    "kickoff_time",
+    "on_sale",
+    "official_odds",
+    "official_handicap_line",
+    "sale_cutoff",
+    "updated_at",
+    "availability_status"
+  ],
+  "interface": "PLAY_LAYER_INTERFACE_STEP7 v1.0",
+  "matches": [],
+  "official_fields": {
+    "official_handicap_line": null,
+    "official_odds": null,
+    "on_sale": null,
+    "sale_cutoff": null,
+    "sporttery_number": null
+  },
+  "reason": "B2 sporttery list unreachable / B10 automation permission pending",
+  "state": "REPLAY_ONLY_NON_PRODUCTION",
+  "status": "DATA_NOT_READY"
+}

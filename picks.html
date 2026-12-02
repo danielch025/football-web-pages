@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>推荐 · 临界 Football Intelligence</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+<h1>临界 · Football Intelligence</h1>
+<p>网页版足球预测 · 演练版（非生产）· 移动优先</p>
+</header>
+<nav class="pages" aria-label="六页导航"><a href="index.html">首页</a><a href="matches.html">竞彩比赛列表</a><a href="match.html">单场详情</a><a href="picks.html" aria-current="page">推荐</a><a href="history.html">历史冻结与结算</a><a href="model.html">模型表现与数据状态</a></nav>
+<main>
+<div class="empty" id="picks-state">
+<p class="big">本页暂无推荐</p>
+<p>官方在售清单暂未接通，没有可发布推荐。</p>
+<p><span class="code">DATA_NOT_READY</span></p>
+<p class="muted">原因：B2 体彩清单不可达 / B10 自动化权限待定</p>
+</div>
+<div class="card">
+<h2>推荐状态</h2>
+<table class="fields">
+<tr><th>官方清单状态</th><td>DATA_NOT_READY（不可用）</td></tr>
+<tr><th>已核验在售场次</th><td>0 场</td></tr>
+<tr><th>可发布推荐</th><td>0 条</td></tr>
+<tr><th>推荐状态</th><td>未开放（NOT_OPEN）</td></tr>
+<tr><th>未推荐原因</th><td>DATA_NOT_READY：无有效官方在售清单（B2 体彩清单不可达 / B10 自动化权限待定）</td></tr>
+</table>
+<p class="muted">已核验在售场次为 0 场，当前无法确认官方实际在售比赛总数。门槛不满足时本页只显示空状态与阻断清单：无任何推荐、榜单、串关或稳胆；不发模拟票；不把重放数据写成今日推荐；不把历史命中率写成未来准确率。</p>
+</div>
+<div class="card">
+<h2>推荐产生的硬门槛（5 条，全部未满足）</h2>
+<table class="fields">
+<tr><th>官方清单可用</th><td>未满足（B2 未解除：国内节点须真实返回并核验官方清单）</td></tr>
+<tr><th>身份唯一匹配</th><td>未满足（内部编号与体彩编号须唯一对应、逐场核验）</td></tr>
+<tr><th>官方赔率完整</th><td>未满足（五种玩法官方赔率须完整；官方让球线须来自官方清单）</td></tr>
+<tr><th>正式冻结</th><td>未满足（EARLY/FINAL 正式冻结，全精度概率 + SHA-256，冻结时刻 RFC 3161 可信时间戳）</td></tr>
+<tr><th>模型为准入版本</th><td>未满足（当前仅 V1 准入；V1.1 仍是候选，未晋升）</td></tr>
+</table>
+</div>
+<div class="card">
+<h2>阻断清单</h2>
+<table class="fields">
+<tr><th>B2</th><td>未解除：体彩官方在售清单（国内节点）</td></tr>
+<tr><th>B10</th><td>未解除：体彩自动化使用权限</td></tr>
+<tr><th>B8b</th><td>未解除：模型验证（V1.1 仍是候选）</td></tr>
+<tr><th>RFC 3161</th><td>未就绪：可信时间戳链路</td></tr>
+</table>
+</div>
+<div class="card">
+<h2>四轨道边界</h2>
+<table class="fields">
+<tr><th>M0 纯模型</th><td>当前 V1 纯模型（内部 Elo V1 Dixon-Coles 矩阵）；首版推荐只可基于此轨道</td></tr>
+<tr><th>M1 市场隐含</th><td>市场隐含参考（去水后的市场概率），不是纯模型概率</td></tr>
+<tr><th>M2 融合 50/50</th><td>实验：纯模型 50% / 市场 50%，实验基线，非推荐权重</td></tr>
+<tr><th>M3 融合 22/78</th><td>实验：纯模型 22% / 市场 78%，按预注册与代码 0.22×M0 + 0.78×M1，非推荐权重</td></tr>
+</table>
+<p class="muted">四轨道永不混在一条推荐里；V1.1 仍是候选，不取代 V1。</p>
+</div>
+<div class="card">
+<h2>推荐解释与风险（只做结构）</h2>
+<p class="muted">数据接通前只定义结构，不填任何内容：推荐方向、推荐理由（仅模型原因）、关键风险（至少两条、针对本场）、纪律价（买入区 / 止损 / 止盈）、校准概率、市场概率、纯模型概率。七个字段见契约，当前值全部为空。</p>
+</div>
+<div class="card">
+<h2>数据契约与空状态规则</h2>
+<p class="muted">推荐记录字段 12 项（比赛编号、体彩编号、在售状态、开球时间、官方更新时间、模型版本、概率轨道、概率、推荐状态、未推荐原因、来源快照 SHA-256、推荐生成时间），四轨道边界与五条硬门槛见契约 <code>data/picks_contract.json</code>（版本 1.0）。接口层状态：DATA_NOT_READY / SOURCE_UNAVAILABLE / STALE_LIST / DATA_READY；页面层状态：无选中 / 身份不匹配。接口失败显示 SOURCE_UNAVAILABLE（附 reason_code），绝不伪装成已确认的 DATA_NOT_READY。更新时间只取官方值，三项拆分，当前均为 null，页面显示“无数据”。</p>
+</div>
+</main>
+<footer>
+<p>状态：演练版，非生产。V1.1 仍是候选，不晋升；B8b 未解除，B2/B10 仍阻断。
+官方在售清单未接通前，竞彩页只显示 DATA_NOT_READY，绝不编造在售场次。</p>
+</footer>
+</body>
+</html>

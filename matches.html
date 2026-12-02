@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>竞彩比赛列表 · 临界 Football Intelligence</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+<h1>临界 · Football Intelligence</h1>
+<p>网页版足球预测 · 演练版（非生产）· 移动优先</p>
+</header>
+<nav class="pages" aria-label="六页导航"><a href="index.html">首页</a><a href="matches.html" aria-current="page">竞彩比赛列表</a><a href="match.html">单场详情</a><a href="picks.html">推荐</a><a href="history.html">历史冻结与结算</a><a href="model.html">模型表现与数据状态</a></nav>
+<main>
+<div class="empty" id="empty-state">
+<p class="big">今天没有可显示的竞彩在售场次</p>
+<p>官方在售清单暂未接通，无法确认今天哪些比赛在售。</p>
+<p><span class="code">DATA_NOT_READY</span></p>
+<p class="muted" id="empty-reason">原因：B2 体彩清单不可达 / B10 自动化权限待定</p>
+<p class="muted" id="empty-date">日期：2026-12-02</p>
+</div>
+<div class="card">
+<h2>本页核验字段（全部为空状态）</h2>
+<table class="fields">
+<tr><th>官方编号</th><td>无数据（DATA_NOT_READY）</td></tr>
+<tr><th>联赛</th><td>无数据</td></tr>
+<tr><th>球队</th><td>无数据</td></tr>
+<tr><th>开球时间</th><td>无数据</td></tr>
+<tr><th>是否在售</th><td>无数据</td></tr>
+<tr><th>官方赔率</th><td>无数据</td></tr>
+<tr><th>官方让球线</th><td>无数据</td></tr>
+<tr><th>销售截止时间</th><td>无数据</td></tr>
+<tr><th>更新时间</th><td id="updated-at">无数据</td></tr>
+<tr><th>可用状态</th><td>DATA_NOT_READY</td></tr>
+</table>
+<p class="muted">绝不编造在售场次；绝不用 ESPN 赛程或重放数据冒充当日在售场次；
+绝不把第三方赔率冒充体彩固定奖金；绝不把过期清单当当前在售。</p>
+</div>
+<div class="card">
+<h2>数据来源说明</h2>
+<p class="muted">本页只读 <code>data/status.json</code>（接口契约 PLAY_LAYER_INTERFACE_STEP7 v1.0）。
+状态为 DATA_NOT_READY 时只渲染空状态；若接口返回任何比赛记录，本页拒绝渲染并显示数据异常，
+绝不把重放样本当作当日在售场次。</p>
+</div>
+<script>
+fetch("data/status.json").then(function (r) { return r.json(); }).then(function (s) {
+  if (s.status !== "DATA_NOT_READY" || (s.matches && s.matches.length !== 0)) {
+    document.getElementById("empty-state").innerHTML =
+      "<p class=\"big\">数据状态异常，拒绝渲染</p>" +
+      "<p>接口返回了非预期的在售数据，本页不展示任何比赛。</p>";
+    return;
+  }
+  document.getElementById("empty-reason").textContent = "原因：" + s.reason;
+  document.getElementById("empty-date").textContent = "日期：" + s.date;
+  document.getElementById("updated-at").textContent = "无数据（状态生成于 " + s.date + "）";
+}).catch(function () {
+  /* 静态文件直接打开时 fetch 不可用：页面已含完整空状态文案，不依赖接口。 */
+});
+</script>
+
+</main>
+<footer>
+<p>状态：演练版，非生产。V1.1 仍是候选，不晋升；B8b 未解除，B2/B10 仍阻断。
+官方在售清单未接通前，竞彩页只显示 DATA_NOT_READY，绝不编造在售场次。</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,2923 @@
+{
+  "basis": "Six-page web version, Page 6 model quality monitoring. All figures are verified historical numbers with their sources (Stage 1C verification; Step 6 / 6.1 freeze & settlement files; supplementary metrics record; paired bootstrap stats file). Nothing here is a prediction or a future-accuracy claim.",
+  "blockers": [
+    {
+      "id": "B2",
+      "note": "体彩官方在售清单（国内节点）",
+      "status": "未解除"
+    },
+    {
+      "id": "B10",
+      "note": "体彩自动化使用权限",
+      "status": "未解除"
+    },
+    {
+      "id": "B8b",
+      "note": "模型验证（V1.1 仍是候选）",
+      "status": "未解除"
+    },
+    {
+      "id": "RFC_3161",
+      "note": "可信时间戳链路",
+      "status": "未就绪"
+    }
+  ],
+  "calibration": {
+    "V1": {
+      "decile_mae": 0.0803,
+      "deciles": [
+        {
+          "actual_home_win_rate": 0.16,
+          "bin": 1,
+          "mean_pred_p_home": 0.2752,
+          "n": 200
+        },
+        {
+          "actual_home_win_rate": 0.255,
+          "bin": 2,
+          "mean_pred_p_home": 0.3701,
+          "n": 200
+        },
+        {
+          "actual_home_win_rate": 0.32,
+          "bin": 3,
+          "mean_pred_p_home": 0.4223,
+          "n": 200
+        },
+        {
+          "actual_home_win_rate": 0.425,
+          "bin": 4,
+          "mean_pred_p_home": 0.4636,
+          "n": 200
+        },
+        {
+          "actual_home_win_rate": 0.405,
+          "bin": 5,
+          "mean_pred_p_home": 0.5014,
+          "n": 200
+        },
+        {
+          "actual_home_win_rate": 0.45,
+          "bin": 6,
+          "mean_pred_p_home": 0.5348,
+          "n": 200
+        },
+        {
+          "actual_home_win_rate": 0.405,
+          "bin": 7,
+          "mean_pred_p_home": 0.5721,
+          "n": 200
+        },
+        {
+          "actual_home_win_rate": 0.57,
+          "bin": 8,
+          "mean_pred_p_home": 0.616,
+          "n": 200
+        },
+        {
+          "actual_home_win_rate": 0.64,
+          "bin": 9,
+          "mean_pred_p_home": 0.6709,
+          "n": 200
+        },
+        {
+          "actual_home_win_rate": 0.7612,
+          "bin": 10,
+          "mean_pred_p_home": 0.7674,
+          "n": 201
+        }
+      ],
+      "intercept": -0.3752,
+      "note": "DIAGNOSTIC ONLY: fitted on the test set for reporting; not used to adjust any parameter.",
+      "slope": 1.2074
+    },
+    "V1.1": {
+      "decile_mae": 0.0451,
+      "deciles": [
+        {
+          "actual_home_win_rate": 0.16,
+          "bin": 1,
+          "mean_pred_p_home": 0.1227,
+          "n": 200
+        },
+        {
+          "actual_home_win_rate": 0.255,
+          "bin": 2,
+          "mean_pred_p_home": 0.212,
+          "n": 200
+        },
+        {
+          "actual_home_win_rate": 0.32,
+          "bin": 3,
+          "mean_pred_p_home": 0.2711,
+          "n": 200
+        },
+        {
+          "actual_home_win_rate": 0.425,
+          "bin": 4,
+          "mean_pred_p_home": 0.3215,
+          "n": 200
+        },
+        {
+          "actual_home_win_rate": 0.405,
+          "bin": 5,
+          "mean_pred_p_home": 0.3699,
+          "n": 200
+        },
+        {
+          "actual_home_win_rate": 0.45,
+          "bin": 6,
+          "mean_pred_p_home": 0.4146,
+          "n": 200
+        },
+        {
+          "actual_home_win_rate": 0.405,
+          "bin": 7,
+          "mean_pred_p_home": 0.4661,
+          "n": 200
+        },
+        {
+          "actual_home_win_rate": 0.57,
+          "bin": 8,
+          "mean_pred_p_home": 0.5285,
+          "n": 200
+        },
+        {
+          "actual_home_win_rate": 0.64,
+          "bin": 9,
+          "mean_pred_p_home": 0.6083,
+          "n": 200
+        },
+        {
+          "actual_home_win_rate": 0.7612,
+          "bin": 10,
+          "mean_pred_p_home": 0.748,
+          "n": 201
+        }
+      ],
+      "intercept": 0.0992,
+      "note": "DIAGNOSTIC ONLY: fitted on the test set for reporting; not used to adjust any parameter.",
+      "slope": 0.8477
+    },
+    "diagnostic_only": "DIAGNOSTIC ONLY. Diagnostic estimation of the intercept/slope and decile errors on the test set is permitted; the estimates are reported, never applied. PROHIBITED on this same 2001-match test set: fitting a recalibration mapping (e.g. Platt/isotonic) and applying it to probabilities, or changing any model parameter on the basis of these diagnostics. Any calibration fix must be pre-registered separately, fitted on the warm-up set, and validated on new unseen future data. NEVER re-calibrate on this same 2001-match test set.",
+    "method": "Logistic regression: actual home-win indicator ~ intercept + slope x logit(p_home). Intercept/slope estimation and decile-error calculation on the test set are permitted as DIAGNOSTICS (descriptive only); deciles by predicted home-win probability (10 bins, n=200 each, last bin n=201).",
+    "verdict": "V1: intercept -0.3752, slope 1.2074, decile MAE 0.0803 -- home-win probabilities systematically overestimated (all 10 deciles over). V1.1: intercept 0.0992, slope 0.8477, decile MAE 0.0451 -- error smaller but overcorrected (9 deciles under, 1 over); still NOT 'calibrated'."
+  },
+  "confidence_intervals": {
+    "hit_rates": {
+      "applies_to": [
+        "WDL hit rate (all tracks)",
+        "score31 top-1/top-3 hit rate",
+        "total-goals top-1 hit rate",
+        "handicap hit rate"
+      ],
+      "method": "Wilson score interval, 95%",
+      "sampling_unit": "match",
+      "seed": null,
+      "seed_note": "Deterministic; no resampling, no seed."
+    },
+    "mean_metrics_frozen": {
+      "applies_to": [
+        "WDL RPS / LogLoss / Brier (all tracks)",
+        "score31 Brier / LogLoss",
+        "total-goals RPS / LogLoss"
+      ],
+      "method": "mean +/- 1.96 * SD / sqrt(n), 95%",
+      "note": "Method used by the frozen Step 6 / 6.1 settlement files and by the Stage 1C verification files (verify_1c.json, walkforward_v1_metrics.json, walkforward_v11_eval.json): the [value, lo, hi] triples are symmetric around the value, as this method gives. Frozen files are NOT rewritten.",
+      "sampling_unit": "match",
+      "seed": null,
+      "seed_note": "Deterministic; no resampling, no seed."
+    },
+    "not_independent_evidence_note": "Backtest n=2001; replay n=100 on the same 1A sample for all six snapshots; FINAL_REPLAY = FINAL (same probabilities), NOT two independent verifications. Intervals describe sampling uncertainty of the stated sample only.",
+    "paired_bootstrap_page6_mean_metrics": {
+      "applies_to": [
+        "WDL RPS / Brier / LogLoss (M0 V1/V1.1, M1/M2/M3 V1)",
+        "score31 Brier / LogLoss",
+        "total-goals 8-band RPS / LogLoss",
+        "handicap RPS (n=1996)",
+        "half-full 9-class Brier / LogLoss"
+      ],
+      "frozen_convention_note": "The old intervals (mean +/- 1.96*SD/sqrt(n)) are the HISTORICAL FROZEN CONVENTION. They are reproduced here as frozen_value/frozen_ci95 and are NOT overwritten. The new bootstrap intervals sit alongside them.",
+      "method": "Paired bootstrap, percentile interval 2.5% / 97.5%, 95%; B=10000, seed 20261202, sampling unit = match",
+      "shared_index_sets": "ONE resample index set per replicate is shared across ALL n=2001 metrics and both versions (paired design); the handicap subset (n=1996) uses its own Random(20261202) stream. This differs from the 1C bootstrap, which used a separate stream per metric: the three shared means agree exactly, the intervals differ only at the 4th decimal.",
+      "source_file": "data/processed/paired_bootstrap_mean_metrics.json",
+      "source_sha256": "b706b4744a7515998ed131ed1dff517f832799a31ecb0564714d7f3acdc83f72"
+    },
+    "supplementary_rps_bootstrap": {
+      "applies_to": [
+        "total-goals 8-band RPS",
+        "handicap RPS"
+      ],
+      "method": "Per-snapshot paired bootstrap, percentile interval 2.5% / 97.5%, 95%",
+      "n_per_snapshot": 100,
+      "n_resamples": 10000,
+      "paired": "The same resample index set is used for both supplementary RPS metrics of a snapshot, so cross-metric comparisons stay paired.",
+      "prescription_source": "GPT verification of Page 5 (2026-12-02 03:07), Q2.",
+      "sampling_unit": "match (resample the 100 matches with replacement)",
+      "seed": 20261202
+    }
+  },
+  "contract_id": "MODEL_QUALITY_CONTRACT",
+  "four_tracks": {
+    "M0": {
+      "definition": "Current V1 pure model (INTERNAL_ELO_V1 Dixon-Coles matrix).",
+      "status": "current model"
+    },
+    "M1": {
+      "definition": "Market-implied reference (de-vigged market probabilities). NOT a pure-model probability; never presented as one.",
+      "status": "reference"
+    },
+    "M2": {
+      "definition": "50/50 fusion (0.50*M0 + 0.50*M1). Symmetric experimental baseline, not a recommended weight.",
+      "status": "experiment"
+    },
+    "M3": {
+      "definition": "22/78 fusion (0.22*M0 + 0.78*M1; pure model 22% / market 78%).",
+      "status": "experiment"
+    },
+    "candidate_note": "INTERNAL_ELO_V1.1 remains a candidate, NOT promoted; it does not replace V1. B8b not lifted."
+  },
+  "half_full_research": {
+    "alpha_away": 0.4397,
+    "alpha_fit_sample": {
+      "full_time_goals": 4891,
+      "half_time_goals": 2202,
+      "n_explicit_ht": 1630,
+      "n_without_ht": 102,
+      "source": "2024-25 warm-up season (explicit half-time fields only)"
+    },
+    "alpha_home": 0.4594,
+    "marginal_consistency_all_test": {
+      "max_abs_9class_sum_dev": 1.7763568394002505e-15,
+      "max_abs_ft_marginal_dev_vs_wdl": 1.7763568394002505e-15,
+      "n": 2001
+    },
+    "nine_class_brier_logloss": {
+      "V1": {
+        "brier": {
+          "bootstrap_ci95": [
+            0.8045,
+            0.8268
+          ],
+          "bootstrap_mean": 0.8157
+        },
+        "logloss": {
+          "bootstrap_ci95": [
+            1.8716,
+            1.944
+          ],
+          "bootstrap_mean": 1.9074
+        }
+      },
+      "V1.1": {
+        "brier": {
+          "bootstrap_ci95": [
+            0.7973,
+            0.8191
+          ],
+          "bootstrap_mean": 0.8083
+        },
+        "logloss": {
+          "bootstrap_ci95": [
+            1.8516,
+            1.9209
+          ],
+          "bootstrap_mean": 1.8859
+        }
+      },
+      "alpha_away": 0.4397,
+      "alpha_home": 0.4594,
+      "n": 2001,
+      "note": "Computed in the Page-6 round (GPT Page-4 verification item 8): nine-class Brier / LogLoss for the half-full joint distribution, same matrices and frozen alpha split as the 1C marginal-consistency check. Both paired intervals exclude 0 (V1.1 better), but half-full remains RESEARCH_ONLY; B9 not lifted; no promotion follows from this.",
+      "paired_diff_brier": {
+        "ci95": [
+          -0.0129,
+          -0.002
+        ],
+        "mean": -0.0073
+      },
+      "paired_diff_logloss": {
+        "ci95": [
+          -0.0362,
+          -0.0071
+        ],
+        "mean": -0.0214
+      },
+      "source_file": "data/processed/paired_bootstrap_mean_metrics.json",
+      "status": "COMPUTED"
+    },
+    "replay_top1": {
+      "note": "35.0% alone does not prove calibration; not in the main settlement table.",
+      "snapshot": "FINAL_REPLAY_V1 / FINAL_REPLAY_V1.1 (100 matches each)",
+      "v11_top1_credit_split": 35.0,
+      "v11_top1_hit_rate": 0.35,
+      "v1_top1_credit_split": 35.0,
+      "v1_top1_hit_rate": 0.35
+    },
+    "status": "RESEARCH_ONLY",
+    "test_labels": {
+      "by_source": {
+        "FD": 130,
+        "OF": 1871
+      },
+      "n": 2001,
+      "note": "FD-sourced HT labels are evaluation labels only (cross-check); they did not enter training, calibration or weight search.",
+      "with_ht_labels": 2001
+    }
+  },
+  "metric_definitions": {
+    "confidence_intervals": {
+      "frozen_mean_metrics": "mean +/- 1.96*SD/sqrt(n), 95% -- HISTORICAL FROZEN CONVENTION, reproduced as published, never rewritten",
+      "hit_rates": "Wilson score interval, 95%",
+      "new_mean_metrics": "paired bootstrap, percentile interval 2.5% / 97.5%, 95%; B=10000, seed 20261202, sampling unit = match; one shared resample index set per replicate across all n=2001 metrics and both versions"
+    },
+    "half_full_9_classes": {
+      "auxiliary": [
+        "top-1 hit rate"
+      ],
+      "primary": [
+        "Brier",
+        "LogLoss"
+      ],
+      "status": "RESEARCH_ONLY"
+    },
+    "handicap": {
+      "auxiliary": [
+        "hit rate"
+      ],
+      "primary": [
+        "RPS"
+      ]
+    },
+    "rule": "Every play and every track is evaluated separately. No metric is ever computed across tracks (M0/M1/M2/M3) or across model versions (V1/V1.1), and FINAL and FINAL_REPLAY are never counted as two independent samples (same sample, same probabilities).",
+    "score_31_classes": {
+      "auxiliary": [
+        "top-1 hit rate",
+        "top-3 hit rate"
+      ],
+      "primary": [
+        "multi-class Brier",
+        "LogLoss"
+      ]
+    },
+    "total_goals_8_bands": {
+      "auxiliary": [
+        "top-1 hit rate",
+        "LogLoss"
+      ],
+      "primary": [
+        "RPS"
+      ]
+    },
+    "win_draw_lose": {
+      "auxiliary": [
+        "hit rate",
+        "calibration"
+      ],
+      "note": "Hit rate is auxiliary: it uses only the argmax, not the full probability distribution.",
+      "primary": [
+        "RPS",
+        "Brier",
+        "LogLoss"
+      ]
+    }
+  },
+  "metrics_backtest_2001": {
+    "handicap": {
+      "V1": {
+        "hit_ci95": [
+          0.3785,
+          0.4215
+        ],
+        "hit_rate": 0.3998,
+        "line_note": "Bet365 closing handicap line rounded to an integer (research reference only, NOT the official sporttery handicap line; official handicap is DATA_NOT_READY). 5 of the 2001 matches have no handicap line, hence n=1996, not 2001.",
+        "n": 1996,
+        "rps": {
+          "bootstrap_ci95": [
+            0.2353,
+            0.2475
+          ],
+          "bootstrap_mean": 0.2414,
+          "frozen_convention": "No frozen backtest handicap RPS was published in 1A/1B/1C (only the hit rate 39.98%); this bootstrap interval is the first handicap-RPS interval for the backtest sample.",
+          "frozen_value": null
+        }
+      },
+      "V1.1": {
+        "hit_ci95": [
+          0.3736,
+          0.4164
+        ],
+        "hit_rate": 0.3948,
+        "line_note": "Bet365 closing handicap line rounded to an integer (research reference only, NOT the official sporttery handicap line; official handicap is DATA_NOT_READY). 5 of the 2001 matches have no handicap line, hence n=1996, not 2001.",
+        "n": 1996,
+        "rps": {
+          "bootstrap_ci95": [
+            0.2317,
+            0.2417
+          ],
+          "bootstrap_mean": 0.2366,
+          "frozen_convention": "No frozen backtest handicap RPS was published in 1A/1B/1C (only the hit rate 39.48%).",
+          "frozen_value": null
+        }
+      }
+    },
+    "per_league": [
+      {
+        "league_code": "de.1",
+        "league_name": "德甲",
+        "n": 342,
+        "score31_top3": {
+          "V1": {
+            "ci95": [
+              0.1976,
+              0.2877
+            ],
+            "hit_rate": 0.2398,
+            "hits": 82
+          },
+          "V1.1": {
+            "ci95": [
+              0.2385,
+              0.3336
+            ],
+            "hit_rate": 0.2836,
+            "hits": 97
+          }
+        },
+        "wdl": {
+          "V1": {
+            "hit_ci95": [
+              0.4415,
+              0.5469
+            ],
+            "hit_rate": 0.4942,
+            "logloss": {
+              "ci95": [
+                0.9485,
+                1.0579
+              ],
+              "value": 1.0032
+            },
+            "rps": {
+              "ci95": [
+                0.1917,
+                0.2237
+              ],
+              "value": 0.2077
+            }
+          },
+          "V1.1": {
+            "hit_ci95": [
+              0.4938,
+              0.5987
+            ],
+            "hit_rate": 0.5468,
+            "logloss": {
+              "ci95": [
+                0.9285,
+                1.0315
+              ],
+              "value": 0.98
+            },
+            "rps": {
+              "ci95": [
+                0.1858,
+                0.2138
+              ],
+              "value": 0.1998
+            }
+          }
+        }
+      },
+      {
+        "league_code": "en.1",
+        "league_name": "英超",
+        "n": 430,
+        "score31_top3": {
+          "V1": {
+            "ci95": [
+              0.2454,
+              0.3305
+            ],
+            "hit_rate": 0.286,
+            "hits": 123
+          },
+          "V1.1": {
+            "ci95": [
+              0.2652,
+              0.3521
+            ],
+            "hit_rate": 0.307,
+            "hits": 132
+          }
+        },
+        "wdl": {
+          "V1": {
+            "hit_ci95": [
+              0.4116,
+              0.5054
+            ],
+            "hit_rate": 0.4581,
+            "logloss": {
+              "ci95": [
+                1.0133,
+                1.1051
+              ],
+              "value": 1.0592
+            },
+            "rps": {
+              "ci95": [
+                0.2048,
+                0.2328
+              ],
+              "value": 0.2188
+            }
+          },
+          "V1.1": {
+            "hit_ci95": [
+              0.43,
+              0.5239
+            ],
+            "hit_rate": 0.4767,
+            "logloss": {
+              "ci95": [
+                0.996,
+                1.0772
+              ],
+              "value": 1.0366
+            },
+            "rps": {
+              "ci95": [
+                0.199,
+                0.223
+              ],
+              "value": 0.211
+            }
+          }
+        }
+      },
+      {
+        "league_code": "es.1",
+        "league_name": "西甲",
+        "n": 449,
+        "score31_top3": {
+          "V1": {
+            "ci95": [
+              0.322,
+              0.4108
+            ],
+            "hit_rate": 0.3653,
+            "hits": 164
+          },
+          "V1.1": {
+            "ci95": [
+              0.3113,
+              0.3994
+            ],
+            "hit_rate": 0.3541,
+            "hits": 159
+          }
+        },
+        "wdl": {
+          "V1": {
+            "hit_ci95": [
+              0.4728,
+              0.5648
+            ],
+            "hit_rate": 0.5189,
+            "logloss": {
+              "ci95": [
+                0.9493,
+                1.04
+              ],
+              "value": 0.9947
+            },
+            "rps": {
+              "ci95": [
+                0.1915,
+                0.2189
+              ],
+              "value": 0.2052
+            }
+          },
+          "V1.1": {
+            "hit_ci95": [
+              0.4462,
+              0.5383
+            ],
+            "hit_rate": 0.4922,
+            "logloss": {
+              "ci95": [
+                0.9632,
+                1.0527
+              ],
+              "value": 1.008
+            },
+            "rps": {
+              "ci95": [
+                0.1955,
+                0.2222
+              ],
+              "value": 0.2088
+            }
+          }
+        }
+      },
+      {
+        "league_code": "fr.1",
+        "league_name": "法甲",
+        "n": 350,
+        "score31_top3": {
+          "V1": {
+            "ci95": [
+              0.2733,
+              0.3706
+            ],
+            "hit_rate": 0.32,
+            "hits": 112
+          },
+          "V1.1": {
+            "ci95": [
+              0.2142,
+              0.3054
+            ],
+            "hit_rate": 0.2571,
+            "hits": 90
+          }
+        },
+        "wdl": {
+          "V1": {
+            "hit_ci95": [
+              0.4451,
+              0.5493
+            ],
+            "hit_rate": 0.4971,
+            "logloss": {
+              "ci95": [
+                0.9782,
+                1.0786
+              ],
+              "value": 1.0284
+            },
+            "rps": {
+              "ci95": [
+                0.1998,
+                0.2301
+              ],
+              "value": 0.2149
+            }
+          },
+          "V1.1": {
+            "hit_ci95": [
+              0.4282,
+              0.5323
+            ],
+            "hit_rate": 0.48,
+            "logloss": {
+              "ci95": [
+                0.9713,
+                1.061
+              ],
+              "value": 1.0162
+            },
+            "rps": {
+              "ci95": [
+                0.198,
+                0.2252
+              ],
+              "value": 0.2116
+            }
+          }
+        }
+      },
+      {
+        "league_code": "it.1",
+        "league_name": "意甲",
+        "n": 430,
+        "score31_top3": {
+          "V1": {
+            "ci95": [
+              0.2741,
+              0.3617
+            ],
+            "hit_rate": 0.3163,
+            "hits": 136
+          },
+          "V1.1": {
+            "ci95": [
+              0.2852,
+              0.3736
+            ],
+            "hit_rate": 0.3279,
+            "hits": 141
+          }
+        },
+        "wdl": {
+          "V1": {
+            "hit_ci95": [
+              0.43,
+              0.5239
+            ],
+            "hit_rate": 0.4767,
+            "logloss": {
+              "ci95": [
+                1.0004,
+                1.1
+              ],
+              "value": 1.0502
+            },
+            "rps": {
+              "ci95": [
+                0.206,
+                0.2356
+              ],
+              "value": 0.2208
+            }
+          },
+          "V1.1": {
+            "hit_ci95": [
+              0.4622,
+              0.5563
+            ],
+            "hit_rate": 0.5093,
+            "logloss": {
+              "ci95": [
+                0.9457,
+                1.0414
+              ],
+              "value": 0.9935
+            },
+            "rps": {
+              "ci95": [
+                0.1887,
+                0.2158
+              ],
+              "value": 0.2023
+            }
+          }
+        }
+      }
+    ],
+    "score31": {
+      "V1": {
+        "brier": {
+          "bootstrap_ci95": [
+            0.9311,
+            0.9378
+          ],
+          "bootstrap_mean": 0.9345,
+          "ci95": [
+            0.9311,
+            0.9379
+          ],
+          "frozen_convention": "historical frozen convention (mean +/- 1.96*SD/sqrt(n))",
+          "value": 0.9345
+        },
+        "calibre": "Class-ranked over all 31 classes (official calibre): the top-1 / top-3 are ranked across all 31 categories, 'other' classes included; exact ties 0, top-3 boundary ties 0 in this batch.",
+        "logloss": {
+          "bootstrap_ci95": [
+            2.8936,
+            2.9721
+          ],
+          "bootstrap_mean": 2.9324,
+          "ci95": [
+            2.8932,
+            2.9711
+          ],
+          "frozen_convention": "historical frozen convention (mean +/- 1.96*SD/sqrt(n))",
+          "value": 2.9322
+        },
+        "n": 2001,
+        "top1_ci95": [
+          0.1074,
+          0.136
+        ],
+        "top1_hit_rate": 0.1209,
+        "top1_hits_split_credit": 242.0,
+        "top3_ci95": [
+          0.2885,
+          0.3289
+        ],
+        "top3_hit_rate": 0.3083,
+        "top3_hits": 617
+      },
+      "V1.1": {
+        "brier": {
+          "bootstrap_ci95": [
+            0.9295,
+            0.9356
+          ],
+          "bootstrap_mean": 0.9325,
+          "ci95": [
+            0.9295,
+            0.9356
+          ],
+          "frozen_convention": "historical frozen convention (mean +/- 1.96*SD/sqrt(n))",
+          "value": 0.9325
+        },
+        "calibre": "Class-ranked over all 31 classes (official calibre): the top-1 / top-3 are ranked across all 31 categories, 'other' classes included; exact ties 0, top-3 boundary ties 0 in this batch.",
+        "logloss": {
+          "bootstrap_ci95": [
+            2.8708,
+            2.9385
+          ],
+          "bootstrap_mean": 2.9046,
+          "ci95": [
+            2.8709,
+            2.9377
+          ],
+          "frozen_convention": "historical frozen convention (mean +/- 1.96*SD/sqrt(n))",
+          "value": 2.9043
+        },
+        "n": 2001,
+        "top1_ci95": [
+          0.106,
+          0.1344
+        ],
+        "top1_hit_rate": 0.1194,
+        "top1_hits_split_credit": 239.0,
+        "top3_ci95": [
+          0.2895,
+          0.3299
+        ],
+        "top3_hit_rate": 0.3093,
+        "top3_hits": 619
+      }
+    },
+    "total_goals": {
+      "V1": {
+        "eight_bands": {
+          "logloss": {
+            "bootstrap_ci95": [
+              1.8498,
+              1.9009
+            ],
+            "bootstrap_mean": 1.8753,
+            "ci95": [
+              1.8498,
+              1.9006
+            ],
+            "frozen_convention": "historical frozen convention (mean +/- 1.96*SD/sqrt(n))",
+            "value": 1.8752
+          },
+          "n": 2001,
+          "rps": {
+            "bootstrap_ci95": [
+              0.126,
+              0.1345
+            ],
+            "bootstrap_mean": 0.1302,
+            "ci95": [
+              0.1261,
+              0.1344
+            ],
+            "frozen_convention": "historical frozen convention (mean +/- 1.96*SD/sqrt(n))",
+            "value": 0.1302
+          },
+          "top1_ci95": [
+            0.2173,
+            0.2545
+          ],
+          "top1_hit_rate": 0.2354
+        },
+        "three_bands": {
+          "logloss": {
+            "ci95": [
+              1.0444,
+              1.0723
+            ],
+            "value": 1.0583
+          },
+          "n": 2001,
+          "note": "No paired-bootstrap interval for the 3-band split (the stats file covers the 8-band split only); frozen interval only.",
+          "rps": {
+            "ci95": [
+              0.1901,
+              0.2006
+            ],
+            "value": 0.1953
+          },
+          "top1_ci95": [
+            0.4395,
+            0.4832
+          ],
+          "top1_hit_rate": 0.4613
+        }
+      },
+      "V1.1": {
+        "eight_bands": {
+          "logloss": {
+            "bootstrap_ci95": [
+              1.8516,
+              1.8977
+            ],
+            "bootstrap_mean": 1.8744,
+            "ci95": [
+              1.8513,
+              1.8974
+            ],
+            "frozen_convention": "historical frozen convention (mean +/- 1.96*SD/sqrt(n))",
+            "value": 1.8743
+          },
+          "n": 2001,
+          "rps": {
+            "bootstrap_ci95": [
+              0.1261,
+              0.1341
+            ],
+            "bootstrap_mean": 0.1301,
+            "ci95": [
+              0.1262,
+              0.1341
+            ],
+            "frozen_convention": "historical frozen convention (mean +/- 1.96*SD/sqrt(n))",
+            "value": 0.1301
+          },
+          "top1_ci95": [
+            0.2178,
+            0.255
+          ],
+          "top1_hit_rate": 0.2359
+        },
+        "three_bands": {
+          "logloss": {
+            "ci95": [
+              1.0447,
+              1.0744
+            ],
+            "value": 1.0596
+          },
+          "n": 2001,
+          "note": "No paired-bootstrap interval for the 3-band split (the stats file covers the 8-band split only); frozen interval only.",
+          "rps": {
+            "ci95": [
+              0.1903,
+              0.201
+            ],
+            "value": 0.1957
+          },
+          "top1_ci95": [
+            0.435,
+            0.4787
+          ],
+          "top1_hit_rate": 0.4568
+        }
+      }
+    },
+    "wdl": {
+      "V1": {
+        "M0": {
+          "brier": {
+            "bootstrap_ci95": [
+              0.6003,
+              0.6298
+            ],
+            "bootstrap_mean": 0.615,
+            "ci95": [
+              0.6002,
+              0.6301
+            ],
+            "frozen_convention": "historical frozen convention (mean +/- 1.96*SD/sqrt(n))",
+            "value": 0.6151
+          },
+          "calibre": "GPT argmax: full-precision probabilities, 1/k split credit on exact ties, no direction priority; exact ties 0 in this batch. Valid value 48.88% (978/2001); the 1A report's 48.93% is the old rounded-CSV calibre.",
+          "hit_ci95": [
+            0.4669,
+            0.5107
+          ],
+          "hit_credit_split": 978.0,
+          "hit_rate": 0.4888,
+          "logloss": {
+            "bootstrap_ci95": [
+              1.0062,
+              1.0492
+            ],
+            "bootstrap_mean": 1.0277,
+            "ci95": [
+              1.0059,
+              1.0498
+            ],
+            "frozen_convention": "historical frozen convention (mean +/- 1.96*SD/sqrt(n))",
+            "value": 1.0278
+          },
+          "n": 2001,
+          "rps": {
+            "bootstrap_ci95": [
+              0.207,
+              0.22
+            ],
+            "bootstrap_mean": 0.2136,
+            "ci95": [
+              0.207,
+              0.2202
+            ],
+            "frozen_convention": "historical frozen convention (mean +/- 1.96*SD/sqrt(n))",
+            "value": 0.2136
+          }
+        },
+        "M1": {
+          "brier": {
+            "bootstrap_ci95": [
+              0.5681,
+              0.5955
+            ],
+            "bootstrap_mean": 0.5819,
+            "ci95": [
+              0.5684,
+              0.5957
+            ],
+            "frozen_convention": "historical frozen convention (mean +/- 1.96*SD/sqrt(n))",
+            "value": 0.5821
+          },
+          "calibre": "1A calibre: plain first-max argmax on the stored 4-decimal probabilities (walkforward_v1_predictions.csv, recomputed 1063/2001). NOT re-scored under the GPT argmax rule; the V1 M0 correction of the same kind was 1 match (0.05 points), so the scale is comparable, but the re-scored value must come from a formal re-score, not from this note.",
+          "hit_ci95": [
+            0.5093,
+            0.553
+          ],
+          "hit_rate": 0.5312,
+          "logloss": {
+            "bootstrap_ci95": [
+              0.9581,
+              0.9966
+            ],
+            "bootstrap_mean": 0.9774,
+            "ci95": [
+              0.9583,
+              0.9967
+            ],
+            "frozen_convention": "historical frozen convention (mean +/- 1.96*SD/sqrt(n))",
+            "value": 0.9775
+          },
+          "n": 2001,
+          "rps": {
+            "bootstrap_ci95": [
+              0.1923,
+              0.2034
+            ],
+            "bootstrap_mean": 0.1979,
+            "ci95": [
+              0.1924,
+              0.2034
+            ],
+            "frozen_convention": "historical frozen convention (mean +/- 1.96*SD/sqrt(n))",
+            "value": 0.1979
+          }
+        },
+        "M2": {
+          "brier": {
+            "bootstrap_ci95": [
+              0.5767,
+              0.6033
+            ],
+            "bootstrap_mean": 0.5901,
+            "ci95": [
+              0.5767,
+              0.6037
+            ],
+            "frozen_convention": "historical frozen convention (mean +/- 1.96*SD/sqrt(n))",
+            "value": 0.5902
+          },
+          "calibre": "1A calibre (see M1): recomputed 1041/2001 from the stored 4-decimal probabilities; not re-scored under the GPT argmax rule.",
+          "hit_ci95": [
+            0.4983,
+            0.5421
+          ],
+          "hit_rate": 0.5202,
+          "logloss": {
+            "bootstrap_ci95": [
+              0.9708,
+              1.0086
+            ],
+            "bootstrap_mean": 0.9898,
+            "ci95": [
+              0.9707,
+              1.0091
+            ],
+            "frozen_convention": "historical frozen convention (mean +/- 1.96*SD/sqrt(n))",
+            "value": 0.9899
+          },
+          "n": 2001,
+          "rps": {
+            "bootstrap_ci95": [
+              0.1962,
+              0.2073
+            ],
+            "bootstrap_mean": 0.2018,
+            "ci95": [
+              0.1962,
+              0.2074
+            ],
+            "frozen_convention": "historical frozen convention (mean +/- 1.96*SD/sqrt(n))",
+            "value": 0.2018
+          }
+        },
+        "M3": {
+          "brier": {
+            "bootstrap_ci95": [
+              0.57,
+              0.5967
+            ],
+            "bootstrap_mean": 0.5834,
+            "ci95": [
+              0.5702,
+              0.5969
+            ],
+            "frozen_convention": "historical frozen convention (mean +/- 1.96*SD/sqrt(n))",
+            "value": 0.5835
+          },
+          "calibre": "1A calibre (see M1): recomputed 1054/2001 from the stored 4-decimal probabilities; not re-scored under the GPT argmax rule.",
+          "hit_ci95": [
+            0.5048,
+            0.5485
+          ],
+          "hit_rate": 0.5267,
+          "logloss": {
+            "bootstrap_ci95": [
+              0.9611,
+              0.9986
+            ],
+            "bootstrap_mean": 0.98,
+            "ci95": [
+              0.9612,
+              0.999
+            ],
+            "frozen_convention": "historical frozen convention (mean +/- 1.96*SD/sqrt(n))",
+            "value": 0.9801
+          },
+          "n": 2001,
+          "rps": {
+            "bootstrap_ci95": [
+              0.1931,
+              0.2041
+            ],
+            "bootstrap_mean": 0.1986,
+            "ci95": [
+              0.1932,
+              0.2041
+            ],
+            "frozen_convention": "historical frozen convention (mean +/- 1.96*SD/sqrt(n))",
+            "value": 0.1986
+          }
+        },
+        "baselines": {
+          "always_home": {
+            "hit_ci95": [
+              0.4177,
+              0.4611
+            ],
+            "hit_rate": 0.4393,
+            "n": 2001
+          },
+          "uniform": {
+            "brier": {
+              "ci95": [
+                0.6667,
+                0.6667
+              ],
+              "value": 0.6667
+            },
+            "logloss": {
+              "ci95": [
+                1.0986,
+                1.0986
+              ],
+              "value": 1.0986
+            },
+            "rps": {
+              "ci95": [
+                0.2324,
+                0.2387
+              ],
+              "value": 0.2355
+            }
+          }
+        }
+      },
+      "V1.1": {
+        "M0": {
+          "brier": {
+            "bootstrap_ci95": [
+              0.5867,
+              0.615
+            ],
+            "bootstrap_mean": 0.6008,
+            "ci95": [
+              0.5869,
+              0.6149
+            ],
+            "frozen_convention": "historical frozen convention (mean +/- 1.96*SD/sqrt(n))",
+            "value": 0.6009
+          },
+          "calibre": "GPT argmax (see V1 M0). Valid value 49.98% (1000/2001); exact ties 0 in this batch.",
+          "hit_ci95": [
+            0.4779,
+            0.5216
+          ],
+          "hit_credit_split": 1000.0,
+          "hit_rate": 0.4998,
+          "logloss": {
+            "bootstrap_ci95": [
+              0.987,
+              1.0283
+            ],
+            "bootstrap_mean": 1.0075,
+            "ci95": [
+              0.9871,
+              1.0282
+            ],
+            "frozen_convention": "historical frozen convention (mean +/- 1.96*SD/sqrt(n))",
+            "value": 1.0077
+          },
+          "n": 2001,
+          "rps": {
+            "bootstrap_ci95": [
+              0.2009,
+              0.2128
+            ],
+            "bootstrap_mean": 0.2068,
+            "ci95": [
+              0.2009,
+              0.2128
+            ],
+            "frozen_convention": "historical frozen convention (mean +/- 1.96*SD/sqrt(n))",
+            "value": 0.2068
+          }
+        }
+      }
+    }
+  },
+  "metrics_replay_100": {
+    "note": "Per-snapshot metrics are the settlement files' metrics dictionaries, copied exactly (same practice as Page-5 G096). n=100: intervals are wide (e.g. FINAL_REPLAY_V1 M0 hit rate 51.0% [41.35%, 60.58%]); replay figures are NOT model-performance or promotion evidence.",
+    "per_snapshot": {
+      "EARLY_V1": {
+        "M0_pure_model": {
+          "brier": [
+            0.5945,
+            0.535,
+            0.654
+          ],
+          "hit_ci95": [
+            0.4135,
+            0.6058
+          ],
+          "hit_credit_split": 51.0,
+          "hit_rate": 0.51,
+          "logloss": [
+            0.9976,
+            0.9117,
+            1.0834
+          ],
+          "n": 100,
+          "rps": [
+            0.2034,
+            0.1768,
+            0.23
+          ]
+        },
+        "score31": {
+          "brier": [
+            0.9353,
+            0.9205,
+            0.9502
+          ],
+          "logloss": [
+            2.9115,
+            2.7479,
+            3.0752
+          ],
+          "n": 100,
+          "top1_ci95": [
+            0.07,
+            0.1981
+          ],
+          "top1_credit_split": 12.0,
+          "top1_hit_rate": 0.12,
+          "top3_ci95": [
+            0.1927,
+            0.3643
+          ],
+          "top3_hit_rate": 0.27,
+          "top3_hits": 27
+        },
+        "total_goals_8": {
+          "n": 100,
+          "top1_ci95": [
+            0.1334,
+            0.2888
+          ],
+          "top1_credit_split": 20.0,
+          "top1_hit_rate": 0.2
+        }
+      },
+      "EARLY_V1.1": {
+        "M0_pure_model": {
+          "brier": [
+            0.5824,
+            0.5295,
+            0.6354
+          ],
+          "hit_ci95": [
+            0.4135,
+            0.6058
+          ],
+          "hit_credit_split": 51.0,
+          "hit_rate": 0.51,
+          "logloss": [
+            0.9832,
+            0.9073,
+            1.0591
+          ],
+          "n": 100,
+          "rps": [
+            0.1987,
+            0.175,
+            0.2225
+          ]
+        },
+        "score31": {
+          "brier": [
+            0.9309,
+            0.9172,
+            0.9446
+          ],
+          "logloss": [
+            2.8898,
+            2.7417,
+            3.0378
+          ],
+          "n": 100,
+          "top1_ci95": [
+            0.0625,
+            0.1863
+          ],
+          "top1_credit_split": 11.0,
+          "top1_hit_rate": 0.11,
+          "top3_ci95": [
+            0.2367,
+            0.4166
+          ],
+          "top3_hit_rate": 0.32,
+          "top3_hits": 32
+        },
+        "total_goals_8": {
+          "n": 100,
+          "top1_ci95": [
+            0.1334,
+            0.2888
+          ],
+          "top1_credit_split": 20.0,
+          "top1_hit_rate": 0.2
+        }
+      },
+      "FINAL_REPLAY_V1": {
+        "M0_pure_model": {
+          "brier": [
+            0.5976,
+            0.5376,
+            0.6576
+          ],
+          "hit_ci95": [
+            0.4135,
+            0.6058
+          ],
+          "hit_credit_split": 51.0,
+          "hit_rate": 0.51,
+          "logloss": [
+            1.0018,
+            0.9153,
+            1.0882
+          ],
+          "n": 100,
+          "rps": [
+            0.2049,
+            0.1781,
+            0.2317
+          ]
+        },
+        "M1_market_implied": {
+          "brier": [
+            0.5813,
+            0.5172,
+            0.6454
+          ],
+          "hit_ci95": [
+            0.3846,
+            0.5768
+          ],
+          "hit_credit_split": 48.0,
+          "hit_rate": 0.48,
+          "logloss": [
+            0.9748,
+            0.8838,
+            1.0659
+          ],
+          "n": 100,
+          "rps": [
+            0.1973,
+            0.1715,
+            0.2231
+          ]
+        },
+        "M2_fusion_50_50": {
+          "brier": [
+            0.5787,
+            0.5212,
+            0.6362
+          ],
+          "hit_ci95": [
+            0.4038,
+            0.5962
+          ],
+          "hit_credit_split": 50.0,
+          "hit_rate": 0.5,
+          "logloss": [
+            0.9731,
+            0.8918,
+            1.0543
+          ],
+          "n": 100,
+          "rps": [
+            0.1961,
+            0.1723,
+            0.2199
+          ]
+        },
+        "M3_fusion_22_78": {
+          "brier": [
+            0.5775,
+            0.5173,
+            0.6378
+          ],
+          "hit_ci95": [
+            0.4135,
+            0.6058
+          ],
+          "hit_credit_split": 51.0,
+          "hit_rate": 0.51,
+          "logloss": [
+            0.9704,
+            0.8854,
+            1.0554
+          ],
+          "n": 100,
+          "rps": [
+            0.1955,
+            0.1712,
+            0.2199
+          ]
+        },
+        "handicap": {
+          "hit_ci95": [
+            0.3467,
+            0.5377
+          ],
+          "hit_credit_split": 44.0,
+          "hit_rate": 0.44,
+          "n": 100
+        },
+        "score31": {
+          "brier": [
+            0.9354,
+            0.9205,
+            0.9503
+          ],
+          "logloss": [
+            2.9133,
+            2.7491,
+            3.0775
+          ],
+          "n": 100,
+          "top1_ci95": [
+            0.07,
+            0.1981
+          ],
+          "top1_credit_split": 12.0,
+          "top1_hit_rate": 0.12,
+          "top3_ci95": [
+            0.2014,
+            0.3749
+          ],
+          "top3_hit_rate": 0.28,
+          "top3_hits": 28
+        },
+        "total_goals_8": {
+          "n": 100,
+          "top1_ci95": [
+            0.1334,
+            0.2888
+          ],
+          "top1_credit_split": 20.0,
+          "top1_hit_rate": 0.2
+        }
+      },
+      "FINAL_REPLAY_V1.1": {
+        "M0_pure_model": {
+          "brier": [
+            0.5864,
+            0.5331,
+            0.6397
+          ],
+          "hit_ci95": [
+            0.4038,
+            0.5962
+          ],
+          "hit_credit_split": 50.0,
+          "hit_rate": 0.5,
+          "logloss": [
+            0.9881,
+            0.9119,
+            1.0643
+          ],
+          "n": 100,
+          "rps": [
+            0.2006,
+            0.1767,
+            0.2245
+          ]
+        },
+        "M1_market_implied": {
+          "brier": [
+            0.5813,
+            0.5172,
+            0.6454
+          ],
+          "hit_ci95": [
+            0.3846,
+            0.5768
+          ],
+          "hit_credit_split": 48.0,
+          "hit_rate": 0.48,
+          "logloss": [
+            0.9748,
+            0.8838,
+            1.0659
+          ],
+          "n": 100,
+          "rps": [
+            0.1973,
+            0.1715,
+            0.2231
+          ]
+        },
+        "M2_fusion_50_50": {
+          "brier": [
+            0.5787,
+            0.5223,
+            0.635
+          ],
+          "hit_ci95": [
+            0.3942,
+            0.5865
+          ],
+          "hit_credit_split": 49.0,
+          "hit_rate": 0.49,
+          "logloss": [
+            0.9743,
+            0.8943,
+            1.0543
+          ],
+          "n": 100,
+          "rps": [
+            0.1966,
+            0.1729,
+            0.2202
+          ]
+        },
+        "M3_fusion_22_78": {
+          "brier": [
+            0.5789,
+            0.5187,
+            0.639
+          ],
+          "hit_ci95": [
+            0.4135,
+            0.6058
+          ],
+          "hit_credit_split": 51.0,
+          "hit_rate": 0.51,
+          "logloss": [
+            0.9728,
+            0.8874,
+            1.0582
+          ],
+          "n": 100,
+          "rps": [
+            0.1964,
+            0.1718,
+            0.221
+          ]
+        },
+        "handicap": {
+          "hit_ci95": [
+            0.3561,
+            0.5476
+          ],
+          "hit_credit_split": 45.0,
+          "hit_rate": 0.45,
+          "n": 100
+        },
+        "score31": {
+          "brier": [
+            0.9313,
+            0.9176,
+            0.9449
+          ],
+          "logloss": [
+            2.8911,
+            2.744,
+            3.0382
+          ],
+          "n": 100,
+          "top1_ci95": [
+            0.0625,
+            0.1863
+          ],
+          "top1_credit_split": 11.0,
+          "top1_hit_rate": 0.11,
+          "top3_ci95": [
+            0.2367,
+            0.4166
+          ],
+          "top3_hit_rate": 0.32,
+          "top3_hits": 32
+        },
+        "total_goals_8": {
+          "n": 100,
+          "top1_ci95": [
+            0.1334,
+            0.2888
+          ],
+          "top1_credit_split": 20.0,
+          "top1_hit_rate": 0.2
+        }
+      },
+      "FINAL_V1": {
+        "M0_pure_model": {
+          "brier": [
+            0.5976,
+            0.5376,
+            0.6576
+          ],
+          "hit_ci95": [
+            0.4135,
+            0.6058
+          ],
+          "hit_credit_split": 51.0,
+          "hit_rate": 0.51,
+          "logloss": [
+            1.0018,
+            0.9153,
+            1.0882
+          ],
+          "n": 100,
+          "rps": [
+            0.2049,
+            0.1781,
+            0.2317
+          ]
+        },
+        "M1_market_implied": {
+          "brier": [
+            0.5813,
+            0.5172,
+            0.6454
+          ],
+          "hit_ci95": [
+            0.3846,
+            0.5768
+          ],
+          "hit_credit_split": 48.0,
+          "hit_rate": 0.48,
+          "logloss": [
+            0.9748,
+            0.8838,
+            1.0659
+          ],
+          "n": 100,
+          "rps": [
+            0.1973,
+            0.1715,
+            0.2231
+          ]
+        },
+        "M2_fusion_50_50": {
+          "brier": [
+            0.5787,
+            0.5212,
+            0.6362
+          ],
+          "hit_ci95": [
+            0.4038,
+            0.5962
+          ],
+          "hit_credit_split": 50.0,
+          "hit_rate": 0.5,
+          "logloss": [
+            0.9731,
+            0.8918,
+            1.0543
+          ],
+          "n": 100,
+          "rps": [
+            0.1961,
+            0.1723,
+            0.2199
+          ]
+        },
+        "M3_fusion_22_78": {
+          "brier": [
+            0.5775,
+            0.5173,
+            0.6378
+          ],
+          "hit_ci95": [
+            0.4135,
+            0.6058
+          ],
+          "hit_credit_split": 51.0,
+          "hit_rate": 0.51,
+          "logloss": [
+            0.9704,
+            0.8854,
+            1.0554
+          ],
+          "n": 100,
+          "rps": [
+            0.1955,
+            0.1712,
+            0.2199
+          ]
+        },
+        "handicap": {
+          "hit_ci95": [
+            0.3467,
+            0.5377
+          ],
+          "hit_credit_split": 44.0,
+          "hit_rate": 0.44,
+          "n": 100
+        },
+        "score31": {
+          "brier": [
+            0.9354,
+            0.9205,
+            0.9503
+          ],
+          "logloss": [
+            2.9133,
+            2.7491,
+            3.0775
+          ],
+          "n": 100,
+          "top1_ci95": [
+            0.07,
+            0.1981
+          ],
+          "top1_credit_split": 12.0,
+          "top1_hit_rate": 0.12,
+          "top3_ci95": [
+            0.2014,
+            0.3749
+          ],
+          "top3_hit_rate": 0.28,
+          "top3_hits": 28
+        },
+        "total_goals_8": {
+          "n": 100,
+          "top1_ci95": [
+            0.1334,
+            0.2888
+          ],
+          "top1_credit_split": 20.0,
+          "top1_hit_rate": 0.2
+        }
+      },
+      "FINAL_V1.1": {
+        "M0_pure_model": {
+          "brier": [
+            0.5864,
+            0.5331,
+            0.6397
+          ],
+          "hit_ci95": [
+            0.4038,
+            0.5962
+          ],
+          "hit_credit_split": 50.0,
+          "hit_rate": 0.5,
+          "logloss": [
+            0.9881,
+            0.9119,
+            1.0643
+          ],
+          "n": 100,
+          "rps": [
+            0.2006,
+            0.1767,
+            0.2245
+          ]
+        },
+        "M1_market_implied": {
+          "brier": [
+            0.5813,
+            0.5172,
+            0.6454
+          ],
+          "hit_ci95": [
+            0.3846,
+            0.5768
+          ],
+          "hit_credit_split": 48.0,
+          "hit_rate": 0.48,
+          "logloss": [
+            0.9748,
+            0.8838,
+            1.0659
+          ],
+          "n": 100,
+          "rps": [
+            0.1973,
+            0.1715,
+            0.2231
+          ]
+        },
+        "M2_fusion_50_50": {
+          "brier": [
+            0.5787,
+            0.5223,
+            0.635
+          ],
+          "hit_ci95": [
+            0.3942,
+            0.5865
+          ],
+          "hit_credit_split": 49.0,
+          "hit_rate": 0.49,
+          "logloss": [
+            0.9743,
+            0.8943,
+            1.0543
+          ],
+          "n": 100,
+          "rps": [
+            0.1966,
+            0.1729,
+            0.2202
+          ]
+        },
+        "M3_fusion_22_78": {
+          "brier": [
+            0.5789,
+            0.5187,
+            0.639
+          ],
+          "hit_ci95": [
+            0.4135,
+            0.6058
+          ],
+          "hit_credit_split": 51.0,
+          "hit_rate": 0.51,
+          "logloss": [
+            0.9728,
+            0.8874,
+            1.0582
+          ],
+          "n": 100,
+          "rps": [
+            0.1964,
+            0.1718,
+            0.221
+          ]
+        },
+        "handicap": {
+          "hit_ci95": [
+            0.3561,
+            0.5476
+          ],
+          "hit_credit_split": 45.0,
+          "hit_rate": 0.45,
+          "n": 100
+        },
+        "score31": {
+          "brier": [
+            0.9313,
+            0.9176,
+            0.9449
+          ],
+          "logloss": [
+            2.8911,
+            2.744,
+            3.0382
+          ],
+          "n": 100,
+          "top1_ci95": [
+            0.0625,
+            0.1863
+          ],
+          "top1_credit_split": 11.0,
+          "top1_hit_rate": 0.11,
+          "top3_ci95": [
+            0.2367,
+            0.4166
+          ],
+          "top3_hit_rate": 0.32,
+          "top3_hits": 32
+        },
+        "total_goals_8": {
+          "n": 100,
+          "top1_ci95": [
+            0.1334,
+            0.2888
+          ],
+          "top1_credit_split": 20.0,
+          "top1_hit_rate": 0.2
+        }
+      }
+    },
+    "supplementary_rps": {
+      "EARLY_V1": {
+        "handicap_rps": {
+          "reason": "EARLY snapshot: the freeze file handicap is null and the settlement file carries no handicap actuals (closing lines must not impersonate early lines).",
+          "status": "NOT_AVAILABLE"
+        },
+        "total_goals_rps": {
+          "ci95_bootstrap": [
+            0.11893,
+            0.157122
+          ],
+          "n": 100,
+          "value": 0.137529
+        }
+      },
+      "EARLY_V1.1": {
+        "handicap_rps": {
+          "reason": "EARLY snapshot: the freeze file handicap is null and the settlement file carries no handicap actuals (closing lines must not impersonate early lines).",
+          "status": "NOT_AVAILABLE"
+        },
+        "total_goals_rps": {
+          "ci95_bootstrap": [
+            0.116784,
+            0.152395
+          ],
+          "n": 100,
+          "value": 0.134106
+        }
+      },
+      "FINAL_REPLAY_V1": {
+        "handicap_rps": {
+          "ci95_bootstrap": [
+            0.202174,
+            0.258988
+          ],
+          "line_note": "Bet365 closing handicap line rounded to an integer (research reference only, NOT the official sporttery handicap line; official handicap is DATA_NOT_READY).",
+          "n": 100,
+          "value": 0.229748
+        },
+        "total_goals_rps": {
+          "ci95_bootstrap": [
+            0.118857,
+            0.157071
+          ],
+          "n": 100,
+          "value": 0.137492
+        }
+      },
+      "FINAL_REPLAY_V1.1": {
+        "handicap_rps": {
+          "ci95_bootstrap": [
+            0.206512,
+            0.253897
+          ],
+          "line_note": "Bet365 closing handicap line rounded to an integer (research reference only, NOT the official sporttery handicap line; official handicap is DATA_NOT_READY).",
+          "n": 100,
+          "value": 0.22967
+        },
+        "total_goals_rps": {
+          "ci95_bootstrap": [
+            0.116889,
+            0.152447
+          ],
+          "n": 100,
+          "value": 0.134125
+        }
+      },
+      "FINAL_V1": {
+        "handicap_rps": {
+          "ci95_bootstrap": [
+            0.202174,
+            0.258988
+          ],
+          "line_note": "Bet365 closing handicap line rounded to an integer (research reference only, NOT the official sporttery handicap line; official handicap is DATA_NOT_READY).",
+          "n": 100,
+          "value": 0.229748
+        },
+        "total_goals_rps": {
+          "ci95_bootstrap": [
+            0.118857,
+            0.157071
+          ],
+          "n": 100,
+          "value": 0.137492
+        }
+      },
+      "FINAL_V1.1": {
+        "handicap_rps": {
+          "ci95_bootstrap": [
+            0.206512,
+            0.253897
+          ],
+          "line_note": "Bet365 closing handicap line rounded to an integer (research reference only, NOT the official sporttery handicap line; official handicap is DATA_NOT_READY).",
+          "n": 100,
+          "value": 0.22967
+        },
+        "total_goals_rps": {
+          "ci95_bootstrap": [
+            0.116889,
+            0.152447
+          ],
+          "n": 100,
+          "value": 0.134125
+        }
+      }
+    }
+  },
+  "model_versions": {
+    "candidate": {
+      "frozen": "preregistration-elo-v1.1-1B.md, 2026-12-02 01:01 CST",
+      "id": "INTERNAL_ELO_V1.1",
+      "label": "V1.1",
+      "params": {
+        "dixon_coles_rho": -0.13,
+        "fit": "warm-up-only Poisson MLE (2024-25, n=1732); the Poisson fit does NOT include the Dixon-Coles tau (rho=-0.13 is applied afterwards in dixon_coles_matrix); effective expected-goals drift < 0.001 goals",
+        "lambda_away0": 1.6245,
+        "lambda_home0": 1.1586,
+        "slope": 0.003374
+      },
+      "status": "candidate, NOT promoted; does not replace V1"
+    },
+    "current": {
+      "frozen": "preregistration-elo-v1-1A.md, 2026-12-02 00:45 CST",
+      "id": "INTERNAL_ELO_V1",
+      "label": "V1",
+      "params": {
+        "dixon_coles_rho": -0.13,
+        "elo_init": 1500,
+        "elo_k": 20,
+        "goal_margin_correction": "NOT used in V1",
+        "home_bonus": 68,
+        "lambda": "home base 1.40, away base 1.15, slope 0.0025",
+        "season_regress_retain": 0.75
+      },
+      "status": "current"
+    }
+  },
+  "paired_bootstrap_mean_metrics": {
+    "cross_checks": {
+      "a_replay_wdl_vs_stored_csv": "PASS",
+      "b_e_replay_means_vs_frozen": "PASS",
+      "c_half_full_marginal_consistency": "PASS",
+      "d_value_ranges": "PASS",
+      "f_handicap_hit_rate": "PASS",
+      "g_mcnemar_wdl_vs_1c": "PASS",
+      "half_time_labels": "PASS"
+    },
+    "method": {
+      "bootstrap": "Paired bootstrap, percentile interval 2.5% / 97.5%, 95%",
+      "frozen_convention_note": "The old intervals (mean +/- 1.96*SD/sqrt(n)) are the HISTORICAL FROZEN CONVENTION. They are reproduced here as frozen_value/frozen_ci95 and are NOT overwritten. The new bootstrap intervals sit alongside them. No frozen file was rewritten.",
+      "n_backtest": 2001,
+      "n_half_full": 2001,
+      "n_handicap": 1996,
+      "n_resamples": 10000,
+      "replay": "Stage 1C walk-forward replayed exactly as src/verify_1c.py main() (same DB order, Elo updates, season regression, warm-up/test split, lambda formulas, Dixon-Coles matrices). Database opened read-only (mode=ro). No fitting, no parameter change.",
+      "rng": "random.Random(20261202); one shared resample index set per replicate across all n=2001 metrics and both versions (paired design). The handicap subset (n=1996) uses its own Random(20261202) stream. Percentile intervals use the 1C sorted-index method (indices int(0.025*reps), int(0.975*reps)). Means are computed with numpy from the shared index sets.",
+      "sampling_unit": "match",
+      "scope": "2001-match backtest frozen mean metrics only. The 100-match replay sample's WDL/score31/total-goals mean metrics have no bootstrap intervals in this file (settlement files store per-match credits, not per-match RPS/Brier/LogLoss; recomputing them from the freeze files is a follow-up). The replay supplementary RPS bootstrap intervals were already computed in the Page-4 stage.",
+      "seed": 20261202
+    },
+    "metrics": {
+      "half_full_9class": {
+        "V1": {
+          "brier": {
+            "bootstrap_ci95": [
+              0.8045,
+              0.8268
+            ],
+            "bootstrap_mean": 0.8157,
+            "frozen_convention": "No frozen nine-class Brier was published before this file.",
+            "frozen_value": null
+          },
+          "logloss": {
+            "bootstrap_ci95": [
+              1.8716,
+              1.944
+            ],
+            "bootstrap_mean": 1.9074,
+            "frozen_convention": "No frozen nine-class LogLoss was published before this file.",
+            "frozen_value": null
+          }
+        },
+        "V1.1": {
+          "brier": {
+            "bootstrap_ci95": [
+              0.7973,
+              0.8191
+            ],
+            "bootstrap_mean": 0.8083,
+            "frozen_convention": "No frozen nine-class Brier was published before this file.",
+            "frozen_value": null
+          },
+          "logloss": {
+            "bootstrap_ci95": [
+              1.8516,
+              1.9209
+            ],
+            "bootstrap_mean": 1.8859,
+            "frozen_convention": "No frozen nine-class LogLoss was published before this file.",
+            "frozen_value": null
+          }
+        },
+        "alpha_away": 0.4397,
+        "alpha_home": 0.4594,
+        "n": 2001,
+        "note": "Nine-class Brier/LogLoss for the half-full joint distribution (frozen warm-up alpha split, same matrices as the 1C marginal-consistency check). Half-full remains RESEARCH_ONLY; B9 not lifted."
+      },
+      "handicap": {
+        "V1": {
+          "rps": {
+            "bootstrap_ci95": [
+              0.2353,
+              0.2475
+            ],
+            "bootstrap_mean": 0.2414,
+            "frozen_convention": "No frozen backtest handicap RPS was published in 1A/1B/1C (only the hit rate 39.98%); this bootstrap interval is the first handicap-RPS interval for the backtest sample.",
+            "frozen_value": null
+          }
+        },
+        "V1.1": {
+          "rps": {
+            "bootstrap_ci95": [
+              0.2317,
+              0.2417
+            ],
+            "bootstrap_mean": 0.2366,
+            "frozen_convention": "No frozen backtest handicap RPS was published in 1A/1B/1C (only the hit rate 39.48%).",
+            "frozen_value": null
+          }
+        },
+        "n": 1996,
+        "note": "Bet365 closing handicap line (research reference only, NOT the official sporttery handicap line). 5 of the 2001 matches have no handicap line."
+      },
+      "score31": {
+        "V1": {
+          "brier": {
+            "bootstrap_ci95": [
+              0.9311,
+              0.9378
+            ],
+            "bootstrap_mean": 0.9345,
+            "frozen_ci95": [
+              0.9311,
+              0.9379
+            ],
+            "frozen_convention": "historical frozen convention (mean +/- 1.96*SD/sqrt(n))",
+            "frozen_value": 0.9345,
+            "n": 2001
+          },
+          "logloss": {
+            "bootstrap_ci95": [
+              2.8936,
+              2.9721
+            ],
+            "bootstrap_mean": 2.9324,
+            "frozen_ci95": [
+              2.8932,
+              2.9711
+            ],
+            "frozen_convention": "historical frozen convention (mean +/- 1.96*SD/sqrt(n))",
+            "frozen_value": 2.9322,
+            "n": 2001
+          }
+        },
+        "V1.1": {
+          "brier": {
+            "bootstrap_ci95": [
+              0.9295,
+              0.9356
+            ],
+            "bootstrap_mean": 0.9325,
+            "frozen_ci95": [
+              0.9295,
+              0.9356
+            ],
+            "frozen_convention": "historical frozen convention (mean +/- 1.96*SD/sqrt(n))",
+            "frozen_value": 0.9325,
+            "n": 2001
+          },
+          "logloss": {
+            "bootstrap_ci95": [
+              2.8708,
+              2.9385
+            ],
+            "bootstrap_mean": 2.9046,
+            "frozen_ci95": [
+              2.8709,
+              2.9377
+            ],
+            "frozen_convention": "historical frozen convention (mean +/- 1.96*SD/sqrt(n))",
+            "frozen_value": 2.9043,
+            "n": 2001
+          }
+        }
+      },
+      "total_goals_8": {
+        "V1": {
+          "logloss": {
+            "bootstrap_ci95": [
+              1.8498,
+              1.9009
+            ],
+            "bootstrap_mean": 1.8753,
+            "frozen_ci95": [
+              1.8498,
+              1.9006
+            ],
+            "frozen_convention": "historical frozen convention (mean +/- 1.96*SD/sqrt(n))",
+            "frozen_value": 1.8752,
+            "n": 2001
+          },
+          "rps": {
+            "bootstrap_ci95": [
+              0.126,
+              0.1345
+            ],
+            "bootstrap_mean": 0.1302,
+            "frozen_ci95": [
+              0.1261,
+              0.1344
+            ],
+            "frozen_convention": "historical frozen convention (mean +/- 1.96*SD/sqrt(n))",
+            "frozen_value": 0.1302,
+            "n": 2001
+          }
+        },
+        "V1.1": {
+          "logloss": {
+            "bootstrap_ci95": [
+              1.8516,
+              1.8977
+            ],
+            "bootstrap_mean": 1.8744,
+            "frozen_ci95": [
+              1.8513,
+              1.8974
+            ],
+            "frozen_convention": "historical frozen convention (mean +/- 1.96*SD/sqrt(n))",
+            "frozen_value": 1.8743,
+            "n": 2001
+          },
+          "rps": {
+            "bootstrap_ci95": [
+              0.1261,
+              0.1341
+            ],
+            "bootstrap_mean": 0.1301,
+            "frozen_ci95": [
+              0.1262,
+              0.1341
+            ],
+            "frozen_convention": "historical frozen convention (mean +/- 1.96*SD/sqrt(n))",
+            "frozen_value": 0.1301,
+            "n": 2001
+          }
+        }
+      },
+      "wdl": {
+        "V1": {
+          "M0": {
+            "brier": {
+              "bootstrap_ci95": [
+                0.6003,
+                0.6298
+              ],
+              "bootstrap_mean": 0.615,
+              "frozen_ci95": [
+                0.6002,
+                0.6301
+              ],
+              "frozen_convention": "historical frozen convention (mean +/- 1.96*SD/sqrt(n))",
+              "frozen_value": 0.6151,
+              "n": 2001
+            },
+            "logloss": {
+              "bootstrap_ci95": [
+                1.0062,
+                1.0492
+              ],
+              "bootstrap_mean": 1.0277,
+              "frozen_ci95": [
+                1.0059,
+                1.0498
+              ],
+              "frozen_convention": "historical frozen convention (mean +/- 1.96*SD/sqrt(n))",
+              "frozen_value": 1.0278,
+              "n": 2001
+            },
+            "rps": {
+              "bootstrap_ci95": [
+                0.207,
+                0.22
+              ],
+              "bootstrap_mean": 0.2136,
+              "frozen_ci95": [
+                0.207,
+                0.2202
+              ],
+              "frozen_convention": "historical frozen convention (mean +/- 1.96*SD/sqrt(n))",
+              "frozen_value": 0.2136,
+              "n": 2001
+            }
+          },
+          "M1": {
+            "brier": {
+              "bootstrap_ci95": [
+                0.5681,
+                0.5955
+              ],
+              "bootstrap_mean": 0.5819,
+              "frozen_ci95": [
+                0.5684,
+                0.5957
+              ],
+              "frozen_convention": "historical frozen convention (mean +/- 1.96*SD/sqrt(n))",
+              "frozen_value": 0.5821,
+              "n": 2001
+            },
+            "logloss": {
+              "bootstrap_ci95": [
+                0.9581,
+                0.9966
+              ],
+              "bootstrap_mean": 0.9774,
+              "frozen_ci95": [
+                0.9583,
+                0.9967
+              ],
+              "frozen_convention": "historical frozen convention (mean +/- 1.96*SD/sqrt(n))",
+              "frozen_value": 0.9775,
+              "n": 2001
+            },
+            "rps": {
+              "bootstrap_ci95": [
+                0.1923,
+                0.2034
+              ],
+              "bootstrap_mean": 0.1979,
+              "frozen_ci95": [
+                0.1924,
+                0.2034
+              ],
+              "frozen_convention": "historical frozen convention (mean +/- 1.96*SD/sqrt(n))",
+              "frozen_value": 0.1979,
+              "n": 2001
+            }
+          },
+          "M2": {
+            "brier": {
+              "bootstrap_ci95": [
+                0.5767,
+                0.6033
+              ],
+              "bootstrap_mean": 0.5901,
+              "frozen_ci95": [
+                0.5767,
+                0.6037
+              ],
+              "frozen_convention": "historical frozen convention (mean +/- 1.96*SD/sqrt(n))",
+              "frozen_value": 0.5902,
+              "n": 2001
+            },
+            "logloss": {
+              "bootstrap_ci95": [
+                0.9708,
+                1.0086
+              ],
+              "bootstrap_mean": 0.9898,
+              "frozen_ci95": [
+                0.9707,
+                1.0091
+              ],
+              "frozen_convention": "historical frozen convention (mean +/- 1.96*SD/sqrt(n))",
+              "frozen_value": 0.9899,
+              "n": 2001
+            },
+            "rps": {
+              "bootstrap_ci95": [
+                0.1962,
+                0.2073
+              ],
+              "bootstrap_mean": 0.2018,
+              "frozen_ci95": [
+                0.1962,
+                0.2074
+              ],
+              "frozen_convention": "historical frozen convention (mean +/- 1.96*SD/sqrt(n))",
+              "frozen_value": 0.2018,
+              "n": 2001
+            }
+          },
+          "M3": {
+            "brier": {
+              "bootstrap_ci95": [
+                0.57,
+                0.5967
+              ],
+              "bootstrap_mean": 0.5834,
+              "frozen_ci95": [
+                0.5702,
+                0.5969
+              ],
+              "frozen_convention": "historical frozen convention (mean +/- 1.96*SD/sqrt(n))",
+              "frozen_value": 0.5835,
+              "n": 2001
+            },
+            "logloss": {
+              "bootstrap_ci95": [
+                0.9611,
+                0.9986
+              ],
+              "bootstrap_mean": 0.98,
+              "frozen_ci95": [
+                0.9612,
+                0.999
+              ],
+              "frozen_convention": "historical frozen convention (mean +/- 1.96*SD/sqrt(n))",
+              "frozen_value": 0.9801,
+              "n": 2001
+            },
+            "rps": {
+              "bootstrap_ci95": [
+                0.1931,
+                0.2041
+              ],
+              "bootstrap_mean": 0.1986,
+              "frozen_ci95": [
+                0.1932,
+                0.2041
+              ],
+              "frozen_convention": "historical frozen convention (mean +/- 1.96*SD/sqrt(n))",
+              "frozen_value": 0.1986,
+              "n": 2001
+            }
+          }
+        },
+        "V1.1": {
+          "M0": {
+            "brier": {
+              "bootstrap_ci95": [
+                0.5867,
+                0.615
+              ],
+              "bootstrap_mean": 0.6008,
+              "frozen_ci95": [
+                0.5869,
+                0.6149
+              ],
+              "frozen_convention": "historical frozen convention (mean +/- 1.96*SD/sqrt(n))",
+              "frozen_value": 0.6009,
+              "n": 2001
+            },
+            "logloss": {
+              "bootstrap_ci95": [
+                0.987,
+                1.0283
+              ],
+              "bootstrap_mean": 1.0075,
+              "frozen_ci95": [
+                0.9871,
+                1.0282
+              ],
+              "frozen_convention": "historical frozen convention (mean +/- 1.96*SD/sqrt(n))",
+              "frozen_value": 1.0077,
+              "n": 2001
+            },
+            "rps": {
+              "bootstrap_ci95": [
+                0.2009,
+                0.2128
+              ],
+              "bootstrap_mean": 0.2068,
+              "frozen_ci95": [
+                0.2009,
+                0.2128
+              ],
+              "frozen_convention": "historical frozen convention (mean +/- 1.96*SD/sqrt(n))",
+              "frozen_value": 0.2068,
+              "n": 2001
+            }
+          }
+        },
+        "note": "M1/M2/M3 are V1-only tracks (market-implied reference and fusion experiments); no V1.1 counterpart exists, so no paired V1.1-V1 difference is reported for them. M1/M2/M3 per-match values come from the stored 4-decimal CSV (1A calibre, not re-scored under the GPT argmax rule)."
+      }
+    },
+    "not_computed": [],
+    "note": "Independent stats file: the frozen mean metrics were replayed (Stage 1C walk-forward, read-only database) and paired-bootstrap intervals computed for them. The frozen files were NOT rewritten; the old intervals are labelled historical frozen convention. not_computed is empty in this round (half-full nine-class Brier/LogLoss computed).",
+    "paired_differences_v11_minus_v1": {
+      "hc_rps": {
+        "ci95": [
+          -0.0097,
+          0.0002
+        ],
+        "mean": -0.0047
+      },
+      "hf9_brier": {
+        "ci95": [
+          -0.0129,
+          -0.002
+        ],
+        "mean": -0.0073
+      },
+      "hf9_logloss": {
+        "ci95": [
+          -0.0362,
+          -0.0071
+        ],
+        "mean": -0.0214
+      },
+      "score31_brier": {
+        "ci95": [
+          -0.0035,
+          -0.0004
+        ],
+        "mean": -0.0019
+      },
+      "score31_logloss": {
+        "ci95": [
+          -0.0449,
+          -0.0113
+        ],
+        "mean": -0.0278
+      },
+      "tg8_logloss": {
+        "ci95": [
+          -0.0069,
+          0.0051
+        ],
+        "mean": -0.0009
+      },
+      "tg8_rps": {
+        "ci95": [
+          -0.001,
+          0.0007
+        ],
+        "mean": -0.0001
+      },
+      "wdl_brier": {
+        "ci95": [
+          -0.024,
+          -0.0048
+        ],
+        "mean": -0.0142
+      },
+      "wdl_logloss": {
+        "ci95": [
+          -0.0344,
+          -0.006
+        ],
+        "mean": -0.0201
+      },
+      "wdl_rps": {
+        "ci95": [
+          -0.0115,
+          -0.0022
+        ],
+        "mean": -0.0068
+      }
+    },
+    "source_file": "data/processed/paired_bootstrap_mean_metrics.json",
+    "source_sha256": "b706b4744a7515998ed131ed1dff517f832799a31ecb0564714d7f3acdc83f72"
+  },
+  "paired_comparison_v11_vs_v1": {
+    "mcnemar_wdl": {
+      "alpha": 0.05,
+      "both_hit": 770,
+      "neither": 793,
+      "net_v11_minus_v1_hits": 22,
+      "p_chi2_continuity_corrected": 0.3157,
+      "p_exact_two_sided": 0.3157,
+      "v11_only": 230,
+      "v1_only": 208,
+      "verdict": "NOT_SIGNIFICANT"
+    },
+    "paired_bootstrap": {
+      "n_resamples": 10000,
+      "sampling_unit": "match",
+      "score31_logloss_diff": {
+        "ci95_percentile": [
+          -0.0444,
+          -0.011
+        ],
+        "mean": -0.0278,
+        "reps": 10000,
+        "seed": 20261202
+      },
+      "seed": 20261202,
+      "verdict": "All three 95% percentile intervals exclude 0: the probability-quality improvement is significant. This does not contradict McNemar: hit count is a coarse-grained discrete metric, RPS/LogLoss use the full probability information.",
+      "wdl_logloss_diff": {
+        "ci95_percentile": [
+          -0.0342,
+          -0.006
+        ],
+        "mean": -0.0201,
+        "reps": 10000,
+        "seed": 20261202
+      },
+      "wdl_rps_diff": {
+        "ci95_percentile": [
+          -0.0114,
+          -0.0022
+        ],
+        "mean": -0.0068,
+        "reps": 10000,
+        "seed": 20261202
+      }
+    },
+    "paired_bootstrap_page6": {
+      "diffs": {
+        "hc_rps": {
+          "ci95": [
+            -0.0097,
+            0.0002
+          ],
+          "mean": -0.0047
+        },
+        "hf9_brier": {
+          "ci95": [
+            -0.0129,
+            -0.002
+          ],
+          "mean": -0.0073
+        },
+        "hf9_logloss": {
+          "ci95": [
+            -0.0362,
+            -0.0071
+          ],
+          "mean": -0.0214
+        },
+        "score31_brier": {
+          "ci95": [
+            -0.0035,
+            -0.0004
+          ],
+          "mean": -0.0019
+        },
+        "score31_logloss": {
+          "ci95": [
+            -0.0449,
+            -0.0113
+          ],
+          "mean": -0.0278
+        },
+        "tg8_logloss": {
+          "ci95": [
+            -0.0069,
+            0.0051
+          ],
+          "mean": -0.0009
+        },
+        "tg8_rps": {
+          "ci95": [
+            -0.001,
+            0.0007
+          ],
+          "mean": -0.0001
+        },
+        "wdl_brier": {
+          "ci95": [
+            -0.024,
+            -0.0048
+          ],
+          "mean": -0.0142
+        },
+        "wdl_logloss": {
+          "ci95": [
+            -0.0344,
+            -0.006
+          ],
+          "mean": -0.0201
+        },
+        "wdl_rps": {
+          "ci95": [
+            -0.0115,
+            -0.0022
+          ],
+          "mean": -0.0068
+        }
+      },
+      "method": "Paired bootstrap, percentile interval 2.5% / 97.5%, 95%; B=10000, seed 20261202, sampling unit = match. ONE resample index set per replicate is shared across ALL n=2001 metrics and both versions (paired design); the handicap subset (n=1996) uses its own Random(20261202) stream. This differs from the 1C bootstrap above, which used a separate stream per metric: the three shared means agree exactly, and the intervals differ only at the 4th decimal.",
+      "n_resamples": 10000,
+      "sampling_unit": "match",
+      "seed": 20261202,
+      "source_file": "data/processed/paired_bootstrap_mean_metrics.json",
+      "source_sha256": "b706b4744a7515998ed131ed1dff517f832799a31ecb0564714d7f3acdc83f72",
+      "verdict": "Seven of the ten paired 95% intervals exclude 0 (WDL RPS/Brier/LogLoss, score31 Brier/LogLoss, half-full Brier/LogLoss); total-goals RPS/LogLoss and handicap RPS include 0 (no significant difference on those). Same conclusion as the 1C three-interval bootstrap; this is the pre-registered Page-6 computation with shared resample index sets."
+    }
+  },
+  "production_interface_fields": {
+    "data_ready_gates": [
+      "official interface call succeeds",
+      "returned JSON is complete (all expected fields present)",
+      "official sporttery numbers are valid",
+      "internal match_id and sporttery_match_id match uniquely, one entry each",
+      "odds fields for all five plays are present",
+      "sale status and sale cutoff time are confirmable",
+      "list is within its validity period (see freshness_thresholds)"
+    ],
+    "fields": {
+      "cache_state": null,
+      "data_source": null,
+      "failure_reason": null,
+      "freshness": null,
+      "last_successful_fetch_at": null,
+      "official_last_update_time": null,
+      "official_list_version": null,
+      "publishing_allowed": false,
+      "server_generated_at": null
+    },
+    "freshness_priority": {
+      "business_rule_note": "24 hours is a business rule, not a historically validated optimal threshold.",
+      "list_validity_hours": 24,
+      "order": [
+        "1. last_successful_fetch_at missing (never fetched) -> UNCONFIRMED, do not publish",
+        "2. fetch age > 24h -> STALE_LIST (fetch staleness wins over a missing official time)",
+        "3. official_last_update_time missing (fetch fresh) -> UNCONFIRMED, do not publish",
+        "4. official age > 24h -> STALE_LIST",
+        "5. both ages <= 24h -> FRESH (exactly 24h is still fresh)"
+      ],
+      "rule": "Any required time that cannot be confirmed means do not publish. A stale fetch is STALE_LIST even when the official time is also missing (rule 2 beats rule 3)."
+    },
+    "freshness_thresholds": {
+      "business_rule_note": "24 hours is a business rule, not a historically validated optimal threshold. It has not been fitted or validated on historical data; do not present it as an optimal or measured value.",
+      "list_validity_hours": 24,
+      "official_time_missing": {
+        "note": "Conservative unconfirmed state; do not publish.",
+        "publishing_allowed": false,
+        "state": "UNCONFIRMED"
+      },
+      "rule": "Dual check (GPT Page-1 verification Q1(d)). BOTH must hold for the list to be FRESH: (1) fetch freshness: now <= last_successful_fetch_at + 24h; (2) official freshness: now <= official_last_update_time + 24h. If either age exceeds 24h -> STALE_LIST (history viewable, publishing barred, predictions refused). If official_last_update_time is missing (null) -> UNCONFIRMED: the list's official freshness cannot be confirmed, do not publish, however fresh the fetch is. Repeatedly fetching the same old list does NOT refresh official freshness.",
+      "when_stale": {
+        "history_viewable": true,
+        "predictions_refused": true,
+        "publishing_barred": true
+      }
+    },
+    "note": "Same reserved field list as the Page-3 contract v1.2 (single source in src/production_fields.py, v1.3). Defined here, NOT live in this static prototype.",
+    "status_enum": [
+      "DATA_NOT_READY",
+      "SOURCE_UNAVAILABLE",
+      "STALE_LIST",
+      "DATA_READY"
+    ],
+    "update_time_split": {
+      "last_successful_fetch_at": "when this system last successfully fetched the official list (null: never)",
+      "official_last_update_time": "official lastUpdateTime from the sporttery interface (null: no official value)",
+      "rule": "Display only official_last_update_time as the update time. Never use build/system time as an official time.",
+      "server_generated_at": "when this status payload was generated by the server (null in the static prototype; never presented as an official time)"
+    }
+  },
+  "promotion_gates": {
+    "gates": [
+      {
+        "blocks_promotion": false,
+        "gate": "McNemar (WDL hit count, V1 vs V1.1)",
+        "note": "Hit-count improvement (+22 matches) is not significant on its own.",
+        "result": "p = 0.3157 (exact two-sided), NOT significant at alpha = 0.05"
+      },
+      {
+        "blocks_promotion": true,
+        "gate": "Ligue 1 score31 top-3 (n=350)",
+        "note": "A material single-league regression; alone it blocks promotion (GPT Stage 1C verification). It does not by itself reject V1.1 as a candidate; it requires dedicated diagnosis (goal-intensity distribution, tail probabilities, rho=-0.13 suitability, calibration, whether the 'other' categories changed the top-3 ranking).",
+        "result": "V1.1 25.71% (90/350) vs V1 32.00% (112/350), -6.29 points, -22 matches"
+      },
+      {
+        "blocks_promotion": true,
+        "gate": "Calibration direction",
+        "note": "Overcorrection, not calibration.",
+        "result": "Error smaller (0.0803 -> 0.0451) but direction reversed (V1 all-over -> V1.1 9-under/1-over); still not calibrated"
+      },
+      {
+        "blocks_promotion": false,
+        "gate": "Handicap hit rate (n=1996)",
+        "note": "A small regression; counted against promotion, not decisive alone.",
+        "result": "39.98% -> 39.48% (-0.50 points)"
+      },
+      {
+        "blocks_promotion": false,
+        "gate": "Score31 top-1",
+        "note": "A small regression; counted against promotion, not decisive alone.",
+        "result": "12.09% -> 11.94% (-0.15 points)"
+      },
+      {
+        "blocks_promotion": false,
+        "gate": "Probability quality (paired bootstrap, 10 intervals, Page-6 computation)",
+        "note": "V1.1's advantage is in probability quality, not hit count. Significant probability-quality improvement does not by itself promote V1.1 while the blocking gates above stand.",
+        "result": "Seven of ten 95% intervals exclude 0: WDL RPS -0.0068, WDL Brier -0.0142, WDL LogLoss -0.0201, score31 Brier -0.0019, score31 LogLoss -0.0278, half-full Brier -0.0073, half-full LogLoss -0.0214. Total-goals RPS/LogLoss and handicap RPS include 0."
+      }
+    ],
+    "promotion_rule": "V1.1 stays a candidate until GPT rules on a dedicated promotion case (including the Ligue 1 diagnosis, per-league paired intervals, and calibration work done as a V1.2 candidate on warm-up data, validated on new unseen future data). No unilateral promotion.",
+    "verdict": "NOT_PROMOTED"
+  },
+  "promotion_thresholds": {
+    "evidence_insufficient": "NOT_EVALUABLE",
+    "rollback": "If a promoted version regresses on a blocking gate in later evaluation, it is rolled back to candidate status; the rollback is recorded, not silent.",
+    "rule": "Promotion of a candidate (V1.1) requires, on the SAME sample, SAME prediction time, SAME precision, and SAME settlement: a paired comparison with a confidence interval, against preregistered thresholds. A hit-rate gain alone never promotes; a probability-quality gain alone never promotes while a blocking gate stands.",
+    "verdict": "NOT_PROMOTED"
+  },
+  "prospective_evaluation": {
+    "note": "No prospective (forward, live) evaluation exists yet: the official on-sale list is not connected (B2/B10), so no pre-match prediction can be frozen, settled, or evaluated. This section is shown FIRST, before any historical figure, so the historical numbers below are never read as a live-evaluation result.",
+    "requires": [
+      "official on-sale list (B2)",
+      "automation permission (B10)",
+      "formal freeze with RFC 3161 timestamp",
+      "settlement linkage"
+    ],
+    "state": "DATA_NOT_READY"
+  },
+  "rules": [
+    "Every figure is a verified historical number with its source and sample; no figure is a prediction or a future-accuracy claim.",
+    "The 2001-match backtest and the 100-match replay sample are never mixed in one table or one claim.",
+    "Hit rate alone does not represent overall model quality -- probability scores, calibration and sample size belong on this page.",
+    "V1.1 is a candidate, NOT promoted; M2/M3 are experiments; half-full is research only.",
+    "No pilot backtest (n=2348, SUPERSEDED) figures are shown or cited anywhere on this page.",
+    "No fixture data (team names, league codes, concrete match ids) is shown on this page; league names are aggregate labels only.",
+    "M0 is the only permitted track once ALL promotion gates are met; no track is admitted now (admitted_now is empty). M0 is not 'already admitted'."
+  ],
+  "samples": {
+    "backtest_2001": {
+      "dates": "2025-08-15 to 2026-09-20",
+      "n": 2001,
+      "per_league": {
+        "de.1": 342,
+        "en.1": 430,
+        "es.1": 449,
+        "fr.1": 350,
+        "it.1": 430
+      },
+      "seasons": {
+        "2025-26": 1751,
+        "2026-27_to_2026-09-20": 250
+      },
+      "sources": [
+        "data/processed/verify_1c.json",
+        "data/processed/walkforward_v1_metrics.json",
+        "data/processed/walkforward_v11_eval.json",
+        "data/processed/walkforward_v1_predictions.csv"
+      ],
+      "verification": "Stage 1C (GPT, 2026-12-02 01:33): conditional pass; B8b NOT lifted, V1.1 remains a candidate.",
+      "warmup_not_in_evaluation": "2024-25 season, 1732 matches: Elo warm-up and lambda fitting only, never counted in the evaluation sample."
+    },
+    "replay_100": {
+      "final_replay_equals_final": "FINAL_REPLAY metrics equal FINAL metrics (same sample, same probabilities); they are NOT two independent verifications.",
+      "n": 100,
+      "same_sample_as": "Stage 1A rehearsal sample (not an independent sample)",
+      "snapshots": [
+        "EARLY_V1",
+        "EARLY_V1.1",
+        "FINAL_V1",
+        "FINAL_V1.1",
+        "FINAL_REPLAY_V1",
+        "FINAL_REPLAY_V1.1"
+      ],
+      "sources": [
+        "data/freeze/step6/settlement_step6_*.json",
+        "data/freeze/step6.1/settlement_step6_1_*.json",
+        "data/processed/supplementary_metrics_history.json"
+      ],
+      "verification": "Step 6 / 6.1 (GPT): REPLAY_ONLY freeze-engineering conditional pass; not a formal freeze.",
+      "window": "2026-09-12 to 2026-09-20"
+    },
+    "separation_rule": "The two samples are NEVER mixed: backtest figures and replay figures are shown in separate tables with separate n and separate intervals."
+  },
+  "state": "REPLAY_ONLY_NON_PRODUCTION",
+  "state_machine": {
+    "api_states": [
+      "DATA_NOT_READY",
+      "SOURCE_UNAVAILABLE",
+      "STALE_LIST",
+      "DATA_READY"
+    ],
+    "failure_mapping": {
+      "HTTP_500": "SOURCE_UNAVAILABLE + reason_code HTTP_500",
+      "INVALID_JSON": "SOURCE_UNAVAILABLE + reason_code INVALID_JSON",
+      "MISSING_STATUS": "SOURCE_UNAVAILABLE + reason_code MISSING_STATUS",
+      "REQUEST_TIMEOUT": "SOURCE_UNAVAILABLE + reason_code REQUEST_TIMEOUT",
+      "UNKNOWN_STATUS": "SOURCE_UNAVAILABLE + reason_code UNKNOWN_STATUS"
+    },
+    "note": "Interface failures return SOURCE_UNAVAILABLE + reason_code, never disguised as the confirmed DATA_NOT_READY state. Update time is split into official_last_update_time / last_successful_fetch_at / server_generated_at; STALE is the dual freshness check.",
+    "page_states": [
+      "NO_SELECTION",
+      "IDENTITY_MISMATCH"
+    ]
+  },
+  "version": "1.0"
+}
