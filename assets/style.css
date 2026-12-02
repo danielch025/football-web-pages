@@ -34,6 +34,13 @@ table.fields th, table.fields td { text-align: left; padding: 6px 4px;
   border-bottom: 1px solid var(--line); vertical-align: top; }
 table.fields th { width: 38%; color: var(--muted); font-weight: 600; }
 .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+/* v9: tables inside a scroll container take their natural (max-content)
+   width at every viewport, so headers are never squeezed into 3-4 lines
+   on desktop; the container scrolls instead. min-width keeps narrower
+   tables filling the card. th width:auto neutralises the 38% first-column
+   rule, which is meaningless for multi-column tables. */
+.table-scroll table.fields { width: max-content; min-width: 100%; }
+.table-scroll table.fields th { width: auto; }
 .badge { display: inline-block; padding: 1px 8px; border-radius: 999px;
   font-size: 12px; border: 1px solid var(--line); background: var(--bg); }
 footer { max-width: 720px; margin: 0 auto; padding: 8px 16px 32px;
