@@ -1,4 +1,4 @@
-/* 临界 · Football Intelligence — six-page web framework (static prototype).
+/* 足球预测 · Football Intelligence — six-page web framework (static prototype).
    Mobile-first. Shared nav + empty-state styling for all six pages. */
 * { box-sizing: border-box; }
 :root { --bg: #f6f7f9; --card: #ffffff; --ink: #1a1d21; --muted: #5c6670;
