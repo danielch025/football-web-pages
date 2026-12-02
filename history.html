@@ -23,7 +23,7 @@
 </div>
 <div class="card">
 <h2>快照清单（6 份，冻结覆盖率与结算覆盖率均为 100/100）</h2>
-<table class="fields">
+<div class="table-scroll"><table class="fields">
 <tr><th>快照</th><th>模型版本</th><th>冻结文件（SHA-256 前 8 位）</th><th>结算文件（SHA-256 前 8 位）</th><th>冻结覆盖</th><th>结算覆盖</th></tr>
 <tr><td>EARLY_V1</td><td>INTERNAL_ELO_V1</td><td>freeze_step6_EARLY_V1.json（1a417ada…）</td><td>settlement_step6_EARLY_V1.json（6ca2b0f8…）</td><td>100/100</td><td>100/100</td></tr>
 <tr><td>EARLY_V1.1</td><td>INTERNAL_ELO_V1.1（候选）</td><td>freeze_step6_EARLY_V1.1.json（4535f88a…）</td><td>settlement_step6_EARLY_V1.1.json（d0eac123…）</td><td>100/100</td><td>100/100</td></tr>
@@ -31,14 +31,14 @@
 <tr><td>FINAL_V1.1</td><td>INTERNAL_ELO_V1.1（候选）</td><td>freeze_step6_FINAL_V1.1.json（28a36ab2…）</td><td>settlement_step6_FINAL_V1.1.json（7f7e5182…）</td><td>100/100</td><td>100/100</td></tr>
 <tr><td>FINAL_REPLAY_V1</td><td>INTERNAL_ELO_V1</td><td>freeze_step6_1_FINAL_REPLAY_V1.json（cbc6332f…）</td><td>settlement_step6_1_FINAL_REPLAY_V1.json（4409100f…）</td><td>100/100</td><td>100/100</td></tr>
 <tr><td>FINAL_REPLAY_V1.1</td><td>INTERNAL_ELO_V1.1（候选）</td><td>freeze_step6_1_FINAL_REPLAY_V1.1.json（dc2ddf30…）</td><td>settlement_step6_1_FINAL_REPLAY_V1.1.json（983502ac…）</td><td>100/100</td><td>100/100</td></tr>
-</table>
+</table></div>
 <p class="muted">样本：walkforward_v1_predictions.csv 按（日期，比赛编号）排序的最后 100 行，2026-09-12 至 2026-09-20，与 1A 演练同一样本。EARLY 截止日 = 比赛日 − 7 天；FINAL_REPLAY 截止为每场真实开球 UTC（步骤 6.1 时间边界修复）。完整 SHA-256 见契约 data/history_contract.json（版本 1.0）与步骤 6 / 步骤 6.1 清单。</p>
 </div>
 <div class="card">
 <h2>汇总结算表（6 份快照，数字全部取自结算文件）</h2>
 <p class="muted">胜平负命中率用全精度概率判取最大值、精确平局拆分计分 1/k（本批 100 场精确平局 0 次，规则已实现但未触发）。M1 是市场隐含概率，不是纯模型概率；M2/M3 是实验参数，不是推荐权重。命中率一律带 95% 区间——n=100，单看 51.0% 这类数字不能当模型表现。</p>
 <h3>EARLY_V1（INTERNAL_ELO_V1）</h3>
-<table class="fields">
+<div class="table-scroll"><table class="fields">
 <tr><th>玩法</th><th>命中率（95% 区间）</th><th>RPS（均值 [区间]）</th><th>对数损失（均值 [区间]）</th><th>Brier（均值 [区间]）</th></tr>
 <tr><th>M0 纯模型</th><td>51.0%（41.35%–60.58%）</td><td>0.2034 [0.1768, 0.2300]</td><td>0.9976 [0.9117, 1.0834]</td><td>0.5945 [0.5350, 0.6540]</td></tr>
 <tr><th>M1 市场隐含</th><td colspan="4">NOT_AVAILABLE（无截止日时点的存档市场赔率，收盘赔率不得冒充早期赔率）</td></tr>
@@ -48,10 +48,10 @@
 <tr><th>比分 31 类前三</th><td>27.0%（19.27%–36.43%）</td><td>—</td><td>—</td><td>—</td></tr>
 <tr><th>总进球 8 档头名</th><td>20.0%（13.34%–28.88%）</td><td>—</td><td>—</td><td>—</td></tr>
 <tr><th>让球</th><td colspan="4">NOT_AVAILABLE（EARLY 快照无让球；无截止日时点的存档让球线）</td></tr>
-</table>
+</table></div>
 <p class="muted">结算文件 settlement_step6_EARLY_V1.json（SHA-256 6ca2b0f8…）；冻结文件 freeze_step6_EARLY_V1.json（SHA-256 1a417ada…）。比分头名/前三按全部 31 类概率排名；胜平负命中率用全精度概率判取最大值、精确平局拆分计分 1/k（本批 100 场精确平局 0 次，规则已实现但未触发）。</p>
 <h3>EARLY_V1.1（INTERNAL_ELO_V1.1）</h3>
-<table class="fields">
+<div class="table-scroll"><table class="fields">
 <tr><th>玩法</th><th>命中率（95% 区间）</th><th>RPS（均值 [区间]）</th><th>对数损失（均值 [区间]）</th><th>Brier（均值 [区间]）</th></tr>
 <tr><th>M0 纯模型</th><td>51.0%（41.35%–60.58%）</td><td>0.1987 [0.1750, 0.2225]</td><td>0.9832 [0.9073, 1.0591]</td><td>0.5824 [0.5295, 0.6354]</td></tr>
 <tr><th>M1 市场隐含</th><td colspan="4">NOT_AVAILABLE（无截止日时点的存档市场赔率，收盘赔率不得冒充早期赔率）</td></tr>
@@ -61,10 +61,10 @@
 <tr><th>比分 31 类前三</th><td>32.0%（23.67%–41.66%）</td><td>—</td><td>—</td><td>—</td></tr>
 <tr><th>总进球 8 档头名</th><td>20.0%（13.34%–28.88%）</td><td>—</td><td>—</td><td>—</td></tr>
 <tr><th>让球</th><td colspan="4">NOT_AVAILABLE（EARLY 快照无让球；无截止日时点的存档让球线）</td></tr>
-</table>
+</table></div>
 <p class="muted">结算文件 settlement_step6_EARLY_V1.1.json（SHA-256 d0eac123…）；冻结文件 freeze_step6_EARLY_V1.1.json（SHA-256 4535f88a…）。比分头名/前三按全部 31 类概率排名；胜平负命中率用全精度概率判取最大值、精确平局拆分计分 1/k（本批 100 场精确平局 0 次，规则已实现但未触发）。</p>
 <h3>FINAL_V1（INTERNAL_ELO_V1）</h3>
-<table class="fields">
+<div class="table-scroll"><table class="fields">
 <tr><th>玩法</th><th>命中率（95% 区间）</th><th>RPS（均值 [区间]）</th><th>对数损失（均值 [区间]）</th><th>Brier（均值 [区间]）</th></tr>
 <tr><th>M0 纯模型</th><td>51.0%（41.35%–60.58%）</td><td>0.2049 [0.1781, 0.2317]</td><td>1.0018 [0.9153, 1.0882]</td><td>0.5976 [0.5376, 0.6576]</td></tr>
 <tr><th>M1 市场隐含</th><td>48.0%（38.46%–57.68%）</td><td>0.1973 [0.1715, 0.2231]</td><td>0.9748 [0.8838, 1.0659]</td><td>0.5813 [0.5172, 0.6454]</td></tr>
@@ -74,10 +74,10 @@
 <tr><th>比分 31 类前三</th><td>28.0%（20.14%–37.49%）</td><td>—</td><td>—</td><td>—</td></tr>
 <tr><th>总进球 8 档头名</th><td>20.0%（13.34%–28.88%）</td><td>—</td><td>—</td><td>—</td></tr>
 <tr><th>让球</th><td>44.0%（34.67%–53.77%）</td><td colspan="3">—</td></tr>
-</table>
+</table></div>
 <p class="muted">结算文件 settlement_step6_FINAL_V1.json（SHA-256 956ef9a6…）；冻结文件 freeze_step6_FINAL_V1.json（SHA-256 53fb8e63…）。比分头名/前三按全部 31 类概率排名；胜平负命中率用全精度概率判取最大值、精确平局拆分计分 1/k（本批 100 场精确平局 0 次，规则已实现但未触发）。</p>
 <h3>FINAL_V1.1（INTERNAL_ELO_V1.1）</h3>
-<table class="fields">
+<div class="table-scroll"><table class="fields">
 <tr><th>玩法</th><th>命中率（95% 区间）</th><th>RPS（均值 [区间]）</th><th>对数损失（均值 [区间]）</th><th>Brier（均值 [区间]）</th></tr>
 <tr><th>M0 纯模型</th><td>50.0%（40.38%–59.62%）</td><td>0.2006 [0.1767, 0.2245]</td><td>0.9881 [0.9119, 1.0643]</td><td>0.5864 [0.5331, 0.6397]</td></tr>
 <tr><th>M1 市场隐含</th><td>48.0%（38.46%–57.68%）</td><td>0.1973 [0.1715, 0.2231]</td><td>0.9748 [0.8838, 1.0659]</td><td>0.5813 [0.5172, 0.6454]</td></tr>
@@ -87,10 +87,10 @@
 <tr><th>比分 31 类前三</th><td>32.0%（23.67%–41.66%）</td><td>—</td><td>—</td><td>—</td></tr>
 <tr><th>总进球 8 档头名</th><td>20.0%（13.34%–28.88%）</td><td>—</td><td>—</td><td>—</td></tr>
 <tr><th>让球</th><td>45.0%（35.61%–54.76%）</td><td colspan="3">—</td></tr>
-</table>
+</table></div>
 <p class="muted">结算文件 settlement_step6_FINAL_V1.1.json（SHA-256 7f7e5182…）；冻结文件 freeze_step6_FINAL_V1.1.json（SHA-256 28a36ab2…）。比分头名/前三按全部 31 类概率排名；胜平负命中率用全精度概率判取最大值、精确平局拆分计分 1/k（本批 100 场精确平局 0 次，规则已实现但未触发）。</p>
 <h3>FINAL_REPLAY_V1（INTERNAL_ELO_V1）</h3>
-<table class="fields">
+<div class="table-scroll"><table class="fields">
 <tr><th>玩法</th><th>命中率（95% 区间）</th><th>RPS（均值 [区间]）</th><th>对数损失（均值 [区间]）</th><th>Brier（均值 [区间]）</th></tr>
 <tr><th>M0 纯模型</th><td>51.0%（41.35%–60.58%）</td><td>0.2049 [0.1781, 0.2317]</td><td>1.0018 [0.9153, 1.0882]</td><td>0.5976 [0.5376, 0.6576]</td></tr>
 <tr><th>M1 市场隐含</th><td>48.0%（38.46%–57.68%）</td><td>0.1973 [0.1715, 0.2231]</td><td>0.9748 [0.8838, 1.0659]</td><td>0.5813 [0.5172, 0.6454]</td></tr>
@@ -100,10 +100,10 @@
 <tr><th>比分 31 类前三</th><td>28.0%（20.14%–37.49%）</td><td>—</td><td>—</td><td>—</td></tr>
 <tr><th>总进球 8 档头名</th><td>20.0%（13.34%–28.88%）</td><td>—</td><td>—</td><td>—</td></tr>
 <tr><th>让球</th><td>44.0%（34.67%–53.77%）</td><td colspan="3">—</td></tr>
-</table>
+</table></div>
 <p class="muted">结算文件 settlement_step6_1_FINAL_REPLAY_V1.json（SHA-256 4409100f…）；冻结文件 freeze_step6_1_FINAL_REPLAY_V1.json（SHA-256 cbc6332f…）。比分头名/前三按全部 31 类概率排名；胜平负命中率用全精度概率判取最大值、精确平局拆分计分 1/k（本批 100 场精确平局 0 次，规则已实现但未触发）。</p>
 <h3>FINAL_REPLAY_V1.1（INTERNAL_ELO_V1.1）</h3>
-<table class="fields">
+<div class="table-scroll"><table class="fields">
 <tr><th>玩法</th><th>命中率（95% 区间）</th><th>RPS（均值 [区间]）</th><th>对数损失（均值 [区间]）</th><th>Brier（均值 [区间]）</th></tr>
 <tr><th>M0 纯模型</th><td>50.0%（40.38%–59.62%）</td><td>0.2006 [0.1767, 0.2245]</td><td>0.9881 [0.9119, 1.0643]</td><td>0.5864 [0.5331, 0.6397]</td></tr>
 <tr><th>M1 市场隐含</th><td>48.0%（38.46%–57.68%）</td><td>0.1973 [0.1715, 0.2231]</td><td>0.9748 [0.8838, 1.0659]</td><td>0.5813 [0.5172, 0.6454]</td></tr>
@@ -113,13 +113,13 @@
 <tr><th>比分 31 类前三</th><td>32.0%（23.67%–41.66%）</td><td>—</td><td>—</td><td>—</td></tr>
 <tr><th>总进球 8 档头名</th><td>20.0%（13.34%–28.88%）</td><td>—</td><td>—</td><td>—</td></tr>
 <tr><th>让球</th><td>45.0%（35.61%–54.76%）</td><td colspan="3">—</td></tr>
-</table>
+</table></div>
 <p class="muted">结算文件 settlement_step6_1_FINAL_REPLAY_V1.1.json（SHA-256 983502ac…）；冻结文件 freeze_step6_1_FINAL_REPLAY_V1.1.json（SHA-256 dc2ddf30…）。比分头名/前三按全部 31 类概率排名；胜平负命中率用全精度概率判取最大值、精确平局拆分计分 1/k（本批 100 场精确平局 0 次，规则已实现但未触发）。</p>
 </div>
 <div class="card">
 <h2>补充指标与 95% 区间方法</h2>
 <p class="muted">本卡为 GPT 第 5 页验证后续补记（2026-12-02）：比分 31 类 Brier/对数损失六份快照均已在上方汇总结算表展示（结算文件原值；本轮从已冻结文件重算核对，最大偏差 Brier 0.0000、对数损失 0.0000，容差 0.001，通过）；总进球 8 档 RPS 与让球 RPS 为本轮从已冻结文件只读算出，未重跑快照。</p>
-<table class="fields">
+<div class="table-scroll"><table class="fields">
 <tr><th>快照</th><th>总进球 8 档 RPS（自助法 95% 区间）</th><th>让球 RPS（自助法 95% 区间）</th><th>让球线说明</th></tr>
 <tr><th>EARLY_V1</th><td>0.1375 [0.1189, 0.1571]</td><td>NOT_AVAILABLE</td><td>EARLY 快照无让球</td></tr>
 <tr><th>EARLY_V1.1</th><td>0.1341 [0.1168, 0.1524]</td><td>NOT_AVAILABLE</td><td>EARLY 快照无让球</td></tr>
@@ -127,14 +127,14 @@
 <tr><th>FINAL_V1.1</th><td>0.1341 [0.1169, 0.1524]</td><td>0.2297 [0.2065, 0.2539]</td><td>Bet365 收盘参考线</td></tr>
 <tr><th>FINAL_REPLAY_V1</th><td>0.1375 [0.1189, 0.1571]</td><td>0.2297 [0.2022, 0.2590]</td><td>Bet365 收盘参考线</td></tr>
 <tr><th>FINAL_REPLAY_V1.1</th><td>0.1341 [0.1169, 0.1524]</td><td>0.2297 [0.2065, 0.2539]</td><td>Bet365 收盘参考线</td></tr>
-</table>
+</table></div>
 <p class="muted">让球线为 Bet365 收盘让球参考线（四舍五入取整），不是官方体彩让球线；官方让球仍为 DATA_NOT_READY。让球 RPS 按客让/走盘/主让三类有序排名概率分数计算。</p>
 <p class="muted">95% 区间方法：命中率类用 Wilson 区间（抽样单位=场，n=100/快照，确定性方法、无种子）；已冻结的均值类指标（胜平负 RPS/对数损失/Brier、比分 Brier/对数损失）用均值 ± 1.96×标准差/√n（冻结文件原口径，不追改）；新增的两个 RPS 用每快照配对自助法（百分位 2.5%/97.5%，重抽样 10000 次、种子 20261202、抽样单位=场，同一快照的两个指标共用同一重抽样索引集以保持配对）。n=100，六份快照为同一 1A 样本；FINAL_REPLAY = FINAL（同一概率），不是两次独立验证。</p>
 </div>
 <div class="card">
 <h2>逐场清单：FINAL_REPLAY_V1（100 场）</h2>
 <p class="muted">重放演练逐场记录：冻结预测与实际赛果的逐场核对。逐场计分之和：胜平负 M0 51.0、比分头名 12.0、比分前三 28.0、总进球头名 20.0，与汇总结算表一致。</p>
-<table class="fields">
+<div class="table-scroll"><table class="fields">
 <tr><th>日期</th><th>内部编号</th><th>体彩编号</th><th>快照编号</th><th>对阵</th><th>实际比分</th><th>胜平负 M0</th><th>比分头名</th><th>总进球头名</th></tr>
 <tr id="row-FINAL_REPLAY_V1-ENG1:2026-27:T024:T027"><td>2026-09-12</td><td>ENG1:2026-27:T024:T027</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>AFC Bournemouth vs Brentford FC</td><td>2-2</td><td>未命中</td><td>未命中</td><td>未命中</td></tr>
 <tr id="row-FINAL_REPLAY_V1-ENG1:2026-27:T026:T043"><td>2026-09-12</td><td>ENG1:2026-27:T026:T043</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Aston Villa FC vs Nottingham Forest FC</td><td>1-2</td><td>未命中</td><td>未命中</td><td>未命中</td></tr>
@@ -236,15 +236,15 @@
 <tr id="row-FINAL_REPLAY_V1-ITA1:2026-27:T109:T106"><td>2026-09-20</td><td>ITA1:2026-27:T109:T106</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Frosinone Calcio vs Como 1907</td><td>2-0</td><td>命中</td><td>未命中</td><td>命中</td></tr>
 <tr id="row-FINAL_REPLAY_V1-ITA1:2026-27:T112:T103"><td>2026-09-20</td><td>ITA1:2026-27:T112:T103</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Juventus FC vs Atalanta BC</td><td>2-0</td><td>命中</td><td>未命中</td><td>命中</td></tr>
 <tr id="row-FINAL_REPLAY_V1-ITA1:2026-27:T113:T110"><td>2026-09-20</td><td>ITA1:2026-27:T113:T110</td><td>无数据（未接通官方清单）</td><td>FINAL_REPLAY_V1</td><td>Parma Calcio 1913 vs Genoa CFC</td><td>2-1</td><td>命中</td><td>未命中</td><td>未命中</td></tr>
-</table>
+</table></div>
 </div>
 <div class="card">
 <h2>半全场研究附录 <span class="badge">只作研究</span></h2>
-<table class="fields">
+<div class="table-scroll"><table class="fields">
 <tr><th>模型</th><th>头名命中率</th><th>场次</th></tr>
 <tr><td>V1</td><td>35.0%（35.0/100）</td><td>100 场均有实际半场比分</td></tr>
 <tr><td>V1.1（候选）</td><td>35.0%（35.0/100）</td><td>100 场均有实际半场比分</td></tr>
-</table>
+</table></div>
 <p class="muted">研究模型：统一上半场占比拆分（α 主 0.4594、α 客 0.4397 是研究参数，预热数据拟合的上半场占比，不是比赛预测），带额外上半场拆分假设，不是直接从全场矩阵推导；不进正式推荐，不进主结算表。</p>
 </div>
 <div class="card">

@@ -33,6 +33,7 @@ table.fields { width: 100%; border-collapse: collapse; font-size: 14px; }
 table.fields th, table.fields td { text-align: left; padding: 6px 4px;
   border-bottom: 1px solid var(--line); vertical-align: top; }
 table.fields th { width: 38%; color: var(--muted); font-weight: 600; }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .badge { display: inline-block; padding: 1px 8px; border-radius: 999px;
   font-size: 12px; border: 1px solid var(--line); background: var(--bg); }
 footer { max-width: 720px; margin: 0 auto; padding: 8px 16px 32px;
