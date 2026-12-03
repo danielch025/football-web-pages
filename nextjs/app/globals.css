@@ -3795,6 +3795,12 @@ a.portal-live-row:hover { background: var(--accent-dim); }
   background: var(--panel); font-size: 13px; line-height: 1.6; color: var(--ink-soft);
 }
 
+/* --- Round 9: keep the risk note's numbers intact. `main p` uses
+   overflow-wrap: break-word, which split "1.2074" as "1." / "2074" at a
+   line edge on the live site (browser self-check, 1919px). Numbers ride
+   in .num spans so they move whole to the next line instead. --- */
+.risk-note .num { white-space: nowrap; }
+
 /* --- Round 5, issue 10: the history page's one-line summary above the
    latest-snapshot table, so the first screen is not only a number wall. --- */
 .kpi-lede {

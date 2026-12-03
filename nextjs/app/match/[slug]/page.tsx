@@ -117,14 +117,16 @@ export default async function MatchDetailPage({
             win). No number is hard-coded, and the note only renders when
             frozen WDL probabilities exist. */}
         {wdl && (
+          /* Round 9: numbers ride in .num spans (white-space: nowrap) so
+             they never break across lines; see globals.css .risk-note .num. */
           <p className="risk-note">
             风险提示：历史回测显示，当前模型（V1）的主胜概率系统性偏高——
-            {model.samples.backtest.n} 场回测的 10 个主胜概率分档中，
-            {countOverPredicted(model.calibration.V1.deciles)} 档的预测高于实际发生率，
-            平均绝对误差 {(model.calibration.V1.mae * 100).toFixed(2)} 个百分点
-            （校准截距 {model.calibration.V1.intercept.toFixed(4)}、斜率{" "}
-            {model.calibration.V1.slope.toFixed(4)}）。本场主胜{" "}
-            {(wdl.pure_model.home * 100).toFixed(1)}% 是纯模型估计，宜按偏高来理解，
+            <span className="num">{model.samples.backtest.n}</span> 场回测的 <span className="num">10</span> 个主胜概率分档中，
+            <span className="num">{countOverPredicted(model.calibration.V1.deciles)}</span> 档的预测高于实际发生率，
+            平均绝对误差 <span className="num">{(model.calibration.V1.mae * 100).toFixed(2)}</span> 个百分点
+            （校准截距 <span className="num">{model.calibration.V1.intercept.toFixed(4)}</span>、斜率{" "}
+            <span className="num">{model.calibration.V1.slope.toFixed(4)}</span>）。本场主胜{" "}
+            <span className="num">{(wdl.pure_model.home * 100).toFixed(1)}%</span> 是纯模型估计，宜按偏高来理解，
             不是结果保证。数字来源：冻结模型合同的校准诊断。
           </p>
         )}
