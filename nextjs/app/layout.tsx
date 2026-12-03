@@ -23,16 +23,18 @@
 //     CSS variables --font-plex / --font-barlow are unchanged, so globals.css
 //     needs no change.
 //  8. Step 1 data layer (r2 §3.2/§3.3): the footer shows the frozen batch
-//     id, the batch-manifest SHA (short), the data state, the data date and
-//     the page build time on every page, so stale data can never pass as
-//     current. The build time is labelled as such — it is never presented
-//     as the data's update time (contracts: display only the official value
-//     for data freshness, never build/system time).
+//     id, the data state, the data date and the page build time on every
+//     page, so stale data can never pass as current. The build time is
+//     labelled as such — it is never presented as the data's update time
+//     (contracts: display only the official value for data freshness,
+//     never build/system time). The batch-manifest SHA was shown here
+//     until the 2026-12-03 phone UX fix (audit P11) removed it from the
+//     UI; the batch id still identifies the batch.
 import type { Metadata } from "next";
 import Link from "next/link";
 import localFont from "next/font/local";
 import { ScrollFx } from "./components/ScrollFx";
-import { MainNav } from "./components/MainNav";
+import { MainNav, TabBar } from "./components/MainNav";
 import { getFrozenData } from "@/lib/contracts";
 import "./globals.css";
 
@@ -105,8 +107,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 界面基于 theopenmodel（MIT）。仅作足球统计预测展示，不是投注或投资建议。
               </p>
               <p style={{ margin: "10px 0 0", fontSize: 12.5, color: "var(--muted)" }}>
-                冻结批次 {batch.batch_id} · 清单 SHA {batch.manifest_sha256.slice(0, 12)}… ·
-                数据状态 {status.status} · 数据日期 {status.date} · 页面构建时间 {buildTime}（北京时间）
+                冻结批次 {batch.batch_id} · 数据状态 {status.status} · 数据日期 {status.date} ·
+                页面构建时间 {buildTime}（北京时间）
               </p>
             </div>
             <div>
@@ -122,6 +124,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </div>
           </div>
         </footer>
+        <TabBar />
       </body>
     </html>
   );

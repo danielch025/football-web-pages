@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Fixture } from "@/lib/fixtures";
-import { Crest } from "./Crest";
 import { Kickoff } from "./Kickoff";
 
 // Step 3：概率取冻结合同（Fixture.probabilities，胜平负纯模型 M0），不重算。
@@ -18,6 +17,7 @@ export function PortalMatchday({
   description,
   showAllLink = true,
   emptyState,
+  showGuide = true,
 }: {
   fixtures: Fixture[];
   title: string;
@@ -26,6 +26,10 @@ export function PortalMatchday({
   showAllLink?: boolean;
   /** 空列表时显示的内容；未传时显示默认中文空状态。 */
   emptyState?: ReactNode;
+  /** Phone UX 2026-12-03 (audit P4): the probability legend appears once
+      per page, not once per day group. Callers pass showGuide={false} for
+      every group after the first. */
+  showGuide?: boolean;
 }) {
   return (
     <section className="portal-section portal-matchday" data-reveal id="upcoming-predictions" aria-labelledby="portal-matchday-title">
@@ -41,20 +45,25 @@ export function PortalMatchday({
         )}
       </header>
 
-      <aside className="portal-probability-guide" aria-label="如何读概率百分比">
-        <div>
-          <span className="portal-probability-guide-number">60%</span>
-          <p>表示在 10 场类似比赛中，该结果约出现 6 次（冻结纯模型概率）。</p>
-        </div>
-        <div>
-          <span>三个结果</span>
-          <p>主胜、平局、客胜三项概率相加恒为 100%。</p>
-        </div>
-        <div>
-          <span>最可能 ≠ 一定</span>
-          <p>最高的一项只是当前最可能的估计，不是保证。</p>
-        </div>
-      </aside>
+      {showGuide && (
+        <details className="portal-probability-guide-details">
+          <summary>如何读概率百分比</summary>
+          <div className="portal-probability-guide" aria-label="如何读概率百分比">
+            <div>
+              <span className="portal-probability-guide-number">60%</span>
+              <p>表示在 10 场类似比赛中，该结果约出现 6 次（冻结纯模型概率）。</p>
+            </div>
+            <div>
+              <span>三个结果</span>
+              <p>主胜、平局、客胜三项概率相加恒为 100%。</p>
+            </div>
+            <div>
+              <span>最可能 ≠ 一定</span>
+              <p>最高的一项只是当前最可能的估计，不是保证。</p>
+            </div>
+          </div>
+        </details>
+      )}
 
       {fixtures.length > 0 ? (
         <ol className="portal-match-list">
@@ -71,23 +80,19 @@ export function PortalMatchday({
                       <span>体彩 {fixture.sporttery_number}</span>
                       <span>在售</span>
                       <Kickoff iso={fixture.kickoff_time} style="time" />
-                      {fixture.sale_cutoff ? (
+                      {fixture.sale_cutoff && (
                         <span>
                           截止 <Kickoff iso={fixture.sale_cutoff} style="time" />
                         </span>
-                      ) : (
-                        <span>截止时间未冻结</span>
                       )}
                     </div>
 
                     <div className="portal-match-teams">
                       <span className="portal-match-team">
-                        <Crest club={fixture.home.name} slug={fixture.home.team_id} />
                         <strong>{fixture.home.name}</strong>
                       </span>
                       <span className="portal-match-versus">vs</span>
                       <span className="portal-match-team is-away">
-                        <Crest club={fixture.away.name} slug={fixture.away.team_id} />
                         <strong>{fixture.away.name}</strong>
                       </span>
                     </div>
@@ -95,7 +100,7 @@ export function PortalMatchday({
                     {p ? (
                       <dl className="portal-match-probabilities" aria-label={`冻结概率：${fixture.home.name}胜、平局、${fixture.away.name}胜`}>
                         <div className={probabilityClass(p.home, leader)}>
-                          <dt title={`${fixture.home.name}获胜`}>{fixture.home.name}</dt>
+                          <dt title={`${fixture.home.name}获胜`}>主胜</dt>
                           <dd>{(p.home * 100).toFixed(1)}%</dd>
                         </div>
                         <div className={probabilityClass(p.draw, leader)}>
@@ -103,7 +108,7 @@ export function PortalMatchday({
                           <dd>{(p.draw * 100).toFixed(1)}%</dd>
                         </div>
                         <div className={probabilityClass(p.away, leader)}>
-                          <dt title={`${fixture.away.name}获胜`}>{fixture.away.name}</dt>
+                          <dt title={`${fixture.away.name}获胜`}>客胜</dt>
                           <dd>{(p.away * 100).toFixed(1)}%</dd>
                         </div>
                       </dl>

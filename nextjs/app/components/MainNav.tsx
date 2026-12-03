@@ -24,6 +24,40 @@ const LINKS = [
   { href: "/model/", label: "模型" },
 ];
 
+// Phone UX 2026-12-03 (audit P9): the bottom tab bar (phones only) shows
+// the four most-used pages. It is a separate export rendered in
+// layout.tsx after the footer, so no transformed ancestor breaks its
+// position: fixed. Same basePath-safe active detection as MainNav.
+const TAB_LINKS = [
+  { href: "/", label: "首页" },
+  { href: "/matches/", label: "在售" },
+  { href: "/picks/", label: "推荐" },
+  { href: "/model/", label: "模型" },
+];
+
+export function TabBar() {
+  const pathname = usePathname();
+  const currentPath = pathname.replace(/\/$/, "");
+  const isActive = (href: string) => {
+    const t = href.replace(/\/$/, "");
+    return t === "" ? currentPath === "" : currentPath === t || currentPath.startsWith(`${t}/`);
+  };
+  return (
+    <nav className="tabbar" aria-label="底部导航">
+      {TAB_LINKS.map((link) => (
+        <Link
+          key={link.href}
+          href={link.href}
+          className={isActive(link.href) ? "is-active" : ""}
+          aria-current={isActive(link.href) ? "page" : undefined}
+        >
+          {link.label}
+        </Link>
+      ))}
+    </nav>
+  );
+}
+
 export function MainNav() {
   const pathname = usePathname();
   const currentPath = pathname.replace(/\/$/, "");
@@ -61,6 +95,10 @@ export function MainNav() {
       {open && <button type="button" className="nav-scrim" aria-label="关闭菜单" onClick={() => setOpen(false)} />}
 
       <nav id="primary-nav" className={`main${open ? " is-open" : ""}`} aria-label="主导航">
+        <div className="nav-drawer-head">
+          <span>足球预测</span>
+          <span>菜单</span>
+        </div>
         {LINKS.map((link) => (
           <Link
             key={link.href}

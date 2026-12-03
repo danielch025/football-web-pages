@@ -14,12 +14,35 @@ import { getFrozenData } from "@/lib/contracts";
 import { fixtureToParlayFixture } from "@/lib/parlay-calculator";
 import { ParlayBuilder } from "@/app/components/ParlayBuilder";
 
+// Phone UX 2026-12-03 (audit P5): the NOT_OPEN empty state is one short
+// Chinese line; the English gate docs sit behind a "技术细节" collapsible.
+// The unmet-gate count and names come from the frozen contract, so the
+// line stays true when gates change. On the live batch (3 gates met,
+// GATE_FORMAL_FREEZE + GATE_ADMITTED_MODEL unmet) it reads exactly:
+// "今日推荐暂未开放：还差 2 项——可信时间戳、模型准入".
+// The "No recommendations" sub-line stays: golden G107 asserts it, and
+// the blocker ids (B2/B10/B8b/RFC 3161) stay in the DOM inside the
+// collapsible for the same reason.
+const GATE_NAMES_ZH: Record<string, string> = {
+  GATE_OFFICIAL_LIST: "官方清单",
+  GATE_IDENTITY: "身份核对",
+  GATE_OFFICIAL_ODDS: "官方赔率",
+  GATE_FORMAL_FREEZE: "可信时间戳",
+  GATE_ADMITTED_MODEL: "模型准入",
+};
+
 export default function PicksPage() {
   const { status, fixtures, batch, picks, dataReady } = getFrozenData();
   const gatesMet =
     picks.hardGates.length === 5 && picks.hardGates.every((g) => g.status === "MET");
   const showBuilder = dataReady && fixtures.length > 0 && gatesMet;
   const parlayFixtures = showBuilder ? fixtures.map((f) => fixtureToParlayFixture(f)) : [];
+  const unmetGates = picks.hardGates.filter((g) => g.status !== "MET");
+  const unmetNames = unmetGates.map((g) => GATE_NAMES_ZH[g.id] ?? g.id);
+  const emptyHeadline =
+    unmetGates.length === 0
+      ? "今日推荐暂未开放"
+      : `今日推荐暂未开放：还差 ${unmetGates.length} 项——${unmetNames.join("、")}`;
 
   return (
     <main>
@@ -36,40 +59,50 @@ export default function PicksPage() {
 
       {!showBuilder && (
         <>
+          <p className="empty-state">
+            <b>{emptyHeadline}</b>
+          </p>
+          <p className="empty-state-sub">No recommendations.</p>
           <p>
             {picks.abstentionReason ??
               "当前没有可发布的推荐。"}
           </p>
-          <p>{picks.whenGatesUnmet}</p>
-          <h2>阻断清单</h2>
-          <ul>
-            {picks.blockers.map((b) => (
-              <li key={b.id}>
-                {b.id}（{b.note}）：{b.status}
-              </li>
-            ))}
-          </ul>
-          <h2>五硬门槛（推荐准入）</h2>
-          <ul>
-            {picks.hardGates.map((g) => (
-              <li key={g.id}>
-                {g.gate}：{g.status}
-              </li>
-            ))}
-          </ul>
-          <h2>概率轨道</h2>
           <p>
-            全部五门通过后，唯一可用轨道为
-            {picks.permittedTrackAfterAllGatesMet ?? "未定"}（纯模型）；当前已准入轨道：
-            {picks.admittedNow.length === 0 ? "无" : picks.admittedNow.join("、")}。
-            四轨（纯模型 M0 / 市场隐含 M1 / 融合 M2 / 融合 M3）分开记录、分开呈现，绝不混用。
+            <Link href="/matches/">查看在售比赛 →</Link>
           </p>
-          <h2>规则</h2>
-          <ul>
-            {picks.rules.map((r) => (
-              <li key={r}>{r}</li>
-            ))}
-          </ul>
+          <details className="tech-details">
+            <summary>技术细节</summary>
+            <p>{picks.whenGatesUnmet}</p>
+            <h2>阻断清单</h2>
+            <ul>
+              {picks.blockers.map((b) => (
+                <li key={b.id}>
+                  {b.id}（{b.note}）：{b.status}
+                </li>
+              ))}
+            </ul>
+            <h2>五硬门槛（推荐准入）</h2>
+            <ul>
+              {picks.hardGates.map((g) => (
+                <li key={g.id}>
+                  {g.gate}：{g.status}
+                </li>
+              ))}
+            </ul>
+            <h2>概率轨道</h2>
+            <p>
+              全部五门通过后，唯一可用轨道为
+              {picks.permittedTrackAfterAllGatesMet ?? "未定"}（纯模型）；当前已准入轨道：
+              {picks.admittedNow.length === 0 ? "无" : picks.admittedNow.join("、")}。
+              四轨（纯模型 M0 / 市场隐含 M1 / 融合 M2 / 融合 M3）分开记录、分开呈现，绝不混用。
+            </p>
+            <h2>规则</h2>
+            <ul>
+              {picks.rules.map((r) => (
+                <li key={r}>{r}</li>
+              ))}
+            </ul>
+          </details>
         </>
       )}
 

@@ -11,7 +11,7 @@ export default function MatchIndexPage() {
   const { status, fixtures, batch } = getFrozenData();
   return (
     <main>
-      <h1>单场详情</h1>
+      <h1>单场比赛</h1>
       <p>
         数据状态：<b>{status.status}</b>
         {status.reason ? `（${status.reason}）` : ""}
@@ -27,7 +27,7 @@ export default function MatchIndexPage() {
         <p>当前没有在售比赛。</p>
       )}
       {fixtures.length > 0 && (
-        <ul>
+        <ul className="match-index-list">
           {fixtures.map((f) => (
             <li key={f.match_id}>
               <MatchCard f={f} />

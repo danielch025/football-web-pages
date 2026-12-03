@@ -87,30 +87,36 @@ export default function HomePage() {
     }
     return { ...s, href };
   });
+  // Phone UX 2026-12-03 (audit P3): the per-match "截止时间未冻结"
+  // label is gone; the cutoff state is said once here instead.
+  const allCutoffNull = fixtures.length > 0 && fixtures.every((f) => !f.sale_cutoff);
 
   return (
     <main>
       <h1>首页</h1>
       <p>正式预测 · 数据以冻结合同为准，赛前冻结、可结算核账。</p>
 
-      <section>
+      {/* Phone UX 2026-12-03 (audit P1/P2): matches first — the compact
+          status strip sits above them and the three status sections are
+          folded into the "数据状态" collapsible below, so the first
+          screen shows matches instead of status text. */}
+      <section className="status-strip" aria-label="数据状态">
         <p>
           <LiveClock />
         </p>
         <p>
-          <b>{banner.big}</b>
-        </p>
-        <p>{banner.text}</p>
-        <p>
-          数据状态：<b>{status.status}</b>
-          {status.reason ? `（${status.reason}）` : ""}
+          <b>{banner.big}</b> — {banner.text}
         </p>
         <p>
-          数据日期：{status.date} · 冻结批次：{batch.batch_id} · 在售 {fixtures.length} 场
+          数据状态：<b>{status.status}</b> · 数据日期：{status.date} ·
+          冻结批次：{batch.batch_id} · 在售 {fixtures.length} 场
         </p>
+        {allCutoffNull && (
+          <p className="status-strip-note">销售截止：官方未提供。</p>
+        )}
         {dataReady && (
           <p>
-            <Link href="/matches/">前往竞彩比赛列表</Link>
+            <Link href="/matches/">查看全部在售 →</Link>
           </p>
         )}
       </section>
@@ -119,92 +125,96 @@ export default function HomePage() {
         <h2>今日场次</h2>
         {fixtures.length > 0 && <LiveTicker fixtures={fixtures} />}
         {fixtures.length === 0 && <p>当前没有在售比赛。</p>}
-        {groups.map((g) => (
+        {groups.map((g, i) => (
           <PortalMatchday
             key={g.key}
             fixtures={g.fixtures}
             title={g.title}
             description={`${g.fixtures.length} 场 · 按体彩编号排序`}
+            showGuide={i === 0}
           />
         ))}
       </section>
 
-      <section>
-        <h2>{homepage.listUsable.question}</h2>
-        <table className="data">
-          <tbody>
-            <tr>
-              <th>清单状态</th>
-              <td>
-                {homepage.listUsable.status}（{homepage.listUsable.answer}）
-              </td>
-            </tr>
-            <tr>
-              <th>已核验在售场次</th>
-              <td>
-                <CountUp end={homepage.listUsable.verifiedOnSaleMatches} /> 场
-              </td>
-            </tr>
-            <tr>
-              <th>原因</th>
-              <td>{homepage.listUsable.reason}</td>
-            </tr>
-            <tr>
-              <th>清单有效期</th>
-              <td>{homepage.freshness.listValidityHours} 小时</td>
-            </tr>
-          </tbody>
-        </table>
-        <p>{homepage.listUsable.wordingSentence}</p>
-        <p>{homepage.freshness.businessRuleNote}</p>
-      </section>
-
-      <section>
-        <h2>{homepage.modelState.question}</h2>
-        <table className="data">
-          <tbody>
-            <tr>
-              <th>当前模型</th>
-              <td>{homepage.modelState.currentModel}</td>
-            </tr>
-            <tr>
-              <th>候选模型</th>
-              <td>{homepage.modelState.candidate}</td>
-            </tr>
-            <tr>
-              <th>融合轨道与半全场</th>
-              <td>{homepage.modelState.tracks}</td>
-            </tr>
-            <tr>
-              <th>历史回测</th>
-              <td>
-                {homepage.modelState.verifiedHistory.label}{" "}
-                {homepage.modelState.verifiedHistory.rate}
-                （样本：{homepage.modelState.verifiedHistory.sample}；
-                {homepage.modelState.verifiedHistory.note}）
-              </td>
-            </tr>
-          </tbody>
-        </table>
-        <p>{homepage.modelState.verifiedHistory.source}</p>
-      </section>
-
-      <section>
-        <h2>{homepage.blockers.question}</h2>
-        <table className="data">
-          <tbody>
-            {homepage.blockers.remaining.map((b) => (
-              <tr key={b.id}>
-                <th>{b.id}</th>
+      <details className="tech-details">
+        <summary>数据状态</summary>
+        <section>
+          <h2>{homepage.listUsable.question}</h2>
+          <table className="data kv">
+            <tbody>
+              <tr>
+                <th>清单状态</th>
                 <td>
-                  {b.status}（{b.note}）
+                  {homepage.listUsable.status}（{homepage.listUsable.answer}）
                 </td>
               </tr>
-            ))}
-          </tbody>
-        </table>
-        <p>{homepage.blockers.liftedNote}</p>
-      </section>
+              <tr>
+                <th>已核验在售场次</th>
+                <td>
+                  <CountUp end={homepage.listUsable.verifiedOnSaleMatches} /> 场
+                </td>
+              </tr>
+              <tr>
+                <th>原因</th>
+                <td>{homepage.listUsable.reason}</td>
+              </tr>
+              <tr>
+                <th>清单有效期</th>
+                <td>{homepage.freshness.listValidityHours} 小时</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>{homepage.listUsable.wordingSentence}</p>
+          <p>{homepage.freshness.businessRuleNote}</p>
+        </section>
+
+        <section>
+          <h2>{homepage.modelState.question}</h2>
+          <table className="data kv">
+            <tbody>
+              <tr>
+                <th>当前模型</th>
+                <td>{homepage.modelState.currentModel}</td>
+              </tr>
+              <tr>
+                <th>候选模型</th>
+                <td>{homepage.modelState.candidate}</td>
+              </tr>
+              <tr>
+                <th>融合轨道与半全场</th>
+                <td>{homepage.modelState.tracks}</td>
+              </tr>
+              <tr>
+                <th>历史回测</th>
+                <td>
+                  {homepage.modelState.verifiedHistory.label}{" "}
+                  {homepage.modelState.verifiedHistory.rate}
+                  （样本：{homepage.modelState.verifiedHistory.sample}；
+                  {homepage.modelState.verifiedHistory.note}）
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <p>{homepage.modelState.verifiedHistory.source}</p>
+        </section>
+
+        <section>
+          <h2>{homepage.blockers.question}</h2>
+          <table className="data kv">
+            <tbody>
+              {homepage.blockers.remaining.map((b) => (
+                <tr key={b.id}>
+                  <th>{b.id}</th>
+                  <td>
+                    {b.status}（{b.note}）
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p>{homepage.blockers.liftedNote}</p>
+        </section>
+      </details>
 
       <section>
         <h2>去其他页面</h2>
@@ -216,12 +226,15 @@ export default function HomePage() {
             </span>
           ))}
         </p>
-        <h3>页面规则</h3>
-        <ul>
-          {homepage.rules.map((r) => (
-            <li key={r}>{r}</li>
-          ))}
-        </ul>
+        <details className="tech-details">
+          <summary>技术细节</summary>
+          <h3>页面规则</h3>
+          <ul>
+            {homepage.rules.map((r) => (
+              <li key={r}>{r}</li>
+            ))}
+          </ul>
+        </details>
       </section>
     </main>
   );

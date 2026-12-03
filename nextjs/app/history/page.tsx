@@ -113,6 +113,14 @@ export default function HistoryPage() {
   const maxLlDev = Math.max(
     ...supplementary.map((s) => Math.abs(s.score31LoglossRecomputed - s.score31LoglossFrozen)),
   );
+  // Phone UX 2026-12-03 (audit P6): the page was 21,652px tall. Only the
+  // latest snapshot's summary stays open; the six snapshot tables, the
+  // 101-row per-match listing and the audit detail fold behind
+  // <details> (all text stays in the HTML, so the settlement numbers
+  // remain verifiable). The latest snapshot is the last in the frozen
+  // list (FINAL_REPLAY_V1.1).
+  const latest = snapshots[snapshots.length - 1];
+  const earlier = snapshots.slice(0, -1);
 
   return (
     <main>
@@ -137,225 +145,266 @@ export default function HistoryPage() {
         last_successful_fetch_at / server_generated_at 三项，均无官方值，不用构建/系统时间冒充）。
       </p>
 
-      <h2>快照清单（6 份，冻结覆盖率与结算覆盖率均为 100/100）</h2>
-      <div className="table-scroll">
-        <table className="data">
-          <thead>
-            <tr>
-              <th>快照</th>
-              <th>模型版本</th>
-              <th>冻结文件（SHA-256 前 8 位）</th>
-              <th>结算文件（SHA-256 前 8 位）</th>
-              <th>冻结覆盖</th>
-              <th>结算覆盖</th>
-            </tr>
-          </thead>
-          <tbody>
-            {snapshots.map((s) => (
-              <tr key={s.snapshotId}>
-                <td>{s.snapshotId}</td>
-                <td>
-                  {s.modelVersion}
-                  {s.modelVersion === "INTERNAL_ELO_V1.1" ? "（候选）" : ""}
-                </td>
-                <td className="num">
-                  {s.freezeFile}（{sha8(s.freezeSha256)}）
-                </td>
-                <td className="num">
-                  {s.settlementFile}（{sha8(s.settlementSha256)}）
-                </td>
-                <td className="num">{s.freezeCoverage}</td>
-                <td className="num">{s.settlementCoverage}</td>
+      <h2>最新快照摘要</h2>
+      <p>
+        六份快照中最新的一份：{latest.snapshotId}（{latest.modelVersion}）。
+        其余五份快照的汇总结算表见下方“全部汇总结算表”。
+      </p>
+      <section>
+        <h3>
+          {latest.snapshotId}（{latest.modelVersion}）
+        </h3>
+        <AggregateTable snap={latest} />
+        <p>
+          结算文件 {latest.settlementFile}（SHA-256 {sha8(latest.settlementSha256)}）；冻结文件{" "}
+          {latest.freezeFile}（SHA-256 {sha8(latest.freezeSha256)}）。本批 100 场精确平局 0 次，1/k
+          拆分计分规则已实现但未触发。
+        </p>
+      </section>
+
+      <details className="tech-details">
+        <summary>全部快照清单（6 份）</summary>
+        <h2>快照清单（6 份，冻结覆盖率与结算覆盖率均为 100/100）</h2>
+        <div className="table-scroll">
+          <table className="data">
+            <thead>
+              <tr>
+                <th>快照</th>
+                <th>模型版本</th>
+                <th>冻结文件（SHA-256 前 8 位）</th>
+                <th>结算文件（SHA-256 前 8 位）</th>
+                <th>冻结覆盖</th>
+                <th>结算覆盖</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p>
-        样本：{sample.definition}。EARLY 截止日 = 比赛日 − 7 天；FINAL_REPLAY 截止为每场真实开球
-        UTC。完整 SHA-256 见契约 data/history_contract.json（版本 {history.version}）。
-      </p>
-
-      <h2>汇总结算表（6 份快照，数字全部取自结算文件）</h2>
-      <p>
-        M1 是市场隐含概率，不是纯模型概率；M2/M3 是实验参数，不是推荐权重。命中率一律带 95%
-        区间——n=100，单看 51.0% 这类数字不能当模型表现。
-      </p>
-      {snapshots.map((s) => (
-        <section key={s.snapshotId}>
-          <h3>
-            {s.snapshotId}（{s.modelVersion}）
-          </h3>
-          <AggregateTable snap={s} />
-          <p>
-            结算文件 {s.settlementFile}（SHA-256 {sha8(s.settlementSha256)}）；冻结文件{" "}
-            {s.freezeFile}（SHA-256 {sha8(s.freezeSha256)}）。本批 100 场精确平局 0 次，1/k
-            拆分计分规则已实现但未触发。
-          </p>
-        </section>
-      ))}
-
-      <h2>补充指标与 95% 区间方法</h2>
-      <p>
-        比分 31 类 Brier/对数损失六份快照均已在上方汇总结算表展示（结算文件原值；本轮从已冻结文件重算核对，最大偏差
-        Brier {maxBrierDev.toFixed(4)}、对数损失 {maxLlDev.toFixed(4)}，容差 0.001，通过）；
-        总进球 8 档 RPS 与让球 RPS 为本轮从已冻结文件只读算出，未重跑快照。
-      </p>
-      <div className="table-scroll">
-        <table className="data">
-          <thead>
-            <tr>
-              <th>快照</th>
-              <th>总进球 8 档 RPS（自助法 95% 区间）</th>
-              <th>让球 RPS（自助法 95% 区间）</th>
-              <th>让球线说明</th>
-            </tr>
-          </thead>
-          <tbody>
-            {supplementary.map((s) => (
-              <tr key={s.snapshotId}>
-                <td>{s.snapshotId}</td>
-                <td className="num">
-                  {s.totalGoalsRps.value.toFixed(4)} [{s.totalGoalsRps.ci95[0].toFixed(4)},{" "}
-                  {s.totalGoalsRps.ci95[1].toFixed(4)}]
-                </td>
-                <td className="num">
-                  {s.handicapRps
-                    ? `${s.handicapRps.value.toFixed(4)} [${s.handicapRps.ci95[0].toFixed(4)}, ${s.handicapRps.ci95[1].toFixed(4)}]`
-                    : "无数据"}
-                </td>
-                <td>
-                  {s.handicapRps
-                    ? "Bet365 收盘参考线（四舍五入取整），不是官方体彩让球线；官方让球仍为 DATA_NOT_READY"
-                    : "无数据"}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p>
-        让球线为 Bet365 收盘让球参考线（四舍五入取整），不是官方体彩让球线；官方让球仍为
-        DATA_NOT_READY。让球 RPS 按客让/走盘/主让三类有序排名概率分数计算。
-      </p>
-      <p>
-        95% 区间方法：命中率类用 Wilson 区间（抽样单位=场，n=100/快照，确定性方法、无种子）；
-        已冻结的均值类指标（胜平负 RPS/对数损失/Brier、比分 Brier/对数损失）用均值 ±
-        1.96×标准差/√n（冻结文件原口径，不追改）；新增的两个 RPS 用每快照配对自助法（百分位
-        2.5%/97.5%，重抽样 10000 次、种子 20261202、抽样单位=场，同一快照的两个指标共用同一重抽样索引集以保持配对）。n=100，六份快照为同一
-        1A 样本；FINAL_REPLAY = FINAL（同一概率），不是两次独立验证。
-      </p>
-      <p>
-        EARLY 快照让球 RPS 无数据：the freeze file handicap is null and the settlement file
-        carries no handicap actuals (closing lines must not impersonate early lines).
-      </p>
-
-      <h2>逐场清单：{perMatch.snapshotId}（100 场）</h2>
-      <p>
-        重放演练逐场记录：冻结预测与实际赛果的逐场核对。逐场计分之和：胜平负 M0{" "}
-        {perMatch.creditSums.wdlM0.toFixed(1)}、比分头名{" "}
-        {perMatch.creditSums.score31Top1.toFixed(1)}、比分前三{" "}
-        {perMatch.creditSums.score31Top3.toFixed(1)}、总进球头名{" "}
-        {perMatch.creditSums.totalGoalsTop1.toFixed(1)}，与汇总结算表一致。
-      </p>
-      <div className="table-scroll">
-        <table className="data">
-          <thead>
-            <tr>
-              {perMatch.displayColumns.map((c) => (
-                <th key={c}>{c}</th>
+            </thead>
+            <tbody>
+              {snapshots.map((s) => (
+                <tr key={s.snapshotId}>
+                  <td>{s.snapshotId}</td>
+                  <td>
+                    {s.modelVersion}
+                    {s.modelVersion === "INTERNAL_ELO_V1.1" ? "（候选）" : ""}
+                  </td>
+                  <td className="num">
+                    {s.freezeFile}（{sha8(s.freezeSha256)}）
+                  </td>
+                  <td className="num">
+                    {s.settlementFile}（{sha8(s.settlementSha256)}）
+                  </td>
+                  <td className="num">{s.freezeCoverage}</td>
+                  <td className="num">{s.settlementCoverage}</td>
+                </tr>
               ))}
-            </tr>
-          </thead>
-          <tbody>
-            {history.rows.map((r) => (
-              <tr key={r.anchorId} id={r.anchorId}>
-                <td className="num">{r.date}</td>
-                <td className="num">{r.matchId}</td>
-                <td>无数据（未接通官方清单）</td>
-                <td>{perMatch.snapshotId}</td>
-                <td>
-                  {r.home} vs {r.away}
-                </td>
-                <td className="num">{r.actualScore}</td>
-                <td>{r.wdlHit ? "命中" : "未命中"}</td>
-                <td>{r.score31Top1Hit ? "命中" : "未命中"}</td>
-                <td>{r.totalGoalsTop1Hit ? "命中" : "未命中"}</td>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          样本：{sample.nMatches} 场重放演练（walkforward_v1_predictions.csv 最后 100 行，按日期与
+          比赛编号排序，与 1A 演练同一样本；{sample.dateRange[0]} 至 {sample.dateRange[1]}）。
+          EARLY 截止日 = 比赛日 − 7 天；FINAL_REPLAY 截止为每场真实开球
+          UTC。完整 SHA-256 见契约 data/history_contract.json（版本 {history.version}）。
+        </p>
+      </details>
+
+      <details className="tech-details">
+        <summary>全部汇总结算表（6 份快照）</summary>
+        <h2>汇总结算表（6 份快照，数字全部取自结算文件）</h2>
+        <p>
+          M1 是市场隐含概率，不是纯模型概率；M2/M3 是实验参数，不是推荐权重。命中率一律带 95%
+          区间——n=100，单看 51.0% 这类数字不能当模型表现。
+        </p>
+        {earlier.map((s) => (
+          <section key={s.snapshotId}>
+            <h3>
+              {s.snapshotId}（{s.modelVersion}）
+            </h3>
+            <AggregateTable snap={s} />
+            <p>
+              结算文件 {s.settlementFile}（SHA-256 {sha8(s.settlementSha256)}）；冻结文件{" "}
+              {s.freezeFile}（SHA-256 {sha8(s.freezeSha256)}）。本批 100 场精确平局 0 次，1/k
+              拆分计分规则已实现但未触发。
+            </p>
+          </section>
+        ))}
+        <p>最新快照 {latest.snapshotId} 的汇总结算表见上方“最新快照摘要”。</p>
+      </details>
+
+      <details className="tech-details">
+        <summary>补充指标与 95% 区间方法</summary>
+        <h2>补充指标与 95% 区间方法</h2>
+        <p>
+          比分 31 类 Brier/对数损失六份快照均已在上方汇总结算表展示（结算文件原值；本轮从已冻结文件重算核对，最大偏差
+          Brier {maxBrierDev.toFixed(4)}、对数损失 {maxLlDev.toFixed(4)}，容差 0.001，通过）；
+          总进球 8 档 RPS 与让球 RPS 为本轮从已冻结文件只读算出，未重跑快照。
+        </p>
+        <div className="table-scroll">
+          <table className="data">
+            <thead>
+              <tr>
+                <th>快照</th>
+                <th>总进球 8 档 RPS（自助法 95% 区间）</th>
+                <th>让球 RPS（自助法 95% 区间）</th>
+                <th>让球线说明</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p>
-        比分前三无逐场列：逐场行只显示头名命中；前三计分和（
-        {perMatch.creditSums.score31Top3.toFixed(1)}）为汇总值，不在逐场行中。体彩编号每行均为无数据：官方清单未接通，官方编号不存在，绝不从内部编号推导。
-      </p>
+            </thead>
+            <tbody>
+              {supplementary.map((s) => (
+                <tr key={s.snapshotId}>
+                  <td>{s.snapshotId}</td>
+                  <td className="num">
+                    {s.totalGoalsRps.value.toFixed(4)} [{s.totalGoalsRps.ci95[0].toFixed(4)},{" "}
+                    {s.totalGoalsRps.ci95[1].toFixed(4)}]
+                  </td>
+                  <td className="num">
+                    {s.handicapRps
+                      ? `${s.handicapRps.value.toFixed(4)} [${s.handicapRps.ci95[0].toFixed(4)}, ${s.handicapRps.ci95[1].toFixed(4)}]`
+                      : "无数据"}
+                  </td>
+                  <td>
+                    {s.handicapRps
+                      ? "Bet365 收盘参考线（四舍五入取整），不是官方体彩让球线；官方让球仍为 DATA_NOT_READY"
+                      : "无数据"}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>
+          让球线为 Bet365 收盘让球参考线（四舍五入取整），不是官方体彩让球线；官方让球仍为
+          DATA_NOT_READY。让球 RPS 按客让/走盘/主让三类有序排名概率分数计算。
+        </p>
+        <p>
+          95% 区间方法：命中率类用 Wilson 区间（抽样单位=场，n=100/快照，确定性方法、无种子）；
+          已冻结的均值类指标（胜平负 RPS/对数损失/Brier、比分 Brier/对数损失）用均值 ±
+          1.96×标准差/√n（冻结文件原口径，不追改）；新增的两个 RPS 用每快照配对自助法（百分位
+          2.5%/97.5%，重抽样 10000 次、种子 20261202、抽样单位=场，同一快照的两个指标共用同一重抽样索引集以保持配对）。n=100，六份快照为同一
+          1A 样本；FINAL_REPLAY = FINAL（同一概率），不是两次独立验证。
+        </p>
+        <p>
+          EARLY 快照让球 RPS 无数据：冻结文件中的让球为空，结算文件中没有让球实际赛果
+          （收盘线不能冒充早期线）。
+        </p>
+      </details>
 
-      <h2>半全场研究附录 | 只作研究</h2>
-      <div className="table-scroll">
-        <table className="data">
-          <thead>
-            <tr>
-              <th>模型</th>
-              <th>头名命中率</th>
-              <th>场次</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>V1</td>
-              <td className="num">
-                {pct(halfFull.v1.top1HitRate)}（{halfFull.v1.top1CreditSplit.toFixed(1)}/100）
-              </td>
-              <td>100 场均有实际半场比分</td>
-            </tr>
-            <tr>
-              <td>V1.1（候选）</td>
-              <td className="num">
-                {pct(halfFull.v1_1.top1HitRate)}（{halfFull.v1_1.top1CreditSplit.toFixed(1)}/100）
-              </td>
-              <td>100 场均有实际半场比分</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p>
-        研究模型：统一上半场占比拆分（α 主 {halfFull.alphaHome}、α 客 {halfFull.alphaAway}{" "}
-        是研究参数，预热数据拟合的上半场占比，不是比赛预测），带额外上半场拆分假设，不是直接从全场矩阵推导；不进正式推荐，不进主结算表。
-      </p>
+      <details className="tech-details">
+        <summary>逐场清单（100 场）</summary>
+        <h2>逐场清单：{perMatch.snapshotId}（100 场）</h2>
+        <p>
+          重放演练逐场记录：冻结预测与实际赛果的逐场核对。逐场计分之和：胜平负 M0{" "}
+          {perMatch.creditSums.wdlM0.toFixed(1)}、比分头名{" "}
+          {perMatch.creditSums.score31Top1.toFixed(1)}、比分前三{" "}
+          {perMatch.creditSums.score31Top3.toFixed(1)}、总进球头名{" "}
+          {perMatch.creditSums.totalGoalsTop1.toFixed(1)}，与汇总结算表一致。
+        </p>
+        <div className="table-scroll">
+          <table className="data">
+            <thead>
+              <tr>
+                {perMatch.displayColumns.map((c) => (
+                  <th key={c}>{c}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {history.rows.map((r) => (
+                <tr key={r.anchorId} id={r.anchorId}>
+                  <td className="num">{r.date}</td>
+                  <td className="num">{r.matchId}</td>
+                  <td>无数据（未接通官方清单）</td>
+                  <td>{perMatch.snapshotId}</td>
+                  <td>
+                    {r.home} vs {r.away}
+                  </td>
+                  <td className="num">{r.actualScore}</td>
+                  <td>{r.wdlHit ? "命中" : "未命中"}</td>
+                  <td>{r.score31Top1Hit ? "命中" : "未命中"}</td>
+                  <td>{r.totalGoalsTop1Hit ? "命中" : "未命中"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>
+          比分前三无逐场列：逐场行只显示头名命中；前三计分和（
+          {perMatch.creditSums.score31Top3.toFixed(1)}）为汇总值，不在逐场行中。体彩编号每行均为无数据：官方清单未接通，官方编号不存在，绝不从内部编号推导。
+        </p>
+      </details>
 
-      <h2>交叉核对与可信时间戳</h2>
-      <p>
-        1A 演练文件 {crossChecks.rehearsalFile}（SHA-256{" "}
-        {sha8(crossChecks.rehearsalSha256)}），冻结 100/100、结算 100/100，胜平负命中率{" "}
-        {crossChecks.rehearsalWdlHitRate}。局限：该演练文件存 4 位小数概率，按 GPT
-        规则重算是覆盖与方法核对，不是新的全精度结果。
-      </p>
-      <p>
-        完整复现审计（步骤 6.1）：6 份快照、600 条记录逐条重算，完整 9×9 矩阵逐格核对，最大偏差{" "}
-        {crossChecks.auditMaxDeviation.toFixed(1)}。审计记录 {crossChecks.auditFile}，结论{" "}
-        {crossChecks.auditVerdict}。
-      </p>
-      <p>
-        RFC 3161 可信时间戳：缺失，演练接受、生产不接受。本批重放的赛前性靠方法保证（截止日前的
-        Elo 状态、无赛后信息），不靠时间戳；本地构建时间只记在清单里，绝不冒充可信时间戳。
-        生产冻结须在真实冻结时刻向可信时间戳机构申请，失败则 OFFICIAL_FINAL_NOT_ISSUED，
-        绝不接受本地时间代替。
-      </p>
+      <details className="tech-details">
+        <summary>半全场研究附录 | 只作研究</summary>
+        <h2>半全场研究附录 | 只作研究</h2>
+        <div className="table-scroll">
+          <table className="data">
+            <thead>
+              <tr>
+                <th>模型</th>
+                <th>头名命中率</th>
+                <th>场次</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>V1</td>
+                <td className="num">
+                  {pct(halfFull.v1.top1HitRate)}（{halfFull.v1.top1CreditSplit.toFixed(1)}/100）
+                </td>
+                <td>100 场均有实际半场比分</td>
+              </tr>
+              <tr>
+                <td>V1.1（候选）</td>
+                <td className="num">
+                  {pct(halfFull.v1_1.top1HitRate)}（{halfFull.v1_1.top1CreditSplit.toFixed(1)}/100）
+                </td>
+                <td>100 场均有实际半场比分</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          研究模型：统一上半场占比拆分（α 主 {halfFull.alphaHome}、α 客 {halfFull.alphaAway}{" "}
+          是研究参数，预热数据拟合的上半场占比，不是比赛预测），带额外上半场拆分假设，不是直接从全场矩阵推导；不进正式推荐，不进主结算表。
+        </p>
+      </details>
 
-      <h2>数据契约与状态规则</h2>
-      <p>
-        契约 data/history_contract.json（版本 {history.version}）。接口层状态：DATA_NOT_READY /
-        SOURCE_UNAVAILABLE / STALE_LIST / DATA_READY；STALE_LIST 时历史可查看、发布禁止、预测拒绝。
-      </p>
-      <p>
-        本页是六页中唯一展示重放比赛数据的页面——仅限 REPLAY_ONLY
-        标注下的历史冻结/结算内容，数据来源为冻结/结算文件且附 SHA-256；其余五页仍不展示任何比赛数据。
-      </p>
-      <p>
-        结算关联为文件级：每份结算文件带 settlement_id + freeze_file + freeze_sha256；本契约的快照登记记录每份快照的
-        source_snapshot_id（= 快照编号）与 source_snapshot_sha256（= 冻结文件 SHA）。逐条记录级关联字段在当前重放结算文件中不存在；冻结文件不为补字段而重写。
-      </p>
+      <details className="tech-details">
+        <summary>交叉核对与可信时间戳</summary>
+        <h2>交叉核对与可信时间戳</h2>
+        <p>
+          1A 演练文件 {crossChecks.rehearsalFile}（SHA-256{" "}
+          {sha8(crossChecks.rehearsalSha256)}），冻结 100/100、结算 100/100，胜平负命中率{" "}
+          {crossChecks.rehearsalWdlHitRate}。局限：该演练文件存 4 位小数概率，按 GPT
+          规则重算是覆盖与方法核对，不是新的全精度结果。
+        </p>
+        <p>
+          完整复现审计（步骤 6.1）：6 份快照、600 条记录逐条重算，完整 9×9 矩阵逐格核对，最大偏差{" "}
+          {crossChecks.auditMaxDeviation.toFixed(1)}。审计记录 {crossChecks.auditFile}，结论{" "}
+          {crossChecks.auditVerdict}。
+        </p>
+        <p>
+          RFC 3161 可信时间戳：缺失，演练接受、生产不接受。本批重放的赛前性靠方法保证（截止日前的
+          Elo 状态、无赛后信息），不靠时间戳；本地构建时间只记在清单里，绝不冒充可信时间戳。
+          生产冻结须在真实冻结时刻向可信时间戳机构申请，失败则 OFFICIAL_FINAL_NOT_ISSUED，
+          绝不接受本地时间代替。
+        </p>
+      </details>
+
+      <details className="tech-details">
+        <summary>数据契约与状态规则</summary>
+        <h2>数据契约与状态规则</h2>
+        <p>
+          契约 data/history_contract.json（版本 {history.version}）。接口层状态：DATA_NOT_READY /
+          SOURCE_UNAVAILABLE / STALE_LIST / DATA_READY；STALE_LIST 时历史可查看、发布禁止、预测拒绝。
+        </p>
+        <p>
+          本页是六页中唯一展示重放比赛数据的页面——仅限 REPLAY_ONLY
+          标注下的历史冻结/结算内容，数据来源为冻结/结算文件且附 SHA-256；其余五页仍不展示任何比赛数据。
+        </p>
+        <p>
+          结算关联为文件级：每份结算文件带 settlement_id + freeze_file + freeze_sha256；本契约的快照登记记录每份快照的
+          source_snapshot_id（= 快照编号）与 source_snapshot_sha256（= 冻结文件 SHA）。逐条记录级关联字段在当前重放结算文件中不存在；冻结文件不为补字段而重写。
+        </p>
+      </details>
 
       <p>
         <Link href="/">返回首页</Link>

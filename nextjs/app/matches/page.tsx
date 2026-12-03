@@ -37,13 +37,14 @@ export default function MatchesPage() {
       {status.status !== "DATA_NOT_READY" && fixtures.length === 0 && (
         <p>当前没有在售比赛。</p>
       )}
-      {groups.map((g) => (
+      {groups.map((g, i) => (
         <PortalMatchday
           key={g.key}
           fixtures={g.fixtures}
           title={g.title}
           description={`${g.fixtures.length} 场 · 按体彩编号排序`}
           showAllLink={false}
+          showGuide={i === 0}
         />
       ))}
       <p>
