@@ -29,9 +29,9 @@
       "contract_id": "MODEL_QUALITY_CONTRACT",
       "file": "data/model_quality_contract.json",
       "interface": null,
-      "sha256": "65eb6f9843b00cab0f3ecab2d2ab0d35ba2da232fa6cb6e1522a33e34a574a5b",
-      "state": "REPLAY_ONLY_NON_PRODUCTION",
-      "version": "1.0"
+      "sha256": "60e6c4599f17109098dd2709bbbb68f0642daa9d9dcb32c6b8f4bb8b9e976406",
+      "state": "REAL_PREDICTION",
+      "version": "1.1"
     },
     {
       "contract_id": "PICKS_CONTRACT",
@@ -42,15 +42,15 @@
       "version": "1.2"
     }
   ],
-  "created_at_utc": "2026-12-03T04:18:43.014Z",
-  "freeze_timestamp_beijing": "2026-12-03T12:18:43.014+08:00",
-  "freeze_timestamp_utc": "2026-12-03T04:18:43.014Z",
+  "created_at_utc": "2026-12-03T04:35:15.430Z",
+  "freeze_timestamp_beijing": "2026-12-03T12:35:15.430+08:00",
+  "freeze_timestamp_utc": "2026-12-03T04:35:15.430Z",
   "notes": [
     "Prediction batch (pred-2026-12-03). Source: v2.6 capture v26-20261203-113019-64657c (Beijing date 2026-12-03; batch抓取 11:30:19-11:30:24 Beijing; official list lastUpdateTime 2026-12-03 11:00:02). All 6 bodies SHA-verified against the capture manifest before use.",
     "Single-day batch, NOT three-day verified; the user verifies the data and the predictions himself (P15 three-day gate revoked 2026-12-02 23:01). Never present this batch as three-day verified.",
     "Coverage: official list 14 matches; 4 on sale; 1 cup on-sale match predicted with frozen V1; 3 on-sale matches and 10 not-on-sale matches uncovered (see staging note for reasons).",
     "Model: INTERNAL_ELO_V1 (src/model.py, frozen). Elo: theopenmodel elo-ratings.csv (ClubElo base + base Elo step, results through 2026-11-29). Market M1 from official had odds (de-vigged); M2/M3 linear fusions per contract. p_cal (template-v2 logit 0.35/0.65) is recorded only in the staging supplement, not in the frozen contracts (no slot).",
-    "Known gaps: sale_cutoff is null for all 1 fixtures (no official body carries a sale cutoff); 6 of 7 data_ready_gates verified (cutoff gate partial). Recommendations stay NOT_OPEN (GATE_FORMAL_FREEZE: no RFC 3161 timestamp; GATE_ADMITTED_MODEL unmet). History/model contracts are byte-identical v9 (frozen, parser-locked)."
+    "Known gaps: sale_cutoff is null for all 1 fixtures (no official body carries a sale cutoff); 6 of 7 data_ready_gates verified (cutoff gate partial). Recommendations stay NOT_OPEN (GATE_FORMAL_FREEZE: no RFC 3161 timestamp; GATE_ADMITTED_MODEL unmet). History contract is byte-identical v9 (frozen, parser-locked); model contract is v1.1 (REAL_PREDICTION, B2 lifted / B10 confirmed, prospective DATA_READY)."
   ],
   "status": {
     "date": "2026-12-03",

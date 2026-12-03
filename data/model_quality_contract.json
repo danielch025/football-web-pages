@@ -3,13 +3,13 @@
   "blockers": [
     {
       "id": "B2",
-      "note": "体彩官方在售清单（国内节点）",
-      "status": "未解除"
+      "note": "体彩官方在售清单（国内节点）——已解除：v2.6 探针 2026-12-02 开发验收 A/B/C 通过，批次 v26-20261202-224530-2ea300",
+      "status": "已解除"
     },
     {
       "id": "B10",
-      "note": "体彩自动化使用权限",
-      "status": "未解除"
+      "note": "体彩自动化使用权限——已确认：用户 2026-12-02 14:21 决定，完整官方响应体存入私有 COS 属探针授权范围",
+      "status": "已确认"
     },
     {
       "id": "B8b",
@@ -163,6 +163,18 @@
     "method": "Logistic regression: actual home-win indicator ~ intercept + slope x logit(p_home). Intercept/slope estimation and decile-error calculation on the test set are permitted as DIAGNOSTICS (descriptive only); deciles by predicted home-win probability (10 bins, n=200 each, last bin n=201).",
     "verdict": "V1: intercept -0.3752, slope 1.2074, decile MAE 0.0803 -- home-win probabilities systematically overestimated (all 10 deciles over). V1.1: intercept 0.0992, slope 0.8477, decile MAE 0.0451 -- error smaller but overcorrected (9 deciles under, 1 over); still NOT 'calibrated'."
   },
+  "changelog": [
+    {
+      "basis": "First real prediction batch pred-2026-12-02 (capture v26-20261202-224530-2ea300, 9 fixtures).",
+      "changes": [
+        "B2 lifted (已解除) and B10 confirmed (已确认) in the blocker list (evidence: v2.6 dev acceptance A/B/C + this batch; same evidence as homepage v1.2 lifted_note); remaining blockers are B8b and RFC_3161.",
+        "Contract state is now REAL_PREDICTION (single-day batch, user-verified, no three-day verification).",
+        "prospective_evaluation is now DATA_READY: the first 9 pre-match predictions are frozen; settlement evaluation starts after the matches are played. requires now lists only the two unmet items (RFC 3161 timestamp, settlement linkage); B2/B10 are met."
+      ],
+      "date": "2026-12-02",
+      "version": "1.1"
+    }
+  ],
   "confidence_intervals": {
     "hit_rates": {
       "applies_to": [
@@ -2834,14 +2846,12 @@
     "verdict": "NOT_PROMOTED"
   },
   "prospective_evaluation": {
-    "note": "No prospective (forward, live) evaluation exists yet: the official on-sale list is not connected (B2/B10), so no pre-match prediction can be frozen, settled, or evaluated. This section is shown FIRST, before any historical figure, so the historical numbers below are never read as a live-evaluation result.",
+    "note": "First real pre-match batch frozen: 9 fixtures (pred-2026-12-02, capture v26-20261202-224530-2ea300). Settlement evaluation starts after the matches are played. Single-day batch, NOT three-day verified; the user verifies the data and the predictions himself (P15 three-day gate revoked 2026-12-02 23:01). This section is shown FIRST, before any historical figure, so the historical numbers below are never read as a live-evaluation result.",
     "requires": [
-      "official on-sale list (B2)",
-      "automation permission (B10)",
       "formal freeze with RFC 3161 timestamp",
       "settlement linkage"
     ],
-    "state": "DATA_NOT_READY"
+    "state": "DATA_READY"
   },
   "rules": [
     "Every figure is a verified historical number with its source and sample; no figure is a prediction or a future-accuracy claim.",
@@ -2898,7 +2908,7 @@
     },
     "separation_rule": "The two samples are NEVER mixed: backtest figures and replay figures are shown in separate tables with separate n and separate intervals."
   },
-  "state": "REPLAY_ONLY_NON_PRODUCTION",
+  "state": "REAL_PREDICTION",
   "state_machine": {
     "api_states": [
       "DATA_NOT_READY",
@@ -2919,5 +2929,5 @@
       "IDENTITY_MISMATCH"
     ]
   },
-  "version": "1.0"
+  "version": "1.1"
 }

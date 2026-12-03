@@ -1,11 +1,12 @@
-// Step 8 — P6 模型页 /model/ (r2 §5 Step 8; MODEL_QUALITY_CONTRACT v1.0).
+// Step 8 — P6 模型页 /model/ (r2 §5 Step 8; MODEL_QUALITY_CONTRACT v1.1).
 // Mirrors the frozen v9 model page's layout and sections, with every
 // number sourced from the frozen model-quality contract via
 // getFrozenData().model — never copied from v9, never recomputed as a
 // new claim. The page shows only verified historical numbers (2001-match
 // backtest and 100-match replay, in separate tables, never mixed) and
-// says FIRST that there is no prospective/live evaluation
-// (prospective_evaluation.state = DATA_NOT_READY).
+// says FIRST the prospective-evaluation status: the first real batch is
+// frozen (prospective_evaluation.state = DATA_READY), settlement
+// evaluation starts after the matches are played.
 //
 // Rules enforced here (contract rules, §7 of the r2 plan):
 // - V1.1 is a candidate, NOT promoted (verdict NOT_PROMOTED); it is
@@ -67,8 +68,6 @@ const GATE_LABELS_ZH = [
 /** Prospective-evaluation requirements, in the contract's order. The
  * check script asserts the contract's English list matches this order. */
 const PROSPECTIVE_REQUIRES_ZH = [
-  "官方在售清单（B2）",
-  "自动化权限（B10）",
   "带 RFC 3161 时间戳的正式冻结",
   "结算联动",
 ];
@@ -180,8 +179,9 @@ export default function ModelPage() {
         冻结批次：{batch.batch_id}
       </p>
       <p>
-        前瞻评估：<b>{model.prospective.state}</b>——尚无前瞻（实盘）评估：官方在售清单未接通
-        （B2/B10），因此无法冻结、结算或评估任何赛前预测。启动前瞻评估须满足：
+        前瞻评估：<b>{model.prospective.state}</b>——首批赛前预测已冻结
+        （冻结批次：{batch.batch_id}），结算评估待比赛结束后进行；单日批次数据，
+        未经三日验证，用户自行验证。启动完整前瞻评估仍须：
         {PROSPECTIVE_REQUIRES_ZH.join("、")}。
       </p>
       <p>
@@ -189,7 +189,7 @@ export default function ModelPage() {
         代表模型整体质量。
       </p>
       <div className="table-scroll">
-        <table className="data">
+        <table className="data kv">
         <tbody>
           <tr>
             <th>当前模型</th>
@@ -219,7 +219,7 @@ export default function ModelPage() {
 
       <h2>评估样本（两个样本分开，绝不混算）</h2>
       <div className="table-scroll">
-        <table className="data">
+        <table className="data kv">
         <tbody>
           <tr>
             <th>2001 场历史回测</th>
@@ -254,7 +254,7 @@ export default function ModelPage() {
 
       <h2>胜平负（2001 场历史回测）</h2>
       <div className="table-scroll">
-        <table className="data">
+        <table className="data m-card m-wdl">
           <thead>
             <tr>
               <th>轨道 / 模型</th>
@@ -310,7 +310,7 @@ export default function ModelPage() {
 
       <h2>比分 31 类（2001 场历史回测，按全部 31 类概率排序）</h2>
       <div className="table-scroll">
-        <table className="data">
+        <table className="data m-card m-score31">
           <thead>
             <tr>
               <th>模型</th>
@@ -352,7 +352,7 @@ export default function ModelPage() {
 
       <h2>总进球（2001 场历史回测）</h2>
       <div className="table-scroll">
-        <table className="data">
+        <table className="data m-card m-ttg">
           <thead>
             <tr>
               <th>模型</th>
@@ -384,7 +384,7 @@ export default function ModelPage() {
 
       <h2>让球（2001 场历史回测，n={handicap.V1.n}）</h2>
       <div className="table-scroll">
-        <table className="data">
+        <table className="data m-card m-hc">
           <thead>
             <tr>
               <th>模型</th>
@@ -422,7 +422,7 @@ export default function ModelPage() {
 
       <h2>分联赛（2001 场历史回测）</h2>
       <div className="table-scroll">
-        <table className="data">
+        <table className="data m-card m-league">
           <thead>
             <tr>
               <th>联赛</th>
@@ -456,7 +456,7 @@ export default function ModelPage() {
 
       <h2>校准（只作诊断估计，不作重校准）</h2>
       <div className="table-scroll">
-        <table className="data">
+        <table className="data m-card m-cal">
           <thead>
             <tr>
               <th>模型</th>
@@ -493,7 +493,7 @@ export default function ModelPage() {
         caption="V1.1（候选）主胜概率校准（2001 场历史回测，主胜概率十分位）"
       />
       <div className="table-scroll">
-        <table className="data">
+        <table className="data m-card m-deciles">
           <thead>
             <tr>
               <th>十分位</th>
@@ -532,7 +532,7 @@ export default function ModelPage() {
 
       <h2>V1.1 对比与晋升门槛：未晋升</h2>
       <div className="table-scroll">
-        <table className="data">
+        <table className="data kv">
         <tbody>
           <tr>
             <th>McNemar（胜平负命中数）</th>
@@ -594,7 +594,7 @@ export default function ModelPage() {
         </table>
       </div>
       <div className="table-scroll">
-        <table className="data">
+        <table className="data m-card m-gates">
           <thead>
             <tr>
               <th>晋升门槛</th>
@@ -625,7 +625,7 @@ export default function ModelPage() {
         用自己的 Random(20261202) 流。来源：{pb6.sourceFile}。
       </p>
       <div className="table-scroll">
-        <table className="data">
+        <table className="data m-card m-pb">
           <thead>
             <tr>
               <th>差值</th>
@@ -654,7 +654,7 @@ export default function ModelPage() {
 
       <h2>100 场重放样本（与 2001 场回测分开；不是模型表现证据）</h2>
       <div className="table-scroll">
-        <table className="data">
+        <table className="data m-card m-replay">
           <thead>
             <tr>
               <th>快照</th>
@@ -676,7 +676,7 @@ export default function ModelPage() {
                 </td>
                 <td className="num">{pct2(s.tgTop1)}</td>
                 <td className="num">
-                  {s.handicapHitRate === null ? "NOT_AVAILABLE" : pct2(s.handicapHitRate)}
+                  {s.handicapHitRate === null ? "无数据" : pct2(s.handicapHitRate)}
                 </td>
               </tr>
             ))}
@@ -686,13 +686,13 @@ export default function ModelPage() {
       <p>
         n=100，区间很宽（FINAL_REPLAY_V1 M0 命中率 {pct1(finalReplayV1.m0HitRate)}{" "}
         {ciPct(finalReplayV1.m0HitCi95)}）；六份快照为同一 1A 样本；FINAL_REPLAY = FINAL，不是
-        两次独立验证。本表不是模型表现或推广证据。EARLY 快照让球为 NOT_AVAILABLE（早期快照无
+        两次独立验证。本表不是模型表现或推广证据。EARLY 快照让球为无数据（早期快照无
         让球线）。
       </p>
 
       <h2>半全场（只作研究）</h2>
       <div className="table-scroll">
-        <table className="data">
+        <table className="data kv">
         <tbody>
           <tr>
             <th>半场占比参数</th>
@@ -738,7 +738,7 @@ export default function ModelPage() {
           <tr>
             <th>九类 Brier / 对数损失</th>
             <td>
-              已算（COMPUTED，本轮）：V1 布里尔 {bootMean(model.halfFull.nineClass.V1.brier)}、
+              已算（本轮）：V1 布里尔 {bootMean(model.halfFull.nineClass.V1.brier)}、
               对数损失 {bootMean(model.halfFull.nineClass.V1.logloss)}；V1.1 布里尔{" "}
               {bootMean(model.halfFull.nineClass.V11.brier)}、对数损失{" "}
               {bootMean(model.halfFull.nineClass.V11.logloss)}
@@ -774,20 +774,27 @@ export default function ModelPage() {
         不是两次独立验证。区间只描述本样本的抽样不确定性。
       </p>
 
-      <h2>数据契约与失败关闭</h2>
-      <p>
-        契约见 <code>data/model_quality_contract.json</code>（版本 {model.version}）：模型版本、
-        四轨道边界、两个样本定义、95% 区间方法、校准、晋升门槛、半全场研究附录、阻断清单。
-        接口层状态：{model.stateMachine.apiStates.join(" / ")}；页面层状态：无选中 /
-        身份不匹配。接口失败显示 SOURCE_UNAVAILABLE（附 reason_code），绝不伪装成已确认的
-        DATA_NOT_READY。更新时间只取官方值，三项拆分，
-        {model.productionFields.fieldsAllNull ? "当前均为 null，页面显示“无数据”" : "当前有官方值"}。
-        清单有效期 {model.productionFields.listValidityHours} 小时（业务规则，未经历史验证
-        的最优阈值）；超期任一侧 → STALE_LIST；官方时间缺失 → UNCONFIRMED，不发布。
-        逾期时{model.productionFields.whenStale.historyViewable ? "历史可查看" : "历史不可查看"}、
-        {model.productionFields.whenStale.predictionsRefused ? "预测拒绝" : "预测不拒绝"}、
-        {model.productionFields.whenStale.publishingBarred ? "发布禁止" : "发布不禁止"}。
-      </p>
+      {/* Phone UX 2026-12-03 (audit P10/P11): the contract/audit detail
+          folds behind a collapsible; the text is unchanged and stays in
+          the HTML. Golden G124 still finds "数据契约与失败关闭" content
+          and data/model_quality_contract.json in the page text. */}
+      <details className="tech-details">
+        <summary>技术细节</summary>
+        <h2>数据契约与失败关闭</h2>
+        <p>
+          契约见 <code>data/model_quality_contract.json</code>（版本 {model.version}）：模型版本、
+          四轨道边界、两个样本定义、95% 区间方法、校准、晋升门槛、半全场研究附录、阻断清单。
+          接口层状态：{model.stateMachine.apiStates.join(" / ")}；页面层状态：无选中 /
+          身份不匹配。接口失败显示 SOURCE_UNAVAILABLE（附 reason_code），绝不伪装成已确认的
+          DATA_NOT_READY。更新时间只取官方值，三项拆分，
+          {model.productionFields.fieldsAllNull ? "当前均为 null，页面显示“无数据”" : "当前有官方值"}。
+          清单有效期 {model.productionFields.listValidityHours} 小时（业务规则，未经历史验证
+          的最优阈值）；超期任一侧 → STALE_LIST；官方时间缺失 → UNCONFIRMED，不发布。
+          逾期时{model.productionFields.whenStale.historyViewable ? "历史可查看" : "历史不可查看"}、
+          {model.productionFields.whenStale.predictionsRefused ? "预测拒绝" : "预测不拒绝"}、
+          {model.productionFields.whenStale.publishingBarred ? "发布禁止" : "发布不禁止"}。
+        </p>
+      </details>
 
       <p>
         <Link href="/">返回首页</Link>

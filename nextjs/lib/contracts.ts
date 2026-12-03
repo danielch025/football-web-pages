@@ -347,7 +347,7 @@ export interface HistoryContractState {
 }
 
 /**
- * The model-quality contract's state (MODEL_QUALITY_CONTRACT v1.0),
+ * The model-quality contract's state (MODEL_QUALITY_CONTRACT v1.1),
  * parsed and strictly validated from the frozen
  * model_quality_contract.json (which is already SHA-checked against
  * the batch manifest by checkFile above). Step 8 reads the 2001-match
@@ -356,10 +356,12 @@ export interface HistoryContractState {
  * gates from here — never from a second, unchecked read.
  *
  * Notes on the contract shape:
- * - state is REPLAY_ONLY_NON_PRODUCTION: there is NO live/prospective
- *   evaluation. The page must say so FIRST (prospective_evaluation),
- *   before any historical figure, and label every historical section
- *   with its sample (2001 backtest vs 100 replay, never mixed).
+ * - state is REAL_PREDICTION (v1.1): the first real pre-match batch is
+ *   frozen (pred-2026-12-02, 9 fixtures, single-day batch, user-verified,
+ *   no three-day verification). The page must say the prospective status
+ *   FIRST (prospective_evaluation), before any historical figure, and
+ *   label every historical section with its sample (2001 backtest vs
+ *   100 replay, never mixed).
  * - Mean metrics carry BOTH the frozen value + frozen CI (historical
  *   frozen convention, mean +/- 1.96*SD/sqrt(n)) and the new paired
  *   bootstrap mean + CI. The page renders the frozen value/CI in the
@@ -1563,11 +1565,11 @@ export function getFrozenData(): FrozenData {
   if (mStr(modelJson, "contract_id") !== "MODEL_QUALITY_CONTRACT") {
     throw new Error("model_quality_contract.json contract_id must be MODEL_QUALITY_CONTRACT");
   }
-  if (mStr(modelJson, "version") !== "1.0") {
-    throw new Error("model_quality_contract.json version must be 1.0");
+  if (mStr(modelJson, "version") !== "1.1") {
+    throw new Error("model_quality_contract.json version must be 1.1");
   }
-  if (mStr(modelJson, "state") !== "REPLAY_ONLY_NON_PRODUCTION") {
-    throw new Error("model_quality_contract.json state must be REPLAY_ONLY_NON_PRODUCTION");
+  if (mStr(modelJson, "state") !== "REAL_PREDICTION") {
+    throw new Error("model_quality_contract.json state must be REAL_PREDICTION");
   }
   const mqBlockersRaw = modelJson.blockers;
   if (!Array.isArray(mqBlockersRaw) || mqBlockersRaw.length !== 4) {
@@ -1604,8 +1606,8 @@ export function getFrozenData(): FrozenData {
   }
   const prospectiveRaw = modelJson.prospective_evaluation;
   if (!isRecord(prospectiveRaw)) throw new Error("model_quality_contract.json prospective_evaluation must be an object");
-  if (mStr(prospectiveRaw, "state") !== "DATA_NOT_READY") {
-    throw new Error("model_quality_contract.json prospective_evaluation state must be DATA_NOT_READY");
+  if (mStr(prospectiveRaw, "state") !== "DATA_READY") {
+    throw new Error("model_quality_contract.json prospective_evaluation state must be DATA_READY");
   }
   const samplesRaw = modelJson.samples;
   if (!isRecord(samplesRaw)) throw new Error("model_quality_contract.json samples must be an object");
