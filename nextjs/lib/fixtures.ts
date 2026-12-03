@@ -156,6 +156,10 @@ export interface Fixture {
   /** Frozen model inputs (Elo + V1 λ + source label), or null when the
    * entry's batch predates the 1a/1b amendment (contract v1.4). */
   model_inputs: ModelInputs | null;
+  /** Frozen narrative block (phase 2, contract v1.5), or null when the
+   * entry's batch predates the amendment or the match had no manuscript
+   * entry. The page omits the whole narrative section when null. */
+  narrative: NarrativeBlock | null;
 }
 
 function fail(msg: string): never {
@@ -345,6 +349,441 @@ function parseModelInputs(raw: unknown, where: string): ModelInputs | null {
   return out;
 }
 
+/** Parse the frozen narrative block (phase 2, contract v1.5).
+ * Optional: absent/null on batches predating the amendment. When
+ * present, every text field is validated the same way the generator
+ * checks it (narrative_merge.py): Unicode code-point lengths —
+ * Array.from(text).length, the JS side of the GPT-approved counting
+ * rule — per-segment limits, no truncation, forbidden tier-label
+ * phrases rejected. Rankings follow GPT condition A (rank/points are
+ * integers or null; UNVERIFIED forces null/null and the page shows
+ * 未核实). Amendments follow GPT scheme (a): an append-only array of
+ * {amendment_id, amended_at, reason, source, changes[{path, before,
+ * after}]}. The site does NOT re-verify the amplifiers against M0/M1/λ
+ * or the odds_change numbers against frozen odds — the generator owns
+ * those cross-checks at merge time; the parser here validates shape,
+ * types, lengths and forbidden phrases as build-time defence in depth.
+ * A malformed block fails the build (fail-closed); a missing block
+ * renders as no narrative section at all. */
+export interface NarrativeSource {
+  manuscript_id: string;
+  manuscript_file: string | null;
+  sha256: string;
+  batch_id: string | null;
+}
+export interface NarrativeRankingSide {
+  league_name: string;
+  rank: number | null;
+  points: number | null;
+  verification_status: "VERIFIED" | "UNVERIFIED";
+  verified_via: string | null;
+}
+export interface NarrativeRankings {
+  home: NarrativeRankingSide;
+  away: NarrativeRankingSide;
+  note: string | null;
+}
+export interface NarrativeOddsChange {
+  text: string;
+  had_prev: WdlProb;
+  had_now: WdlProb;
+  prev_batch: string | null;
+}
+export interface NarrativeAmplifierItem {
+  id: number;
+  name: string;
+  triggered: boolean;
+  count: number;
+}
+export interface NarrativeAmplifiers {
+  triggered_count: number;
+  items: NarrativeAmplifierItem[];
+  summary: string;
+  caliber: string;
+}
+export interface NarrativeAmendmentChange {
+  path: string;
+  before: string | number | null;
+  after: string | number | null;
+}
+export interface NarrativeAmendment {
+  amendment_id: string;
+  amended_at: string;
+  reason: string;
+  source: string;
+  changes: NarrativeAmendmentChange[];
+}
+export interface NarrativeBlock {
+  source: NarrativeSource;
+  five_elements: {
+    tactics: string | null;
+    squad: string | null;
+    environment: string | null;
+    home_away: string | null;
+    motivation: string | null;
+  } | null;
+  outside_voices: { consensus: string | null; dissent: string | null } | null;
+  upset_script: string | null;
+  rankings: NarrativeRankings | null;
+  odds_change: NarrativeOddsChange | null;
+  amplifiers: NarrativeAmplifiers | null;
+  amendments: NarrativeAmendment[];
+}
+
+const NARRATIVE_LIMIT_FIVE = 400;
+const NARRATIVE_LIMIT_VOICES = 300;
+const NARRATIVE_LIMIT_SCRIPT = 200;
+const NARRATIVE_LIMIT_ODDS_TEXT = 200; // round-13 proposal, see rules doc
+const NARRATIVE_LIMIT_AMPS_SUMMARY = 200; // round-13 proposal
+const NARRATIVE_LIMIT_AMP_NAME = 20; // round-13 proposal
+const NARRATIVE_LIMIT_RANK_NOTE = 100; // round-13 proposal
+const NARRATIVE_AMP_NAMES: Record<number, string> = {
+  1: "总进球期望低",
+  2: "实力差小",
+  3: "强队 3 天内第二场",
+  4: "强队轮换",
+  5: "动机不对称",
+  6: "风格错配",
+  7: "弱队主场",
+  8: "场地/天气劣化",
+  9: "强队核心缺阵",
+  10: "模型–市场差",
+};
+const NARRATIVE_AMENDABLE_PATHS = new Set([
+  "five_elements.tactics",
+  "five_elements.squad",
+  "five_elements.environment",
+  "five_elements.home_away",
+  "five_elements.motivation",
+  "outside_voices.consensus",
+  "outside_voices.dissent",
+  "upset_script",
+  "odds_change.text",
+  "rankings.home.rank",
+  "rankings.home.points",
+  "rankings.away.rank",
+  "rankings.away.points",
+  "amplifiers.summary",
+]);
+const NARRATIVE_FORBIDDEN_SCRIPT = [
+  /[ABC]\s*档/,
+  /禁胆/,
+  /结构性冷门风险/,
+  /最危险/,
+  /条放大器/,
+  /干净胆/,
+];
+const NARRATIVE_FORBIDDEN_TEXT = NARRATIVE_FORBIDDEN_SCRIPT.slice(0, 3);
+
+function cplen(s: string): number {
+  // GPT-approved counting: Unicode code points, not UTF-8 bytes.
+  return Array.from(s).length;
+}
+
+function checkNarrativeText(
+  v: unknown,
+  where: string,
+  limit: number,
+  forbidden: RegExp[],
+): string | null {
+  if (v === null || v === undefined) return null;
+  if (typeof v !== "string") fail(`${where} must be a string or null`);
+  if (v === "") return null;
+  if (cplen(v) > limit) {
+    fail(`${where} is ${cplen(v)} code points, exceeds limit ${limit}`);
+  }
+  for (const pat of forbidden) {
+    if (pat.test(v)) {
+      fail(`${where} contains a forbidden tier-label phrase (${pat})`);
+    }
+  }
+  return v;
+}
+
+function parseNarrativeRankingSide(
+  raw: unknown,
+  where: string,
+): NarrativeRankingSide | null {
+  if (raw === null || raw === undefined) return null;
+  if (!isRecord(raw)) fail(`${where} must be an object or null`);
+  const league = raw.league_name;
+  if (typeof league !== "string" || league === "") {
+    fail(`${where}.league_name must be a non-empty string`);
+  }
+  const vs = raw.verification_status;
+  if (vs !== "VERIFIED" && vs !== "UNVERIFIED") {
+    fail(`${where}.verification_status must be VERIFIED or UNVERIFIED`);
+  }
+  const rank = raw.rank;
+  const points = raw.points;
+  for (const [name, v] of [
+    ["rank", rank],
+    ["points", points],
+  ] as const) {
+    if (v !== null && (typeof v !== "number" || !Number.isInteger(v))) {
+      fail(`${where}.${name} must be an integer or null`);
+    }
+  }
+  if (vs === "UNVERIFIED") {
+    if (rank !== null || points !== null) {
+      fail(`${where}: UNVERIFIED requires rank and points null`);
+    }
+  } else {
+    if (rank === null || points === null) {
+      fail(`${where}: VERIFIED requires integer rank and points`);
+    }
+    if ((rank as number) < 1 || (points as number) < 0) {
+      fail(`${where}: rank >= 1 and points >= 0 required`);
+    }
+  }
+  const via = raw.verified_via;
+  if (via !== null && via !== undefined && typeof via !== "string") {
+    fail(`${where}.verified_via must be a string or null`);
+  }
+  return {
+    league_name: league,
+    rank: rank as number | null,
+    points: points as number | null,
+    verification_status: vs,
+    verified_via: (via as string | null) ?? null,
+  };
+}
+
+function parseNarrative(raw: unknown, where: string): NarrativeBlock | null {
+  if (raw === null || raw === undefined) return null;
+  if (!isRecord(raw)) fail(`${where}.narrative must be an object or null`);
+  const srcRaw = raw.source;
+  if (!isRecord(srcRaw)) fail(`${where}.narrative.source is required`);
+  const manuscriptId = srcRaw.manuscript_id;
+  if (typeof manuscriptId !== "string" || manuscriptId === "") {
+    fail(`${where}.narrative.source.manuscript_id must be a non-empty string`);
+  }
+  if (cplen(manuscriptId) > 100) {
+    fail(`${where}.narrative.source.manuscript_id exceeds 100 code points`);
+  }
+  const sha = srcRaw.sha256;
+  if (typeof sha !== "string" || sha === "") {
+    fail(`${where}.narrative.source.sha256 must be a non-empty string`);
+  }
+  const srcFile = srcRaw.manuscript_file;
+  if (srcFile !== null && srcFile !== undefined && typeof srcFile !== "string") {
+    fail(`${where}.narrative.source.manuscript_file must be a string or null`);
+  }
+  const srcBatch = srcRaw.batch_id;
+  if (srcBatch !== null && srcBatch !== undefined && typeof srcBatch !== "string") {
+    fail(`${where}.narrative.source.batch_id must be a string or null`);
+  }
+  const source: NarrativeSource = {
+    manuscript_id: manuscriptId,
+    manuscript_file: (srcFile as string | null) ?? null,
+    sha256: sha,
+    batch_id: (srcBatch as string | null) ?? null,
+  };
+
+  let five: NarrativeBlock["five_elements"] = null;
+  const fiveRaw = raw.five_elements;
+  if (fiveRaw !== null && fiveRaw !== undefined) {
+    if (!isRecord(fiveRaw)) fail(`${where}.narrative.five_elements must be an object or null`);
+    five = {
+      tactics: checkNarrativeText(fiveRaw.tactics, `${where}.narrative.five_elements.tactics`, NARRATIVE_LIMIT_FIVE, NARRATIVE_FORBIDDEN_TEXT),
+      squad: checkNarrativeText(fiveRaw.squad, `${where}.narrative.five_elements.squad`, NARRATIVE_LIMIT_FIVE, NARRATIVE_FORBIDDEN_TEXT),
+      environment: checkNarrativeText(fiveRaw.environment, `${where}.narrative.five_elements.environment`, NARRATIVE_LIMIT_FIVE, NARRATIVE_FORBIDDEN_TEXT),
+      home_away: checkNarrativeText(fiveRaw.home_away, `${where}.narrative.five_elements.home_away`, NARRATIVE_LIMIT_FIVE, NARRATIVE_FORBIDDEN_TEXT),
+      motivation: checkNarrativeText(fiveRaw.motivation, `${where}.narrative.five_elements.motivation`, NARRATIVE_LIMIT_FIVE, NARRATIVE_FORBIDDEN_TEXT),
+    };
+    if (Object.values(five).every((v) => v === null)) five = null;
+  }
+
+  let voices: NarrativeBlock["outside_voices"] = null;
+  const voicesRaw = raw.outside_voices;
+  if (voicesRaw !== null && voicesRaw !== undefined) {
+    if (!isRecord(voicesRaw)) fail(`${where}.narrative.outside_voices must be an object or null`);
+    voices = {
+      consensus: checkNarrativeText(voicesRaw.consensus, `${where}.narrative.outside_voices.consensus`, NARRATIVE_LIMIT_VOICES, NARRATIVE_FORBIDDEN_TEXT),
+      dissent: checkNarrativeText(voicesRaw.dissent, `${where}.narrative.outside_voices.dissent`, NARRATIVE_LIMIT_VOICES, NARRATIVE_FORBIDDEN_TEXT),
+    };
+    if (voices.consensus === null && voices.dissent === null) voices = null;
+  }
+
+  const upset = checkNarrativeText(
+    raw.upset_script,
+    `${where}.narrative.upset_script`,
+    NARRATIVE_LIMIT_SCRIPT,
+    NARRATIVE_FORBIDDEN_SCRIPT,
+  );
+
+  let rankings: NarrativeRankings | null = null;
+  const rkRaw = raw.rankings;
+  if (rkRaw !== null && rkRaw !== undefined) {
+    if (!isRecord(rkRaw)) fail(`${where}.narrative.rankings must be an object or null`);
+    const home = parseNarrativeRankingSide(rkRaw.home, `${where}.narrative.rankings.home`);
+    const away = parseNarrativeRankingSide(rkRaw.away, `${where}.narrative.rankings.away`);
+    if (home === null && away === null) {
+      rankings = null;
+    } else if (home === null || away === null) {
+      fail(`${where}.narrative.rankings: home and away must both be present`);
+    } else {
+      const note = rkRaw.note;
+      if (note !== null && note !== undefined) {
+        if (typeof note !== "string" || note === "") {
+          fail(`${where}.narrative.rankings.note must be a non-empty string or null`);
+        }
+        if (cplen(note) > NARRATIVE_LIMIT_RANK_NOTE) {
+          fail(`${where}.narrative.rankings.note exceeds ${NARRATIVE_LIMIT_RANK_NOTE} code points`);
+        }
+      }
+      rankings = { home, away, note: (note as string | null) ?? null };
+    }
+  }
+
+  let odds: NarrativeOddsChange | null = null;
+  const oddsRaw = raw.odds_change;
+  if (oddsRaw !== null && oddsRaw !== undefined) {
+    if (!isRecord(oddsRaw)) fail(`${where}.narrative.odds_change must be an object or null`);
+    const text = checkNarrativeText(oddsRaw.text, `${where}.narrative.odds_change.text`, NARRATIVE_LIMIT_ODDS_TEXT, []);
+    if (text === null) fail(`${where}.narrative.odds_change.text is required when odds_change is present`);
+    const readOdds = (key: string): WdlProb => {
+      const o = oddsRaw[key];
+      if (!isRecord(o)) fail(`${where}.narrative.odds_change.${key} must be {home,draw,away}`);
+      const out: WdlProb = { home: NaN, draw: NaN, away: NaN };
+      for (const k of ["home", "draw", "away"] as const) {
+        const v = o[k];
+        if (typeof v !== "number" || !Number.isFinite(v) || v <= 0) {
+          fail(`${where}.narrative.odds_change.${key}.${k} must be a positive finite number`);
+        }
+        out[k] = v;
+      }
+      return out;
+    };
+    const prevBatch = oddsRaw.prev_batch;
+    if (prevBatch !== null && prevBatch !== undefined && typeof prevBatch !== "string") {
+      fail(`${where}.narrative.odds_change.prev_batch must be a string or null`);
+    }
+    odds = {
+      text,
+      had_prev: readOdds("had_prev"),
+      had_now: readOdds("had_now"),
+      prev_batch: (prevBatch as string | null) ?? null,
+    };
+  }
+
+  let amps: NarrativeAmplifiers | null = null;
+  const ampsRaw = raw.amplifiers;
+  if (ampsRaw !== null && ampsRaw !== undefined) {
+    if (!isRecord(ampsRaw)) fail(`${where}.narrative.amplifiers must be an object or null`);
+    const itemsRaw = ampsRaw.items;
+    if (!Array.isArray(itemsRaw) || itemsRaw.length !== 10) {
+      fail(`${where}.narrative.amplifiers.items must be an array of exactly 10 items`);
+    }
+    const seen = new Set<number>();
+    const items: NarrativeAmplifierItem[] = itemsRaw.map((it, i) => {
+      const iw = `${where}.narrative.amplifiers.items[${i}]`;
+      if (!isRecord(it)) fail(`${iw} must be an object`);
+      const id = it.id;
+      if (typeof id !== "number" || !Number.isInteger(id) || !(id in NARRATIVE_AMP_NAMES)) {
+        fail(`${iw}.id must be one of 1..10`);
+      }
+      if (seen.has(id)) fail(`${where}.narrative.amplifiers: duplicate id ${id}`);
+      seen.add(id);
+      const name = it.name;
+      if (typeof name !== "string" || name === "") fail(`${iw}.name must be a non-empty string`);
+      if (cplen(name) > NARRATIVE_LIMIT_AMP_NAME) fail(`${iw}.name exceeds ${NARRATIVE_LIMIT_AMP_NAME} code points`);
+      if (name !== NARRATIVE_AMP_NAMES[id]) fail(`${iw}.name ${JSON.stringify(name)} != frozen name for id ${id}`);
+      const trig = it.triggered;
+      const count = it.count;
+      if (typeof trig !== "boolean") fail(`${iw}.triggered must be a boolean`);
+      if (typeof count !== "number" || !Number.isInteger(count) || count < 0) {
+        fail(`${iw}.count must be a non-negative integer`);
+      }
+      if (id === 10 ? count > 2 : count > 1) fail(`${iw}.count out of range for id ${id}`);
+      if (trig !== count > 0) fail(`${iw}: triggered must equal (count > 0)`);
+      return { id, name, triggered: trig, count };
+    });
+    items.sort((a, b) => a.id - b.id);
+    const total = items.reduce((s, it) => s + it.count, 0);
+    const tc = ampsRaw.triggered_count;
+    if (typeof tc !== "number" || !Number.isInteger(tc) || tc !== total) {
+      fail(`${where}.narrative.amplifiers.triggered_count must equal the sum of item counts (${total})`);
+    }
+    const summary = checkNarrativeText(ampsRaw.summary, `${where}.narrative.amplifiers.summary`, NARRATIVE_LIMIT_AMPS_SUMMARY, []);
+    if (summary === null) fail(`${where}.narrative.amplifiers.summary is required when amplifiers is present`);
+    for (const it of items) {
+      if (it.triggered && !summary.includes(it.name)) {
+        fail(`${where}.narrative.amplifiers.summary must name every triggered item; missing ${JSON.stringify(it.name)}`);
+      }
+    }
+    if (!summary.includes(String(tc))) {
+      fail(`${where}.narrative.amplifiers.summary must contain the triggered count ${tc}`);
+    }
+    const caliber = ampsRaw.caliber;
+    if (typeof caliber !== "string" || caliber === "") {
+      fail(`${where}.narrative.amplifiers.caliber must be a non-empty string`);
+    }
+    amps = { triggered_count: tc, items, summary, caliber };
+  }
+
+  const amendments: NarrativeAmendment[] = [];
+  const amdsRaw = raw.amendments;
+  if (amdsRaw !== null && amdsRaw !== undefined) {
+    if (!Array.isArray(amdsRaw)) fail(`${where}.narrative.amendments must be an array or null`);
+    const seenIds = new Set<string>();
+    for (const [i, a] of amdsRaw.entries()) {
+      const aw = `${where}.narrative.amendments[${i}]`;
+      if (!isRecord(a)) fail(`${aw} must be an object`);
+      const aid = a.amendment_id;
+      if (typeof aid !== "string" || aid === "") fail(`${aw}.amendment_id must be a non-empty string`);
+      if (seenIds.has(aid)) fail(`${aw}: duplicate amendment_id ${JSON.stringify(aid)}`);
+      seenIds.add(aid);
+      const at = a.amended_at;
+      if (typeof at !== "string" || Number.isNaN(Date.parse(at))) fail(`${aw}.amended_at must be an ISO timestamp`);
+      for (const k of ["reason", "source"] as const) {
+        if (typeof a[k] !== "string" || a[k] === "") fail(`${aw}.${k} must be a non-empty string`);
+      }
+      const changesRaw = a.changes;
+      if (!Array.isArray(changesRaw) || changesRaw.length === 0) {
+        fail(`${aw}.changes must be a non-empty array`);
+      }
+      const changes: NarrativeAmendmentChange[] = changesRaw.map((ch, j) => {
+        const cw = `${aw}.changes[${j}]`;
+        if (!isRecord(ch)) fail(`${cw} must be an object`);
+        const path = ch.path;
+        if (typeof path !== "string" || !NARRATIVE_AMENDABLE_PATHS.has(path)) {
+          fail(`${cw}.path ${JSON.stringify(path)} is not amendable`);
+        }
+        const before = ch.before;
+        const after = ch.after;
+        for (const [nm, v] of [
+          ["before", before],
+          ["after", after],
+        ] as const) {
+          if (v !== null && typeof v !== "string" && typeof v !== "number") {
+            fail(`${cw}.${nm} must be a string, number or null`);
+          }
+        }
+        return { path, before: before as string | number | null, after: after as string | number | null };
+      });
+      amendments.push({
+        amendment_id: aid,
+        amended_at: at,
+        reason: a.reason as string,
+        source: a.source as string,
+        changes,
+      });
+    }
+  }
+
+  return {
+    source,
+    five_elements: five,
+    outside_voices: voices,
+    upset_script: upset,
+    rankings,
+    odds_change: odds,
+    amplifiers: amps,
+    amendments,
+  };
+}
+
 /**
  * Adapt one status.json match entry to a Fixture. Strict: any missing or
  * malformed required field throws and fails the build (fail-closed).
@@ -454,5 +893,6 @@ export function statusEntryToFixture(
     availability_status: optString(entry, "availability_status", where),
     probabilities: parseProbabilities(entry.probabilities, where),
     model_inputs: parseModelInputs(entry.model_inputs, where),
+    narrative: parseNarrative(entry.narrative, where),
   };
 }

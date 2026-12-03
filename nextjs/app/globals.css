@@ -3815,6 +3815,23 @@ a.portal-live-row:hover { background: var(--accent-dim); }
 /* Round 12: the Elo source note under the Elo row — small, muted, wraps
    (the verbatim source label is long English + Chinese). */
 .verdict-card .src-note { font-size: 12px; color: var(--ink-soft); line-height: 1.5; }
+/* Round 13 (phase 2 narrative): the "本场分析" section — research
+   narrative frozen in the entry. Same panel rhythm as the verdict card;
+   numbers ride in .num spans so they never break across lines. The
+   revision history is a closed-by-default <details>. */
+.narrative { margin: 12px 0; padding: 12px 14px; border: 1px solid var(--rule); background: var(--panel); }
+.narrative h2 { font-size: 16px; margin: 0 0 8px; }
+.narrative h3 { font-size: 15px; margin: 12px 0 4px; }
+.narrative p { margin: 6px 0; font-size: 14px; line-height: 1.6; }
+.narrative ul { margin: 0; padding-left: 18px; }
+.narrative li { margin: 4px 0; font-size: 14px; line-height: 1.6; }
+.narrative .num { white-space: nowrap; }
+.narrative .src-note { font-size: 12px; color: var(--ink-soft); line-height: 1.5; }
+.narrative .amended-flag { font-size: 12px; font-weight: 400; color: var(--ink-soft); margin-left: 8px; }
+.narrative-amendments { margin-top: 10px; }
+.narrative-amendments > summary { cursor: pointer; font-size: 14px; font-weight: 700; }
+.narrative-amendments > summary::marker { color: var(--accent); }
+.narrative-amendments li li { font-size: 13px; }
 .match-meta { font-size: 13px; line-height: 1.6; color: var(--ink-soft); }
 .plays-details { margin: 12px 0; }
 .plays-details > summary {

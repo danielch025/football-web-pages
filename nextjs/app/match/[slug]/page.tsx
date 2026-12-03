@@ -95,6 +95,29 @@ function gapClause(homeD: number, awayD: number, label: string, decimals: number
   );
 }
 
+// Round 13 (phase 2 narrative, contract v1.5): field labels for the
+// revision history, and the display value for a before/after entry
+// (null rank/points means 未核实, GPT condition A).
+const AMEND_FIELD_LABEL: Record<string, string> = {
+  "five_elements.tactics": "战术",
+  "five_elements.squad": "阵容",
+  "five_elements.environment": "环境",
+  "five_elements.home_away": "主客场",
+  "five_elements.motivation": "战意",
+  "outside_voices.consensus": "外界声音·共识",
+  "outside_voices.dissent": "外界声音·分歧",
+  upset_script: "爆冷剧本",
+  "odds_change.text": "赔率变化",
+  "rankings.home.rank": "主队排名",
+  "rankings.home.points": "主队积分",
+  "rankings.away.rank": "客队排名",
+  "rankings.away.points": "客队积分",
+  "amplifiers.summary": "放大器",
+};
+function amendValue(v: string | number | null): string {
+  return v === null ? "未核实" : String(v);
+}
+
 export function generateStaticParams(): Array<{ slug: string }> {
   const { fixtures } = getFrozenData();
   return fixtures.map((f) => ({ slug: f.slug }));
@@ -150,6 +173,10 @@ export default async function MatchDetailPage({
       ? fixture.official_odds[headline.direction]
       : null;
   const mi = fixture.model_inputs ?? null;
+  // Round 13: the frozen narrative block (phase 2, contract v1.5), or
+  // null when the batch predates the amendment or the match had no
+  // manuscript entry — the whole "本场分析" section is omitted then.
+  const nr = fixture.narrative ?? null;
   const eloHomeD = mi !== null ? parseFloat(mi.elo_home.toFixed(1)) : null;
   const eloAwayD = mi !== null ? parseFloat(mi.elo_away.toFixed(1)) : null;
   const lamHomeD = mi !== null ? parseFloat(mi.lambda_home.toFixed(2)) : null;
@@ -360,6 +387,154 @@ export default async function MatchDetailPage({
           <span className="num">{(wdl.pure_model.home * 100).toFixed(1)}%</span> 是纯模型估计，宜按偏高来理解，
           不是结果保证。数字来源：冻结模型合同的校准诊断。
         </p>
+      )}
+
+      {/* Round 13 (phase 2 narrative, contract v1.5): "本场分析" — the
+          research narrative from the day's daily-report manuscript,
+          frozen in the entry. OMITTED entirely (not "无数据") when the
+          batch predates the amendment or the match had no manuscript
+          entry. Block order is fixed: rankings → odds change → five
+          elements → outside voices → upset script → amplifiers. Text
+          is rendered verbatim; numbers ride in .num spans. */}
+      {nr && (
+        <section className="narrative" aria-label="本场分析">
+          <h2>
+            本场分析
+            {nr.amendments.length > 0 && (
+              <span className="amended-flag">
+                已修订 ·{" "}
+                {nr.amendments[nr.amendments.length - 1].amended_at
+                  .slice(0, 16)
+                  .replace("T", " ")}
+              </span>
+            )}
+          </h2>
+          {nr.rankings && (
+            <p>
+              联赛排名：主队 {fixture.home.name}{" "}
+              {nr.rankings.home.verification_status === "UNVERIFIED" ? (
+                "未核实"
+              ) : (
+                <>
+                  {nr.rankings.home.league_name}第{" "}
+                  <span className="num">{nr.rankings.home.rank}</span>（
+                  <span className="num">{nr.rankings.home.points}</span>{" "}
+                  分）
+                </>
+              )}{" "}
+              vs 客队 {fixture.away.name}{" "}
+              {nr.rankings.away.verification_status === "UNVERIFIED" ? (
+                "未核实"
+              ) : (
+                <>
+                  {nr.rankings.away.league_name}第{" "}
+                  <span className="num">{nr.rankings.away.rank}</span>（
+                  <span className="num">{nr.rankings.away.points}</span>{" "}
+                  分）
+                </>
+              )}
+              {nr.rankings.note && <>（{nr.rankings.note}）</>}
+            </p>
+          )}
+          {nr.odds_change && (
+            <p>
+              赔率变化：{nr.odds_change.text}
+              {nr.odds_change.prev_batch && (
+                <span className="src-note">
+                  （对比{nr.odds_change.prev_batch}）
+                </span>
+              )}
+            </p>
+          )}
+          {nr.five_elements && (
+            <div>
+              <h3>场景五要素</h3>
+              <ul>
+                {nr.five_elements.tactics && (
+                  <li>
+                    <strong>战术：</strong>
+                    {nr.five_elements.tactics}
+                  </li>
+                )}
+                {nr.five_elements.squad && (
+                  <li>
+                    <strong>阵容：</strong>
+                    {nr.five_elements.squad}
+                  </li>
+                )}
+                {nr.five_elements.environment && (
+                  <li>
+                    <strong>环境：</strong>
+                    {nr.five_elements.environment}
+                  </li>
+                )}
+                {nr.five_elements.home_away && (
+                  <li>
+                    <strong>主客场：</strong>
+                    {nr.five_elements.home_away}
+                  </li>
+                )}
+                {nr.five_elements.motivation && (
+                  <li>
+                    <strong>战意：</strong>
+                    {nr.five_elements.motivation}
+                  </li>
+                )}
+              </ul>
+            </div>
+          )}
+          {nr.outside_voices && (
+            <div>
+              <h3>外界声音</h3>
+              {nr.outside_voices.consensus && (
+                <p>共识：{nr.outside_voices.consensus}</p>
+              )}
+              {nr.outside_voices.dissent && (
+                <p>分歧：{nr.outside_voices.dissent}</p>
+              )}
+            </div>
+          )}
+          {nr.upset_script && (
+            <div>
+              <h3>爆冷剧本</h3>
+              <p>{nr.upset_script}</p>
+            </div>
+          )}
+          {nr.amplifiers && (
+            <p>
+              放大器：{nr.amplifiers.summary}
+              <br />
+              <span className="src-note">{nr.amplifiers.caliber}</span>
+            </p>
+          )}
+          <p className="src-note">
+            分析文字来自{nr.source.manuscript_id}，与日报逐场卡同源；数字概率见上方结论卡（站
+            V1）。
+          </p>
+          {nr.amendments.length > 0 && (
+            <details className="narrative-amendments">
+              <summary>修订历史（{nr.amendments.length} 条）</summary>
+              <ul>
+                {nr.amendments.map((a) => (
+                  <li key={a.amendment_id}>
+                    <p>
+                      {a.amended_at.slice(0, 16).replace("T", " ")} ·{" "}
+                      {a.reason} · 来源：{a.source}
+                    </p>
+                    <ul>
+                      {a.changes.map((ch, i) => (
+                        <li key={i}>
+                          {AMEND_FIELD_LABEL[ch.path] ?? ch.path}：
+                          {amendValue(ch.before)} → {amendValue(ch.after)}
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+        </section>
       )}
 
       {/* Round 11: the five frozen play tables, unchanged in content,
