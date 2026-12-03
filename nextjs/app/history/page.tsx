@@ -150,6 +150,16 @@ export default function HistoryPage() {
         六份快照中最新的一份：{latest.snapshotId}（{latest.modelVersion}）。
         其余五份快照的汇总结算表见下方“全部汇总结算表”。
       </p>
+      <p>
+        {/* UI fix 2026-12-03 (round 4, issue 6): the per-match list below is
+            FINAL_REPLAY_V1 (V1, historical baseline), NOT this summary's
+            V1.1 — the two versions' numbers differ and must not be read as
+            one series. Wording avoids the literal "逐场清单" here: the
+            step-7 check anchors its per-match thead regex on that string,
+            and an earlier occurrence would point it at the wrong table. */}
+        注意：下方逐场列表是 {perMatch.snapshotId}（V1，历史基线）的逐场记录，不是本摘要的{" "}
+        {latest.snapshotId}（V1.1）。两者是不同模型版本的演练数据，数字不同，不要直接比较。
+      </p>
       <section>
         <h3>
           {latest.snapshotId}（{latest.modelVersion}）
@@ -290,6 +300,14 @@ export default function HistoryPage() {
       <details className="tech-details">
         <summary>逐场清单（100 场）</summary>
         <h2>逐场清单：{perMatch.snapshotId}（100 场）</h2>
+        <p>
+          {/* UI fix 2026-12-03 (round 4, issue 6): this list is V1's rows;
+              the summary above is V1.1's aggregate. The sums below are V1's
+              (胜平负 M0 {perMatch.creditSums.wdlM0.toFixed(1)}) — they are
+              not the V1.1 summary numbers. */}
+          本清单为 {perMatch.snapshotId}（V1，历史基线）的逐场记录；上方最新快照摘要是{" "}
+          {latest.snapshotId}（V1.1）。逐场计分之和是 V1 的，与 V1.1 摘要的数字不同，不要直接比较。
+        </p>
         <p>
           重放演练逐场记录：冻结预测与实际赛果的逐场核对。逐场计分之和：胜平负 M0{" "}
           {perMatch.creditSums.wdlM0.toFixed(1)}、比分头名{" "}

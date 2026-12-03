@@ -66,7 +66,9 @@ function bannerFor(status: string): { big: string; text: string } {
     case "DATA_READY":
       return {
         big: "官方清单已接通",
-        text: "官方在售清单已接通，今日在售比赛见下方。",
+        /* UI fix 2026-12-03 (round 4, issue 5): was "今日在售比赛见下方" —
+           the only fixture kicks off tomorrow (12-04 04:00), not today. */
+        text: "官方在售清单已接通，在售比赛见下方。",
       };
     default:
       return {
@@ -127,7 +129,20 @@ export default function HomePage() {
       </section>
 
       <section>
-        <h2>今日场次</h2>
+        {/* UI fix 2026-12-03 (round 4, issue 5): the heading was "今日场次"
+            but the only fixture kicks off tomorrow (12-04 04:00) — it must
+            not count as today. Renamed to "在售场次"; the group below is
+            already titled by kickoff date ("12月4日周五"). The coverage is
+            stated honestly: verified on-sale count vs predicted count,
+            both from the frozen contracts — a single match is never
+            packaged as a complete day. */}
+        <h2>在售场次</h2>
+        {fixtures.length > 0 && (
+          <p>
+            官方清单在售 {homepage.listUsable.verifiedOnSaleMatches} 场，本批已出预测{" "}
+            {fixtures.length} 场。比赛按开球日期归属，见下方各比赛日分组。
+          </p>
+        )}
         {fixtures.length > 0 && <LiveTicker fixtures={fixtures} />}
         {fixtures.length === 0 && <p>当前没有在售比赛。</p>}
         {groups.map((g, i) => (

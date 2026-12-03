@@ -35,8 +35,11 @@ export function LiveTicker({ fixtures }: { fixtures: Fixture[] }) {
               </strong>
               {p ? (
                 <span className="ticker-strip-probs">
-                  主胜 {Math.round(p.home * 100)}% / 平 {Math.round(p.draw * 100)}% / 客{" "}
-                  {Math.round(p.away * 100)}%
+                  {/* UI fix 2026-12-03 (round 4, issue 4): integer percents
+                      (80%/15%/5%) unified to one decimal (80.0%/14.6%/5.4%)
+                      like the detail pages. Display format only. */}
+                  主胜 {(p.home * 100).toFixed(1)}% / 平 {(p.draw * 100).toFixed(1)}% / 客{" "}
+                  {(p.away * 100).toFixed(1)}%
                 </span>
               ) : (
                 <span className="ticker-strip-probs">无数据</span>

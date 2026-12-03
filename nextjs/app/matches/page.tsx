@@ -15,8 +15,18 @@ import { LiveTicker } from "@/app/components/LiveTicker";
 import { PortalMatchday } from "@/app/components/PortalMatchday";
 
 export default function MatchesPage() {
-  const { status, fixtures, batch } = getFrozenData();
+  const { status, fixtures, batch, homepage } = getFrozenData();
   const groups = groupFixturesByMatchday(fixtures);
+  // UI fix 2026-12-03 (round 4, issue 7): the page listed only the matches
+  // this batch predicted. The on-sale matches it did NOT predict must be
+  // accounted for by number, teams and reason. verified = on-sale matches
+  // in the official list (frozen homepage contract); predicted = this
+  // batch's fixtures. When status.json carries the structured
+  // uncovered_on_sale field (emitted by daily_build.py), list them;
+  // older batches without the field get an honest counts-only note.
+  const verifiedOnSale = homepage.listUsable.verifiedOnSaleMatches;
+  const missingCount = verifiedOnSale - fixtures.length;
+  const uncovered = status.uncoveredOnSale;
   return (
     <main>
       <h1>在售比赛</h1>
@@ -47,6 +57,41 @@ export default function MatchesPage() {
           showGuide={i === 0}
         />
       ))}
+      {status.status === "DATA_READY" && missingCount > 0 && (
+        <section aria-label="在售未出预测">
+          <h2>在售未出预测（{missingCount} 场）</h2>
+          {uncovered.length > 0 ? (
+            <table className="data">
+              <thead>
+                <tr>
+                  <th>体彩编号</th>
+                  <th>比赛</th>
+                  <th>联赛</th>
+                  <th>未覆盖原因</th>
+                </tr>
+              </thead>
+              <tbody>
+                {uncovered.map((u) => (
+                  <tr key={u.sportteryNumber}>
+                    <td className="num">{u.sportteryNumber}</td>
+                    <td>{u.match}</td>
+                    <td>{u.league}</td>
+                    <td>
+                      {u.reason}
+                      {u.alreadyPredicted ? "（上一批已出预测，本批不再重复预测）" : ""}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          ) : (
+            <p>
+              官方清单在售 {verifiedOnSale} 场，本批已出预测 {fixtures.length} 场；另{" "}
+              {missingCount} 场未在本批预测。其编号、球队与未覆盖原因自下一批次起随冻结数据一并展示——本批冻结数据未包含该结构化字段，不编造名单。
+            </p>
+          )}
+        </section>
+      )}
       <p>
         <Link href="/">返回首页</Link>
       </p>

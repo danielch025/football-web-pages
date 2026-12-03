@@ -48,11 +48,19 @@ export function CalibrationChart({ bins, caption }: { bins: CalibBin[]; caption:
           </circle>
         ))}
         <text x={PAD.l} y={H - 6} className="axis-label">Predicted probability</text>
-        <text x={14} y={PAD.t - 4} className="axis-label">Observed frequency</text>
+        {/* UI fix 2026-12-03 (round 4, issue 2): the y-axis title was at
+            x=14 and overlapped the "100%" tick label (x-overlap ~25px).
+            Moved to the plot's left edge (PAD.l = 48), clear of the tick. */}
+        <text x={PAD.l} y={PAD.t - 4} className="axis-label">Observed frequency</text>
       </svg>
       <figcaption className="foot-src">{caption}</figcaption>
       <details style={{ marginTop: 8 }}>
         <summary className="foot-src" style={{ cursor: "pointer" }}>View as table</summary>
+        {/* UI fix 2026-12-03 (round 4, phone re-check): this table was
+            365px wide in a 358px content box at 390px (7px clipped when
+            the details is opened). Wrapped in .table-scroll like the
+            other data tables. */}
+        <div className="table-scroll">
         <table className="data" style={{ marginTop: 8, maxWidth: 460 }}>
           <thead><tr><th>Bin</th><th className="r">Outcomes</th><th className="r">Avg predicted</th><th className="r">Observed</th></tr></thead>
           <tbody>
@@ -66,6 +74,7 @@ export function CalibrationChart({ bins, caption }: { bins: CalibBin[]; caption:
             ))}
           </tbody>
         </table>
+        </div>
       </details>
     </figure>
   );

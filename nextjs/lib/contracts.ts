@@ -44,6 +44,22 @@ export interface FrozenStatus {
   reason: string | null;
   detail: string | null;
   matches: unknown[];
+  /**
+   * UI fix 2026-12-03 (round 4, issue 7): on-sale matches this batch did
+   * NOT predict, with reasons — emitted by daily_build.py as
+   * status.json.uncovered_on_sale. Optional: batches generated before the
+   * field existed carry none and parse as [].
+   */
+  uncoveredOnSale: UncoveredOnSale[];
+}
+
+/** One on-sale match the batch did not predict (status.json uncovered_on_sale). */
+export interface UncoveredOnSale {
+  sportteryNumber: string;
+  match: string;
+  league: string;
+  reason: string;
+  alreadyPredicted: boolean;
 }
 
 export interface BatchInfo {
@@ -674,6 +690,40 @@ function isRecord(v: unknown): v is Record<string, unknown> {
 }
 
 /**
+ * UI fix 2026-12-03 (round 4, issue 7): parse status.json.uncovered_on_sale
+ * (on-sale matches the batch did not predict, with reasons). Optional:
+ * batches generated before the field existed have none and parse as [].
+ * When present, every entry is shape-checked — fail-closed on malformed
+ * data, like the rest of this file's parsing.
+ */
+function parseUncoveredOnSale(v: unknown): UncoveredOnSale[] {
+  if (v === undefined || v === null) return [];
+  if (!Array.isArray(v)) {
+    throw new Error("status.json uncovered_on_sale must be an array");
+  }
+  return v.map((e) => {
+    if (!isRecord(e)) {
+      throw new Error("status.json uncovered_on_sale entries must be objects");
+    }
+    const sn = e.sporttery_number;
+    const m = e.match;
+    const l = e.league;
+    const r = e.reason;
+    const ap = e.already_predicted;
+    if (
+      typeof sn !== "string" || sn === "" ||
+      typeof m !== "string" || m === "" ||
+      typeof l !== "string" || l === "" ||
+      typeof r !== "string" || r === "" ||
+      typeof ap !== "boolean"
+    ) {
+      throw new Error("status.json uncovered_on_sale entry has a malformed field");
+    }
+    return { sportteryNumber: sn, match: m, league: l, reason: r, alreadyPredicted: ap };
+  });
+}
+
+/**
  * match_id format validation — TS mirror of src/match_detail.py
  * validate_match_id() and web/match.html validateMatchId(), MINUS the
  * team-league membership check: the static site does not embed the
@@ -805,6 +855,7 @@ export function getFrozenData(): FrozenData {
     reason: typeof statusJson.reason === "string" ? statusJson.reason : null,
     detail: typeof statusJson.detail === "string" ? statusJson.detail : null,
     matches: statusJson.matches,
+    uncoveredOnSale: parseUncoveredOnSale(statusJson.uncovered_on_sale),
   };
 
   // 5 contracts: presence, metadata, SHA (already checked above).

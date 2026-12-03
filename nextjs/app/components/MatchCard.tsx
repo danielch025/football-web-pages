@@ -38,9 +38,13 @@ export function MatchCard({ f }: { f: Fixture }) {
             <span className="a" style={{ width: `${(p.away * 100).toFixed(1)}%` }} />
           </div>
           <div className="mc-odds mono tnum" aria-label="各结果冻结概率（纯模型）">
-            <span><small>主胜</small><b style={{ color: "var(--accent)" }}>{(p.home * 100).toFixed(0)}%</b></span>
-            <span><small>平局</small><b style={{ color: "var(--ink-soft)" }}>{(p.draw * 100).toFixed(0)}%</b></span>
-            <span><small>客胜</small><b style={{ color: "var(--loss)" }}>{(p.away * 100).toFixed(0)}%</b></span>
+            {/* UI fix 2026-12-03 (round 4, issue 4): card probabilities
+                were integers (80%/15%/5%) while detail pages show one
+                decimal (80.0%/14.6%/5.4%). Unified to one decimal site-wide.
+                Display format only — no value changes. */}
+            <span><small>主胜</small><b style={{ color: "var(--accent)" }}>{(p.home * 100).toFixed(1)}%</b></span>
+            <span><small>平局</small><b style={{ color: "var(--ink-soft)" }}>{(p.draw * 100).toFixed(1)}%</b></span>
+            <span><small>客胜</small><b style={{ color: "var(--loss)" }}>{(p.away * 100).toFixed(1)}%</b></span>
           </div>
         </>
       ) : (

@@ -60,6 +60,12 @@ a:hover { text-decoration-color: var(--accent); color: var(--accent); }
 ::selection { background: rgba(255,180,58,.85); color: #171106; }
 
 .wrap { width: min(100%, 1360px); margin: 0 auto; padding-inline: clamp(20px, 3vw, 46px); }
+/* UI fix 2026-12-03 (round 4, issue 1): main used the full viewport
+   width with 0 padding while header/footer use the centered .wrap
+   container — body text sat at x=0 and h1 first characters were
+   clipped at the viewport edge on desktop. main now shares the .wrap
+   container (the ≤720px block below still overrides padding to 16px). */
+main { width: min(100%, 1360px); margin: 0 auto; padding-inline: clamp(20px, 3vw, 46px); }
 .tnum { font-variant-numeric: tabular-nums; }
 .mono { font-family: var(--font-mono); }
 
@@ -80,7 +86,10 @@ h1, h2, h3 { font-family: var(--font-head); line-height: 1.02; letter-spacing: 0
 /* ── Masthead ───────────────────────────────────────────── */
 header.site {
   position: sticky; top: 0; z-index: 50;
-  background: rgba(10,19,13,.97);
+  /* UI fix 2026-12-03 (round 4, issue 2): the .97 alpha let body text
+     ghost through the sticky header on scroll (ticker text visible
+     inside the header box). Solid background now, same RGB. */
+  background: #0a130d;
   border-bottom: 1px solid var(--rule);
 }
 header.site::before { content: none; }
@@ -489,7 +498,7 @@ table.forecast .sparkcell path { stroke: var(--faint); }
 .axis-label { font-family: var(--font-mono); font-size: 10px; fill: var(--muted); }
 
 /* ── Footer ─────────────────────────────────────────────── */
-footer.site { border-top: 1px solid var(--rule); margin-top: 90px; padding: 34px 0 52px; font-size: 13.5px; color: var(--ink-soft); background: rgba(10,18,12,0.45); }
+footer.site { border-top: 1px solid var(--rule); margin-top: 40px; padding: 36px 0 48px; font-size: 13.5px; color: var(--ink-soft); background: rgba(10,18,12,0.45); }
 footer.site .cols { display: grid; gap: 26px; }
 @media (min-width: 800px) { footer.site .cols { grid-template-columns: 2fr 1fr 1fr; } }
 footer.site h4 { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
@@ -1212,7 +1221,10 @@ main p, main li, main td { overflow-wrap: break-word; }
 .audit-strip b { margin-right: 8px; color: var(--accent); font-weight: 400; }
 
 footer.site {
-  margin-top: 90px; padding: 58px 0 70px; background: var(--paper); border-top-color: var(--rule-strong);
+  /* UI fix 2026-12-03 (round 4, issue 3): footer was pushed far from
+     content (90px margin + 58/70px padding = ~148px dead space on
+     short pages). Tightened to 40px + 36/48px. */
+  margin-top: 40px; padding: 36px 0 48px; background: var(--paper); border-top-color: var(--rule-strong);
 }
 #main-content:has(> .home-page) + footer.site { margin-top: 0; }
 .footer-brand { display: inline-block; margin-bottom: 20px; color: var(--ink); text-decoration: none; font-family: var(--font-head); font-size: 28px; font-weight: 600; letter-spacing: -.04em; }
@@ -1831,24 +1843,24 @@ footer.site a { text-decoration-color: var(--rule-strong); }
 .portal-hero-links a:hover b { color: var(--accent); }
 
 .portal-content { padding-top: 0; padding-bottom: 0; }
-.portal-section { padding-block: clamp(42px, 5vw, 66px); border-bottom: 1px solid var(--rule-strong); scroll-margin-top: 78px; }
+/* UI fix 2026-12-03 (round 4, issue 3): section vertical padding was
+   66px top+bottom (132px per section) — the main source of the black
+   bands between sections on home/matches. Tightened to 44px max. */
+.portal-section { padding-block: clamp(28px, 3vw, 44px); border-bottom: 1px solid var(--rule-strong); scroll-margin-top: 78px; }
 .portal-section-header {
   position: relative;
   display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 34px;
   margin-bottom: clamp(25px, 3vw, 38px);
-  padding-top: clamp(30px, 3.4vw, 44px);
+  padding-top: clamp(20px, 2vw, 28px);
 }
 .portal-section-header::before {
   content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px;
   background: var(--rule-strong);
 }
-.portal-section-header::after {
-  content: ""; position: absolute; top: -14px; left: 50%; width: 28px; height: 28px;
-  transform: translateX(-50%); border: 1.5px solid var(--rule-strong); border-radius: 50%;
-  background:
-    radial-gradient(circle 2.5px at 50% 50%, var(--rule-strong) 100%, transparent 0),
-    var(--paper);
-}
+/* UI fix 2026-12-03 (round 4, issue 7): the ::after timeline-node
+   ornament (28px circle on the section rule) is removed — it read as
+   an empty "时间线" with a single dot. The plain rule line (::before)
+   stays as the section divider. */
 .portal-section-header h2 { margin: 0; font-size: clamp(36px, 4.4vw, 62px); font-weight: 700; line-height: .92; letter-spacing: .012em; text-transform: uppercase; }
 .portal-section-header p { max-width: 680px; margin: 10px 0 0; color: var(--ink-soft); font-size: 14px; line-height: 1.6; }
 .portal-section-link {
@@ -3452,7 +3464,6 @@ a.portal-live-row:hover { background: var(--accent-dim); }
   /* Tighter portal sections on phones (was 36px top+bottom each). */
   .portal-section { padding-block: 20px; }
   .portal-section-header { padding-top: 0; margin-bottom: 16px; }
-  .portal-section-header::after { display: none; }
   /* P12: in-page text links get a ≥32px tap height. */
   main p a, main li a { display: inline-flex; align-items: center; min-height: 32px; }
   footer.site .cols a { display: inline-flex; align-items: center; min-height: 32px; }
@@ -3540,6 +3551,21 @@ a.portal-live-row:hover { background: var(--accent-dim); }
 .ticker-strip-item strong { font-weight: 600; }
 .ticker-strip-item .ticker-strip-time { color: var(--muted); }
 .ticker-strip-item .ticker-strip-probs { color: var(--muted); }
+
+/* UI fix 2026-12-03 (round 4, phone re-check): the ticker strip is a
+   single-line swipeable row; at 390px the probabilities were clipped
+   mid-text ("主胜 80% / 平" cut, "客 5.4%" unreachable without swiping).
+   On phones the strip wraps so the full text is visible. NOTE: this block
+   must stay AFTER the .ticker-strip base rules above — the base
+   white-space: nowrap would otherwise win by source order. */
+@media (max-width: 720px) {
+  .ticker-strip-list { overflow-x: visible; flex-wrap: wrap; }
+  /* flex: none on the base rule refuses to shrink, so the item keeps its
+     max-content width and never wraps even with white-space: normal.
+     Allow it to shrink to the list width (min-width: 0) so the content
+     wraps onto a second line. */
+  .ticker-strip-item { flex: 1 1 auto; min-width: 0; white-space: normal; flex-wrap: wrap; }
+}
 
 /* --- P3/P4: match cards — one team name per side (crest badges
    dropped in PortalMatchday.tsx), legend once per page as a
