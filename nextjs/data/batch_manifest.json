@@ -1,62 +1,62 @@
 {
-  "batch_id": "v9-2026-12-02",
-  "batch_note": "Step 1 冻结批次清单：描述仓库根目录 data/ 的 6 份冻结文件。批次 ID 由 Step 1 指定（该批次此前无记录 ID）；文件内容本身未改动。",
-  "freeze_timestamp_utc": null,
-  "freeze_timestamp_beijing": null,
-  "freeze_timestamp_note": "6 份合同内未记录原始冻结时刻；本清单以绑定 AUDIT_WEB_BINDING_FULL_V9 的生成时刻（run_utc 2026-12-02T06:03:48Z，北京时间 2026-12-02 14:03:48）作为来源锚点。首次真实 DATA_READY 批次须记录真实冻结时刻。",
-  "source_binding": "AUDIT_WEB_BINDING_FULL_V9",
-  "source_binding_run_utc": "2026-12-02T06:03:48Z",
-  "source_binding_run_beijing": "2026-12-02T14:03:48+08:00",
-  "source_binding_file": "data/processed/audit_web_binding_full_v9.json",
-  "status_sha256": "4931aedd9547e1382274dbbcffcc51a53ab2af0ecba2d3fc440f64cf056718e3",
-  "status": {
-    "date": "2026-12-02",
-    "state": "REPLAY_ONLY_NON_PRODUCTION",
-    "status": "DATA_NOT_READY",
-    "matches": 0
-  },
+  "batch_id": "pred-2026-12-02",
   "contracts": [
     {
-      "file": "data/history_contract.json",
       "contract_id": "HISTORY_CONTRACT",
-      "version": "1.3",
+      "file": "data/history_contract.json",
       "interface": "PLAY_LAYER_INTERFACE_STEP7 v1.0",
+      "sha256": "bf5e72448e3eba6151970c9b3d8d7a707838e4844be5129a129d0130080145ca",
       "state": "REPLAY_ONLY_NON_PRODUCTION",
-      "sha256": "bf5e72448e3eba6151970c9b3d8d7a707838e4844be5129a129d0130080145ca"
+      "version": "1.3"
     },
     {
-      "file": "data/homepage_contract.json",
       "contract_id": "HOMEPAGE_CONTRACT",
-      "version": "1.1",
+      "file": "data/homepage_contract.json",
       "interface": "PLAY_LAYER_INTERFACE_STEP7 v1.0",
-      "state": "REPLAY_ONLY_NON_PRODUCTION",
-      "sha256": "7a9a209f4dcf12d8cd99631242d9ac282133fd806bb13e40d9e3f5d516698674"
+      "sha256": "9312b603b5bded4963923363a68cf29e41e5f3d977f58179c2b4f979d0cc573b",
+      "state": "REAL_PREDICTION",
+      "version": "1.2"
     },
     {
-      "file": "data/match_detail_contract.json",
       "contract_id": "MATCH_DETAIL_CONTRACT",
-      "version": "1.2",
+      "file": "data/match_detail_contract.json",
       "interface": "PLAY_LAYER_INTERFACE_STEP7 v1.0",
-      "state": "REPLAY_ONLY_NON_PRODUCTION",
-      "sha256": "27c224581a63c6846d37457d444d027007802ffe2bb0fbd9ab553725dcf5493d"
+      "sha256": "1bdca304b2efe0f7a3dc926b230e8154dddf41e5f9b816de873d097b1c63bffc",
+      "state": "REAL_PREDICTION",
+      "version": "1.3"
     },
     {
-      "file": "data/model_quality_contract.json",
       "contract_id": "MODEL_QUALITY_CONTRACT",
-      "version": "1.0",
+      "file": "data/model_quality_contract.json",
       "interface": null,
+      "sha256": "65eb6f9843b00cab0f3ecab2d2ab0d35ba2da232fa6cb6e1522a33e34a574a5b",
       "state": "REPLAY_ONLY_NON_PRODUCTION",
-      "sha256": "65eb6f9843b00cab0f3ecab2d2ab0d35ba2da232fa6cb6e1522a33e34a574a5b"
+      "version": "1.0"
     },
     {
-      "file": "data/picks_contract.json",
       "contract_id": "PICKS_CONTRACT",
-      "version": "1.1",
+      "file": "data/picks_contract.json",
       "interface": "PLAY_LAYER_INTERFACE_STEP7 v1.0",
-      "state": "REPLAY_ONLY_NON_PRODUCTION",
-      "sha256": "87f7622669cb713be8de0e90ff6d9e56ea40bd9896dfd065424cc90a4ffd81dd"
+      "sha256": "b1eacc7da0905f338f7c033d13dcca267722759952281c1402528d3094de8f55",
+      "state": "REAL_PREDICTION",
+      "version": "1.2"
     }
   ],
-  "generated_by": "nextjs/scripts/generate-batch-manifest.mjs (Step 1, 2026-12-02)",
-  "generated_note": "本文件为已提交的冻结清单；构建时由 scripts/validate-frozen.mjs 重新计算比对，任一文件 SHA 或合同元数据不符即构建失败。"
+  "created_at_utc": "2026-12-02T15:17:11.327Z",
+  "freeze_timestamp_beijing": "2026-12-02T23:17:11.327+08:00",
+  "freeze_timestamp_utc": "2026-12-02T15:17:11.327Z",
+  "notes": [
+    "First real prediction batch (pred-2026-12-02). Source: v2.6 capture v26-20261202-224530-2ea300 (Beijing date 2026-12-02; batch抓取 22:45:30-22:45:32 Beijing; official list lastUpdateTime 2026-12-02 20:20:03). All 6 bodies SHA-verified against the capture manifest before use.",
+    "Single-day batch, NOT three-day verified; the user verifies the data and the predictions himself (P15 three-day gate revoked 2026-12-02 23:01). Never present this batch as three-day verified.",
+    "Coverage: official list 24 matches; 12 on sale; 9 five-league on-sale matches predicted with frozen V1; 3 on-sale cup matches and 12 not-on-sale matches uncovered (see staging note for reasons).",
+    "Model: INTERNAL_ELO_V1 (src/model.py, frozen). Elo: theopenmodel elo-ratings.csv (ClubElo base + base Elo step, results through 2026-11-29). Market M1 from official had odds (de-vigged); M2/M3 linear fusions per contract. p_cal (template-v2 logit 0.35/0.65) is recorded only in the staging supplement, not in the frozen contracts (no slot).",
+    "Known gaps: sale_cutoff is null for all 9 fixtures (no official body carries a sale cutoff); 6 of 7 data_ready_gates verified (cutoff gate partial). Recommendations stay NOT_OPEN (GATE_FORMAL_FREEZE: no RFC 3161 timestamp; GATE_ADMITTED_MODEL unmet). History/model contracts are byte-identical v9 (frozen, parser-locked)."
+  ],
+  "status": {
+    "date": "2026-12-02",
+    "matches": 9,
+    "state": "REAL_PREDICTION",
+    "status": "DATA_READY"
+  },
+  "status_sha256": "a5bb1a97c9779de284f61c3f7bfd7c5b25b20a1f9b59724f2ec48aae3190bcc6"
 }

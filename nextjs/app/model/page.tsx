@@ -188,7 +188,8 @@ export default function ModelPage() {
         本页只展示已验证的历史数字，不展示任何预测；历史命中率不是未来准确率，仅凭命中率不能
         代表模型整体质量。
       </p>
-      <table className="data">
+      <div className="table-scroll">
+        <table className="data">
         <tbody>
           <tr>
             <th>当前模型</th>
@@ -210,13 +211,15 @@ export default function ModelPage() {
             <td>{model.blockers.map((b) => `${b.id} ${b.status}`).join("、")}</td>
           </tr>
         </tbody>
-      </table>
+        </table>
+      </div>
       <p>
         {model.blockers.map((b) => `${b.id}：${b.note}`).join("；")}。
       </p>
 
       <h2>评估样本（两个样本分开，绝不混算）</h2>
-      <table className="data">
+      <div className="table-scroll">
+        <table className="data">
         <tbody>
           <tr>
             <th>2001 场历史回测</th>
@@ -243,7 +246,8 @@ export default function ModelPage() {
             </td>
           </tr>
         </tbody>
-      </table>
+        </table>
+      </div>
       <p>
         两个样本绝不混算：回测数字与重放数字分表展示，各有样本量与区间。
       </p>
@@ -527,7 +531,8 @@ export default function ModelPage() {
       </p>
 
       <h2>V1.1 对比与晋升门槛：未晋升</h2>
-      <table className="data">
+      <div className="table-scroll">
+        <table className="data">
         <tbody>
           <tr>
             <th>McNemar（胜平负命中数）</th>
@@ -586,7 +591,8 @@ export default function ModelPage() {
             </td>
           </tr>
         </tbody>
-      </table>
+        </table>
+      </div>
       <div className="table-scroll">
         <table className="data">
           <thead>
@@ -685,7 +691,8 @@ export default function ModelPage() {
       </p>
 
       <h2>半全场（只作研究）</h2>
-      <table className="data">
+      <div className="table-scroll">
+        <table className="data">
         <tbody>
           <tr>
             <th>半场占比参数</th>
@@ -746,7 +753,8 @@ export default function ModelPage() {
             </td>
           </tr>
         </tbody>
-      </table>
+        </table>
+      </div>
       <p>半全场只作研究，不进正式推荐；B9 未解除。</p>
 
       <h2>95% 区间方法</h2>

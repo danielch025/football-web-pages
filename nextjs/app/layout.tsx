@@ -63,7 +63,7 @@ export const metadata: Metadata = {
     template: "%s | 足球预测 · Football Intelligence",
   },
   description:
-    "竞彩足球预测：冻结赛前数据、固定模板报告、可结算核账。演练版（非生产）。",
+    "竞彩足球预测：冻结赛前数据、固定模板报告、可结算核账。",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

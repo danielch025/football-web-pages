@@ -1066,6 +1066,13 @@ header.site > .inner > .live-clock { padding-left: 16px; border-left: 1px solid 
    never stretches. Headers stay on one line via table.data th
    white-space: nowrap above. */
 .table-scroll { overflow-x: auto; }
+/* Long unbreakable tokens (rule ids, URLs, hashes) must wrap instead of
+   painting past the viewport edge. body/html overflow-x is hidden, so
+   overflowed text is silently lost, not scrollable. Fixes the home-page
+   B7_MULTI_SOURCE_HISTORICAL_COMPLETENESS_PASS line being cut off at
+   360/390px (measured overrun 112.9px at 360, 82.9px at 390, 152.9px
+   at 320). break-word only breaks when a token would otherwise overflow. */
+main p, main li, main td { overflow-wrap: break-word; }
 .forecast-matrix table.data th { padding-top: 18px; padding-bottom: 12px; border-color: var(--rule); font-size: 8.5px; }
 .forecast-matrix table.data td { padding-block: 13px; background: transparent !important; border-color: var(--rule); }
 .forecast-matrix table.data tbody tr { transition: background .25s ease, transform .25s ease; }
@@ -3104,6 +3111,11 @@ a.portal-live-row:hover { background: var(--accent-dim); }
 /* Never let the page scroll sideways on any device */
 @media (max-width: 720px) {
   html, body { overflow-x: hidden; }
+  /* Key-value tables: let the row-header cell wrap so the first column
+     does not force the table wider than the viewport (combined with the
+     nowrap th rule, it is what pushed the V1.1 comparison table to
+     421.8px at 360px). Visual change on phones only. */
+  table.data tbody th { white-space: normal; }
 }
 
 /* ── newsletter signup ───────────────────────────────────── */

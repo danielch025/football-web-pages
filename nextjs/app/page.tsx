@@ -91,7 +91,7 @@ export default function HomePage() {
   return (
     <main>
       <h1>首页</h1>
-      <p>演练版（非生产）· 数据以冻结合同为准，不展示任何未冻结的预测。</p>
+      <p>正式预测 · 数据以冻结合同为准，赛前冻结、可结算核账。</p>
 
       <section>
         <p>
