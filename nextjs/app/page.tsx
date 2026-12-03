@@ -92,6 +92,25 @@ export default function HomePage() {
   // Phone UX 2026-12-03 (audit P3): the per-match "截止时间未冻结"
   // label is gone; the cutoff state is said once here instead.
   const allCutoffNull = fixtures.length > 0 && fixtures.every((f) => !f.sale_cutoff);
+  // UI fix 2026-12-03 (round 7, issue 4): the frozen reason carries the
+  // internal capture id (v26-…); the open "数据状态" section shows the
+  // reason without it, and the id is shown inside the closed "技术细节"
+  // fold instead. The contract text is never rewritten — only the
+  // capture-id token (with its "，批次" label) is moved. If a future
+  // batch's reason carries no capture id, the reason renders as-is and
+  // nothing extra appears in the fold.
+  const CAPTURE_ID_RE = /v26-\d{8}-\d{6}-[0-9a-f]{6}/;
+  const captureId = homepage.listUsable.reason.match(CAPTURE_ID_RE)?.[0] ?? null;
+  const reasonPublic = captureId
+    ? homepage.listUsable.reason
+        .replace(/，批次\s*v26-\d{8}-\d{6}-[0-9a-f]{6}/, "")
+        .replace(CAPTURE_ID_RE, "")
+    : homepage.listUsable.reason;
+  // UI fix 2026-12-03 (round 7, issue 5): the on-sale matches this batch
+  // did not predict — same structured field /matches/ lists
+  // (status.uncoveredOnSale, emitted by daily_build.py).
+  const uncovered = status.uncoveredOnSale;
+  const missingCount = homepage.listUsable.verifiedOnSaleMatches - fixtures.length;
 
   return (
     <main>
@@ -160,6 +179,45 @@ export default function HomePage() {
             showGuide={i === 0}
           />
         ))}
+        {/* UI fix 2026-12-03 (round 7, issue 5): the homepage used to say
+            only "6 场暂未覆盖" while the six names lived only on /matches/.
+            Same section as /matches/ (same frozen field, same reasons),
+            so the coverage is named on the first page too. */}
+        {status.status === "DATA_READY" && missingCount > 0 && (
+          <section aria-label="在售未出预测">
+            <h2>在售未出预测（{missingCount} 场）</h2>
+            {uncovered.length > 0 ? (
+              <table className="data">
+                <thead>
+                  <tr>
+                    <th>体彩编号</th>
+                    <th>比赛</th>
+                    <th>联赛</th>
+                    <th>未覆盖原因</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {uncovered.map((u) => (
+                    <tr key={u.sportteryNumber}>
+                      <td className="num">{u.sportteryNumber}</td>
+                      <td>{u.match}</td>
+                      <td>{u.league}</td>
+                      <td>
+                        {u.reason}
+                        {u.alreadyPredicted ? "（上一批已出预测，本批不再重复预测）" : ""}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            ) : (
+              <p>
+                官方清单在售 {homepage.listUsable.verifiedOnSaleMatches} 场，本批已出预测 {fixtures.length} 场；另{" "}
+                {missingCount} 场未在本批预测。其编号、球队与未覆盖原因自下一批次起随冻结数据一并展示——本批冻结数据未包含该结构化字段，不编造名单。
+              </p>
+            )}
+          </section>
+        )}
       </section>
 
       {/* UI fix 2026-12-03 (round 5, issue 6): the "数据状态" section is
@@ -186,7 +244,11 @@ export default function HomePage() {
               </tr>
               <tr>
                 <th>原因</th>
-                <td>{homepage.listUsable.reason}</td>
+                {/* UI fix 2026-12-03 (round 7, issue 4): the frozen reason
+                    carries the internal capture id; the open section shows
+                    the reason without it (see reasonPublic above), and the
+                    id itself lives in the closed "技术细节" fold. */}
+                <td>{reasonPublic}</td>
               </tr>
               <tr>
                 <th>清单有效期</th>
@@ -263,6 +325,12 @@ export default function HomePage() {
             </table>
             <p>{homepage.blockers.liftedNote}</p>
           </section>
+          {/* UI fix 2026-12-03 (round 7, issue 4): the capture id moved
+              out of the open "数据状态" section lives here, inside the
+              closed fold, next to the other internal ids. */}
+          {captureId && (
+            <p>捕获批次：{captureId}</p>
+          )}
           <h3>页面规则</h3>
           <ul>
             {homepage.rules.map((r) => (

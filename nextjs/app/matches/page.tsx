@@ -32,13 +32,18 @@ export default function MatchesPage() {
       <h1>在售比赛</h1>
       <p>
         {/* UI fix 2026-12-03 (round 5, issue 3): raw enum replaced by the
-            Chinese label. The second line below is unchanged: step3:63
-            asserts its source text ("在售 {fixtures.length} 场"). */}
+            Chinese label. UI fix 2026-12-03 (round 7, issue 2): this line
+            used to say "在售 {fixtures.length} 场" — but fixtures.length
+            is the predicted count (8), not the on-sale count (14); the two
+            readings contradicted the homepage strip. "在售" now only ever
+            means the official on-sale count (see the line below and the
+            homepage strip); the predicted count is labelled as such.
+            step3:63 asserts this source text. */}
         数据状态：<b>{statusLabel(status.status)}</b>
         {status.reason ? `（${status.reason}）` : ""}
       </p>
       <p>
-        数据日期：{status.date} · 冻结批次：{batch.batch_id} · 在售 {fixtures.length} 场
+        数据日期：{status.date} · 冻结批次：{batch.batch_id} · 已出预测 {fixtures.length} 场
       </p>
       {fixtures.length > 0 && <LiveTicker fixtures={fixtures} />}
       {status.status === "DATA_NOT_READY" && (

@@ -74,6 +74,21 @@ try {
   } else {
     log(`frozen on-sale list has ${count} slug(s) — /match/[slug]/ builds normally`);
   }
+  // 4b. UI fix 2026-12-03 (round 7, issue 3): one build timestamp for the
+  // whole build. The footer used to format new Date() per page, so pages
+  // rendered a second apart showed different times. Format exactly like
+  // layout.tsx's fallback; the env var is inherited by `next build`.
+  process.env.MUSE_BUILD_TIME = new Intl.DateTimeFormat("zh-CN", {
+    timeZone: "Asia/Shanghai",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false,
+  }).format(new Date());
+  log(`build timestamp for this build: ${process.env.MUSE_BUILD_TIME}`);
   // 5. The build itself.
   run("npx", ["next", "build"], "next build");
 } finally {

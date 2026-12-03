@@ -73,16 +73,25 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   // Frozen batch disclosure (r2 §3.2/§3.3), evaluated once at build time.
   const { status, batch } = getFrozenData();
-  const buildTime = new Intl.DateTimeFormat("zh-CN", {
-    timeZone: "Asia/Shanghai",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    hour12: false,
-  }).format(new Date());
+  // UI fix 2026-12-03 (round 7, issue 3): the footer build time used to
+  // be computed per page at render (new Date()), so pages rendered a
+  // second apart showed different times (17:24:54 vs 17:24:55). The build
+  // wrapper stamps one time for the whole build in MUSE_BUILD_TIME; the
+  // footer reads it, falling back to render time when the wrapper is
+  // bypassed (e.g. direct `next build`). This is the page build time,
+  // never the data freeze time.
+  const buildTime =
+    process.env.MUSE_BUILD_TIME ??
+    new Intl.DateTimeFormat("zh-CN", {
+      timeZone: "Asia/Shanghai",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false,
+    }).format(new Date());
   return (
     <html lang="zh-CN" className={`${plex.variable} ${barlow.variable}`}>
       <body>

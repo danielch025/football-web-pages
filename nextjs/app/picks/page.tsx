@@ -54,7 +54,11 @@ export default function PicksPage() {
         {status.reason ? `（${status.reason}）` : ""}
       </p>
       <p>
-        数据日期：{status.date} · 冻结批次：{batch.batch_id} · 在售 {fixtures.length} 场 ·
+        {/* UI fix 2026-12-03 (round 7, issue 2): was "在售
+            {fixtures.length} 场" — fixtures.length is the predicted count
+            (8), not the on-sale count (14). "在售" now only ever means the
+            official on-sale count; the predicted count is labelled. */}
+        数据日期：{status.date} · 冻结批次：{batch.batch_id} · 已出预测 {fixtures.length} 场 ·
         可发布推荐 {picks.publishableRecommendations} 条
       </p>
       {/* UI fix 2026-12-03 (round 5, issue 3): "推荐状态：NOT_OPEN" reads
