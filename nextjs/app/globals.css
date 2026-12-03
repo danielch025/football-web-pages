@@ -3801,6 +3801,26 @@ a.portal-live-row:hover { background: var(--accent-dim); }
    in .num spans so they move whole to the next line instead. --- */
 .risk-note .num { white-space: nowrap; }
 
+/* --- Round 11: verdict-first match detail card + plays <details>. --- */
+.verdict-card {
+  margin: 12px 0; padding: 12px 14px; border: 1px solid var(--rule-strong);
+  border-left: 3px solid var(--accent); background: var(--panel);
+}
+.verdict-card h2 { font-size: 16px; margin: 0 0 8px; }
+.verdict-card ul { margin: 0; padding-left: 18px; }
+.verdict-card li { margin: 4px 0; font-size: 14px; line-height: 1.6; }
+/* Round 11: verdict numbers never break across lines, same pattern as
+   .risk-note .num (round 9). */
+.verdict-card .num { white-space: nowrap; }
+.match-meta { font-size: 13px; line-height: 1.6; color: var(--ink-soft); }
+.plays-details { margin: 12px 0; }
+.plays-details > summary {
+  cursor: pointer; padding: 10px 12px; font-size: 15px; font-weight: 700;
+  background: var(--panel); border: 1px solid var(--rule); border-radius: 8px;
+}
+.plays-details > summary::marker { color: var(--accent); }
+.plays-details > section { margin: 12px 0; }
+
 /* --- Round 5, issue 10: the history page's one-line summary above the
    latest-snapshot table, so the first screen is not only a number wall. --- */
 .kpi-lede {

@@ -8,6 +8,15 @@
 // (M0/M1/M2/M3) are listed separately, never mixed. The MatchOddsChecker
 // below is wired to the same frozen markets (fair odds = 1 / p_模型).
 // With no frozen probability, a play shows "无数据" — nothing is invented.
+//
+// Round 11 (2026-12-03): verdict-first. The page opens with one compact
+// header line and a "本场结论" card (direction + template-v2 calibrated
+// probability, top scoreline, top total-goals band, top half/full, official
+// odds + handicap line, one "为什么" sentence from frozen numbers only);
+// the five frozen play tables move into a closed-by-default <details>.
+// No new fields: no stars, no upset index, no ranks/points, no odds
+// movement, no scenario five elements, no outside voices, no upset script.
+// Every number on the page still comes from the frozen entry.
 import { notFound } from "next/navigation";
 import { getFrozenData, statusLabel } from "@/lib/contracts";
 import { countOverPredicted } from "@/lib/calibration";
@@ -16,6 +25,48 @@ import { Kickoff } from "@/app/components/Kickoff";
 import { MatchOddsChecker } from "@/app/components/MatchOddsChecker";
 
 export const dynamicParams = false;
+
+// Round 11: template-v2 headline probability, computed inline from the
+// frozen M0/M1 (daily_build.py p_cal_method: logit pool 0.35/0.65, hard
+// cap min(M1 + 0.12, 0.68), no renormalisation; headline = the capped
+// value of the argmax(M0) direction). p_cal is NOT a frozen field —
+// status.json carries only M0/M1/M2/M3; p_cal lives only in the
+// non-frozen supplement — so it is derived here at render time from
+// frozen M0/M1, and the card labels it as a derived value, never as a
+// frozen field. Do NOT use the parlay calculator's
+// calibrateWdl here — it is a renormalised variant for parlays and gives
+// 73.8% for Juventus, which is wrong for the headline. logit inputs are
+// clamped to [1e-6, 1 - 1e-6] so 0/1 boundaries cannot produce ±Infinity.
+function clampP(p: number): number {
+  return Math.min(Math.max(p, 1e-6), 1 - 1e-6);
+}
+function logit(p: number): number {
+  const c = clampP(p);
+  return Math.log(c / (1 - c));
+}
+function sigmoid(x: number): number {
+  return 1 / (1 + Math.exp(-x));
+}
+type WdlKey = "home" | "draw" | "away";
+function calibratedHeadline(
+  m0: Record<WdlKey, number>,
+  m1: Record<WdlKey, number> | null,
+): { direction: WdlKey; pCal: number } | null {
+  if (!m1) return null;
+  const direction = (Object.keys(m0) as WdlKey[]).reduce((a, b) =>
+    m0[a] >= m0[b] ? a : b,
+  );
+  const raw = sigmoid(
+    0.35 * logit(m0[direction]) + 0.65 * logit(m1[direction]),
+  );
+  const pCal = Math.min(raw, m1[direction] + 0.12, 0.68);
+  return { direction, pCal };
+}
+const DIRECTION_LABEL: Record<WdlKey, string> = {
+  home: "主胜",
+  draw: "平局",
+  away: "客胜",
+};
 
 export function generateStaticParams(): Array<{ slug: string }> {
   const { fixtures } = getFrozenData();
@@ -46,148 +97,281 @@ export default async function MatchDetailPage({
   const wdl = fixture.probabilities?.wdl ?? null;
   const probs = fixture.probabilities;
   const markets = buildFivePlayMarkets(fixture);
+  const headline =
+    wdl && wdl.market_implied
+      ? calibratedHeadline(wdl.pure_model, wdl.market_implied)
+      : null;
+  // "为什么" uses only frozen numbers: the M0–M1 gap on the headline
+  // direction plus the official odds. The gap is computed from the
+  // one-decimal percentages actually shown in the sentence (80.0 − 73.1
+  // = 6.9 for Juventus), so the sentence is arithmetically consistent
+  // with the two numbers beside it; the raw-value gap would round to
+  // 6.8 and contradict the displayed 80.0/73.1.
+  // Elo/λ are NOT in the frozen site data (they live only in the
+  // daily-refresh staging supplement, which the site does not ship),
+  // so no Elo/λ sentence is written here.
+  const whyGap =
+    headline && wdl?.market_implied
+      ? parseFloat((wdl.pure_model[headline.direction] * 100).toFixed(1)) -
+        parseFloat((wdl.market_implied[headline.direction] * 100).toFixed(1))
+      : null;
+  const whyOdds =
+    headline && fixture.official_odds
+      ? fixture.official_odds[headline.direction]
+      : null;
 
   return (
     <main>
       <h1>
         {fixture.home.name} vs {fixture.away.name}
       </h1>
-      <p>
+      {/* Round 11: the six header lines collapse into one compact line;
+          odds and the handicap line move into the verdict card below. */}
+      <p className="match-meta">
         {/* UI fix 2026-12-03 (round 5, issue 3): the internal match id is
             not shown to users; the 体彩编号 stays as the public id. */}
-        {fixture.league.name} · 体彩编号 {fixture.sporttery_number}
-      </p>
-      <p>
-        开球时间：<Kickoff iso={fixture.kickoff_time} />
-      </p>
-      <p>在售状态：{fixture.on_sale ? "在售" : "未在售"}</p>
-      <p>
-        官方赔率（体彩）：
-        {fixture.official_odds
-          ? `胜 ${fixture.official_odds.home} / 平局 ${fixture.official_odds.draw} / 负 ${fixture.official_odds.away}`
-          : "无数据"}
-      </p>
-      <p>官方让球线：{fixture.official_handicap_line ?? "无数据"}</p>
-      <p>
-        销售截止：
+        {fixture.league.name} · 体彩编号 {fixture.sporttery_number} | 开球时间：
+        <Kickoff iso={fixture.kickoff_time} /> | 在售状态：
+        {fixture.on_sale ? "在售" : "未在售"} | 销售截止：
         {fixture.sale_cutoff ? <Kickoff iso={fixture.sale_cutoff} /> : "无数据"}
       </p>
 
-      <h2>五种玩法（冻结）</h2>
-
-      <section>
-        <h3>胜平负</h3>
-        {wdl ? (
-          <ul>
-            <li>
-              {/* UI fix 2026-12-03 (round 5, issue 2): the draw label is
-                  "平局" here, as on the cards, the ticker and the odds
-                  checker — was the single character "平". Values unchanged. */}
-              纯模型 M0：胜 {(wdl.pure_model.home * 100).toFixed(1)}% / 平局{" "}
-              {(wdl.pure_model.draw * 100).toFixed(1)}% / 负{" "}
-              {(wdl.pure_model.away * 100).toFixed(1)}%
-            </li>
-            <li>
-              市场隐含 M1：
-              {wdl.market_implied
-                ? `胜 ${(wdl.market_implied.home * 100).toFixed(1)}% / 平局 ${(wdl.market_implied.draw * 100).toFixed(1)}% / 负 ${(wdl.market_implied.away * 100).toFixed(1)}%`
-                : "无数据"}
-            </li>
-            <li>
-              融合 50/50 M2：
-              {wdl.fusion_50_50
-                ? `胜 ${(wdl.fusion_50_50.home * 100).toFixed(1)}% / 平局 ${(wdl.fusion_50_50.draw * 100).toFixed(1)}% / 负 ${(wdl.fusion_50_50.away * 100).toFixed(1)}%`
-                : "无数据"}
-            </li>
-            <li>
-              融合 22/78 M3：
-              {wdl.fusion_22_78
-                ? `胜 ${(wdl.fusion_22_78.home * 100).toFixed(1)}% / 平局 ${(wdl.fusion_22_78.draw * 100).toFixed(1)}% / 负 ${(wdl.fusion_22_78.away * 100).toFixed(1)}%`
-                : "无数据"}
-            </li>
-          </ul>
-        ) : (
-          <p>暂无冻结概率（无数据）。</p>
-        )}
-        {/* UI fix 2026-12-03 (round 5, issue 11): an honest risk note in
-            the probability area. Every number is read from the frozen
-            model contract at build time (calibration V1: intercept,
-            slope, decile MAE, the count of over-predicted deciles via
-            countOverPredicted; backtest n; this match's pure-model home
-            win). No number is hard-coded, and the note only renders when
-            frozen WDL probabilities exist. */}
-        {wdl && (
-          /* Round 9: numbers ride in .num spans (white-space: nowrap) so
-             they never break across lines; see globals.css .risk-note .num. */
-          <p className="risk-note">
-            风险提示：历史回测显示，当前模型（V1）的主胜概率系统性偏高——
-            <span className="num">{model.samples.backtest.n}</span> 场回测的 <span className="num">10</span> 个主胜概率分档中，
-            <span className="num">{countOverPredicted(model.calibration.V1.deciles)}</span> 档的预测高于实际发生率，
-            平均绝对误差 <span className="num">{(model.calibration.V1.mae * 100).toFixed(2)}</span> 个百分点
-            （校准截距 <span className="num">{model.calibration.V1.intercept.toFixed(4)}</span>、斜率{" "}
-            <span className="num">{model.calibration.V1.slope.toFixed(4)}</span>）。本场主胜{" "}
-            <span className="num">{(wdl.pure_model.home * 100).toFixed(1)}%</span> 是纯模型估计，宜按偏高来理解，
-            不是结果保证。数字来源：冻结模型合同的校准诊断。
-          </p>
-        )}
-        <p>四轨分开列示；核对器只用纯模型 M0，市场隐含与融合轨不混用。</p>
-      </section>
-
-      <section>
-        <h3>让球</h3>
-        <p>官方让球线：{fixture.official_handicap_line ?? "无数据"}</p>
-        <p>参考线：无数据</p>
-        <p>让球概率：无数据（官方未冻结让球概率，不用胜平负概率代替）。</p>
-      </section>
-
-      <section>
-        <h3>比分</h3>
-        {probs && (probs.score_top1 !== null || probs.score_top3.length > 0) ? (
-          <ul>
-            {probs.score_top1 !== null && (
-              <li>
-                头名 {probs.score_top1.score}：{(probs.score_top1.p * 100).toFixed(1)}%
-                （冻结矩阵）
-              </li>
+      {/* Round 11: verdict card — every row is one frozen fact, numbers
+          ride in .num spans (white-space: nowrap) so they never break
+          across lines; see globals.css .verdict-card .num. Missing
+          frozen data renders "无数据", never an invented number. */}
+      <section className="verdict-card" aria-label="本场结论">
+        <h2>本场结论</h2>
+        <ul>
+          <li>
+            方向：
+            {headline ? (
+              <>
+                {DIRECTION_LABEL[headline.direction]}{" "}
+                <span className="num">{(headline.pCal * 100).toFixed(1)}%</span>
+                （校准概率，由冻结纯模型与市场概率按冻结公式派生）
+              </>
+            ) : (
+              "无数据"
             )}
-            {probs.score_top3.map((e) => (
-              <li key={e.score}>
-                前三 {e.score}：{(e.p * 100).toFixed(1)}%（冻结矩阵）
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p>暂无冻结概率（无数据）。</p>
-        )}
+          </li>
+          <li>
+            最可能比分：
+            {probs?.score_top1 ? (
+              <>
+                <span className="num">{probs.score_top1.score}</span>{" "}
+                <span className="num">
+                  {(probs.score_top1.p * 100).toFixed(1)}%
+                </span>
+                {probs.score_top3.length > 0 && (
+                  <>
+                    （前三：
+                    {probs.score_top3.map((e, i) => (
+                      <span key={e.score}>
+                        {i > 0 && " / "}
+                        <span className="num">{e.score}</span>{" "}
+                        <span className="num">
+                          {(e.p * 100).toFixed(1)}%
+                        </span>
+                      </span>
+                    ))}
+                    ）
+                  </>
+                )}
+              </>
+            ) : (
+              "无数据"
+            )}
+          </li>
+          <li>
+            总进球档：
+            {probs?.total_goals_top ? (
+              <>
+                <span className="num">{probs.total_goals_top.band}</span> 球{" "}
+                <span className="num">
+                  {(probs.total_goals_top.p * 100).toFixed(1)}%
+                </span>
+              </>
+            ) : (
+              "无数据"
+            )}
+          </li>
+          <li>
+            半全场：
+            {probs?.half_full_top ? (
+              <>
+                {probs.half_full_top.half_full}{" "}
+                <span className="num">
+                  {(probs.half_full_top.p * 100).toFixed(1)}%
+                </span>
+              </>
+            ) : (
+              "无数据"
+            )}
+          </li>
+          <li>
+            官方赔率：
+            {fixture.official_odds ? (
+              <>
+                胜 <span className="num">{fixture.official_odds.home.toFixed(2)}</span>{" "}
+                / 平局{" "}
+                <span className="num">{fixture.official_odds.draw.toFixed(2)}</span>{" "}
+                / 负 <span className="num">{fixture.official_odds.away.toFixed(2)}</span>
+                ，让球线{" "}
+                <span className="num">
+                  {fixture.official_handicap_line ?? "无数据"}
+                </span>
+              </>
+            ) : (
+              "无数据"
+            )}
+          </li>
+          <li>
+            为什么：
+            {headline && whyGap !== null && whyOdds !== null && wdl?.market_implied ? (
+              <>
+                纯模型{DIRECTION_LABEL[headline.direction]}{" "}
+                <span className="num">
+                  {(wdl.pure_model[headline.direction] * 100).toFixed(1)}%
+                </span>
+                ，比市场隐含{" "}
+                <span className="num">
+                  {(wdl.market_implied[headline.direction] * 100).toFixed(1)}%
+                </span>{" "}
+                {whyGap >= 0 ? "高" : "低"}{" "}
+                <span className="num">{Math.abs(whyGap).toFixed(1)}</span>{" "}
+                个百分点；官方{DIRECTION_LABEL[headline.direction]}赔率{" "}
+                <span className="num">{whyOdds.toFixed(2)}</span>。
+              </>
+            ) : (
+              "无数据"
+            )}
+          </li>
+        </ul>
       </section>
 
-      <section>
-        <h3>总进球</h3>
-        {probs?.total_goals_top ? (
-          <p>
-            最多一档 {probs.total_goals_top.band}：
-            {(probs.total_goals_top.p * 100).toFixed(1)}%（冻结矩阵）
-          </p>
-        ) : (
-          <p>暂无冻结概率（无数据）。</p>
-        )}
-      </section>
-
-      <section>
-        <h3>半全场</h3>
-        {probs?.half_full_top ? (
-          <p>
-            最多一项 {probs.half_full_top.half_full}：
-            {(probs.half_full_top.p * 100).toFixed(1)}%（研究模型，仅供参考）
-          </p>
-        ) : (
-          <p>暂无冻结概率（无数据）。</p>
-        )}
-        <p>
-          研究模型：半场拆分另有假设（alpha_home=0.4594、alpha_away=0.4397
-          为研究参数，非比赛预测），仅供参考，不是正式推荐，不进主结算表。
+      {/* UI fix 2026-12-03 (round 5, issue 11): an honest risk note in
+          the probability area. Every number is read from the frozen
+          model contract at build time (calibration V1: intercept,
+          slope, decile MAE, the count of over-predicted deciles via
+          countOverPredicted; backtest n; this match's pure-model home
+          win). No number is hard-coded, and the note only renders when
+          frozen WDL probabilities exist. Round 11: moved out of the
+          胜平负 section to sit directly under the verdict card; the
+          wording and every number are unchanged. */}
+      {wdl && (
+        /* Round 9: numbers ride in .num spans (white-space: nowrap) so
+           they never break across lines; see globals.css .risk-note .num. */
+        <p className="risk-note">
+          风险提示：历史回测显示，当前模型（V1）的主胜概率系统性偏高——
+          <span className="num">{model.samples.backtest.n}</span> 场回测的 <span className="num">10</span> 个主胜概率分档中，
+          <span className="num">{countOverPredicted(model.calibration.V1.deciles)}</span> 档的预测高于实际发生率，
+          平均绝对误差 <span className="num">{(model.calibration.V1.mae * 100).toFixed(2)}</span> 个百分点
+          （校准截距 <span className="num">{model.calibration.V1.intercept.toFixed(4)}</span>、斜率{" "}
+          <span className="num">{model.calibration.V1.slope.toFixed(4)}</span>）。本场主胜{" "}
+          <span className="num">{(wdl.pure_model.home * 100).toFixed(1)}%</span> 是纯模型估计，宜按偏高来理解，
+          不是结果保证。数字来源：冻结模型合同的校准诊断。
         </p>
-      </section>
+      )}
+
+      {/* Round 11: the five frozen play tables, unchanged in content,
+          inside a closed-by-default <details>. */}
+      <details className="plays-details">
+        <summary>五种玩法（冻结）· 详细概率</summary>
+
+        <section>
+          <h3>胜平负</h3>
+          {wdl ? (
+            <ul>
+              <li>
+                {/* UI fix 2026-12-03 (round 5, issue 2): the draw label is
+                    "平局" here, as on the cards, the ticker and the odds
+                    checker — was the single character "平". Values unchanged. */}
+                纯模型 M0：胜 {(wdl.pure_model.home * 100).toFixed(1)}% / 平局{" "}
+                {(wdl.pure_model.draw * 100).toFixed(1)}% / 负{" "}
+                {(wdl.pure_model.away * 100).toFixed(1)}%
+              </li>
+              <li>
+                市场隐含 M1：
+                {wdl.market_implied
+                  ? `胜 ${(wdl.market_implied.home * 100).toFixed(1)}% / 平局 ${(wdl.market_implied.draw * 100).toFixed(1)}% / 负 ${(wdl.market_implied.away * 100).toFixed(1)}%`
+                  : "无数据"}
+              </li>
+              <li>
+                融合 50/50 M2：
+                {wdl.fusion_50_50
+                  ? `胜 ${(wdl.fusion_50_50.home * 100).toFixed(1)}% / 平局 ${(wdl.fusion_50_50.draw * 100).toFixed(1)}% / 负 ${(wdl.fusion_50_50.away * 100).toFixed(1)}%`
+                  : "无数据"}
+              </li>
+              <li>
+                融合 22/78 M3：
+                {wdl.fusion_22_78
+                  ? `胜 ${(wdl.fusion_22_78.home * 100).toFixed(1)}% / 平局 ${(wdl.fusion_22_78.draw * 100).toFixed(1)}% / 负 ${(wdl.fusion_22_78.away * 100).toFixed(1)}%`
+                  : "无数据"}
+              </li>
+            </ul>
+          ) : (
+            <p>暂无冻结概率（无数据）。</p>
+          )}
+          <p>四轨分开列示；核对器只用纯模型 M0，市场隐含与融合轨不混用。</p>
+        </section>
+
+        <section>
+          <h3>让球</h3>
+          <p>官方让球线：{fixture.official_handicap_line ?? "无数据"}</p>
+          <p>参考线：无数据</p>
+          <p>让球概率：无数据（官方未冻结让球概率，不用胜平负概率代替）。</p>
+        </section>
+
+        <section>
+          <h3>比分</h3>
+          {probs && (probs.score_top1 !== null || probs.score_top3.length > 0) ? (
+            <ul>
+              {probs.score_top1 !== null && (
+                <li>
+                  头名 {probs.score_top1.score}：{(probs.score_top1.p * 100).toFixed(1)}%
+                  （冻结矩阵）
+                </li>
+              )}
+              {probs.score_top3.map((e) => (
+                <li key={e.score}>
+                  前三 {e.score}：{(e.p * 100).toFixed(1)}%（冻结矩阵）
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p>暂无冻结概率（无数据）。</p>
+          )}
+        </section>
+
+        <section>
+          <h3>总进球</h3>
+          {probs?.total_goals_top ? (
+            <p>
+              最多一档 {probs.total_goals_top.band}：
+              {(probs.total_goals_top.p * 100).toFixed(1)}%（冻结矩阵）
+            </p>
+          ) : (
+            <p>暂无冻结概率（无数据）。</p>
+          )}
+        </section>
+
+        <section>
+          <h3>半全场</h3>
+          {probs?.half_full_top ? (
+            <p>
+              最多一项 {probs.half_full_top.half_full}：
+              {(probs.half_full_top.p * 100).toFixed(1)}%（研究模型，仅供参考）
+            </p>
+          ) : (
+            <p>暂无冻结概率（无数据）。</p>
+          )}
+          <p>
+            研究模型：半场拆分另有假设（alpha_home=0.4594、alpha_away=0.4397
+            为研究参数，非比赛预测），仅供参考，不是正式推荐，不进主结算表。
+          </p>
+        </section>
+      </details>
 
       <MatchOddsChecker
         plays={markets}
