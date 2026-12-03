@@ -1,5 +1,5 @@
 {
-  "batch_id": "pred-2026-12-02",
+  "batch_id": "pred-2026-12-03",
   "contracts": [
     {
       "contract_id": "HISTORY_CONTRACT",
@@ -13,7 +13,7 @@
       "contract_id": "HOMEPAGE_CONTRACT",
       "file": "data/homepage_contract.json",
       "interface": "PLAY_LAYER_INTERFACE_STEP7 v1.0",
-      "sha256": "9312b603b5bded4963923363a68cf29e41e5f3d977f58179c2b4f979d0cc573b",
+      "sha256": "ea3051aa12fd325961da0b4e38161e92058aaf95ed0d4c9a9e79d93875b70253",
       "state": "REAL_PREDICTION",
       "version": "1.2"
     },
@@ -21,7 +21,7 @@
       "contract_id": "MATCH_DETAIL_CONTRACT",
       "file": "data/match_detail_contract.json",
       "interface": "PLAY_LAYER_INTERFACE_STEP7 v1.0",
-      "sha256": "1bdca304b2efe0f7a3dc926b230e8154dddf41e5f9b816de873d097b1c63bffc",
+      "sha256": "a3cbf5a6398bafe99385f00c24d16ebfe6c41563ff8d08db58fef125285ffc4f",
       "state": "REAL_PREDICTION",
       "version": "1.3"
     },
@@ -37,26 +37,26 @@
       "contract_id": "PICKS_CONTRACT",
       "file": "data/picks_contract.json",
       "interface": "PLAY_LAYER_INTERFACE_STEP7 v1.0",
-      "sha256": "b1eacc7da0905f338f7c033d13dcca267722759952281c1402528d3094de8f55",
+      "sha256": "d6a916ad19063c3c4ff0414f6104a301de0def7093c05e0577600b5b905743ff",
       "state": "REAL_PREDICTION",
       "version": "1.2"
     }
   ],
-  "created_at_utc": "2026-12-02T15:17:11.327Z",
-  "freeze_timestamp_beijing": "2026-12-02T23:17:11.327+08:00",
-  "freeze_timestamp_utc": "2026-12-02T15:17:11.327Z",
+  "created_at_utc": "2026-12-03T04:18:43.014Z",
+  "freeze_timestamp_beijing": "2026-12-03T12:18:43.014+08:00",
+  "freeze_timestamp_utc": "2026-12-03T04:18:43.014Z",
   "notes": [
-    "First real prediction batch (pred-2026-12-02). Source: v2.6 capture v26-20261202-224530-2ea300 (Beijing date 2026-12-02; batch抓取 22:45:30-22:45:32 Beijing; official list lastUpdateTime 2026-12-02 20:20:03). All 6 bodies SHA-verified against the capture manifest before use.",
+    "Prediction batch (pred-2026-12-03). Source: v2.6 capture v26-20261203-113019-64657c (Beijing date 2026-12-03; batch抓取 11:30:19-11:30:24 Beijing; official list lastUpdateTime 2026-12-03 11:00:02). All 6 bodies SHA-verified against the capture manifest before use.",
     "Single-day batch, NOT three-day verified; the user verifies the data and the predictions himself (P15 three-day gate revoked 2026-12-02 23:01). Never present this batch as three-day verified.",
-    "Coverage: official list 24 matches; 12 on sale; 9 five-league on-sale matches predicted with frozen V1; 3 on-sale cup matches and 12 not-on-sale matches uncovered (see staging note for reasons).",
+    "Coverage: official list 14 matches; 4 on sale; 1 cup on-sale match predicted with frozen V1; 3 on-sale matches and 10 not-on-sale matches uncovered (see staging note for reasons).",
     "Model: INTERNAL_ELO_V1 (src/model.py, frozen). Elo: theopenmodel elo-ratings.csv (ClubElo base + base Elo step, results through 2026-11-29). Market M1 from official had odds (de-vigged); M2/M3 linear fusions per contract. p_cal (template-v2 logit 0.35/0.65) is recorded only in the staging supplement, not in the frozen contracts (no slot).",
-    "Known gaps: sale_cutoff is null for all 9 fixtures (no official body carries a sale cutoff); 6 of 7 data_ready_gates verified (cutoff gate partial). Recommendations stay NOT_OPEN (GATE_FORMAL_FREEZE: no RFC 3161 timestamp; GATE_ADMITTED_MODEL unmet). History/model contracts are byte-identical v9 (frozen, parser-locked)."
+    "Known gaps: sale_cutoff is null for all 1 fixtures (no official body carries a sale cutoff); 6 of 7 data_ready_gates verified (cutoff gate partial). Recommendations stay NOT_OPEN (GATE_FORMAL_FREEZE: no RFC 3161 timestamp; GATE_ADMITTED_MODEL unmet). History/model contracts are byte-identical v9 (frozen, parser-locked)."
   ],
   "status": {
-    "date": "2026-12-02",
-    "matches": 9,
+    "date": "2026-12-03",
+    "matches": 1,
     "state": "REAL_PREDICTION",
     "status": "DATA_READY"
   },
-  "status_sha256": "a5bb1a97c9779de284f61c3f7bfd7c5b25b20a1f9b59724f2ec48aae3190bcc6"
+  "status_sha256": "0694336f1d47cdcbdd66015b32902713ad339a95d66f21117af1ec1d4fca92bb"
 }

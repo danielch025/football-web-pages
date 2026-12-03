@@ -2,6 +2,16 @@
   "basis": "GPT verification of Page 3 (2026-12-02 02:36): next page is Page 1 homepage, starting from the official data status overview and model running state.",
   "changelog": [
     {
+      "basis": "Prediction batch pred-2026-12-03 (capture v26-20261203-113019-64657c, 1 fixtures).",
+      "changes": [
+        "Refreshed to batch pred-2026-12-03: 4 verified on-sale matches (1 cup predicted, 3 uncovered), 10 not on sale; wording rule updated to the new counts.",
+        "official_list_usable stays DATA_READY; B2/B10 stay lifted; remaining blockers unchanged (B8b, RFC_3161).",
+        "Contract state stays REAL_PREDICTION (single-day batch, user-verified, no three-day verification)."
+      ],
+      "date": "2026-12-03",
+      "version": "1.2"
+    },
+    {
       "basis": "First real prediction batch pred-2026-12-02 (capture v26-20261202-224530-2ea300, 9 fixtures).",
       "changes": [
         "official_list_usable is now DATA_READY / 可用 with 12 verified on-sale matches (9 five-league predicted, 3 cup matches uncovered); wording rule updated to state the 12/9 split.",
@@ -33,7 +43,7 @@
   "contract_id": "HOMEPAGE_CONTRACT",
   "four_questions": {
     "blockers": {
-      "lifted_note": "B7 多源历史完整性已解除（B7_MULTI_SOURCE_HISTORICAL_COMPLETENESS_PASS）。B2 体彩官方在售清单已解除（v2.6 探针 2026-12-02 开发验收 A/B/C 通过，批次 v26-20261202-224530-2ea300）。B10 体彩自动化使用权限已确认（用户 2026-12-02 14:21 决定：完整官方响应体存入私有 COS 属探针授权范围）。",
+      "lifted_note": "B7 多源历史完整性已解除（B7_MULTI_SOURCE_HISTORICAL_COMPLETENESS_PASS）。B2 体彩官方在售清单已解除（v2.6 探针 2026-12-03 开发验收 A/B/C 通过，批次 v26-20261203-113019-64657c）。B10 体彩自动化使用权限已确认（用户 2026-12-02 14:21 决定：完整官方响应体存入私有 COS 属探针授权范围）。",
       "question": "还剩哪些阻断？",
       "remaining": [
         {
@@ -64,10 +74,10 @@
     "official_list_usable": {
       "answer": "可用",
       "question": "今天官方清单是否可用？",
-      "reason": "官方清单已接通（v2.6 探针，批次 v26-20261202-224530-2ea300，官方最后更新 2026-12-02 20:20:03）；在售 12 场，其中 9 场五大联赛已出预测，3 场杯赛暂未覆盖。",
+      "reason": "官方清单已接通（v2.6 探针，批次 v26-20261203-113019-64657c，官方最后更新 2026-12-03 11:00:02）；在售 4 场，其中 1 场杯赛已出预测，3 场暂未覆盖。",
       "status": "DATA_READY",
-      "verified_on_sale_matches": 12,
-      "wording_rule": "Write '已核验在售场次为 12 场，其中 9 场五大联赛已出预测，3 场杯赛暂未覆盖；官方清单共 24 场，另 12 场未开售。'. The count is verified ON-SALE matches (12), not predicted matches (9) and not matches played today. Never write the predicted count as the on-sale count."
+      "verified_on_sale_matches": 4,
+      "wording_rule": "Write '已核验在售场次为 4 场，其中 1 场杯赛已出预测，3 场暂未覆盖；官方清单共 14 场，另 10 场未开售。'. The count is verified ON-SALE matches (4), not predicted matches (1) and not matches played today. Never write the predicted count as the on-sale count."
     }
   },
   "interface": "PLAY_LAYER_INTERFACE_STEP7 v1.0",
