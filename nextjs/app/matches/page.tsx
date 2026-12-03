@@ -58,6 +58,7 @@ export default function MatchesPage() {
       {groups.map((g, i) => (
         <PortalMatchday
           key={g.key}
+          id={g.key}
           fixtures={g.fixtures}
           title={g.title}
           description={`${g.fixtures.length} 场 · 按体彩编号排序`}

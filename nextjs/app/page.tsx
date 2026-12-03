@@ -78,6 +78,31 @@ function bannerFor(status: string): { big: string; text: string } {
   }
 }
 
+/* UI fix 2026-12-03 (round 8, issues 2+3): two frozen contract fields
+   render English in the open "数据状态" / "模型状态如何？" sections.
+   The contract text is never rewritten — the render layer translates it
+   (same precedent as statusLabel(): lookup keyed on the exact frozen
+   string, unknown future value renders as-is instead of a wrong
+   translation, and the next self-check would catch it). Contract-level
+   checks still assert the English originals (step6:82-83, 93, 97, 124),
+   and the raw model ids stay in the DOM inside the closed "技术细节"
+   fold (step6:236 asserts the built homepage contains INTERNAL_ELO_V1). */
+const MODEL_STATE_ZH: Record<string, string> = {
+  "INTERNAL_ELO_V1": "V1（内部 Elo 模型）",
+  "INTERNAL_ELO_V1.1 (candidate, NOT promoted)": "V1.1（候选，未晋升）",
+  "M2/M3 are research (experiment parameters, not recommended weights); half-full is research-only":
+    "M2/M3 是实验参数，不是推荐权重；半全场仅供研究",
+  "Historical backtest only, not a prediction. Hit rate alone does not represent overall model quality -- probability scores, calibration and sample size belong on the quality page.":
+    "仅历史回测，不是预测。单看命中率不能代表模型整体质量——概率得分、校准与样本量见质量页。",
+  "2025-26 season 1751 matches + 2026-27 season 250 matches to 2026-09-20; 2025-08-15 to 2026-09-20; same sample definition as the corresponding freeze report":
+    "2025-26 赛季 1751 场 + 2026-27 赛季至 2026-09-20 共 250 场；2025-08-15 至 2026-09-20；与对应冻结报告相同样本定义",
+  "Stage 1C verification (GPT, 2026-12-02 01:33)": "第 1C 阶段验证（GPT，2026-12-02 01:33）",
+  "48.88% (978/2001 matches)": "48.88%（978/2001 场）",
+  "24 hours is a business rule, not a historically validated optimal threshold. It has not been fitted or validated on historical data; do not present it as an optimal or measured value.":
+    "清单有效期 24 小时是业务规则，不是历史验证出的最优阈值，未经历史数据拟合验证；不要把它当作最优值或实测值。",
+};
+const zh = (s: string): string => MODEL_STATE_ZH[s] ?? s;
+
 export default function HomePage() {
   const { status, fixtures, batch, homepage, dataReady } = getFrozenData();
   const banner = bannerFor(status.status);
@@ -173,6 +198,7 @@ export default function HomePage() {
         {groups.map((g, i) => (
           <PortalMatchday
             key={g.key}
+            id={g.key}
             fixtures={g.fixtures}
             title={g.title}
             description={`${g.fixtures.length} 场 · 按体彩编号排序`}
@@ -257,7 +283,10 @@ export default function HomePage() {
             </tbody>
           </table>
           <p>{homepage.listUsable.wordingSentence}</p>
-          <p>{homepage.freshness.businessRuleNote}</p>
+          {/* UI fix 2026-12-03 (round 8, issue 2): the frozen freshness
+              note is English; the open section renders it in Chinese
+              (zh() above). The contract text is never rewritten. */}
+          <p>{zh(homepage.freshness.businessRuleNote)}</p>
         </section>
 
         <section>
@@ -266,28 +295,32 @@ export default function HomePage() {
             <tbody>
               <tr>
                 <th>当前模型</th>
-                <td>{homepage.modelState.currentModel}</td>
+                {/* UI fix 2026-12-03 (round 8, issue 3): the frozen model
+                    ids are English internal codes; the open table renders
+                    them in Chinese (zh() above). The raw ids live in the
+                    closed "技术细节" fold below. */}
+                <td>{zh(homepage.modelState.currentModel)}</td>
               </tr>
               <tr>
                 <th>候选模型</th>
-                <td>{homepage.modelState.candidate}</td>
+                <td>{zh(homepage.modelState.candidate)}</td>
               </tr>
               <tr>
                 <th>融合轨道与半全场</th>
-                <td>{homepage.modelState.tracks}</td>
+                <td>{zh(homepage.modelState.tracks)}</td>
               </tr>
               <tr>
                 <th>历史回测</th>
                 <td>
                   {homepage.modelState.verifiedHistory.label}{" "}
-                  {homepage.modelState.verifiedHistory.rate}
-                  （样本：{homepage.modelState.verifiedHistory.sample}；
-                  {homepage.modelState.verifiedHistory.note}）
+                  {zh(homepage.modelState.verifiedHistory.rate)}
+                  （样本：{zh(homepage.modelState.verifiedHistory.sample)}；
+                  {zh(homepage.modelState.verifiedHistory.note)}）
                 </td>
               </tr>
             </tbody>
           </table>
-          <p>{homepage.modelState.verifiedHistory.source}</p>
+          <p>{zh(homepage.modelState.verifiedHistory.source)}</p>
         </section>
       </details>
 
@@ -331,6 +364,14 @@ export default function HomePage() {
           {captureId && (
             <p>捕获批次：{captureId}</p>
           )}
+          {/* UI fix 2026-12-03 (round 8, issue 3): the raw model ids moved
+              out of the open "模型状态如何？" section live here, inside the
+              closed fold (step6:236 asserts the built homepage still
+              contains INTERNAL_ELO_V1). */}
+          <p>
+            模型标识：当前 {homepage.modelState.currentModel}；候选{" "}
+            {homepage.modelState.candidate}。
+          </p>
           <h3>页面规则</h3>
           <ul>
             {homepage.rules.map((r) => (

@@ -152,7 +152,13 @@ export default function HistoryPage() {
 
       <h2>最新快照摘要</h2>
       <p>
-        六份快照中最新的一份：{latest.snapshotId}（{latest.modelVersion}）。
+        {/* UI fix 2026-12-03 (round 8, issue 4): the model id used to
+            follow the snapshot id here ("（INTERNAL_ELO_V1.1）") — an
+            internal code in open body text. The snapshot id itself is
+            the data's identifier (like the footer batch id) and already
+            encodes the version, so the parenthetical is dropped. The raw
+            model ids stay in the still-folded "全部快照清单" table. */}
+        六份快照中最新的一份：{latest.snapshotId}。
         其余五份快照的汇总结算表见下方“全部汇总结算表”。
       </p>
       <p>
@@ -171,7 +177,7 @@ export default function HistoryPage() {
           contract (latest.m0 / score31 / totalGoals); a missing track
           renders "无数据（合同无此项）", never an invented number. */}
       <p className="kpi-lede">
-        最新快照 {latest.snapshotId}（{latest.modelVersion}）：纯模型胜平负命中率{" "}
+        最新快照 {latest.snapshotId}：纯模型胜平负命中率{" "}
         {latest.m0 ? `${pct(latest.m0.hitRate)}${pctCI(latest.m0.hitCi95)}` : NO_DATA}，
         比分头名 {pct(latest.score31.top1HitRate)}、比分前三 {pct(latest.score31.top3HitRate)}，
         总进球头名 {pct(latest.totalGoals.top1HitRate)}。这是 100 场重放演练的结算演示，
@@ -179,7 +185,7 @@ export default function HistoryPage() {
       </p>
       <section>
         <h3>
-          {latest.snapshotId}（{latest.modelVersion}）
+          {latest.snapshotId}
         </h3>
         <AggregateTable snap={latest} />
         <p>
@@ -247,7 +253,7 @@ export default function HistoryPage() {
         {earlier.map((s) => (
           <section key={s.snapshotId}>
             <h3>
-              {s.snapshotId}（{s.modelVersion}）
+              {s.snapshotId}
             </h3>
             <AggregateTable snap={s} />
             <p>

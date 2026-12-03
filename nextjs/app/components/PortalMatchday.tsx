@@ -15,6 +15,12 @@ export function PortalMatchday({
   fixtures,
   title,
   description,
+  /** Unique id for this group (Beijing date key, e.g. "2026-12-04").
+      Used for the section id + heading id so aria-labelledby resolves to
+      this group's own heading. UI fix 2026-12-03 (round 8, issue 1):
+      two groups used the same hardcoded ids, so the Dec-5 section's
+      accessible name resolved to the Dec-4 heading ("12月4日周五"). */
+  id,
   showAllLink = true,
   emptyState,
   showGuide = true,
@@ -22,6 +28,7 @@ export function PortalMatchday({
   fixtures: Fixture[];
   title: string;
   description: string;
+  id: string;
   /** 在售列表页本身已是全部，不再显示指向自身的链接（默认显示）。 */
   showAllLink?: boolean;
   /** 空列表时显示的内容；未传时显示默认中文空状态。 */
@@ -38,10 +45,10 @@ export function PortalMatchday({
     // viewport only ~8% is visible at load, so the user saw an empty
     // matches area until they scrolled. The reveal animation is not
     // worth hiding the page's core content — it is removed here.
-    <section className="portal-section portal-matchday" id="upcoming-predictions" aria-labelledby="portal-matchday-title">
+    <section className="portal-section portal-matchday" id={`matchday-${id}`} aria-labelledby={`matchday-${id}-title`}>
       <header className="portal-section-header">
         <div>
-          <h2 id="portal-matchday-title">{title}</h2>
+          <h2 id={`matchday-${id}-title`}>{title}</h2>
           <p>{description}</p>
         </div>
         {showAllLink && (
