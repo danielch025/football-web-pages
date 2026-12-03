@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// One-off generator for the 121-team crest map (Step 1, r2 §2.2).
+// One-off generator for the 129-team crest map (Step 1, r2 §2.2).
 // Source: football-web/data/processed/team_registry.csv (read-only).
 // Emits nextjs/lib/teams.ts: team_id + canonical name + logo: undefined for
 // every team. No team has a confirmed logo source (API-Sports
 // media.api-sports.io must NOT be inherited), so Crest renders the team-name
-// text fallback for all 121 teams.
+// text fallback for all 129 teams.
 // NOTE: the map carries ONLY team_id + display name for crest fallback. It
 // deliberately does NOT embed league membership or season validity — the
 // match_id validation registry stays server-side only
@@ -41,10 +41,10 @@ for (const line of lines.slice(1)) {
   teams.push({ team_id, name: canonical, _seasons: seasons });
 }
 teams.sort((a, b) => a.team_id.localeCompare(b.team_id));
-if (teams.length !== 121) throw new Error(`expected 121 teams, got ${teams.length}`);
+if (teams.length !== 129) throw new Error(`expected 129 teams, got ${teams.length}`);
 const ids = new Set(teams.map((t) => t.team_id));
-if (ids.size !== 121) throw new Error("duplicate team_id in registry");
-for (let n = 1; n <= 121; n++) {
+if (ids.size !== 129) throw new Error("duplicate team_id in registry");
+for (let n = 1; n <= 129; n++) {
   if (!ids.has(`T${String(n).padStart(3, "0")}`)) {
     throw new Error(`missing team_id T${String(n).padStart(3, "0")}`);
   }
@@ -60,9 +60,10 @@ const entries = teams
 const ts = `// GENERATED — do not hand-edit. Regenerate with scripts/generate-teams.mjs.
 // Source: football-web/data/processed/team_registry.csv
 // (SHA-256 ${csvSha}).
-// 121-team crest map (r2 §2.2, Step 1): every team has logo: undefined —
+// 129-team crest map (r2 §2.2, Step 1; extended 2026-12-03 to 129 teams /
+// 9 leagues for the Stage-1 supplementary Elo: every team has logo: undefined —
 // no team has a confirmed logo source (API-Sports media.api-sports.io must
-// NOT be inherited). Crest renders the team-name text fallback for all 121.
+// NOT be inherited). Crest renders the team-name text fallback for all 129.
 // This map carries ONLY team_id + display name for crest fallback. It does
 // NOT embed league membership or season validity — the match_id validation
 // registry stays server-side only (match_detail_contract.json routing note).
@@ -76,7 +77,7 @@ export const TEAMS: TeamEntry[] = [
 ${entries}
 ];
 
-export const TEAM_COUNT = 121;
+export const TEAM_COUNT = 129;
 
 export function teamById(teamId: string): TeamEntry | undefined {
   return TEAMS.find((t) => t.team_id === teamId);

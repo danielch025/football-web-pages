@@ -9,8 +9,10 @@
 //     and linked the latest daily snapshot. Our frozen snapshots are wired in
 //     Step 7; Step 0 has no snapshot data, so no snapshot link is rendered.
 //  5. Footer link lists replaced with our six pages (/, /matches/, /match/,
-//     /picks/, /history/, /model/) and the attribution line
-//     "界面基于 theopenmodel（MIT）" added (r2 §7.3).
+//     /picks/, /history/, /model/). The attribution line
+//     "界面基于 theopenmodel（MIT）" was added (r2 §7.3) and removed
+//     2026-12-03 per user decision (visible attribution off the pages;
+//     repo LICENSE/ATTRIBUTION.md kept).
 //  6. MainNav (Step 2, r2 §2.2): six pages in Chinese; the base's snapshot
 //     props, marketing CTA and English links are gone (see MainNav.tsx).
 //  7. Fonts are localised in Step 2 (r2 §7.1): next/font/local reads the five
@@ -104,7 +106,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 赛前预测在开球前冻结，赛后结算核账；正确与错误的预测都保留可见。
               </p>
               <p style={{ margin: 0, fontSize: 12.5, color: "var(--muted)" }}>
-                界面基于 theopenmodel（MIT）。仅作足球统计预测展示，不是投注或投资建议。
+                仅作足球统计预测展示，不是投注或投资建议。
               </p>
               <p style={{ margin: "10px 0 0", fontSize: 12.5, color: "var(--muted)" }}>
                 冻结批次 {batch.batch_id} · 数据状态 {status.status} · 数据日期 {status.date} ·

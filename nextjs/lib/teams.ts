@@ -1,9 +1,10 @@
 // GENERATED — do not hand-edit. Regenerate with scripts/generate-teams.mjs.
 // Source: football-web/data/processed/team_registry.csv
-// (SHA-256 d4740f73964b19461568701f84c70da7c5f11867df69d59ab6af653437fa5f8c).
-// 121-team crest map (r2 §2.2, Step 1): every team has logo: undefined —
+// (SHA-256 07731cfc2b9d89c44add5f6cf524301b9cd22ac92af01181cfd3c9f8dc609da4).
+// 129-team crest map (r2 §2.2, Step 1; extended 2026-12-03 to 129 teams /
+// 9 leagues for the Stage-1 supplementary Elo: every team has logo: undefined —
 // no team has a confirmed logo source (API-Sports media.api-sports.io must
-// NOT be inherited). Crest renders the team-name text fallback for all 121.
+// NOT be inherited). Crest renders the team-name text fallback for all 129.
 // This map carries ONLY team_id + display name for crest fallback. It does
 // NOT embed league membership or season validity — the match_id validation
 // registry stays server-side only (match_detail_contract.json routing note).
@@ -135,9 +136,17 @@ export const TEAMS: TeamEntry[] = [
   { team_id: "T119", name: "US Sassuolo Calcio", logo: undefined },
   { team_id: "T120", name: "Udinese Calcio", logo: undefined },
   { team_id: "T121", name: "Venezia FC", logo: undefined },
+  { team_id: "T122", name: "AFC Ajax", logo: undefined },
+  { team_id: "T123", name: "FC Groningen", logo: undefined },
+  { team_id: "T124", name: "SC Telstar", logo: undefined },
+  { team_id: "T125", name: "DSC Arminia Bielefeld", logo: undefined },
+  { team_id: "T126", name: "SG Dynamo Dresden", logo: undefined },
+  { team_id: "T127", name: "Molde FK", logo: undefined },
+  { team_id: "T128", name: "Viking FK", logo: undefined },
+  { team_id: "T129", name: "Sheffield United FC", logo: undefined },
 ];
 
-export const TEAM_COUNT = 121;
+export const TEAM_COUNT = 129;
 
 export function teamById(teamId: string): TeamEntry | undefined {
   return TEAMS.find((t) => t.team_id === teamId);

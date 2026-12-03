@@ -30,7 +30,16 @@
 // list is empty, status DATA_NOT_READY); the first real DATA_READY entry is
 // the verification point — if its shape differs, the adapter (not the data)
 // must be fixed.
-export type LeagueCode = "ENG1" | "ESP1" | "ITA1" | "GER1" | "FRA1";
+export type LeagueCode =
+  | "ENG1"
+  | "ESP1"
+  | "ITA1"
+  | "GER1"
+  | "FRA1"
+  | "NED1"
+  | "GER2"
+  | "NOR1"
+  | "ENG2";
 
 export const LEAGUE_CODES: readonly LeagueCode[] = [
   "ENG1",
@@ -38,15 +47,26 @@ export const LEAGUE_CODES: readonly LeagueCode[] = [
   "ITA1",
   "GER1",
   "FRA1",
+  "NED1",
+  "GER2",
+  "NOR1",
+  "ENG2",
 ];
 
-/** Display names for the five leagues (standard Chinese names, not data). */
+/** Display names for the nine leagues (standard Chinese names, not data).
+ * Extended 2026-12-03 for the Stage-1 supplementary Elo: NED1 Eredivisie
+ * （荷甲）, GER2 2. Bundesliga （德乙）, NOR1 Eliteserien （挪超）, ENG2
+ * Championship （英冠）. */
 export const LEAGUE_NAMES: Record<LeagueCode, string> = {
   ENG1: "英超",
   ESP1: "西甲",
   ITA1: "意甲",
   GER1: "德甲",
   FRA1: "法甲",
+  NED1: "荷甲",
+  GER2: "德乙",
+  NOR1: "挪超",
+  ENG2: "英冠",
 };
 
 /** One win/draw/lose probability triple (pure numbers, sum ≈ 1). */

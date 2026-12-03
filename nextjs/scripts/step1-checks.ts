@@ -94,7 +94,7 @@ const invalidIds: Array<[string, string]> = [
   ["XXX1:2026-27:T024:T027", "unknown league"],
   ["ENG1:2026-28:T024:T027", "season not consecutive"],
   ["ENG1:2026-27:T000:T027", "team id below range"],
-  ["ENG1:2026-27:T024:T122", "team id above range"],
+  ["ENG1:2026-27:T024:T130", "team id above range"],
   ["ENG1:2026-27:T024:T024", "home == away"],
   ["ENG1:2026-27:T024:T027:EXTRA", "extra segment"],
 ];
@@ -211,13 +211,14 @@ delete noProb.probabilities;
 const f2 = statusEntryToFixture(noProb, validateMatchId);
 check("adapter: entry without probabilities -> null", f2.probabilities === null);
 
-// --- 5. Teams map (121) ---
-check("TEAM_COUNT is 121", TEAM_COUNT === 121);
-check("TEAMS has 121 entries", TEAMS.length === 121);
+// --- 5. Teams map (129; extended 2026-12-03 from 121 for the Stage-1
+// supplementary Elo: T122-T129 new, West Ham reuses T047) ---
+check("TEAM_COUNT is 129", TEAM_COUNT === 129);
+check("TEAMS has 129 entries", TEAMS.length === 129);
 check(
-  "TEAMS covers T001-T121 exactly",
+  "TEAMS covers T001-T129 exactly",
   TEAMS.map((t) => t.team_id).sort().join(",") ===
-    Array.from({ length: 121 }, (_, i) => `T${String(i + 1).padStart(3, "0")}`).join(","),
+    Array.from({ length: 129 }, (_, i) => `T${String(i + 1).padStart(3, "0")}`).join(","),
 );
 check("every team has a non-empty name", TEAMS.every((t) => t.name.trim() !== ""));
 check("every team logo is undefined", TEAMS.every((t) => t.logo === undefined));
