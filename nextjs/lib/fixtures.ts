@@ -21,6 +21,13 @@
 //       "sale_cutoff": "2026-12-03T19:30:00Z" | null
 //     },
 //     "probabilities": { ... } | null,                 // frozen probs, optional
+//     // Amendment 1a/1b (contract v1.4, 2026-12-03): probabilities gains
+//     // "total_goals_three_band" {"0-1","2-3","4+": p} (the three-band
+//     // total-goals distribution, verbatim from the supplement), and the
+//     // entry gains "model_inputs" {elo_home, elo_away, lambda_home,
+//     // lambda_away, elo_source} (Elo + V1 λ, verbatim). Both are
+//     // optional: null/absent on batches predating the amendment.
+//     "model_inputs": { ... } | null,                 // frozen, optional
 //     "updated_at": ... | null,
 //     "availability_status": "..." | null
 //   }
@@ -94,7 +101,24 @@ export interface FrozenProbabilities {
   score_top1: { score: string; p: number } | null;
   score_top3: Array<{ score: string; p: number }>;
   total_goals_top: { band: string; p: number } | null;
+  /** Three-band total-goals distribution (0-1 / 2-3 / 4+), amendment
+   * 1a/1b (contract v1.4) — null on batches predating the amendment.
+   * A band distribution, NOT the exact-count mode in total_goals_top:
+   * the two are labelled separately and never mixed. */
+  total_goals_three_band: { "0-1": number; "2-3": number; "4+": number } | null;
   half_full_top: { half_full: string; p: number } | null;
+}
+
+/** Frozen model inputs (amendment 1a/1b, contract v1.4): Elo ratings and
+ * V1 expected goals (λ), copied verbatim from the supplement, plus the
+ * verbatim Elo source label. Null on batches predating the amendment.
+ * λ here is the site's V1 λ — never the daily report's λ v5. */
+export interface ModelInputs {
+  elo_home: number;
+  elo_away: number;
+  lambda_home: number;
+  lambda_away: number;
+  elo_source: string;
 }
 
 export interface JingcaiTeam {
@@ -129,6 +153,9 @@ export interface Fixture {
   availability_status: string | null;
   /** Frozen probabilities, or null when the entry carries none. */
   probabilities: FrozenProbabilities | null;
+  /** Frozen model inputs (Elo + V1 λ + source label), or null when the
+   * entry's batch predates the 1a/1b amendment (contract v1.4). */
+  model_inputs: ModelInputs | null;
 }
 
 function fail(msg: string): never {
@@ -215,6 +242,51 @@ function parseProbabilities(raw: unknown, where: string): FrozenProbabilities | 
       : isRecord(tgRaw) && typeof tgRaw.band === "string" && typeof tgRaw.p === "number"
         ? { band: tgRaw.band, p: tgRaw.p }
         : fail(`${where}.probabilities.total_goals_top must be {band, p} or null`);
+  // Amendment 1a/1b: the three-band distribution is optional (absent on
+  // batches predating contract v1.4) but, when present, is validated the
+  // same way the generator checks it: exact band keys, probabilities in
+  // [0,1], sum 1±0.001, and the argmax band contains the frozen
+  // exact-count mode in total_goals_top.
+  const tbRaw = raw.total_goals_three_band;
+  let tb: FrozenProbabilities["total_goals_three_band"] = null;
+  if (tbRaw !== null && tbRaw !== undefined) {
+    if (!isRecord(tbRaw)) {
+      fail(`${where}.probabilities.total_goals_three_band must be an object or null`);
+    }
+    const tbOut = { "0-1": NaN, "2-3": NaN, "4+": NaN };
+    for (const k of ["0-1", "2-3", "4+"] as const) {
+      const v = tbRaw[k];
+      if (typeof v !== "number" || !Number.isFinite(v) || v < 0 || v > 1) {
+        fail(`${where}.probabilities.total_goals_three_band.${k} must be a probability in [0,1]`);
+      }
+      tbOut[k] = v;
+    }
+    if (Math.abs(tbOut["0-1"] + tbOut["2-3"] + tbOut["4+"] - 1) > 0.001) {
+      fail(`${where}.probabilities.total_goals_three_band must sum to 1`);
+    }
+    if (tg !== null) {
+      // GPT condition 3: on an exact tie for the max band, the mode's
+      // band must be IN the set of max bands — not just equal to the
+      // first max the program happens to pick.
+      const maxV = Math.max(tbOut["0-1"], tbOut["2-3"], tbOut["4+"]);
+      const maxBands = (Object.keys(tbOut) as Array<keyof typeof tbOut>).filter(
+        (k) => tbOut[k] === maxV,
+      );
+      const modeBand =
+        tg.band === "0" || tg.band === "1"
+          ? "0-1"
+          : tg.band === "2" || tg.band === "3"
+            ? "2-3"
+            : "4+";
+      if (!maxBands.includes(modeBand as keyof typeof tbOut)) {
+        fail(
+          `${where}.probabilities.total_goals_three_band max bands (${maxBands.join(",")}) ` +
+            `do not contain total_goals_top mode (${tg.band} -> ${modeBand})`,
+        );
+      }
+    }
+    tb = tbOut;
+  }
   const hfRaw = raw.half_full_top;
   const hf =
     hfRaw === null || hfRaw === undefined
@@ -232,8 +304,45 @@ function parseProbabilities(raw: unknown, where: string): FrozenProbabilities | 
     score_top1: top1,
     score_top3: top3,
     total_goals_top: tg,
+    total_goals_three_band: tb,
     half_full_top: hf,
   };
+}
+
+/** Parse the frozen model_inputs block (amendment 1a/1b, contract v1.4).
+ * Optional: absent/null on batches predating the amendment. When present,
+ * Elo must be finite and λ finite POSITIVE (GPT condition 3), and
+ * elo_source a non-empty string. */
+function parseModelInputs(raw: unknown, where: string): ModelInputs | null {
+  if (raw === null || raw === undefined) return null;
+  if (!isRecord(raw)) fail(`${where}.model_inputs must be an object or null`);
+  const out: ModelInputs = {
+    elo_home: NaN,
+    elo_away: NaN,
+    lambda_home: NaN,
+    lambda_away: NaN,
+    elo_source: "",
+  };
+  for (const k of ["elo_home", "elo_away"] as const) {
+    const v = raw[k];
+    if (typeof v !== "number" || !Number.isFinite(v)) {
+      fail(`${where}.model_inputs.${k} must be a finite number`);
+    }
+    out[k] = v;
+  }
+  for (const k of ["lambda_home", "lambda_away"] as const) {
+    const v = raw[k];
+    if (typeof v !== "number" || !Number.isFinite(v) || v <= 0) {
+      fail(`${where}.model_inputs.${k} must be a finite positive number`);
+    }
+    out[k] = v;
+  }
+  const src = raw.elo_source;
+  if (typeof src !== "string" || src === "") {
+    fail(`${where}.model_inputs.elo_source must be a non-empty string`);
+  }
+  out.elo_source = src;
+  return out;
 }
 
 /**
@@ -344,5 +453,6 @@ export function statusEntryToFixture(
     sale_cutoff: cutoff,
     availability_status: optString(entry, "availability_status", where),
     probabilities: parseProbabilities(entry.probabilities, where),
+    model_inputs: parseModelInputs(entry.model_inputs, where),
   };
 }

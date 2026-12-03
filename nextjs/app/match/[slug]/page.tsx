@@ -17,6 +17,15 @@
 // No new fields: no stars, no upset index, no ranks/points, no odds
 // movement, no scenario five elements, no outside voices, no upset script.
 // Every number on the page still comes from the frozen entry.
+//
+// Round 12 (2026-12-03, migration plan §3.1 items 1a + 1b): the card
+// gains the three-band total-goals distribution after the 总进球档 row
+// and an "Elo 与进球期望（V1）" row (both frozen in the entry, contract
+// v1.4), and the "为什么" sentence gains one Elo/λ-gap clause. The 1a/1b
+// rows are OMITTED — not "无数据" — when the batch predates the
+// amendment: absence means "no such field yet", not a data failure, and
+// the generator's fail-closed checks make a missing field in a new batch
+// impossible.
 import { notFound } from "next/navigation";
 import { getFrozenData, statusLabel } from "@/lib/contracts";
 import { countOverPredicted } from "@/lib/calibration";
@@ -68,6 +77,24 @@ const DIRECTION_LABEL: Record<WdlKey, string> = {
   away: "客胜",
 };
 
+// Round 12: one "X 高 N" / "X 持平" fragment for the "为什么" Elo/λ
+// clause. The gap is computed from the DISPLAYED values (the caller
+// passes the one-decimal Elo / two-decimal λ), so the sentence is
+// arithmetically consistent with the numbers in the Elo row above —
+// same rule as whyGap (round 11). The higher side is named explicitly,
+// so away-favourite matches read correctly ("Elo 客队高 …"). The gap
+// number rides in a .num span so it never breaks across lines.
+function gapClause(homeD: number, awayD: number, label: string, decimals: number) {
+  if (homeD === awayD) return <>{label}持平</>;
+  return (
+    <>
+      {label}
+      {homeD > awayD ? "主队" : "客队"}高{" "}
+      <span className="num">{Math.abs(homeD - awayD).toFixed(decimals)}</span>
+    </>
+  );
+}
+
 export function generateStaticParams(): Array<{ slug: string }> {
   const { fixtures } = getFrozenData();
   return fixtures.map((f) => ({ slug: f.slug }));
@@ -107,9 +134,12 @@ export default async function MatchDetailPage({
   // = 6.9 for Juventus), so the sentence is arithmetically consistent
   // with the two numbers beside it; the raw-value gap would round to
   // 6.8 and contradict the displayed 80.0/73.1.
-  // Elo/λ are NOT in the frozen site data (they live only in the
-  // daily-refresh staging supplement, which the site does not ship),
-  // so no Elo/λ sentence is written here.
+  // Round 12 (amendment 1a/1b, contract v1.4): Elo/λ ARE in the frozen
+  // entry now (fixture.model_inputs, copied verbatim from the
+  // supplement). The "为什么" Elo/λ clause below uses the DISPLAYED
+  // values (one-decimal Elo, two-decimal λ), so the sentence matches
+  // the numbers in the Elo row — same rule as whyGap. λ here is the
+  // site's V1 λ (Juventus 2.65/0.61) — never the daily report's λ v5.
   const whyGap =
     headline && wdl?.market_implied
       ? parseFloat((wdl.pure_model[headline.direction] * 100).toFixed(1)) -
@@ -119,6 +149,11 @@ export default async function MatchDetailPage({
     headline && fixture.official_odds
       ? fixture.official_odds[headline.direction]
       : null;
+  const mi = fixture.model_inputs ?? null;
+  const eloHomeD = mi !== null ? parseFloat(mi.elo_home.toFixed(1)) : null;
+  const eloAwayD = mi !== null ? parseFloat(mi.elo_away.toFixed(1)) : null;
+  const lamHomeD = mi !== null ? parseFloat(mi.lambda_home.toFixed(2)) : null;
+  const lamAwayD = mi !== null ? parseFloat(mi.lambda_away.toFixed(2)) : null;
 
   return (
     <main>
@@ -139,7 +174,9 @@ export default async function MatchDetailPage({
       {/* Round 11: verdict card — every row is one frozen fact, numbers
           ride in .num spans (white-space: nowrap) so they never break
           across lines; see globals.css .verdict-card .num. Missing
-          frozen data renders "无数据", never an invented number. */}
+          frozen data renders "无数据", never an invented number — except
+          the round-12 1a/1b rows, which are omitted entirely when the
+          batch predates the amendment (contract v1.4). */}
       <section className="verdict-card" aria-label="本场结论">
         <h2>本场结论</h2>
         <ul>
@@ -191,6 +228,29 @@ export default async function MatchDetailPage({
                 <span className="num">
                   {(probs.total_goals_top.p * 100).toFixed(1)}%
                 </span>
+                {/* Round 12 (1a): the three-band distribution is a band
+                    distribution, not the exact-count mode above — labelled
+                    separately, never mixed. Omitted when the batch
+                    predates the amendment (contract v1.4). Display values
+                    are rounded to one decimal, so the three may sum to
+                    99.9–100.1%. */}
+                {probs.total_goals_three_band && (
+                  <>
+                    （三档分布：0-1 球{" "}
+                    <span className="num">
+                      {(probs.total_goals_three_band["0-1"] * 100).toFixed(1)}%
+                    </span>{" "}
+                    / 2-3 球{" "}
+                    <span className="num">
+                      {(probs.total_goals_three_band["2-3"] * 100).toFixed(1)}%
+                    </span>{" "}
+                    / 4+ 球{" "}
+                    <span className="num">
+                      {(probs.total_goals_three_band["4+"] * 100).toFixed(1)}%
+                    </span>
+                    ）
+                  </>
+                )}
               </>
             ) : (
               "无数据"
@@ -226,6 +286,22 @@ export default async function MatchDetailPage({
               "无数据"
             )}
           </li>
+          {/* Round 12 (1b): Elo + V1 λ, frozen in the entry (contract
+              v1.4). OMITTED — not "无数据" — when the batch predates the
+              amendment. Elo is shown to one decimal, λ to two decimals
+              (Juventus V1: 2.65/0.61); the Elo source label is copied
+              verbatim from the frozen entry. */}
+          {mi && (
+            <li>
+              Elo 与进球期望（V1）：
+              主队 <span className="num">{mi.elo_home.toFixed(1)}</span> / 客队{" "}
+              <span className="num">{mi.elo_away.toFixed(1)}</span>；进球期望主队{" "}
+              <span className="num">{mi.lambda_home.toFixed(2)}</span> / 客队{" "}
+              <span className="num">{mi.lambda_away.toFixed(2)}</span>
+              <br />
+              <span className="src-note">Elo 来源：{mi.elo_source}</span>
+            </li>
+          )}
           <li>
             为什么：
             {headline && whyGap !== null && whyOdds !== null && wdl?.market_implied ? (
@@ -241,7 +317,19 @@ export default async function MatchDetailPage({
                 {whyGap >= 0 ? "高" : "低"}{" "}
                 <span className="num">{Math.abs(whyGap).toFixed(1)}</span>{" "}
                 个百分点；官方{DIRECTION_LABEL[headline.direction]}赔率{" "}
-                <span className="num">{whyOdds.toFixed(2)}</span>。
+                <span className="num">{whyOdds.toFixed(2)}</span>
+                {mi !== null &&
+                eloHomeD !== null &&
+                eloAwayD !== null &&
+                lamHomeD !== null &&
+                lamAwayD !== null ? (
+                  <>
+                    ；{gapClause(eloHomeD, eloAwayD, "Elo ", 1)}，
+                    {gapClause(lamHomeD, lamAwayD, "进球期望", 2)}。
+                  </>
+                ) : (
+                  "。"
+                )}
               </>
             ) : (
               "无数据"

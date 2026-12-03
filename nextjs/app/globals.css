@@ -3812,6 +3812,9 @@ a.portal-live-row:hover { background: var(--accent-dim); }
 /* Round 11: verdict numbers never break across lines, same pattern as
    .risk-note .num (round 9). */
 .verdict-card .num { white-space: nowrap; }
+/* Round 12: the Elo source note under the Elo row — small, muted, wraps
+   (the verbatim source label is long English + Chinese). */
+.verdict-card .src-note { font-size: 12px; color: var(--ink-soft); line-height: 1.5; }
 .match-meta { font-size: 13px; line-height: 1.6; color: var(--ink-soft); }
 .plays-details { margin: 12px 0; }
 .plays-details > summary {
