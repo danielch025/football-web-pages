@@ -1,3 +1,14 @@
+// UNUSED since UI fix round 10 (2026-12-03). Do NOT use for frozen numbers.
+//
+// The component animates a number from useState(0) up to `end` when it
+// becomes 40% visible. That zero start rendered "0 场" on first paint (and
+// forever with JS off) for the homepage "已核验在售场次" cell, while the
+// wording sentence right below said 14 — so round 10 replaced its only
+// use site (app/page.tsx) with a static render of the frozen value.
+//
+// Kept in the tree only because the snapshot push used for site deploys
+// cannot delete files (omission != deletion). Delete this file with a
+// git push (or the GitHub web UI) when convenient; nothing imports it.
 "use client";
 import { useEffect, useRef, useState } from "react";
 

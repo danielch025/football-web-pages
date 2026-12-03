@@ -13,9 +13,11 @@
 //   labelled 候选未晋升 everywhere it appears.
 // - CalibrationChart is used for home-win calibration ONLY (B3): the
 //   contract's deciles are home-win deciles; no other play's
-//   calibration is ever charted. CountUp is not used on this page
-//   (the frozen v9 rendering is static tables; animating table cells
-//   would change the rendered HTML and risk numbers missing from out/).
+//   calibration is ever charted. No count-up animation is used on this
+//   page (the frozen v9 rendering is static tables; animating numbers
+//   would change the rendered HTML and risk numbers missing from out/ —
+//   the count-up component was removed in round 10 for exactly this
+//   reason: its zero start rendered "0 场" on first paint).
 // - No fixture data appears anywhere: no team names, no league codes,
 //   no match ids. League names are aggregate labels only (Chinese
 //   labels mapped from the contract's league codes; the codes

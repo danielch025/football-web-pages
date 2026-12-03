@@ -1,7 +1,7 @@
 // Step 6 — P1 首页 / (r2 §5 Step 6, §2.2; HOMEPAGE_CONTRACT v1.1).
 // Status overview assembled from the frozen contracts only: the three
 // status questions (official list usable? / model state? / blockers?),
-// today's on-sale matches (MatchCard/LiveTicker/CountUp assembly per
+// today's on-sale matches (MatchCard/LiveTicker assembly per
 // r2 §2.2 — TodayPortal is NOT used), and the shortcuts card. All
 // numbers and wording come from status.json + homepage_contract.json via
 // the Step 1 data layer; nothing is invented. With the current frozen
@@ -24,7 +24,6 @@
 import Link from "next/link";
 import { getFrozenData, statusLabel } from "@/lib/contracts";
 import { groupFixturesByMatchday } from "@/lib/matchday";
-import { CountUp } from "./components/CountUp";
 import { LiveClock } from "./components/LiveClock";
 import { LiveTicker } from "./components/LiveTicker";
 import { PortalMatchday } from "./components/PortalMatchday";
@@ -265,7 +264,12 @@ export default function HomePage() {
               <tr>
                 <th>已核验在售场次</th>
                 <td>
-                  <CountUp end={homepage.listUsable.verifiedOnSaleMatches} /> 场
+                  {/* UI fix 2026-12-03 (round 10): was a count-up animation,
+                      whose useState(0) start rendered "0 场" on first paint
+                      (and forever with JS off) while the wording sentence
+                      right below said 14. The count is a frozen fact, so it
+                      renders statically from the contract — no animation. */}
+                  <span className="tnum">{homepage.listUsable.verifiedOnSaleMatches}</span> 场
                 </td>
               </tr>
               <tr>
