@@ -37,7 +37,7 @@ import Link from "next/link";
 import localFont from "next/font/local";
 import { ScrollFx } from "./components/ScrollFx";
 import { MainNav, TabBar } from "./components/MainNav";
-import { getFrozenData } from "@/lib/contracts";
+import { getFrozenData, statusLabel } from "@/lib/contracts";
 import "./globals.css";
 
 const plex = localFont({
@@ -102,15 +102,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="wrap cols">
             <div>
               <Link href="/" className="footer-brand">足球预测 · Football Intelligence</Link>
-              <p style={{ margin: "0 0 10px", maxWidth: 430 }}>
+              <p style={{ margin: "0 0 10px", maxWidth: 560, textWrap: "balance" }}>
                 赛前预测在开球前冻结，赛后结算核账；正确与错误的预测都保留可见。
               </p>
               <p style={{ margin: 0, fontSize: 12.5, color: "var(--muted)" }}>
                 仅作足球统计预测展示，不是投注或投资建议。
               </p>
               <p style={{ margin: "10px 0 0", fontSize: 12.5, color: "var(--muted)" }}>
-                冻结批次 {batch.batch_id} · 数据状态 {status.status} · 数据日期 {status.date} ·
-                页面构建时间 {buildTime}（北京时间）
+                冻结批次 {batch.batch_id} · 数据状态 {statusLabel(status.status)} · 数据日期 {status.date} ·
+                <span style={{ whiteSpace: "nowrap" }}> 页面构建时间 {buildTime}（北京时间）</span>
               </p>
             </div>
           </div>

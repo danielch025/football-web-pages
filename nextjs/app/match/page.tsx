@@ -4,7 +4,7 @@
 // lists no matches. It never invents a match, a number or a prediction.
 // Completed in Step 4 (P3): MatchOddsChecker + five plays per match.
 import Link from "next/link";
-import { getFrozenData } from "@/lib/contracts";
+import { getFrozenData, statusLabel } from "@/lib/contracts";
 import { MatchCard } from "@/app/components/MatchCard";
 
 export default function MatchIndexPage() {
@@ -13,7 +13,11 @@ export default function MatchIndexPage() {
     <main>
       <h1>单场比赛</h1>
       <p>
-        数据状态：<b>{status.status}</b>
+        {/* UI fix 2026-12-03 (round 5, issue 3): raw enum replaced by the
+            Chinese label. This page was missed in the pre-implementation
+            inventory (the other five pages were fixed in the first pass);
+            same one-line change as /matches/ and /picks/. */}
+        数据状态：<b>{statusLabel(status.status)}</b>
         {status.reason ? `（${status.reason}）` : ""}
       </p>
       <p>数据日期：{status.date} · 冻结批次：{batch.batch_id}</p>

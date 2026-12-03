@@ -15,7 +15,7 @@
 // rate is shown with its 95% interval. The official on-sale list is
 // still DATA_NOT_READY, but history remains viewable (contract rule).
 import Link from "next/link";
-import { getFrozenData } from "@/lib/contracts";
+import { getFrozenData, statusLabel } from "@/lib/contracts";
 import type { HistorySnapshot, HistoryTriple, HistoryWdlTrack } from "@/lib/contracts";
 
 const NO_DATA = "无数据（合同无此项）";
@@ -126,7 +126,13 @@ export default function HistoryPage() {
     <main>
       <h1>历史冻结与结算（重放演练）</h1>
       <p>
-        <b>REPLAY_ONLY</b> · 数据状态：{status.status}
+        {/* UI fix 2026-12-03 (round 5, issue 3): the top row said
+            "REPLAY_ONLY · 数据状态：DATA_READY". Both are internal codes;
+            users get "重放演练 · 数据状态：已就绪". The codes stay in the
+            "数据契约与状态规则" collapsible below (golden G078 and step7
+            assert REPLAY_ONLY / SHA-256 / the contract path are on the
+            page), so nothing is lost, only moved out of the first screen. */}
+        <b>重放演练</b> · 数据状态：{statusLabel(status.status)}
         {status.reason ? `（${status.reason}）` : ""} · 数据日期：{status.date} ·
         冻结批次：{batch.batch_id}
       </p>
@@ -136,13 +142,12 @@ export default function HistoryPage() {
         命中率是冻结工程的结算关联演示，不是模型表现或推广证据。
       </p>
       <p>
-        正式结算：无——当前没有正式竞彩冻结（OFFICIAL_FINAL）的结算记录。官方在售清单当前状态：
-        {status.status}
+        正式结算：无——当前没有正式竞彩冻结的结算记录。官方在售清单当前状态：
+        {statusLabel(status.status)}
         {status.reason ? `（${status.reason}）` : ""}；历史冻结记录仍可查看。
       </p>
       <p>
-        更新时间：无数据（官方值缺失；更新时间分 official_last_update_time /
-        last_successful_fetch_at / server_generated_at 三项，均无官方值，不用构建/系统时间冒充）。
+        更新时间：无数据（官方未提供更新时间，不用构建/系统时间冒充）。
       </p>
 
       <h2>最新快照摘要</h2>
@@ -160,14 +165,25 @@ export default function HistoryPage() {
         注意：下方逐场列表是 {perMatch.snapshotId}（V1，历史基线）的逐场记录，不是本摘要的{" "}
         {latest.snapshotId}（V1.1）。两者是不同模型版本的演练数据，数字不同，不要直接比较。
       </p>
+      {/* UI fix 2026-12-03 (round 5, issue 10): one-line summary above the
+          latest-snapshot table, so the first screen is not only a dense
+          monospaced number wall. Every number is read from the frozen
+          contract (latest.m0 / score31 / totalGoals); a missing track
+          renders "无数据（合同无此项）", never an invented number. */}
+      <p className="kpi-lede">
+        最新快照 {latest.snapshotId}（{latest.modelVersion}）：纯模型胜平负命中率{" "}
+        {latest.m0 ? `${pct(latest.m0.hitRate)}${pctCI(latest.m0.hitCi95)}` : NO_DATA}，
+        比分头名 {pct(latest.score31.top1HitRate)}、比分前三 {pct(latest.score31.top3HitRate)}，
+        总进球头名 {pct(latest.totalGoals.top1HitRate)}。这是 100 场重放演练的结算演示，
+        不是模型表现或推广证据；详细数字见下表。
+      </p>
       <section>
         <h3>
           {latest.snapshotId}（{latest.modelVersion}）
         </h3>
         <AggregateTable snap={latest} />
         <p>
-          结算文件 {latest.settlementFile}（SHA-256 {sha8(latest.settlementSha256)}）；冻结文件{" "}
-          {latest.freezeFile}（SHA-256 {sha8(latest.freezeSha256)}）。本批 100 场精确平局 0 次，1/k
+          结算文件 {latest.settlementFile}；冻结文件 {latest.freezeFile}。本批 100 场精确平局 0 次，1/k
           拆分计分规则已实现但未触发。
         </p>
       </section>
@@ -216,7 +232,12 @@ export default function HistoryPage() {
         </p>
       </details>
 
-      <details className="tech-details">
+      {/* UI fix 2026-12-03 (round 5, issue 10): the aggregate settlement
+          table is the most important folded section on this page, so it
+          opens by default. The per-snapshot file lines below no longer
+          carry the SHA-256 prefixes (the full hashes stay in the still
+          folded "全部快照清单" table and the cross-checks section). */}
+      <details className="tech-details" open>
         <summary>全部汇总结算表（6 份快照）</summary>
         <h2>汇总结算表（6 份快照，数字全部取自结算文件）</h2>
         <p>
@@ -230,8 +251,7 @@ export default function HistoryPage() {
             </h3>
             <AggregateTable snap={s} />
             <p>
-              结算文件 {s.settlementFile}（SHA-256 {sha8(s.settlementSha256)}）；冻结文件{" "}
-              {s.freezeFile}（SHA-256 {sha8(s.freezeSha256)}）。本批 100 场精确平局 0 次，1/k
+              结算文件 {s.settlementFile}；冻结文件 {s.freezeFile}。本批 100 场精确平局 0 次，1/k
               拆分计分规则已实现但未触发。
             </p>
           </section>
@@ -272,7 +292,7 @@ export default function HistoryPage() {
                   </td>
                   <td>
                     {s.handicapRps
-                      ? "Bet365 收盘参考线（四舍五入取整），不是官方体彩让球线；官方让球仍为 DATA_NOT_READY"
+                      ? "Bet365 收盘参考线（四舍五入取整），不是官方体彩让球线；官方让球线暂未提供"
                       : "无数据"}
                   </td>
                 </tr>
@@ -281,8 +301,7 @@ export default function HistoryPage() {
           </table>
         </div>
         <p>
-          让球线为 Bet365 收盘让球参考线（四舍五入取整），不是官方体彩让球线；官方让球仍为
-          DATA_NOT_READY。让球 RPS 按客让/走盘/主让三类有序排名概率分数计算。
+          让球线为 Bet365 收盘让球参考线（四舍五入取整），不是官方体彩让球线；官方让球线暂未提供。让球 RPS 按客让/走盘/主让三类有序排名概率分数计算。
         </p>
         <p>
           95% 区间方法：命中率类用 Wilson 区间（抽样单位=场，n=100/快照，确定性方法、无种子）；

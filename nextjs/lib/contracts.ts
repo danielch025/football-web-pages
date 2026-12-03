@@ -20,6 +20,22 @@ export const API_STATES = [
 ] as const;
 export type ApiState = (typeof API_STATES)[number];
 
+/** UI fix 2026-12-03 (round 5, issue 3): user-facing label for a frozen
+ *  status enum. Pages render this instead of the raw enum (DATA_READY etc.)
+ *  so no internal code is shown to users. The enum itself is unchanged and
+ *  stays the authority for all logic branches; unknown values fall back to
+ *  the raw string rather than inventing a label. */
+export const STATUS_LABEL_ZH: Record<ApiState, string> = {
+  DATA_NOT_READY: "未就绪",
+  SOURCE_UNAVAILABLE: "数据源不可用",
+  STALE_LIST: "清单已过期",
+  DATA_READY: "已就绪",
+};
+
+export function statusLabel(status: string): string {
+  return (STATUS_LABEL_ZH as Record<string, string>)[status] ?? status;
+}
+
 export const FROZEN_CONTRACT_FILES = [
   "history_contract.json",
   "homepage_contract.json",

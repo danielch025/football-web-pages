@@ -19,7 +19,13 @@ function timeNow() {
 }
 
 export function LiveClock({ compact = false }: { compact?: boolean }) {
-  const [time, setTime] = useState("--:--:--");
+  // UI fix 2026-12-03 (round 5, issue 8): the clock used to render
+  // "北京时间 --:--:--" for about a second on first load (placeholder
+  // state, ticked in only after mount). Start at null and render no
+  // <time> at all until the first tick, so nothing flashes a fake value.
+  // The label and aria-label keep the "北京时间 ${time}" / "北京时间"
+  // forms (step2:125/126 assert those substrings in this source).
+  const [time, setTime] = useState<string | null>(null);
 
   useEffect(() => {
     const tick = () => setTime(timeNow());
@@ -29,10 +35,10 @@ export function LiveClock({ compact = false }: { compact?: boolean }) {
   }, []);
 
   return (
-    <span className={`live-clock${compact ? " is-compact" : ""}`} aria-label={`北京时间 ${time}`}>
+    <span className={`live-clock${compact ? " is-compact" : ""}`} aria-label={time ? `北京时间 ${time}` : "北京时间"}>
       <span className="live-clock-dot" aria-hidden />
       <span className="live-clock-label">北京时间</span>
-      <time className="tnum">{time}</time>
+      {time ? <time className="tnum">{time}</time> : null}
     </span>
   );
 }

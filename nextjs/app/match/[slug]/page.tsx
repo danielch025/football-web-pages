@@ -9,7 +9,8 @@
 // below is wired to the same frozen markets (fair odds = 1 / p_模型).
 // With no frozen probability, a play shows "无数据" — nothing is invented.
 import { notFound } from "next/navigation";
-import { getFrozenData } from "@/lib/contracts";
+import { getFrozenData, statusLabel } from "@/lib/contracts";
+import { countOverPredicted } from "@/lib/calibration";
 import { buildFivePlayMarkets } from "@/lib/five-plays";
 import { Kickoff } from "@/app/components/Kickoff";
 import { MatchOddsChecker } from "@/app/components/MatchOddsChecker";
@@ -38,7 +39,7 @@ export default async function MatchDetailPage({
   } catch {
     notFound();
   }
-  const { status, fixtures, batch } = getFrozenData();
+  const { status, fixtures, batch, model } = getFrozenData();
   const fixture = fixtures.find((f) => f.slug === slug);
   if (!fixture) notFound();
 
@@ -52,8 +53,9 @@ export default async function MatchDetailPage({
         {fixture.home.name} vs {fixture.away.name}
       </h1>
       <p>
-        {fixture.league.name} · 体彩编号 {fixture.sporttery_number} · 内部编号{" "}
-        {fixture.match_id}
+        {/* UI fix 2026-12-03 (round 5, issue 3): the internal match id is
+            not shown to users; the 体彩编号 stays as the public id. */}
+        {fixture.league.name} · 体彩编号 {fixture.sporttery_number}
       </p>
       <p>
         开球时间：<Kickoff iso={fixture.kickoff_time} />
@@ -62,7 +64,7 @@ export default async function MatchDetailPage({
       <p>
         官方赔率（体彩）：
         {fixture.official_odds
-          ? `胜 ${fixture.official_odds.home} / 平 ${fixture.official_odds.draw} / 负 ${fixture.official_odds.away}`
+          ? `胜 ${fixture.official_odds.home} / 平局 ${fixture.official_odds.draw} / 负 ${fixture.official_odds.away}`
           : "无数据"}
       </p>
       <p>官方让球线：{fixture.official_handicap_line ?? "无数据"}</p>
@@ -78,31 +80,53 @@ export default async function MatchDetailPage({
         {wdl ? (
           <ul>
             <li>
-              纯模型 M0：胜 {(wdl.pure_model.home * 100).toFixed(1)}% / 平{" "}
+              {/* UI fix 2026-12-03 (round 5, issue 2): the draw label is
+                  "平局" here, as on the cards, the ticker and the odds
+                  checker — was the single character "平". Values unchanged. */}
+              纯模型 M0：胜 {(wdl.pure_model.home * 100).toFixed(1)}% / 平局{" "}
               {(wdl.pure_model.draw * 100).toFixed(1)}% / 负{" "}
               {(wdl.pure_model.away * 100).toFixed(1)}%
             </li>
             <li>
               市场隐含 M1：
               {wdl.market_implied
-                ? `胜 ${(wdl.market_implied.home * 100).toFixed(1)}% / 平 ${(wdl.market_implied.draw * 100).toFixed(1)}% / 负 ${(wdl.market_implied.away * 100).toFixed(1)}%`
+                ? `胜 ${(wdl.market_implied.home * 100).toFixed(1)}% / 平局 ${(wdl.market_implied.draw * 100).toFixed(1)}% / 负 ${(wdl.market_implied.away * 100).toFixed(1)}%`
                 : "无数据"}
             </li>
             <li>
               融合 50/50 M2：
               {wdl.fusion_50_50
-                ? `胜 ${(wdl.fusion_50_50.home * 100).toFixed(1)}% / 平 ${(wdl.fusion_50_50.draw * 100).toFixed(1)}% / 负 ${(wdl.fusion_50_50.away * 100).toFixed(1)}%`
+                ? `胜 ${(wdl.fusion_50_50.home * 100).toFixed(1)}% / 平局 ${(wdl.fusion_50_50.draw * 100).toFixed(1)}% / 负 ${(wdl.fusion_50_50.away * 100).toFixed(1)}%`
                 : "无数据"}
             </li>
             <li>
               融合 22/78 M3：
               {wdl.fusion_22_78
-                ? `胜 ${(wdl.fusion_22_78.home * 100).toFixed(1)}% / 平 ${(wdl.fusion_22_78.draw * 100).toFixed(1)}% / 负 ${(wdl.fusion_22_78.away * 100).toFixed(1)}%`
+                ? `胜 ${(wdl.fusion_22_78.home * 100).toFixed(1)}% / 平局 ${(wdl.fusion_22_78.draw * 100).toFixed(1)}% / 负 ${(wdl.fusion_22_78.away * 100).toFixed(1)}%`
                 : "无数据"}
             </li>
           </ul>
         ) : (
           <p>暂无冻结概率（无数据）。</p>
+        )}
+        {/* UI fix 2026-12-03 (round 5, issue 11): an honest risk note in
+            the probability area. Every number is read from the frozen
+            model contract at build time (calibration V1: intercept,
+            slope, decile MAE, the count of over-predicted deciles via
+            countOverPredicted; backtest n; this match's pure-model home
+            win). No number is hard-coded, and the note only renders when
+            frozen WDL probabilities exist. */}
+        {wdl && (
+          <p className="risk-note">
+            风险提示：历史回测显示，当前模型（V1）的主胜概率系统性偏高——
+            {model.samples.backtest.n} 场回测的 10 个主胜概率分档中，
+            {countOverPredicted(model.calibration.V1.deciles)} 档的预测高于实际发生率，
+            平均绝对误差 {(model.calibration.V1.mae * 100).toFixed(2)} 个百分点
+            （校准截距 {model.calibration.V1.intercept.toFixed(4)}、斜率{" "}
+            {model.calibration.V1.slope.toFixed(4)}）。本场主胜{" "}
+            {(wdl.pure_model.home * 100).toFixed(1)}% 是纯模型估计，宜按偏高来理解，
+            不是结果保证。数字来源：冻结模型合同的校准诊断。
+          </p>
         )}
         <p>四轨分开列示；核对器只用纯模型 M0，市场隐含与融合轨不混用。</p>
       </section>
@@ -169,7 +193,7 @@ export default async function MatchDetailPage({
       />
 
       <p>
-        数据状态：{status.status} · 数据日期：{status.date} · 冻结批次：
+        数据状态：{statusLabel(status.status)} · 数据日期：{status.date} · 冻结批次：
         {batch.batch_id}
       </p>
     </main>

@@ -321,7 +321,11 @@ table.data tbody tr:hover { background: rgba(255,180,58,0.05); }
 table.data td a { text-decoration: none; font-weight: 600; color: var(--ink); }
 table.data td a:hover { color: var(--accent); }
 table.data .r { text-align: right; }
-table.data .num { font-family: var(--font-mono); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+table.data .num { font-family: var(--font-mono); font-size: 12.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* UI fix 2026-12-03 (round 5, issue 2): number cells never wrap mid-value
+   ("0.2414 [0.2353, 0.2475]", "12.00% / 27.00%"): a wrap at the space read
+   as a missing space ("0.2414[0.2353, 0.2475]"). Tables sit in
+   .table-scroll, so nowrap only widens the scroll area, never the page. */
 
 table.forecast td { padding: 8px 12px; }
 table.forecast.compact td { padding: 5px 8px; }
@@ -1908,8 +1912,10 @@ footer.site a { text-decoration-color: var(--rule-strong); }
 .portal-match-probability + .portal-match-probability { border-left: 1px solid var(--rule); }
 .portal-match-probability dt { overflow: hidden; width: 100%; min-height: 2.4em; color: var(--muted); font-family: var(--font-mono); font-size: 10.5px; line-height: 1.2; text-align: center; text-overflow: ellipsis; text-transform: none; }
 .portal-match-probability dd { margin: 0; color: var(--ink-soft); font-family: var(--font-head); font-size: 17px; font-weight: 600; }
-.portal-match-probability.is-leading { background: var(--accent-dim); }
-.portal-match-probability.is-leading dd { color: var(--accent); }
+/* UI fix 2026-12-03 (round 5, issue 7): the leader cell no longer gets an
+   olive-gold fill + gold number. The three probabilities are shown equal;
+   the leader is evident from the value. (The .is-leading class stays in
+   the component as a marker; it has no visual effect now.) */
 .portal-match-open { color: var(--ink-soft); font-family: var(--font-mono); font-size: 10.5px; white-space: nowrap; }
 .portal-match-row:hover .portal-match-open { color: var(--accent); }
 .portal-empty-state { padding: 40px 0; border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule); }
@@ -2442,9 +2448,11 @@ footer.site h4 {
 }
 .portal-probability-guide > div > span { color: var(--accent-ink); }
 .portal-probability-guide > a:hover { background: rgba(255,180,58,.06); }
-.portal-match-row:hover { background: var(--accent-dim); }
-.portal-match-probability.is-leading { background: var(--accent-dim); }
-.portal-match-probability.is-leading dd { color: var(--accent-ink); }
+/* UI fix 2026-12-03 (round 5, issue 7): the duplicate hover rule below used
+   to paint the whole portal row solid olive-gold (#2b2a14) and overrode the
+   subtle gradient at line ~1890. Deleted: hover is now the faint gradient
+   only (slight feedback). The duplicate .is-leading rules are deleted too
+   (see the note at the first .is-leading definition). */
 
 .portal-forecast-watch {
   display: grid;
@@ -3703,3 +3711,90 @@ a.portal-live-row:hover { background: var(--accent-dim); }
 /* --- P6 (picks): short Chinese empty state. --- */
 .empty-state { font-size: 15px; line-height: 1.6; }
 .empty-state-sub { color: var(--muted); font-size: 12px; }
+
+/* =====================================================================
+   UI fix 2026-12-03 (round 5): presentation-only fixes, one block so the
+   diff is reviewable in one place. No data, contract, model or generator
+   change. Two items are deliberately NOT done here (see the completion
+   report): the calibration axis titles stay English (step8:614 pins them),
+   and the "在售 1 场" literal on /matches/ stays (step3:63 pins it).
+   ===================================================================== */
+
+/* --- Round 5, issue 4: short pages — footer sticks to the viewport
+   bottom instead of floating with 180–300px of black below it. Desktop
+   only (min-width 721px): on phones the fixed tab bar would cover a
+   bottom-pinned footer, and phone pages are taller than the viewport
+   anyway (measured footer gap ~0 at 390px). --- */
+@media (min-width: 721px) {
+  body { display: flex; flex-direction: column; min-height: 100vh; }
+  #main-content { flex: 1 0 auto; }
+}
+
+/* --- Round 5, issue 5: calibration-table row labels align with the
+   numbers. The tbody <th> used the 10px column-header style (with
+   0/8px padding) while the numbers are 12.5px with 10px padding, so the
+   V1.1 label sat ~2px above the values' baseline. Desktop only: on
+   phones the m-card tables become stacked cards with their own <th>
+   rules (max-width 720px block), which this must not override. --- */
+@media (min-width: 721px) {
+  table.data.m-card tbody th {
+    padding: 10px 12px; font-size: 13px; letter-spacing: normal;
+    text-transform: none; color: var(--ink-soft); vertical-align: middle;
+  }
+  table.data.m-card tbody td { vertical-align: middle; }
+}
+
+/* --- Round 5, issue 7: dense, restrained cards. The teams row no longer
+   spans the whole 1268px card (names at the far edges, one tiny grey
+   "vs" in the middle); it is a centred block, and "vs" is legible. --- */
+.mc-teams { max-width: 560px; margin-left: auto; margin-right: auto; }
+.mc-vs { color: var(--ink-soft); font-size: 13px; font-weight: 600; }
+.portal-match-teams { max-width: 420px; margin-left: auto; margin-right: auto; }
+.portal-match-versus { color: var(--ink-soft); font-size: 12px; font-weight: 600; }
+
+/* --- Round 5, issue 7: the ticker strip. With one match the strip's
+   right two-thirds sat empty; a lone item now stretches across the strip
+   (time left, teams centre, probabilities right). Desktop only, and only
+   when the list has exactly one item (:has + :only-child) — multi-match
+   strips keep the swipeable row. --- */
+@media (min-width: 721px) {
+  .ticker-strip-list:has(> :only-child) .ticker-strip-item {
+    flex: 1 1 auto; justify-content: space-between; border-right: 0;
+  }
+}
+
+/* --- Round 5, issue 6: the homepage "去其他页面" sitemap row becomes a
+   real navigation row (pill links). The links and labels are unchanged
+   (step6:241 asserts them); only the presentation changes. --- */
+.shortcuts { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 4px; }
+.shortcuts a {
+  display: inline-block; padding: 9px 16px; border: 1px solid var(--rule-strong);
+  border-radius: 999px; color: var(--ink); font-size: 13.5px; font-weight: 600;
+  text-decoration: none; background: var(--panel);
+}
+.shortcuts a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+/* --- Round 5, issue 11: the honest risk note on the match detail page. --- */
+.risk-note {
+  margin: 12px 0; padding: 10px 12px; border-left: 3px solid var(--accent);
+  background: var(--panel); font-size: 13px; line-height: 1.6; color: var(--ink-soft);
+}
+
+/* --- Round 5, issue 10: the history page's one-line summary above the
+   latest-snapshot table, so the first screen is not only a number wall. --- */
+.kpi-lede {
+  margin: 0 0 12px; padding: 10px 12px; border-left: 3px solid var(--accent);
+  background: var(--panel); font-size: 14px; line-height: 1.6;
+}
+
+/* --- Round 5, issue 12: phone first screen. At 390x683 the first match
+   row started at y=614 with only 12px visible above the tab bar. The
+   strip's cutoff note and "查看全部在售" link, the matchday header's
+   duplicate link, and the coverage paragraph (its numbers already live
+   in the strip) are hidden on phones; the text stays in the DOM. --- */
+@media (max-width: 720px) {
+  .status-strip-note { display: none; }
+  .status-strip-link { display: none; }
+  .portal-matchday .portal-section-link { display: none; }
+  .coverage-note { display: none; }
+}

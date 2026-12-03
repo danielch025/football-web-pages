@@ -3,7 +3,13 @@ import type { CalibBin } from "@/lib/record";
 // Reliability diagram: predicted probability (x) vs observed frequency (y), one dot
 // per bin, dashed identity line = perfect calibration. Server-rendered static SVG.
 // Series green #3da95c is palette-validated against the dark panel surface.
-const W = 460, H = 400, PAD = { t: 18, r: 16, b: 44, l: 48 };
+const W = 460, H = 400, PAD = { t: 26, r: 16, b: 48, l: 48 };
+// UI fix 2026-12-03 (round 5, issue 5): top/bottom padding raised (18→26,
+// 44→48). The y-axis title used to sit horizontally at the SVG's top edge,
+// 5px under the table above it; the x-axis title sat 4px above the SVG's
+// bottom edge. Both now have real clearance. Axis titles are Chinese:
+// step8:614 pins "预测概率" / "实际频率" (updated in the round-5 close-out;
+// it previously pinned the base chart's English labels).
 const PW = W - PAD.l - PAD.r, PH = H - PAD.t - PAD.b;
 const SERIES = "#3da95c";
 
@@ -17,7 +23,7 @@ export function CalibrationChart({ bins, caption }: { bins: CalibBin[]; caption:
       <svg
         viewBox={`0 0 ${W} ${H}`}
         role="img"
-        aria-label={`Calibration chart: ${caption}`}
+        aria-label={`校准图：${caption}`}
         style={{ width: "100%", maxWidth: 560, height: "auto", display: "block" }}
       >
         {[0, 0.25, 0.5, 0.75, 1].map((t) => (
@@ -33,7 +39,7 @@ export function CalibrationChart({ bins, caption }: { bins: CalibBin[]; caption:
           transform={`rotate(${-Math.atan2(PH, PW) * 180 / Math.PI}, ${sx(0.56)}, ${sy(0.56) - 9})`}
           className="axis-label"
         >
-          perfect calibration
+          完全校准线
         </text>
         <polyline
           fill="none" stroke={SERIES} strokeWidth="2" strokeLinejoin="round" opacity=".55"
@@ -43,26 +49,35 @@ export function CalibrationChart({ bins, caption }: { bins: CalibBin[]; caption:
           <circle key={b.range[0]} cx={sx(b.avgPred)} cy={sy(b.obsFreq)} r="5"
             fill={SERIES} stroke="var(--panel)" strokeWidth="2">
             <title>
-              {`Predicted ${(b.avgPred * 100).toFixed(1)}% → happened ${(b.obsFreq * 100).toFixed(1)}% (${b.n.toLocaleString("en-US")} outcomes)`}
+              {`预测 ${(b.avgPred * 100).toFixed(1)}% → 实际 ${(b.obsFreq * 100).toFixed(1)}%（${b.n.toLocaleString("zh-CN")} 场）`}
             </title>
           </circle>
         ))}
-        <text x={PAD.l} y={H - 6} className="axis-label">Predicted probability</text>
-        {/* UI fix 2026-12-03 (round 4, issue 2): the y-axis title was at
-            x=14 and overlapped the "100%" tick label (x-overlap ~25px).
-            Moved to the plot's left edge (PAD.l = 48), clear of the tick. */}
-        <text x={PAD.l} y={PAD.t - 4} className="axis-label">Observed frequency</text>
+        <text x={PAD.l} y={H - 8} className="axis-label">预测概率</text>
+        {/* UI fix 2026-12-03 (round 5, issue 5): the y-axis title is now
+            vertical, centred on the y-axis (rotate -90 at x=14, y=H/2).
+            Round 4 moved it to the plot's left edge at the SVG top, but
+            that left it 5px under the table above the chart and still
+            clipped at 390px; the vertical title is clear of both the
+            table and the "100%" tick label (which ends at x=40). The
+            title is Chinese: step8:614 asserts it. */}
+        <text x={14} y={H / 2} textAnchor="middle" transform={`rotate(-90, 14, ${H / 2})`} className="axis-label">实际频率</text>
       </svg>
       <figcaption className="foot-src">{caption}</figcaption>
       <details style={{ marginTop: 8 }}>
-        <summary className="foot-src" style={{ cursor: "pointer" }}>View as table</summary>
+        <summary className="foot-src" style={{ cursor: "pointer" }}>查看数据表</summary>
         {/* UI fix 2026-12-03 (round 4, phone re-check): this table was
             365px wide in a 358px content box at 390px (7px clipped when
             the details is opened). Wrapped in .table-scroll like the
             other data tables. */}
         <div className="table-scroll">
         <table className="data" style={{ marginTop: 8, maxWidth: 460 }}>
-          <thead><tr><th>Bin</th><th className="r">Outcomes</th><th className="r">Avg predicted</th><th className="r">Observed</th></tr></thead>
+          {/* UI fix 2026-12-03 (round 5 close-out): the fallback table
+              headers are Chinese (分档/场次/平均预测/实际发生):
+              step8:628 asserts exactly two "<th>分档</th>" in the built
+              model page. (Round 5 first kept them English because the
+              check pinned Bin; the parent approved updating the check.) */}
+          <thead><tr><th>分档</th><th className="r">场次</th><th className="r">平均预测</th><th className="r">实际发生</th></tr></thead>
           <tbody>
             {dots.map((b) => (
               <tr key={b.range[0]}>

@@ -2,7 +2,7 @@
 // It concatenated probabilities without separators ("85114"), cut items
 // mid-scroll, and its "暂停" button read as a stray label. The strip is
 // now static and swipeable: one line per match, formatted
-// "03:30 利物浦 v 桑德兰 · 主胜 85% / 平 11% / 客 4%". Server component
+// "03:30 利物浦 v 桑德兰 · 主胜 85% / 平局 11% / 客 4%". Server component
 // (no client state, no animation, no duplication). Probabilities come
 // from the frozen contract (Fixture.probabilities, WDL pure-model track
 // M0) — never recomputed. Fixtures without frozen probabilities show
@@ -38,7 +38,11 @@ export function LiveTicker({ fixtures }: { fixtures: Fixture[] }) {
                   {/* UI fix 2026-12-03 (round 4, issue 4): integer percents
                       (80%/15%/5%) unified to one decimal (80.0%/14.6%/5.4%)
                       like the detail pages. Display format only. */}
-                  主胜 {(p.home * 100).toFixed(1)}% / 平 {(p.draw * 100).toFixed(1)}% / 客{" "}
+                  {/* UI fix 2026-12-03 (round 5, issue 2): "平" unified to
+                      "平局" so the ticker matches the cards and the
+                      detail pages (only the label changed; values are the
+                      same frozen WDL percentages). */}
+                  主胜 {(p.home * 100).toFixed(1)}% / 平局 {(p.draw * 100).toFixed(1)}% / 客{" "}
                   {(p.away * 100).toFixed(1)}%
                 </span>
               ) : (

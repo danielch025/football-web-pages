@@ -30,7 +30,7 @@
 //   contract sections, never merged; they agree on the three shared
 //   means exactly and differ only at the 4th decimal of the intervals.
 import Link from "next/link";
-import { getFrozenData } from "@/lib/contracts";
+import { getFrozenData, statusLabel } from "@/lib/contracts";
 import type {
   ModelBootstrapOnly,
   ModelCiPair,
@@ -68,7 +68,7 @@ const GATE_LABELS_ZH = [
 /** Prospective-evaluation requirements, in the contract's order. The
  * check script asserts the contract's English list matches this order. */
 const PROSPECTIVE_REQUIRES_ZH = [
-  "带 RFC 3161 时间戳的正式冻结",
+  "带可信时间戳的正式冻结",
   "结算联动",
 ];
 
@@ -156,7 +156,7 @@ export default function ModelPage() {
       case 0:
         return `p = ${mcnemar.pExact}（精确双侧），α=${mcnemar.alpha} 下不显著；命中数提升 +${mcnemar.net} 场本身不显著`;
       case 1:
-        return `V1.1 ${pct2(fr.top3V11.hitRate)}（${fr.top3V11.hits}/${fr.n} 场）对 V1 ${pct2(fr.top3V1.hitRate)}（${fr.top3V1.hits}/${fr.n} 场），${points(ligueTop3DiffPoints)}、${ligueTop3DiffMatches} 场；单联赛实质退化，单独阻断晋升`;
+        return `V1.1\u00A0${pct2(fr.top3V11.hitRate)}（${fr.top3V11.hits}/${fr.n} 场）对 V1\u00A0${pct2(fr.top3V1.hitRate)}（${fr.top3V1.hits}/${fr.n} 场），${points(ligueTop3DiffPoints)}、${ligueTop3DiffMatches} 场；单联赛实质退化，单独阻断晋升`;
       case 2:
         return `误差 ${calibration.V1.mae.toFixed(4)} → ${calibration.V11.mae.toFixed(4)} 变小但方向反了（V1 全高估，V1.1 矫枉过正）；未达到“已校准”`;
       case 3:
@@ -174,12 +174,14 @@ export default function ModelPage() {
     <main>
       <h1>模型表现与数据状态</h1>
       <p>
-        <b>{status.status}</b>
+        {/* UI fix 2026-12-03 (round 5, issue 3): raw enum replaced by the
+            Chinese label (statusLabel). */}
+        <b>{statusLabel(status.status)}</b>
         {status.reason ? `（${status.reason}）` : ""} · 数据日期：{status.date} ·
         冻结批次：{batch.batch_id}
       </p>
       <p>
-        前瞻评估：<b>{model.prospective.state}</b>——首批赛前预测已冻结
+        前瞻评估：<b>{statusLabel(model.prospective.state)}</b>——首批赛前预测已冻结
         （冻结批次：{batch.batch_id}），结算评估待比赛结束后进行；单日批次数据，
         未经三日验证，用户自行验证。启动完整前瞻评估仍须：
         {PROSPECTIVE_REQUIRES_ZH.join("、")}。
@@ -197,7 +199,7 @@ export default function ModelPage() {
           </tr>
           <tr>
             <th>候选模型</th>
-            <td>V1.1（候选，未晋升，不取代 V1；B8b 未解除）</td>
+            <td>V1.1（候选，未晋升，不取代 V1）</td>
           </tr>
           <tr>
             <th>概率轨道</th>
@@ -208,14 +210,16 @@ export default function ModelPage() {
           </tr>
           <tr>
             <th>阻断</th>
-            <td>{model.blockers.map((b) => `${b.id} ${b.status}`).join("、")}</td>
+            {/* UI fix 2026-12-03 (round 5, issue 3): was "B2 已解除、B10
+                已确认、B8b 未解除、RFC_3161 未就绪" — internal ids in the
+                first screen. Now each blocker's short name (the note up to
+                "——") plus its status; the full id + note list moves to the
+                "技术细节" collapsible at the bottom. */}
+            <td>{model.blockers.map((b) => `${b.note.split("——")[0]}：${b.status}`).join("、")}</td>
           </tr>
         </tbody>
         </table>
       </div>
-      <p>
-        {model.blockers.map((b) => `${b.id}：${b.note}`).join("；")}。
-      </p>
 
       <h2>评估样本（两个样本分开，绝不混算）</h2>
       <div className="table-scroll">
@@ -233,7 +237,7 @@ export default function ModelPage() {
                 .join(" / ")}
               场。预热集 {model.samples.backtest.warmupSeason} 赛季 {warmupN}
               场只用于 Elo 预热与 λ 拟合，不计入评估。来源：阶段 1C 验证（GPT，
-              {model.samples.backtest.verificationTime}，有条件通过；B8b 未解除）。
+              {model.samples.backtest.verificationTime}，有条件通过）。
             </td>
           </tr>
           <tr>
@@ -414,8 +418,7 @@ export default function ModelPage() {
         </table>
       </div>
       <p>
-        让球线为 Bet365 收盘让球参考线（四舍五入取整），不是官方体彩让球线；官方让球仍为
-        DATA_NOT_READY。2001 场中有 {handicapMissing} 场无让球线，故 n={handicap.V1.n}。
+        让球线为 Bet365 收盘让球参考线（四舍五入取整），不是官方体彩让球线；官方让球线暂未提供。2001 场中有 {handicapMissing} 场无让球线，故 n={handicap.V1.n}。
         让球 RPS 是本轮首次有区间的回测指标（以前只发布了命中率）。配对差值 V1.1−V1 为{" "}
         {diff(hcDiff)}，{hcDiff.excludesZero ? "不含 0，达显著" : "含 0，未达显著"}。
       </p>
@@ -448,7 +451,7 @@ export default function ModelPage() {
         </table>
       </div>
       <p>
-        法甲比分前三：V1.1 {pct2(fr.top3V11.hitRate)}（{fr.top3V11.hits}/{fr.n} 场）对 V1{" "}
+        法甲比分前三：V1.1{"\u00A0"}{pct2(fr.top3V11.hitRate)}（{fr.top3V11.hits}/{fr.n} 场）对 V1{"\u00A0"}
         {pct2(fr.top3V1.hitRate)}（{fr.top3V1.hits}/{fr.n} 场），{points(ligueTop3DiffPoints)}、
         {ligueTop3DiffMatches} 场，是分联赛里最大的单项退化，单独就足以阻断 V1.1 晋升。
         胜平负口径下各联赛区间均重叠，无严重单联赛退化。
@@ -561,7 +564,7 @@ export default function ModelPage() {
           <tr>
             <th>法甲比分前三</th>
             <td>
-              V1.1 {pct2(fr.top3V11.hitRate)} 对 V1 {pct2(fr.top3V1.hitRate)}，
+              V1.1{"\u00A0"}{pct2(fr.top3V11.hitRate)} 对 V1{"\u00A0"}{pct2(fr.top3V1.hitRate)}，
               {points(ligueTop3DiffPoints)}（n={fr.n}），单独就足以阻断晋升
             </td>
           </tr>
@@ -584,7 +587,7 @@ export default function ModelPage() {
           <tr>
             <th>结论</th>
             <td>
-              V1.1 仍是候选，未晋升；B8b 未解除。概率质量的优势不构成晋升，须等法甲专项诊断、
+              V1.1 仍是候选，未晋升；模型验证阻断未解除。概率质量的优势不构成晋升，须等法甲专项诊断、
               分联赛配对区间与预热集上的 V1.2 校准候选（在新未见数据上验证）后再由 GPT 裁定。
               证据不足时结论为 NOT_EVALUABLE（不可评估）；晋升后若在阻断门上退化，回滚为候选，
               回滚有记录。
@@ -755,7 +758,7 @@ export default function ModelPage() {
         </tbody>
         </table>
       </div>
-      <p>半全场只作研究，不进正式推荐；B9 未解除。</p>
+      <p>半全场只作研究，不进正式推荐；模型准入阻断未解除。</p>
 
       <h2>95% 区间方法</h2>
       <p>
@@ -793,6 +796,13 @@ export default function ModelPage() {
           逾期时{model.productionFields.whenStale.historyViewable ? "历史可查看" : "历史不可查看"}、
           {model.productionFields.whenStale.predictionsRefused ? "预测拒绝" : "预测不拒绝"}、
           {model.productionFields.whenStale.publishingBarred ? "发布禁止" : "发布不禁止"}。
+        </p>
+        {/* UI fix 2026-12-03 (round 5, issue 3): the blocker id + full
+            note list used to sit under the summary table on the first
+            screen; it now lives here, in the technical details. The
+            summary table above shows each blocker's short name + status. */}
+        <p>
+          阻断清单：{model.blockers.map((b) => `${b.id}：${b.note}`).join("；")}。
         </p>
       </details>
 

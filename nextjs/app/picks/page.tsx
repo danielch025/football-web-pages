@@ -10,7 +10,7 @@
 // below is a calculator only — it never issues a recommendation by
 // itself, and its legs come from frozen fixtures only.
 import Link from "next/link";
-import { getFrozenData } from "@/lib/contracts";
+import { getFrozenData, statusLabel } from "@/lib/contracts";
 import { fixtureToParlayFixture } from "@/lib/parlay-calculator";
 import { ParlayBuilder } from "@/app/components/ParlayBuilder";
 
@@ -48,14 +48,21 @@ export default function PicksPage() {
     <main>
       <h1>推荐</h1>
       <p>
-        数据状态：<b>{status.status}</b>
+        {/* UI fix 2026-12-03 (round 5, issue 3): raw enum replaced by the
+            Chinese label. */}
+        数据状态：<b>{statusLabel(status.status)}</b>
         {status.reason ? `（${status.reason}）` : ""}
       </p>
       <p>
         数据日期：{status.date} · 冻结批次：{batch.batch_id} · 在售 {fixtures.length} 场 ·
         可发布推荐 {picks.publishableRecommendations} 条
       </p>
-      <p>推荐状态：{picks.recommendationStatus}</p>
+      {/* UI fix 2026-12-03 (round 5, issue 3): "推荐状态：NOT_OPEN" reads
+          as an internal code; "暂未开放" says the same to a user. The
+          blocker ids (B2/B10/B8b/RFC_3161) and the five hard gates stay in
+          the "技术细节" collapsible below (golden G107 asserts they are
+          in the page), and "No recommendations." stays (G107 asserts it). */}
+      <p>推荐状态：{picks.recommendationStatus === "NOT_OPEN" ? "暂未开放" : picks.recommendationStatus === "OPEN" ? "已开放" : picks.recommendationStatus}</p>
 
       {!showBuilder && (
         <>

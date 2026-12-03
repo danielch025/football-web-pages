@@ -22,7 +22,7 @@
 // LiveClock is kept on this page (it rendered only on the Step 0
 // placeholder before; r2 §2.2 maps it to the site-wide top clock).
 import Link from "next/link";
-import { getFrozenData } from "@/lib/contracts";
+import { getFrozenData, statusLabel } from "@/lib/contracts";
 import { groupFixturesByMatchday } from "@/lib/matchday";
 import { CountUp } from "./components/CountUp";
 import { LiveClock } from "./components/LiveClock";
@@ -115,8 +115,14 @@ export default function HomePage() {
           <b>{banner.big}</b> — {banner.text}
         </p>
         <p className="status-strip-facts">
-          数据状态：<b>{status.status}</b> · 数据日期：{status.date} ·
-          冻结批次：{batch.batch_id} · 在售 {fixtures.length} 场
+          {/* UI fix 2026-12-03 (round 5, issue 1): the strip used to say
+              "在售 1 场" while the coverage line below said "官方清单在售
+              4 场" — the two numbers count different things (predicted vs
+              on sale) but read as a contradiction. The strip now states
+              both, from the same frozen contracts. Issue 3: the raw enum
+              is replaced by the Chinese label (statusLabel). */}
+          数据状态：<b>{statusLabel(status.status)}</b> · 数据日期：{status.date} ·
+          冻结批次：{batch.batch_id} · 在售 {homepage.listUsable.verifiedOnSaleMatches} 场 · 本批已出预测 {fixtures.length} 场
         </p>
         {allCutoffNull && (
           <p className="status-strip-note">销售截止：官方未提供。</p>
@@ -138,7 +144,7 @@ export default function HomePage() {
             packaged as a complete day. */}
         <h2>在售场次</h2>
         {fixtures.length > 0 && (
-          <p>
+          <p className="coverage-note">
             官方清单在售 {homepage.listUsable.verifiedOnSaleMatches} 场，本批已出预测{" "}
             {fixtures.length} 场。比赛按开球日期归属，见下方各比赛日分组。
           </p>
@@ -156,7 +162,11 @@ export default function HomePage() {
         ))}
       </section>
 
-      <details className="tech-details">
+      {/* UI fix 2026-12-03 (round 5, issue 6): the "数据状态" section is
+          the most important of the three folded sections (it carries the
+          on-sale verification), so it now opens by default instead of
+          leaving the first screen below the matches empty. */}
+      <details className="tech-details" open>
         <summary>数据状态</summary>
         <section>
           <h2>{homepage.listUsable.question}</h2>
@@ -165,7 +175,7 @@ export default function HomePage() {
               <tr>
                 <th>清单状态</th>
                 <td>
-                  {homepage.listUsable.status}（{homepage.listUsable.answer}）
+                  {statusLabel(homepage.listUsable.status)}（{homepage.listUsable.answer}）
                 </td>
               </tr>
               <tr>
@@ -237,15 +247,16 @@ export default function HomePage() {
       </details>
 
       <section>
-        <h2>去其他页面</h2>
-        <p>
-          {shortcuts.map((s, i) => (
-            <span key={s.page}>
-              {i > 0 ? " · " : ""}
-              <Link href={s.href}>{s.label}</Link>
-            </span>
+        <h2>快速导航</h2>
+        {/* UI fix 2026-12-03 (round 5, issue 6): the "去其他页面" row was
+            a dot-separated link list that read like a sitemap. Same five
+            links, same labels (step6:241 asserts them), now a row of pill
+            buttons. The "技术细节" collapsible stays in this section. */}
+        <nav className="shortcuts" aria-label="快速导航">
+          {shortcuts.map((s) => (
+            <Link key={s.page} href={s.href}>{s.label}</Link>
           ))}
-        </p>
+        </nav>
         <details className="tech-details">
           <summary>技术细节</summary>
           <h3>页面规则</h3>

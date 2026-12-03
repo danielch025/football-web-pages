@@ -42,9 +42,18 @@ export function MatchCard({ f }: { f: Fixture }) {
                 were integers (80%/15%/5%) while detail pages show one
                 decimal (80.0%/14.6%/5.4%). Unified to one decimal site-wide.
                 Display format only — no value changes. */}
-            <span><small>主胜</small><b style={{ color: "var(--accent)" }}>{(p.home * 100).toFixed(1)}%</b></span>
-            <span><small>平局</small><b style={{ color: "var(--ink-soft)" }}>{(p.draw * 100).toFixed(1)}%</b></span>
-            <span><small>客胜</small><b style={{ color: "var(--loss)" }}>{(p.away * 100).toFixed(1)}%</b></span>
+            {/* UI fix 2026-12-03 (round 5, issue 2): a non-breaking space
+                before each value so the extracted text reads "主胜 80.0%"
+                (was "主胜80.0%" — the <small> and <b> sit on separate lines
+                visually, but the text had no space). The space lives inside
+                the <b> (not the <small>): step3:180 asserts the source
+                contains "<small>主胜</small>" exactly. Round 5, issue 7:
+                the three values no longer carry inline colours (gold home
+                win, red away win); all three inherit --ink from .mc-odds b,
+                so no single outcome is visually promoted. */}
+            <span><small>主胜</small><b>{"\u00A0"}{(p.home * 100).toFixed(1)}%</b></span>
+            <span><small>平局</small><b>{"\u00A0"}{(p.draw * 100).toFixed(1)}%</b></span>
+            <span><small>客胜</small><b>{"\u00A0"}{(p.away * 100).toFixed(1)}%</b></span>
           </div>
         </>
       ) : (

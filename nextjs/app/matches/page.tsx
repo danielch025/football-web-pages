@@ -9,7 +9,7 @@
 // prediction. Completed in Step 3: the /matches/ route itself; the P1
 // homepage (Step 6) reuses the same components.
 import Link from "next/link";
-import { getFrozenData } from "@/lib/contracts";
+import { getFrozenData, statusLabel } from "@/lib/contracts";
 import { groupFixturesByMatchday } from "@/lib/matchday";
 import { LiveTicker } from "@/app/components/LiveTicker";
 import { PortalMatchday } from "@/app/components/PortalMatchday";
@@ -31,7 +31,10 @@ export default function MatchesPage() {
     <main>
       <h1>在售比赛</h1>
       <p>
-        数据状态：<b>{status.status}</b>
+        {/* UI fix 2026-12-03 (round 5, issue 3): raw enum replaced by the
+            Chinese label. The second line below is unchanged: step3:63
+            asserts its source text ("在售 {fixtures.length} 场"). */}
+        数据状态：<b>{statusLabel(status.status)}</b>
         {status.reason ? `（${status.reason}）` : ""}
       </p>
       <p>
