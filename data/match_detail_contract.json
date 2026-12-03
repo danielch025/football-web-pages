@@ -6,7 +6,7 @@
     },
     "DATA_READY": {
       "condition": "All hard DATA_READY gates pass (see data_ready_gates).",
-      "render": "Five plays from the frozen matrix, tracks kept separate. DATA_READY batch 2026-12-03 (pred-2026-12-03, 1 fixtures); sale cutoff is not provided by the official bodies (sale_cutoff null, shown as 无数据)."
+      "render": "Five plays from the frozen matrix, tracks kept separate. DATA_READY batch 2026-12-03 (pred-2026-12-03, 8 fixtures); sale cutoff is not provided by the official bodies (sale_cutoff null, shown as 无数据)."
     },
     "SOURCE_UNAVAILABLE": {
       "condition": "Interface failure (see failure_mapping).",
@@ -18,6 +18,15 @@
     }
   },
   "changelog": [
+    {
+      "basis": "Prediction batch pred-2026-12-03 (capture v26-20261203-155951-72acc0, 8 fixtures).",
+      "changes": [
+        "Refreshed to batch pred-2026-12-03: five_plays_layout values_now updated to the new 8-fixture frozen values.",
+        "sale cutoff remains unavailable from the official bodies."
+      ],
+      "date": "2026-12-03",
+      "version": "1.3"
+    },
     {
       "basis": "Prediction batch pred-2026-12-03 (capture v26-20261203-113019-64657c, 1 fixtures).",
       "changes": [
@@ -104,7 +113,7 @@
       ],
       "note": "Research model with an extra first-half split assumption (unified first-half share split, alpha_home=0.4594, alpha_away=0.4397, warm-up fit), not derived directly from the full-time matrix. alpha_home/alpha_away are research parameters, not match predictions. Never a formal recommendation; never in the main settlement table.",
       "status": "RESEARCH_ONLY",
-      "values_now": "1 场有冻结 9 类最多一项（研究模型，仅供参考）"
+      "values_now": "8 场有冻结 9 类最多一项（研究模型，仅供参考）"
     },
     "handicap": {
       "fields": [
@@ -112,7 +121,7 @@
         "bet365_reference_line"
       ],
       "note": "Official line and Bet365 reference line are shown in separate rows. The reference line is the Bet365 closing AH line rounded with Python round() (half-to-even); it is a RESEARCH reference line, not the official sporttery line. Official handicap play is DATA_NOT_READY.",
-      "values_now": "官方让球线 1 场有值；让球概率仍无数据（不用胜平负概率代替）"
+      "values_now": "官方让球线 8 场有值；让球概率仍无数据（不用胜平负概率代替）"
     },
     "score_31": {
       "fields": [
@@ -122,7 +131,7 @@
         "top3_probs"
       ],
       "note": "Top1/Top3 rank all 31 class probabilities; an 'other' class can be top1.",
-      "values_now": "1 场有冻结 31 类头名/前三"
+      "values_now": "8 场有冻结 31 类头名/前三"
     },
     "total_goals_8": {
       "fields": [
@@ -130,7 +139,7 @@
         "top_p"
       ],
       "note": "8 bands: 0, 1, 2, 3, 4, 5, 6, 7+.",
-      "values_now": "1 场有冻结 8 档最多一档"
+      "values_now": "8 场有冻结 8 档最多一档"
     },
     "win_draw_lose": {
       "fields": [
@@ -140,7 +149,7 @@
         "M3_fusion_22_78"
       ],
       "note": "Four tracks shown separately with their labels on every probability. M1 is market-implied, NOT a pure model probability. M2/M3 are experiment parameters, not match predictions and not recommended weights: M2 = pure model 50% / market 50% (experimental baseline); M3 = pure model 22% / market 78% (per code 0.22*M0 + 0.78*M1, experimental).",
-      "values_now": "1 场有冻结四轨概率（M0/M1/M2/M3 分开）"
+      "values_now": "8 场有冻结四轨概率（M0/M1/M2/M3 分开）"
     }
   },
   "identity_rules": [
