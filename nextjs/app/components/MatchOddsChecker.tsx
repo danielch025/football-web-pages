@@ -141,7 +141,12 @@ export function MatchOddsChecker({
                       className="mono tnum"
                       style={{
                         fontSize: 17,
-                        color: isSelected ? "var(--accent)" : "var(--ink)",
+                        /* UI fix 2026-12-03 (round 6, issue 2a): the selected
+                           option's fair odds used to render in gold while
+                           the other two stayed ink; all three now share the
+                           same number colour, selection shown by the 2px
+                           underline on the button only. */
+                        color: "var(--ink)",
                       }}
                     >
                       {formatFairOdds(m.prob)}

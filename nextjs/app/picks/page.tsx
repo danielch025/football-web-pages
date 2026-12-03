@@ -61,7 +61,10 @@ export default function PicksPage() {
           as an internal code; "暂未开放" says the same to a user. The
           blocker ids (B2/B10/B8b/RFC_3161) and the five hard gates stay in
           the "技术细节" collapsible below (golden G107 asserts they are
-          in the page), and "No recommendations." stays (G107 asserts it). */}
+          in the page), and "No recommendations." stays (G107 asserts it).
+          UI fix 2026-12-03 (round 6, issue 1b): the abstention reason
+          (gate codes GATE_FORMAL_FREEZE / GATE_ADMITTED_MODEL) also moved
+          into the fold; the body keeps only the plain fallback line. */}
       <p>推荐状态：{picks.recommendationStatus === "NOT_OPEN" ? "暂未开放" : picks.recommendationStatus === "OPEN" ? "已开放" : picks.recommendationStatus}</p>
 
       {!showBuilder && (
@@ -70,16 +73,17 @@ export default function PicksPage() {
             <b>{emptyHeadline}</b>
           </p>
           <p className="empty-state-sub">No recommendations.</p>
-          <p>
-            {picks.abstentionReason ??
-              "当前没有可发布的推荐。"}
-          </p>
+          <p>当前没有可发布的推荐。</p>
           <p>
             <Link href="/matches/">查看在售比赛 →</Link>
           </p>
           <details className="tech-details">
             <summary>技术细节</summary>
             <p>{picks.whenGatesUnmet}</p>
+            <p>
+              {picks.abstentionReason ??
+                "当前没有可发布的推荐。"}
+            </p>
             <h2>阻断清单</h2>
             <ul>
               {picks.blockers.map((b) => (

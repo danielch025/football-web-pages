@@ -227,23 +227,6 @@ export default function HomePage() {
           </table>
           <p>{homepage.modelState.verifiedHistory.source}</p>
         </section>
-
-        <section>
-          <h2>{homepage.blockers.question}</h2>
-          <table className="data kv">
-            <tbody>
-              {homepage.blockers.remaining.map((b) => (
-                <tr key={b.id}>
-                  <th>{b.id}</th>
-                  <td>
-                    {b.status}（{b.note}）
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <p>{homepage.blockers.liftedNote}</p>
-        </section>
       </details>
 
       <section>
@@ -259,6 +242,27 @@ export default function HomePage() {
         </nav>
         <details className="tech-details">
           <summary>技术细节</summary>
+          {/* UI fix 2026-12-03 (round 6, issue 1a): the blockers section
+              used to sit inside the open "数据状态" details, so the blocker
+              ids (B2/B10/B8b/RFC_3161) showed on load. Moved here, inside
+              the closed "技术细节" fold; the ids stay in the DOM (step6:237
+              and G107 assert them), the body keeps Chinese wording only. */}
+          <section>
+            <h2>{homepage.blockers.question}</h2>
+            <table className="data kv">
+              <tbody>
+                {homepage.blockers.remaining.map((b) => (
+                  <tr key={b.id}>
+                    <th>{b.id}</th>
+                    <td>
+                      {b.status}（{b.note}）
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p>{homepage.blockers.liftedNote}</p>
+          </section>
           <h3>页面规则</h3>
           <ul>
             {homepage.rules.map((r) => (

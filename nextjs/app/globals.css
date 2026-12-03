@@ -1891,7 +1891,7 @@ footer.site a { text-decoration-color: var(--rule-strong); }
 .portal-match-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule-strong); }
 .portal-match-list li { border-bottom: 1px solid var(--rule); }
 .portal-match-row { display: block; color: var(--ink); text-decoration: none; }
-.portal-match-row:hover { color: var(--ink); background: linear-gradient(90deg, rgba(255,180,58,.045), transparent 72%); text-decoration: none; }
+.portal-match-row:hover { color: var(--ink); text-decoration: none; }
 .portal-match-row article {
   display: grid; grid-template-columns: minmax(145px,.46fr) minmax(310px,1.2fr) minmax(260px,.78fr) auto;
   align-items: center; gap: clamp(20px, 3vw, 46px); min-height: 112px; padding: 18px 0;
@@ -3415,8 +3415,11 @@ a.portal-live-row:hover { background: var(--accent-dim); }
   transition: background .14s ease;
 }
 .odds-market-btn:hover { background: var(--panel-2); }
+/* UI fix 2026-12-03 (round 6, issue 2a): the selected odds button used
+   to get a gold fill (var(--accent-dim)) on top of the underline, so the
+   home-win option alone read as highlighted. Selection is now shown only
+   by the 2px underline; all three options share one style. */
 .odds-market-btn.is-selected {
-  background: var(--accent-dim);
   box-shadow: inset 0 -2px 0 var(--accent);
 }
 .odds-ev-box {
