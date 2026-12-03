@@ -32,7 +32,13 @@ export function PortalMatchday({
   showGuide?: boolean;
 }) {
   return (
-    <section className="portal-section portal-matchday" data-reveal id="upcoming-predictions" aria-labelledby="portal-matchday-title">
+    // Phone UX follow-up 2026-12-03 (user screenshot): the match list
+    // must never start invisible. data-reveal hid this whole section
+    // (opacity 0) until 12% of it was in view; on a 390x683 WeChat
+    // viewport only ~8% is visible at load, so the user saw an empty
+    // matches area until they scrolled. The reveal animation is not
+    // worth hiding the page's core content — it is removed here.
+    <section className="portal-section portal-matchday" id="upcoming-predictions" aria-labelledby="portal-matchday-title">
       <header className="portal-section-header">
         <div>
           <h2 id="portal-matchday-title">{title}</h2>

@@ -3468,6 +3468,35 @@ a.portal-live-row:hover { background: var(--accent-dim); }
 .status-strip p:last-child { margin-bottom: 0; }
 .status-strip .status-strip-note { color: var(--muted); font-size: 12px; }
 
+/* --- Phone UX follow-up 2026-12-03 (user iPhone screenshot) ---
+   The split fix (main cbf46e17) left the first screen without a match:
+   at 390x683 (WeChat webview) the first card sat at document y≈745
+   (below the fold) and the whole match list started at opacity 0
+   (data-reveal, only ~8% visible at load < the 12% observer
+   threshold), so the user saw header + status + an empty matches
+   area, scrolled to the bottom, and screenshotted the footer instead.
+   The data-reveal attribute is removed in PortalMatchday.tsx; this
+   block compacts the first screen so the first card lands well inside
+   it, and halves the dead space above the footer (main padding-bottom
+   96px + footer margin-top 90px = 186px). Desktop untouched. */
+@media (max-width: 720px) {
+  /* Homepage h1 + tagline duplicate the header brand + tab bar; hide
+     them on phones (text stays in the DOM). Saves ~125px. */
+  .home-title, .home-tagline { display: none; }
+  /* Compact status strip: the banner sentence duplicates the facts
+     line; hide it on phones (text stays in the DOM). */
+  .status-strip { padding: 10px 12px; margin-bottom: 12px; }
+  .status-strip-banner { display: none; }
+  /* Tighter matchday header on phones. */
+  .portal-section-header h2 { font-size: 24px; }
+  .portal-section-header { margin-bottom: 12px; }
+  /* Footer void: 96px main bottom padding + 90px footer margin. */
+  main { padding-bottom: 72px; }
+  footer.site { margin-top: 24px; padding: 28px 0 40px; }
+  /* Clock font floor (was 10px; split-fix follow-up). */
+  .live-clock { font-size: 12px; }
+}
+
 .tech-details {
   border: 1px solid var(--rule); border-radius: 8px;
   background: var(--panel); margin: 0 0 18px; overflow: hidden;

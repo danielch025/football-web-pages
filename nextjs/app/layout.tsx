@@ -111,17 +111,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 页面构建时间 {buildTime}（北京时间）
               </p>
             </div>
-            <div>
-              <h4>六页</h4>
-              <ul>
-                <li><Link href="/">首页</Link></li>
-                <li><Link href="/matches/">在售</Link></li>
-                <li><Link href="/match/">单场</Link></li>
-                <li><Link href="/picks/">推荐</Link></li>
-                <li><Link href="/history/">历史</Link></li>
-                <li><Link href="/model/">模型</Link></li>
-              </ul>
-            </div>
           </div>
         </footer>
         <TabBar />

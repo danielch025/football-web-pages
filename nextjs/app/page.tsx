@@ -93,21 +93,26 @@ export default function HomePage() {
 
   return (
     <main>
-      <h1>首页</h1>
-      <p>正式预测 · 数据以冻结合同为准，赛前冻结、可结算核账。</p>
+      {/* Phone UX follow-up 2026-12-03: on phones the h1 + tagline are
+          hidden (CSS .home-title/.home-tagline) — the header brand and
+          the tab bar already identify the page, and the two lines cost
+          ~125px of the first screen before any match appears. The text
+          stays in the DOM. */}
+      <h1 className="home-title">首页</h1>
+      <p className="home-tagline">正式预测 · 数据以冻结合同为准，赛前冻结、可结算核账。</p>
 
       {/* Phone UX 2026-12-03 (audit P1/P2): matches first — the compact
           status strip sits above them and the three status sections are
           folded into the "数据状态" collapsible below, so the first
           screen shows matches instead of status text. */}
       <section className="status-strip" aria-label="数据状态">
-        <p>
+        <p className="status-strip-clock">
           <LiveClock />
         </p>
-        <p>
+        <p className="status-strip-banner">
           <b>{banner.big}</b> — {banner.text}
         </p>
-        <p>
+        <p className="status-strip-facts">
           数据状态：<b>{status.status}</b> · 数据日期：{status.date} ·
           冻结批次：{batch.batch_id} · 在售 {fixtures.length} 场
         </p>
@@ -115,7 +120,7 @@ export default function HomePage() {
           <p className="status-strip-note">销售截止：官方未提供。</p>
         )}
         {dataReady && (
-          <p>
+          <p className="status-strip-link">
             <Link href="/matches/">查看全部在售 →</Link>
           </p>
         )}
