@@ -54,13 +54,6 @@ jobs:
         working-directory: nextjs
         run: npm run build
 
-      - name: Upload generic export artifact (verification copy)
-        uses: actions/upload-artifact@v4
-        with:
-          name: nextjs-export
-          path: nextjs/out/
-          retention-days: 7
-
       - name: Upload Pages artifact
         # The generic nextjs-export artifact does NOT qualify for deploy-pages;
         # the Pages artifact must come from upload-pages-artifact.
