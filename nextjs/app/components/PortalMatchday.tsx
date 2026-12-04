@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Fixture } from "@/lib/fixtures";
+import { computableAmplifiers } from "@/lib/fixtures";
 import { Kickoff } from "./Kickoff";
 
 // Step 3：概率取冻结合同（Fixture.probabilities，胜平负纯模型 M0），不重算。
@@ -83,6 +84,19 @@ export function PortalMatchday({
           {fixtures.map((fixture) => {
             const p = fixture.probabilities?.wdl.pure_model ?? null;
             const leader = p ? Math.max(p.home, p.draw, p.away) : 0;
+            // Round 14 (1g): the upset index is the three computable
+            // amplifiers (needs model_inputs, contract v1.4); without
+            // them the cell reads 未核实, never a made-up number. The
+            // total-goals band is the frozen total_goals_top (v1.3).
+            const wdl = fixture.probabilities?.wdl ?? null;
+            const amps = wdl
+              ? computableAmplifiers(
+                  fixture.model_inputs ?? null,
+                  wdl.pure_model,
+                  wdl.market_implied,
+                )
+              : null;
+            const tg = fixture.probabilities?.total_goals_top ?? null;
 
             return (
               <li key={fixture.match_id}>
@@ -128,6 +142,30 @@ export function PortalMatchday({
                     ) : (
                       <p className="portal-match-probabilities">暂无冻结概率（无数据）</p>
                     )}
+
+                    {/* Round 14 (1g): total-goals band + upset-index
+                        columns. The upset index is X/3 over the three
+                        computable amplifiers (已核 3/10 项) — never x/11;
+                        without model_inputs the cell reads 未核实. */}
+                    <div className="portal-match-extra">
+                      <span>
+                        总进球档：
+                        {tg ? (
+                          <>
+                            <span className="num">{tg.band}</span> 球{" "}
+                            <span className="num">
+                              {(tg.p * 100).toFixed(1)}%
+                            </span>
+                          </>
+                        ) : (
+                          "无数据"
+                        )}
+                      </span>
+                      <span>
+                        爆冷指数：
+                        {amps ? `${amps.triggeredCount}/3（已核 3/10 项）` : "未核实"}
+                      </span>
+                    </div>
 
                     <span className="portal-match-open" aria-hidden>查看详情 →</span>
                   </article>

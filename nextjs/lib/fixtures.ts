@@ -896,3 +896,134 @@ export function statusEntryToFixture(
     narrative: parseNarrative(entry.narrative, where),
   };
 }
+
+// ---------------------------------------------------------------------------
+// Round 14 (M1 computable items 1c–1g): display-only derivations from
+// frozen data. No new frozen fields, no model change, no new file.
+// ---------------------------------------------------------------------------
+
+/** One-decimal displayed percentage — the number the page shows. */
+export function displayPct(p: number): number {
+  return parseFloat((p * 100).toFixed(1));
+}
+
+/**
+ * 1c — model–market gap |Δ| on the headline direction (argmax M0).
+ * Computed from the DISPLAYED one-decimal percentages (same rule as the
+ * round-11 whyGap), so the shown gap is arithmetically consistent with
+ * the two shown percentages; the raw-value gap would round differently
+ * (Juventus raw 6.84 → 6.8 vs displayed 80.0 − 73.1 = 6.9). Returns null
+ * when there is no market track (M1). Market caliber is 体彩去水 M1 —
+ * NOT the daily report's European-average odds.
+ */
+export interface ModelMarketDelta {
+  direction: keyof WdlProb;
+  m0Pct: number;
+  m1Pct: number;
+  deltaAbs: number;
+}
+
+export function modelMarketDelta(
+  m0: WdlProb,
+  m1: WdlProb | null,
+): ModelMarketDelta | null {
+  if (!m1) return null;
+  const direction = (Object.keys(m0) as (keyof WdlProb)[]).reduce((a, b) =>
+    m0[a] >= m0[b] ? a : b,
+  );
+  const m0Pct = displayPct(m0[direction]);
+  const m1Pct = displayPct(m1[direction]);
+  return {
+    direction,
+    m0Pct,
+    m1Pct,
+    deltaAbs: parseFloat(Math.abs(m0Pct - m1Pct).toFixed(1)),
+  };
+}
+
+/**
+ * 1d — expected value (information only, never a recommendation):
+ * EV = p_cal × official odds − 1 on the headline direction, computed
+ * from the DISPLAYED one-decimal p_cal (same rule as 1c) so the shown
+ * EV matches the shown p_cal and odds exactly. p_cal here is the
+ * render-time derived value (logit pool 0.35/0.65, cap
+ * min(M1 + 0.12, 0.68)); it is identical to the supplement's p_cal
+ * (verified field-by-field on pred-2026-12-03).
+ */
+export function expectedValue(pCalPct: number, odds: number): number {
+  return (pCalPct / 100) * odds - 1;
+}
+
+/**
+ * 1e — the three COMPUTABLE amplifiers (NARRATIVE_RULES.md §4).
+ * id 1: λ_h + λ_a < 2.3 (total-goals expectation low).
+ * id 2: |λ_h − λ_a| < 0.4 (small strength gap).
+ * id 10: model–market gap tiers — |Δ| < 10 → 0, 10 ≤ |Δ| < 20 → 1,
+ * |Δ| ≥ 20 → 2.
+ * Evaluated on the RAW frozen values (λ to full precision, |Δ| from
+ * raw M0/M1), exactly as the generator's cross-check does — NOT from
+ * the displayed one-decimal values, so the page agrees with the
+ * generator's amplifier accounting. The other 7 of the 10 amplifiers
+ * are researcher-supplied and are NOT computable here: they render as
+ * 未核实. The ≥4-item threshold from the full 10-item set MUST NOT be
+ * applied to this 3-item subset. Returns null when model_inputs or
+ * the market track is missing (v1.3 batches: the whole 1e/1f block is
+ * omitted, never a placeholder).
+ */
+export interface ComputableAmplifier {
+  id: 1 | 2 | 10;
+  name: string;
+  triggered: number; // id 10 counts 0/1/2; ids 1/2 count 0/1
+}
+
+export interface ComputableAmplifiers {
+  items: ComputableAmplifier[];
+  triggeredCount: number;
+}
+
+export function computableAmplifiers(
+  mi: ModelInputs | null,
+  m0: WdlProb,
+  m1: WdlProb | null,
+): ComputableAmplifiers | null {
+  if (!mi || !m1) return null;
+  const direction = (Object.keys(m0) as (keyof WdlProb)[]).reduce((a, b) =>
+    m0[a] >= m0[b] ? a : b,
+  );
+  const deltaRaw = Math.abs(m0[direction] - m1[direction]) * 100;
+  const id10 = deltaRaw >= 20 ? 2 : deltaRaw >= 10 ? 1 : 0;
+  const items: ComputableAmplifier[] = [
+    {
+      id: 1,
+      name: NARRATIVE_AMP_NAMES[1],
+      triggered: mi.lambda_home + mi.lambda_away < 2.3 ? 1 : 0,
+    },
+    {
+      id: 2,
+      name: NARRATIVE_AMP_NAMES[2],
+      triggered: Math.abs(mi.lambda_home - mi.lambda_away) < 0.4 ? 1 : 0,
+    },
+    { id: 10, name: NARRATIVE_AMP_NAMES[10], triggered: id10 },
+  ];
+  return {
+    items,
+    triggeredCount: items.reduce((s, it) => s + it.triggered, 0),
+  };
+}
+
+/**
+ * 1f — computable star rating (max ★★★). Uses the DISPLAYED values
+ * (one-decimal p_cal and |Δ|) so the stars match the numbers on the
+ * page. ★★★: p_cal ≥ 52% and |Δ| ≤ 12 and total triggered ≤ 3.
+ * ★: p_cal < 50%. Otherwise ★★. Labelled on the page as
+ * “可算星级（仅 3 项放大器），不是日报星级”.
+ */
+export function computableStars(
+  pCalPct: number,
+  deltaAbs: number,
+  triggeredCount: number,
+): 1 | 2 | 3 {
+  if (pCalPct >= 52 && deltaAbs <= 12 && triggeredCount <= 3) return 3;
+  if (pCalPct < 50) return 1;
+  return 2;
+}

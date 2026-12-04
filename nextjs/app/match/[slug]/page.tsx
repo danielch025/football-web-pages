@@ -32,6 +32,13 @@ import { countOverPredicted } from "@/lib/calibration";
 import { buildFivePlayMarkets } from "@/lib/five-plays";
 import { Kickoff } from "@/app/components/Kickoff";
 import { MatchOddsChecker } from "@/app/components/MatchOddsChecker";
+import {
+  computableAmplifiers,
+  computableStars,
+  displayPct,
+  expectedValue,
+  modelMarketDelta,
+} from "@/lib/fixtures";
 
 export const dynamicParams = false;
 
@@ -181,6 +188,24 @@ export default async function MatchDetailPage({
   const eloAwayD = mi !== null ? parseFloat(mi.elo_away.toFixed(1)) : null;
   const lamHomeD = mi !== null ? parseFloat(mi.lambda_home.toFixed(2)) : null;
   const lamAwayD = mi !== null ? parseFloat(mi.lambda_away.toFixed(2)) : null;
+  // Round 14 (M1 1c–1g): displayed |Δ| (from the displayed M0/M1),
+  // expected value (from the displayed p_cal × official odds), the three
+  // computable amplifiers and the computable stars. All null when the
+  // batch predates the amendment — the rows/section are omitted then,
+  // never a placeholder.
+  const delta = wdl ? modelMarketDelta(wdl.pure_model, wdl.market_implied) : null;
+  const amps = wdl
+    ? computableAmplifiers(mi, wdl.pure_model, wdl.market_implied)
+    : null;
+  const pCalPct = headline ? displayPct(headline.pCal) : null;
+  const ev =
+    headline && whyOdds !== null && pCalPct !== null
+      ? expectedValue(pCalPct, whyOdds)
+      : null;
+  const stars =
+    headline && delta && amps && pCalPct !== null
+      ? computableStars(pCalPct, delta.deltaAbs, amps.triggeredCount)
+      : null;
 
   return (
     <main>
@@ -291,6 +316,11 @@ export default async function MatchDetailPage({
                 <span className="num">
                   {(probs.half_full_top.p * 100).toFixed(1)}%
                 </span>
+                {/* Round 14: half-full is RESEARCH_ONLY in the frozen
+                    contract (five_plays_layout.half_full) — the verdict
+                    card now says so, matching the five-plays fold. No
+                    alternatives, no derivation, no reference section. */}
+                （研究模型，仅供参考）
               </>
             ) : (
               "无数据"
@@ -313,6 +343,39 @@ export default async function MatchDetailPage({
               "无数据"
             )}
           </li>
+          {/* Round 14 (1c): model–market gap |Δ| on the headline
+              direction, from the DISPLAYED M0/M1 (same rule as whyGap).
+              Market caliber is 体彩去水 M1 — not the daily report's
+              European-average odds. Omitted when there is no market
+              track. */}
+          {delta && headline && (
+            <li>
+              模型–市场差值：
+              {DIRECTION_LABEL[delta.direction]}方向纯模型{" "}
+              <span className="num">{delta.m0Pct.toFixed(1)}%</span>，市场隐含{" "}
+              <span className="num">{delta.m1Pct.toFixed(1)}%</span>，相差{" "}
+              <span className="num">{delta.deltaAbs.toFixed(1)}</span> 个百分点
+              （市场口径：体彩去水 M1，与日报欧洲均价口径不同）
+            </li>
+          )}
+          {/* Round 14 (1d): expected value, information only — never a
+              recommendation. EV = displayed p_cal × official odds − 1.
+              p_cal is the render-time derived value; the src-note says
+              so and that it matches the supplement's p_cal. */}
+          {headline && whyOdds !== null && pCalPct !== null && ev !== null && (
+            <li>
+              期望值：
+              校准概率 <span className="num">{pCalPct.toFixed(1)}%</span> × 官方
+              {DIRECTION_LABEL[headline.direction]}赔率{" "}
+              <span className="num">{whyOdds.toFixed(2)}</span> − 1 ={" "}
+              <span className="num">{(ev * 100).toFixed(1)}%</span>
+              （{ev > 0 ? "正期望" : ev < 0 ? "负期望" : "期望为零"}；仅作信息展示，不是推荐）
+              <br />
+              <span className="src-note">
+                校准概率为渲染层派生值（体彩市场口径），取值与补充文件 p_cal 一致
+              </span>
+            </li>
+          )}
           {/* Round 12 (1b): Elo + V1 λ, frozen in the entry (contract
               v1.4). OMITTED — not "无数据" — when the batch predates the
               amendment. Elo is shown to one decimal, λ to two decimals
@@ -387,6 +450,37 @@ export default async function MatchDetailPage({
           <span className="num">{(wdl.pure_model.home * 100).toFixed(1)}%</span> 是纯模型估计，宜按偏高来理解，
           不是结果保证。数字来源：冻结模型合同的校准诊断。
         </p>
+      )}
+
+      {/* Round 14 (1e/1f): computable amplifiers + stars. Rendered ONLY
+          when the batch carries model_inputs (contract v1.4) — on v1.3
+          batches the whole section is omitted, never a placeholder. The
+          ≥4-item threshold from the full 10-item set is NOT applied to
+          this 3-item subset; the other 7 items are researcher-supplied
+          and render as 未核实. */}
+      {amps && headline && delta && pCalPct !== null && stars !== null && (
+        <section className="computable" aria-label="爆冷指数与信心星级（可算部分）">
+          <h2>爆冷指数与信心星级（可算部分）</h2>
+          <p>
+            爆冷指数：已核 3/10 项，触发{" "}
+            <span className="num">{amps.triggeredCount}</span> 条（
+            {amps.items.map((it, i) => (
+              <span key={it.id}>
+                {i > 0 && "；"}
+                {it.name}：{it.triggered > 0 ? `触发 ${it.triggered} 条` : "未触发"}
+              </span>
+            ))}
+            ）
+          </p>
+          <p>
+            可算星级：
+            <span className="num">{"★".repeat(stars)}</span>
+            （仅 3 项放大器），不是日报星级
+          </p>
+          <p className="src-note">
+            其余 7 项：未核实。站口径：体彩市场（M1）与站 V1 进球期望；3 项可算由生成器复核，其余 7 项研究员供给；与日报欧洲市场口径不同，条数不可直接对比。
+          </p>
+        </section>
       )}
 
       {/* Round 13 (phase 2 narrative, contract v1.5): "本场分析" — the
