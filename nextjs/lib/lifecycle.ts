@@ -7,6 +7,8 @@
 // 本文件只读派生文件，不改生成逻辑、不碰冻结合同与账本。
 import lifecycleJson from "../data/match_lifecycle.json";
 import type { Fixture } from "./fixtures.ts";
+import { getArchivedFixture } from "./archived-batches.ts";
+import { getFrozenData } from "./contracts.ts";
 
 export type LifecycleState = "UNPLAYED" | "FINISHED" | "SETTLED";
 
@@ -217,11 +219,80 @@ export function splitByLifecycle(fixtures: Fixture[]): {
 }
 
 /**
- * History-page link for a finished match. M3 的历史页接线包尚未推送，
- * 线上历史页仍是旧版、无逐场行锚点——所以这里只链向真实存在的历史页
- * 本身（带批次参数，不编造锚点）；M3 推送后复核锚点再升级为逐行链接。
+ * M10 修复（2026-12-05）：按派生文件全量行枚举比赛。首页 / 列表页的
+ * 枚举源从当期批次改成 match_lifecycle.json 全量行（当前 46 行）：
+ * 待赛果确认场的 Fixture 取当期批次（保持当期批次顺序，与修复前
+ * 首页在售区顺序一致）；完赛 / 结算场的 Fixture 取其结算批次的归档
+ * 冻结文件（当期批次兜底）；同一 match_id 只出现一次，已结算态优先
+ * 于待赛果确认态（结算态是终态，不得回退）。任一派生行找不到
+ * Fixture 即构建失败，不静默漏行。没有生命周期行的当期场次仍按
+ * 未开赛处理（旧行为——场次永不因缺行而消失）。完赛 / 结算按开球
+ * 时间倒序（与 splitByLifecycle 同规则）。
+ */
+export function splitLifecycleFixtures(): {
+  unplayed: Fixture[];
+  finished: Fixture[];
+  finishedOnly: Fixture[];
+  settled: Fixture[];
+} {
+  const { fixtures } = getFrozenData();
+  const currentById = new Map(fixtures.map((f) => [f.match_id, f]));
+  const map = getLifecycleMap();
+  // Unplayed: current batch order (identical to the pre-fix homepage).
+  const unplayed: Fixture[] = [];
+  for (const f of fixtures) {
+    const e = map.get(f.match_id);
+    if (e === undefined || e.state === "UNPLAYED") unplayed.push(f);
+  }
+  // Every UNPLAYED lifecycle row must resolve to a fixture, or the
+  // build fails instead of silently dropping a row.
+  for (const e of map.values()) {
+    if (e.state !== "UNPLAYED") continue;
+    if (!currentById.has(e.matchId) && !getArchivedFixture(e.matchId)) {
+      throw new Error(
+        `splitLifecycleFixtures: UNPLAYED lifecycle row ${e.matchId} has no fixture in the current batch or archived batches`,
+      );
+    }
+  }
+  // Finished / settled: every lifecycle row in that state, fixture from
+  // its settlement batch's archived file first, current batch as fallback.
+  const finishedOnly: Fixture[] = [];
+  const settled: Fixture[] = [];
+  for (const e of map.values()) {
+    if (e.state === "UNPLAYED") continue;
+    const fixture =
+      getArchivedFixture(e.matchId)?.fixture ?? currentById.get(e.matchId);
+    if (!fixture) {
+      throw new Error(
+        `splitLifecycleFixtures: lifecycle row ${e.matchId} (${e.state}) has no fixture in the current batch or archived batches`,
+      );
+    }
+    if (e.state === "FINISHED") finishedOnly.push(fixture);
+    else settled.push(fixture);
+  }
+  const byKickoffDesc = (a: Fixture, b: Fixture): number => {
+    const ka = lifecycleFor(a.match_id)?.kickoffBeijing ?? a.kickoff_time;
+    const kb = lifecycleFor(b.match_id)?.kickoffBeijing ?? b.kickoff_time;
+    if (ka !== kb) return ka < kb ? 1 : -1;
+    return a.sporttery_number < b.sporttery_number
+      ? -1
+      : a.sporttery_number > b.sporttery_number
+        ? 1
+        : 0;
+  };
+  finishedOnly.sort(byKickoffDesc);
+  settled.sort(byKickoffDesc);
+  const finished = [...finishedOnly, ...settled].sort(byKickoffDesc);
+  return { unplayed, finished, finishedOnly, settled };
+}
+
+/**
+ * History-page link for a finished match: the formal-settlement batch
+ * section on /history/ carries id={batchId} (M10 修复轮加的锚点）， so
+ * the link lands on that batch's rows. Batch ids are URL-safe
+ * (pred-2026-12-02), no encoding needed.
  */
 export function historyHref(e: LifecycleEntry): string {
   const batch = e.settlement?.batchId ?? e.batches[0];
-  return `/history/?batch=${encodeURIComponent(batch)}`;
+  return `/history/#${batch}`;
 }

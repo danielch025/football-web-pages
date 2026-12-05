@@ -1,0 +1,749 @@
+{
+  "date": "2026-12-02",
+  "detail": "来源批次 v26-20261202-224530-2ea300（北京日期 2026-12-02；批次抓取 22:45:30-22:45:32 北京时间；官方清单最后更新 2026-12-02 20:20:03）。单日批次数据，未经三日验证，用户自行验证。官方清单共 24 场：在售 12 场（9 场五大联赛已出 V1 预测，3 场杯赛未覆盖）；未开售 12 场（4 场五大联赛、8 场其他联赛）。销售截止时间官方体未提供，sale_cutoff 为空。模型 V1（INTERNAL_ELO_V1），Elo 取 theopenmodel elo-ratings.csv（截至 2026-11-29 赛果）。",
+  "fields_checked": [
+    "sporttery_number",
+    "league",
+    "teams",
+    "kickoff_time",
+    "on_sale",
+    "official_odds",
+    "official_handicap_line",
+    "sale_cutoff",
+    "updated_at",
+    "availability_status"
+  ],
+  "interface": "PLAY_LAYER_INTERFACE_STEP7 v1.0",
+  "matches": [
+    {
+      "availability_status": null,
+      "kickoff_time": "2026-12-03T03:30:00+08:00",
+      "league": {
+        "id": "ENG1",
+        "name": "英超"
+      },
+      "match_id": "ENG1:2026-27:T039:T045",
+      "official": {
+        "official_handicap_line": "-1",
+        "official_odds": {
+          "away": 10.5,
+          "draw": 5.5,
+          "home": 1.16
+        },
+        "sale_cutoff": null,
+        "sporttery_number": "周三003"
+      },
+      "on_sale": true,
+      "probabilities": {
+        "half_full_top": {
+          "half_full": "胜胜",
+          "p": 0.6396977029853789
+        },
+        "score_top1": {
+          "p": 0.13180096566080582,
+          "score": "2-0"
+        },
+        "score_top3": [
+          {
+            "p": 0.13180096566080582,
+            "score": "2-0"
+          },
+          {
+            "p": 0.1310924627451819,
+            "score": "3-0"
+          },
+          {
+            "p": 0.09779082631775064,
+            "score": "4-0"
+          }
+        ],
+        "total_goals_top": {
+          "band": "3",
+          "p": 0.2158427110716008
+        },
+        "wdl": {
+          "fusion_22_78": {
+            "away": 0.07292032021783316,
+            "draw": 0.14928109059906314,
+            "home": 0.7777985891831036
+          },
+          "fusion_50_50": {
+            "away": 0.0593199281585533,
+            "draw": 0.1361325223554195,
+            "home": 0.8045475494860271
+          },
+          "market_implied": {
+            "away": 0.08360634255012447,
+            "draw": 0.1596121085047831,
+            "home": 0.7567815489450923
+          },
+          "pure_model": {
+            "away": 0.03503351376698213,
+            "draw": 0.1126529362060559,
+            "home": 0.852313550026962
+          }
+        }
+      },
+      "teams": {
+        "away": {
+          "name": "桑德兰",
+          "team_id": "T045"
+        },
+        "home": {
+          "name": "利物浦",
+          "team_id": "T039"
+        }
+      }
+    },
+    {
+      "availability_status": null,
+      "kickoff_time": "2026-12-03T03:30:00+08:00",
+      "league": {
+        "id": "ENG1",
+        "name": "英超"
+      },
+      "match_id": "ENG1:2026-27:T035:T043",
+      "official": {
+        "official_handicap_line": "+1",
+        "official_odds": {
+          "away": 1.83,
+          "draw": 3.25,
+          "home": 3.5
+        },
+        "sale_cutoff": null,
+        "sporttery_number": "周三004"
+      },
+      "on_sale": true,
+      "probabilities": {
+        "half_full_top": {
+          "half_full": "负负",
+          "p": 0.26640342524630056
+        },
+        "score_top1": {
+          "p": 0.1393544797456203,
+          "score": "1-1"
+        },
+        "score_top3": [
+          {
+            "p": 0.1393544797456203,
+            "score": "1-1"
+          },
+          {
+            "p": 0.09772693855301605,
+            "score": "0-1"
+          },
+          {
+            "p": 0.09262978747671011,
+            "score": "0-0"
+          }
+        ],
+        "total_goals_top": {
+          "band": "2",
+          "p": 0.2688378246538095
+        },
+        "wdl": {
+          "fusion_22_78": {
+            "away": 0.4725085010806085,
+            "draw": 0.27467322641482395,
+            "home": 0.2528182725045677
+          },
+          "fusion_50_50": {
+            "away": 0.46373554462027544,
+            "draw": 0.28069740517406294,
+            "home": 0.2555670502056617
+          },
+          "market_implied": {
+            "away": 0.4794015382994416,
+            "draw": 0.26993994310399333,
+            "home": 0.2506585185965652
+          },
+          "pure_model": {
+            "away": 0.44806955094110923,
+            "draw": 0.2914548672441325,
+            "home": 0.26047558181475833
+          }
+        }
+      },
+      "teams": {
+        "away": {
+          "name": "诺丁汉森林",
+          "team_id": "T043"
+        },
+        "home": {
+          "name": "赫尔城",
+          "team_id": "T035"
+        }
+      }
+    },
+    {
+      "availability_status": null,
+      "kickoff_time": "2026-12-03T03:30:00+08:00",
+      "league": {
+        "id": "ENG1",
+        "name": "英超"
+      },
+      "match_id": "ENG1:2026-27:T030:T032",
+      "official": {
+        "official_handicap_line": "-1",
+        "official_odds": {
+          "away": 5.18,
+          "draw": 4.4,
+          "home": 1.39
+        },
+        "sale_cutoff": null,
+        "sporttery_number": "周三005"
+      },
+      "on_sale": true,
+      "probabilities": {
+        "half_full_top": {
+          "half_full": "胜胜",
+          "p": 0.44796537006338416
+        },
+        "score_top1": {
+          "p": 0.12469454767217479,
+          "score": "2-0"
+        },
+        "score_top3": [
+          {
+            "p": 0.12469454767217479,
+            "score": "2-0"
+          },
+          {
+            "p": 0.1077998759786002,
+            "score": "1-0"
+          },
+          {
+            "p": 0.10479663338783655,
+            "score": "1-1"
+          }
+        ],
+        "total_goals_top": {
+          "band": "2",
+          "p": 0.24673487554721663
+        },
+        "wdl": {
+          "fusion_22_78": {
+            "away": 0.15761986764745584,
+            "draw": 0.203756101877367,
+            "home": 0.6386240304751772
+          },
+          "fusion_50_50": {
+            "away": 0.14265267024386957,
+            "draw": 0.209292303650011,
+            "home": 0.6480550261061195
+          },
+          "market_implied": {
+            "away": 0.1693798084645593,
+            "draw": 0.1994062290560039,
+            "home": 0.6312139624794368
+          },
+          "pure_model": {
+            "away": 0.11592553202317984,
+            "draw": 0.21917837824401812,
+            "home": 0.6648960897328021
+          }
+        }
+      },
+      "teams": {
+        "away": {
+          "name": "水晶宫",
+          "team_id": "T032"
+        },
+        "home": {
+          "name": "切尔西",
+          "team_id": "T030"
+        }
+      }
+    },
+    {
+      "availability_status": null,
+      "kickoff_time": "2026-12-03T03:30:00+08:00",
+      "league": {
+        "id": "ENG1",
+        "name": "英超"
+      },
+      "match_id": "ENG1:2026-27:T040:T037",
+      "official": {
+        "official_handicap_line": "-1",
+        "official_odds": {
+          "away": 5.2,
+          "draw": 4.3,
+          "home": 1.4
+        },
+        "sale_cutoff": null,
+        "sporttery_number": "周三006"
+      },
+      "on_sale": true,
+      "probabilities": {
+        "half_full_top": {
+          "half_full": "胜胜",
+          "p": 0.4944418944822019
+        },
+        "score_top1": {
+          "p": 0.13099290688988133,
+          "score": "2-0"
+        },
+        "score_top3": [
+          {
+            "p": 0.13099290688988133,
+            "score": "2-0"
+          },
+          {
+            "p": 0.10484698036639363,
+            "score": "1-0"
+          },
+          {
+            "p": 0.09903795136623579,
+            "score": "3-0"
+          }
+        ],
+        "total_goals_top": {
+          "band": "2",
+          "p": 0.23646919504659827
+        },
+        "wdl": {
+          "fusion_22_78": {
+            "away": 0.15150189488025434,
+            "draw": 0.2018662172886706,
+            "home": 0.6466318878310751
+          },
+          "fusion_50_50": {
+            "away": 0.12946499588473653,
+            "draw": 0.19895919215023156,
+            "home": 0.6715758119650318
+          },
+          "market_implied": {
+            "away": 0.16881660123387546,
+            "draw": 0.20415030846887267,
+            "home": 0.6270330902972517
+          },
+          "pure_model": {
+            "away": 0.09011339053559764,
+            "draw": 0.19376807583159045,
+            "home": 0.7161185336328119
+          }
+        }
+      },
+      "teams": {
+        "away": {
+          "name": "利兹联",
+          "team_id": "T037"
+        },
+        "home": {
+          "name": "曼彻斯特城",
+          "team_id": "T040"
+        }
+      }
+    },
+    {
+      "availability_status": null,
+      "kickoff_time": "2026-12-03T04:15:00+08:00",
+      "league": {
+        "id": "ENG1",
+        "name": "英超"
+      },
+      "match_id": "ENG1:2026-27:T026:T033",
+      "official": {
+        "official_handicap_line": "-1",
+        "official_odds": {
+          "away": 3.73,
+          "draw": 3.35,
+          "home": 1.75
+        },
+        "sale_cutoff": null,
+        "sporttery_number": "周三008"
+      },
+      "on_sale": true,
+      "probabilities": {
+        "half_full_top": {
+          "half_full": "胜胜",
+          "p": 0.4351234067095537
+        },
+        "score_top1": {
+          "p": 0.12253115520849213,
+          "score": "2-0"
+        },
+        "score_top3": [
+          {
+            "p": 0.12253115520849213,
+            "score": "2-0"
+          },
+          {
+            "p": 0.10820790249737147,
+            "score": "1-0"
+          },
+          {
+            "p": 0.10804197887823895,
+            "score": "1-1"
+          }
+        ],
+        "total_goals_top": {
+          "band": "2",
+          "p": 0.24922497290511092
+        },
+        "wdl": {
+          "fusion_22_78": {
+            "away": 0.21101140834460788,
+            "draw": 0.2543075435853604,
+            "home": 0.5346810480700318
+          },
+          "fusion_50_50": {
+            "away": 0.17974362602170108,
+            "draw": 0.24413362070039743,
+            "home": 0.5761227532779014
+          },
+          "market_implied": {
+            "away": 0.23557895159832035,
+            "draw": 0.26230134013783124,
+            "home": 0.5021197082638484
+          },
+          "pure_model": {
+            "away": 0.12390830044508182,
+            "draw": 0.22596590126296362,
+            "home": 0.6501257982919545
+          }
+        }
+      },
+      "teams": {
+        "away": {
+          "name": "埃弗顿",
+          "team_id": "T033"
+        },
+        "home": {
+          "name": "阿斯顿维拉",
+          "team_id": "T026"
+        }
+      }
+    },
+    {
+      "availability_status": null,
+      "kickoff_time": "2026-12-03T04:15:00+08:00",
+      "league": {
+        "id": "ENG1",
+        "name": "英超"
+      },
+      "match_id": "ENG1:2026-27:T027:T025",
+      "official": {
+        "official_handicap_line": "+1",
+        "official_odds": {
+          "away": 1.61,
+          "draw": 3.68,
+          "home": 4.05
+        },
+        "sale_cutoff": null,
+        "sporttery_number": "周三009"
+      },
+      "on_sale": true,
+      "probabilities": {
+        "half_full_top": {
+          "half_full": "负负",
+          "p": 0.2843967345160216
+        },
+        "score_top1": {
+          "p": 0.13687286637579682,
+          "score": "1-1"
+        },
+        "score_top3": [
+          {
+            "p": 0.13687286637579682,
+            "score": "1-1"
+          },
+          {
+            "p": 0.10051746820399254,
+            "score": "0-1"
+          },
+          {
+            "p": 0.09359244284777785,
+            "score": "1-2"
+          }
+        ],
+        "total_goals_top": {
+          "band": "2",
+          "p": 0.26753733312220557
+        },
+        "wdl": {
+          "fusion_22_78": {
+            "away": 0.5292993994388592,
+            "draw": 0.24894240031472759,
+            "home": 0.22175820024641324
+          },
+          "fusion_50_50": {
+            "away": 0.509380501434904,
+            "draw": 0.2623401354237402,
+            "home": 0.22827936314135588
+          },
+          "market_implied": {
+            "away": 0.5449499621562526,
+            "draw": 0.23841560844336052,
+            "home": 0.21663442940038688
+          },
+          "pure_model": {
+            "away": 0.47381104071355534,
+            "draw": 0.28626466240411985,
+            "home": 0.23992429688232486
+          }
+        }
+      },
+      "teams": {
+        "away": {
+          "name": "阿森纳",
+          "team_id": "T025"
+        },
+        "home": {
+          "name": "布伦特福德",
+          "team_id": "T027"
+        }
+      }
+    },
+    {
+      "availability_status": null,
+      "kickoff_time": "2026-12-03T04:15:00+08:00",
+      "league": {
+        "id": "ENG1",
+        "name": "英超"
+      },
+      "match_id": "ENG1:2026-27:T042:T041",
+      "official": {
+        "official_handicap_line": "-1",
+        "official_odds": {
+          "away": 2.55,
+          "draw": 3.6,
+          "home": 2.13
+        },
+        "sale_cutoff": null,
+        "sporttery_number": "周三010"
+      },
+      "on_sale": true,
+      "probabilities": {
+        "half_full_top": {
+          "half_full": "胜胜",
+          "p": 0.35244611859057684
+        },
+        "score_top1": {
+          "p": 0.12697239018463866,
+          "score": "1-1"
+        },
+        "score_top3": [
+          {
+            "p": 0.12697239018463866,
+            "score": "1-1"
+          },
+          {
+            "p": 0.10638645161824951,
+            "score": "1-0"
+          },
+          {
+            "p": 0.10487982214561374,
+            "score": "2-0"
+          }
+        ],
+        "total_goals_top": {
+          "band": "2",
+          "p": 0.26194828102787815
+        },
+        "wdl": {
+          "fusion_22_78": {
+            "away": 0.3092851790799767,
+            "draw": 0.24857832232965726,
+            "home": 0.4421364985903661
+          },
+          "fusion_50_50": {
+            "away": 0.26488263235387,
+            "draw": 0.2546736535567347,
+            "home": 0.48044371408939535
+          },
+          "market_implied": {
+            "away": 0.34417289436477483,
+            "draw": 0.24378913350838216,
+            "home": 0.41203797212684307
+          },
+          "pure_model": {
+            "away": 0.1855923703429651,
+            "draw": 0.26555817360508727,
+            "home": 0.5488494560519476
+          }
+        }
+      },
+      "teams": {
+        "away": {
+          "name": "曼彻斯特联",
+          "team_id": "T041"
+        },
+        "home": {
+          "name": "纽卡斯尔联",
+          "team_id": "T042"
+        }
+      }
+    },
+    {
+      "availability_status": null,
+      "kickoff_time": "2026-12-03T04:30:00+08:00",
+      "league": {
+        "id": "ESP1",
+        "name": "西甲"
+      },
+      "match_id": "ESP1:2026-27:T055:T052",
+      "official": {
+        "official_handicap_line": "-1",
+        "official_odds": {
+          "away": 6.7,
+          "draw": 5.45,
+          "home": 1.24
+        },
+        "sale_cutoff": null,
+        "sporttery_number": "周三011"
+      },
+      "on_sale": true,
+      "probabilities": {
+        "half_full_top": {
+          "half_full": "胜胜",
+          "p": 0.5007913586334402
+        },
+        "score_top1": {
+          "p": 0.1316539031300624,
+          "score": "2-0"
+        },
+        "score_top3": [
+          {
+            "p": 0.1316539031300624,
+            "score": "2-0"
+          },
+          {
+            "p": 0.10426879160308897,
+            "score": "1-0"
+          },
+          {
+            "p": 0.10071416762460439,
+            "score": "3-0"
+          }
+        ],
+        "total_goals_top": {
+          "band": "2",
+          "p": 0.2349077538470255
+        },
+        "wdl": {
+          "fusion_22_78": {
+            "away": 0.1213196545019565,
+            "draw": 0.1674812931407136,
+            "home": 0.7111990523573299
+          },
+          "fusion_50_50": {
+            "away": 0.10897727928648049,
+            "draw": 0.17564486313191205,
+            "home": 0.7153778575816074
+          },
+          "market_implied": {
+            "away": 0.13101723502840193,
+            "draw": 0.16106705957620054,
+            "home": 0.7079157053953976
+          },
+          "pure_model": {
+            "away": 0.08693732354455905,
+            "draw": 0.19022266668762355,
+            "home": 0.7228400097678174
+          }
+        }
+      },
+      "teams": {
+        "away": {
+          "name": "马德里竞技",
+          "team_id": "T052"
+        },
+        "home": {
+          "name": "巴塞罗那",
+          "team_id": "T055"
+        }
+      }
+    },
+    {
+      "availability_status": null,
+      "kickoff_time": "2026-12-04T04:00:00+08:00",
+      "league": {
+        "id": "ENG1",
+        "name": "英超"
+      },
+      "match_id": "ENG1:2026-27:T046:T034",
+      "official": {
+        "official_handicap_line": "-1",
+        "official_odds": {
+          "away": 4.1,
+          "draw": 3.6,
+          "home": 1.62
+        },
+        "sale_cutoff": null,
+        "sporttery_number": "周四002"
+      },
+      "on_sale": true,
+      "probabilities": {
+        "half_full_top": {
+          "half_full": "胜胜",
+          "p": 0.35751721617467896
+        },
+        "score_top1": {
+          "p": 0.1259384425794787,
+          "score": "1-1"
+        },
+        "score_top3": [
+          {
+            "p": 0.1259384425794787,
+            "score": "1-1"
+          },
+          {
+            "p": 0.1067262439529327,
+            "score": "1-0"
+          },
+          {
+            "p": 0.10612723638989476,
+            "score": "2-0"
+          }
+        ],
+        "total_goals_top": {
+          "band": "2",
+          "p": 0.2613255833915298
+        },
+        "wdl": {
+          "fusion_22_78": {
+            "away": 0.20690532796120437,
+            "draw": 0.24817838457382022,
+            "home": 0.5449162874649754
+          },
+          "fusion_50_50": {
+            "away": 0.1976923649662053,
+            "draw": 0.25364101403020783,
+            "home": 0.5486666210035869
+          },
+          "market_implied": {
+            "away": 0.2141440846001322,
+            "draw": 0.24388631857237278,
+            "home": 0.541969596827495
+          },
+          "pure_model": {
+            "away": 0.1812406453322784,
+            "draw": 0.2633957094880429,
+            "home": 0.5553636451796786
+          }
+        }
+      },
+      "teams": {
+        "away": {
+          "name": "富勒姆",
+          "team_id": "T034"
+        },
+        "home": {
+          "name": "托特纳姆热刺",
+          "team_id": "T046"
+        }
+      }
+    }
+  ],
+  "official_fields": {
+    "official_handicap_line": "9 场有值（见 matches[].official.official_handicap_line）",
+    "official_odds": "9 场有值（见 matches[].official.official_odds）",
+    "on_sale": true,
+    "sale_cutoff": null,
+    "sporttery_number": "9 场有值（见 matches[].official.sporttery_number）"
+  },
+  "reason": "单日批次数据，未经三日验证，用户自行验证。官方清单 24 场，在售 12 场，其中 9 场五大联赛已出预测（其余 3 场杯赛暂未覆盖）；另 12 场未开售。",
+  "state": "REAL_PREDICTION",
+  "status": "DATA_READY"
+}

@@ -10,7 +10,7 @@
 // homepage (Step 6) reuses the same components.
 import Link from "next/link";
 import { getFrozenData, statusLabel } from "@/lib/contracts";
-import { splitByLifecycle } from "@/lib/lifecycle";
+import { splitLifecycleFixtures } from "@/lib/lifecycle";
 import { groupFixturesByMatchday } from "@/lib/matchday";
 import { LiveTicker } from "@/app/components/LiveTicker";
 import { FinishedMatchList } from "@/app/components/FinishedMatchList";
@@ -19,10 +19,12 @@ import { PortalMatchday } from "@/app/components/PortalMatchday";
 
 export default function MatchesPage() {
   const { status, fixtures, batch, homepage } = getFrozenData();
-  // M10（2026-12-05）：同首页分区逻辑——未开赛场次按比赛日分组，已完赛 /
-  // 已结算场次各成一区（开球时间倒序），并加状态筛选。状态只读
-  // match_lifecycle.json，绝不以渲染时系统时间为准。
-  const { unplayed, finishedOnly, settled } = splitByLifecycle(fixtures);
+  // M10 修复（2026-12-05）：同首页分区逻辑——未开赛场次按比赛日分组，已完赛 /
+  // 已结算场次各成一区（开球时间倒序），并加状态筛选。枚举源是
+  // match_lifecycle.json 全量行（当前 46 行），筛选计数全部按全量行算：
+  // 全部 46 / 待赛果确认 29 / 已完赛 0 / 已结算 17。状态只读派生文件，
+  // 绝不以渲染时系统时间为准。
+  const { unplayed, finishedOnly, settled } = splitLifecycleFixtures();
   const groups = groupFixturesByMatchday(unplayed);
   // UI fix 2026-12-03 (round 4, issue 7): the page listed only the matches
   // this batch predicted. The on-sale matches it did NOT predict must be

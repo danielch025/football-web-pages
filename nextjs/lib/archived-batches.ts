@@ -1,0 +1,141 @@
+// M10 修复（2026-12-05）：旧批次冻结文件的只读取数层。
+// 已结算单场页的赛前预测内容来自其结算批次的冻结 status.json 原样
+// 拷贝（nextjs/data/archived_batches/，内容与 daily-refresh/archive/
+// 的冻结文件逐字节一致，SHA-256 见下表）。构建时逐项校验：文件缺失、
+// SHA 不符、日期/场次数不符、条目解析失败，任一即构建失败，绝不静默
+// 降级、绝不回退到“无赛前预测”的空页。本模块只读，不改冻结数据、
+// 不碰结算账本、不碰 V1_1 派生文件与 M11 重生成流程。
+// Server-only：用 node:fs / node:crypto，只在服务端组件与路由代码里
+// 引用，绝不进客户端组件。
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+import { validateMatchId } from "./contracts.ts";
+import type { Fixture } from "./fixtures.ts";
+import { statusEntryToFixture } from "./fixtures.ts";
+
+/** 归档批次的赛前预测（冻结条目解析出的 Fixture）+ 来源批次。 */
+export interface ArchivedFixture {
+  fixture: Fixture;
+  batchId: string;
+  batchDate: string;
+}
+
+interface ArchivedBatchSpec {
+  batchId: string;
+  file: string;
+  date: string;
+  matches: number;
+  sha256: string;
+}
+
+// 冻结文件 SHA（daily-refresh/archive/ 原件实测值；拷入时逐字节核对）：
+//   pred-2026-12-02: 9 场，a5bb1a97c9779de284f61c3f7bfd7c5b25b20a1f9b59724f2ec48aae3190bcc6
+//   pred-2026-12-03: 8 场，3d0b62dc1c3ef28b68363ba9e9208ca9fcb39595e6ed20abcf4fc6cce23efb0b
+// 新批次结算后须由 M11 流程（或后续归档轮）追加新行并更新本表，
+// 不得事后改数；旧行永不改动。
+const ARCHIVED_BATCHES: readonly ArchivedBatchSpec[] = [
+  {
+    batchId: "pred-2026-12-02",
+    file: "pred-2026-12-02.json",
+    date: "2026-12-02",
+    matches: 9,
+    sha256:
+      "a5bb1a97c9779de284f61c3f7bfd7c5b25b20a1f9b59724f2ec48aae3190bcc6",
+  },
+  {
+    batchId: "pred-2026-12-03",
+    file: "pred-2026-12-03.json",
+    date: "2026-12-03",
+    matches: 8,
+    sha256:
+      "3d0b62dc1c3ef28b68363ba9e9208ca9fcb39595e6ed20abcf4fc6cce23efb0b",
+  },
+];
+
+function archivedDir(): string {
+  const dir = path.join(process.cwd(), "data", "archived_batches");
+  if (!existsSync(path.join(dir, ARCHIVED_BATCHES[0].file))) {
+    throw new Error(
+      `archived batches dir not found: expected data/archived_batches/${ARCHIVED_BATCHES[0].file} ` +
+        `under the Next.js app (cwd=${process.cwd()})`,
+    );
+  }
+  return dir;
+}
+
+function sha256Hex(buf: Buffer): string {
+  return createHash("sha256").update(buf).digest("hex");
+}
+
+let cached: ArchivedFixture[] | null = null;
+
+/** 全量归档赛前预测（按批次、按文件内顺序）。任一文件校验失败即抛错。 */
+export function getArchivedFixtures(): ArchivedFixture[] {
+  if (cached) return cached;
+  const dir = archivedDir();
+  const out: ArchivedFixture[] = [];
+  const seen = new Set<string>();
+  for (const spec of ARCHIVED_BATCHES) {
+    const filePath = path.join(dir, spec.file);
+    let raw: Buffer;
+    try {
+      raw = readFileSync(filePath);
+    } catch {
+      throw new Error(
+        `archived batch unreadable: ${spec.batchId} (${filePath}) — ` +
+          `settled single-match pages cannot be generated without it`,
+      );
+    }
+    const sum = sha256Hex(raw);
+    if (sum !== spec.sha256) {
+      throw new Error(
+        `archived batch SHA mismatch: ${spec.batchId} sha256=${sum}, ` +
+          `expected ${spec.sha256} — refusing to build on tampered archived data`,
+      );
+    }
+    let json: unknown;
+    try {
+      json = JSON.parse(raw.toString("utf8"));
+    } catch {
+      throw new Error(`archived batch is not valid JSON: ${spec.batchId} (${filePath})`);
+    }
+    if (typeof json !== "object" || json === null || Array.isArray(json)) {
+      throw new Error(`archived batch must be a JSON object: ${spec.batchId}`);
+    }
+    const rec = json as Record<string, unknown>;
+    if (rec.date !== spec.date) {
+      throw new Error(
+        `archived batch date mismatch: ${spec.batchId} date=${JSON.stringify(rec.date)}, expected ${spec.date}`,
+      );
+    }
+    if (rec.state !== "REAL_PREDICTION") {
+      throw new Error(
+        `archived batch state mismatch: ${spec.batchId} state=${JSON.stringify(rec.state)}, expected REAL_PREDICTION`,
+      );
+    }
+    if (!Array.isArray(rec.matches) || rec.matches.length !== spec.matches) {
+      throw new Error(
+        `archived batch match count mismatch: ${spec.batchId} has ` +
+          `${Array.isArray(rec.matches) ? rec.matches.length : "non-array"}, expected ${spec.matches}`,
+      );
+    }
+    for (const entry of rec.matches as unknown[]) {
+      const fixture = statusEntryToFixture(entry, validateMatchId);
+      if (seen.has(fixture.match_id)) {
+        throw new Error(
+          `archived batch duplicate match_id: ${fixture.match_id} appears in more than one archived batch`,
+        );
+      }
+      seen.add(fixture.match_id);
+      out.push({ fixture, batchId: spec.batchId, batchDate: spec.date });
+    }
+  }
+  cached = out;
+  return out;
+}
+
+/** 单场归档赛前预测（按 match_id），没有即 null（调用方决定 404）。 */
+export function getArchivedFixture(matchId: string): ArchivedFixture | null {
+  return getArchivedFixtures().find((a) => a.fixture.match_id === matchId) ?? null;
+}

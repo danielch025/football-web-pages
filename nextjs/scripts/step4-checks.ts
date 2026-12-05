@@ -265,7 +265,12 @@ check("slug page keeps dynamicParams=false", slugSrc.includes("dynamicParams = f
 // rendered the not-found page (Step 1's probe only checked the file existed).
 check("slug page decodes the URL-encoded slug once before lookup", slugSrc.includes("decodeURIComponent(rawSlug)"));
 check("slug page 404s on an undecodable slug", slugSrc.includes("} catch {") && slugSrc.includes("notFound()"));
-check("slug page generateStaticParams enumerates fixtures", slugSrc.includes("fixtures.map((f) => ({ slug: f.slug }))"));
+// M10 fix (2026-12-05): generateStaticParams enumerates the current batch
+// PLUS the archived batches — settled single pages are now statically
+// generated from the archived frozen files (SHA-verified), current batch
+// first, deduped by slug. The old one-liner (fixtures.map only) no
+// longer describes the enumeration.
+check("slug page generateStaticParams enumerates fixtures", slugSrc.includes("getArchivedFixtures()") && slugSrc.includes("{ slug: f.slug }") && slugSrc.includes("{ slug: fixture.slug }") && slugSrc.includes("seen.has(f.slug)"));
 check("slug page renders kickoff in Beijing time (Kickoff)", slugSrc.includes("<Kickoff iso={fixture.kickoff_time}"));
 check("slug page has no matchProb", !stripComments(slugSrc).includes("matchProb"));
 check("slug page does not import lib/model", !stripComments(slugSrc).includes("lib/model"));

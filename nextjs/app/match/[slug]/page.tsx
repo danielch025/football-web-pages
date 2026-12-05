@@ -29,6 +29,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getFrozenData, statusLabel } from "@/lib/contracts";
+import { getArchivedFixture, getArchivedFixtures } from "@/lib/archived-batches";
 import { historyHref, lifecycleFor } from "@/lib/lifecycle";
 import { countOverPredicted } from "@/lib/calibration";
 import { buildFivePlayMarkets } from "@/lib/five-plays";
@@ -129,7 +130,25 @@ function amendValue(v: string | number | null): string {
 
 export function generateStaticParams(): Array<{ slug: string }> {
   const { fixtures } = getFrozenData();
-  return fixtures.map((f) => ({ slug: f.slug }));
+  const seen = new Set<string>();
+  const slugs: Array<{ slug: string }> = [];
+  for (const f of fixtures) {
+    if (!seen.has(f.slug)) {
+      seen.add(f.slug);
+      slugs.push({ slug: f.slug });
+    }
+  }
+  // M10 修复（2026-12-05）：已结算旧批次单场页同样静态生成（终场横幅
+  // 落点，选 A）。当期批次优先，去重后追加归档批次的场次；归档文件
+  // 缺失或 SHA 不符时 getArchivedFixtures 即抛错，构建失败、不静默
+  // 漏页。
+  for (const { fixture } of getArchivedFixtures()) {
+    if (!seen.has(fixture.slug)) {
+      seen.add(fixture.slug);
+      slugs.push({ slug: fixture.slug });
+    }
+  }
+  return slugs;
 }
 
 export default async function MatchDetailPage({
@@ -150,8 +169,19 @@ export default async function MatchDetailPage({
     notFound();
   }
   const { status, fixtures, batch, model } = getFrozenData();
-  const fixture = fixtures.find((f) => f.slug === slug);
-  if (!fixture) notFound();
+  // M10 修复（2026-12-05）：先查当期批次，查不到再查归档批次（已结算
+  // 旧场次的赛前预测内容只在归档冻结文件里）。两边都没有即 404。
+  // 归档场的页脚显示其来源批次（批次号与数据日期），不是当期批次。
+  let fixture = fixtures.find((f) => f.slug === slug);
+  let sourceBatchId = batch.batch_id;
+  let sourceBatchDate = status.date;
+  if (!fixture) {
+    const archived = getArchivedFixture(slug);
+    if (!archived) notFound();
+    fixture = archived.fixture;
+    sourceBatchId = archived.batchId;
+    sourceBatchDate = archived.batchDate;
+  }
 
   const wdl = fixture.probabilities?.wdl ?? null;
   const probs = fixture.probabilities;
@@ -256,10 +286,11 @@ export default async function MatchDetailPage({
         {fixture.sale_cutoff ? <Kickoff iso={fixture.sale_cutoff} /> : "无数据"}
       </p>
 
-      {/* M10（2026-12-05）：终场比分横条，置于结论卡之上、不遮挡结论卡。
+      {/* M10 修复（2026-12-05）：终场比分横条，置于结论卡之上、不遮挡结论卡。
           比分与对错来自 match_lifecycle.json（ESPN 终场比分 + 正式结算账本）；
-          赛前预测（下方结论卡）是冻结记录，原样保留。历史页链接指向真实存在
-          的历史页（带批次参数）；M3 接线包未推，逐行锚点待 M3 推送后复核。 */}
+          赛前预测（下方结论卡）是冻结记录，原样保留。历史页链接指向
+          历史页对应批次锚点（#pred-2026-12-03 形式）。已结算旧场次的
+          单场页由归档批次静态生成，不再 404。 */}
       {isFinished && lc && lc.finalScore !== null && (
         <section className="final-score-strip" aria-label="终场比分">
           <p>
@@ -852,8 +883,8 @@ export default async function MatchDetailPage({
       />
 
       <p>
-        数据状态：{statusLabel(status.status)} · 数据日期：{status.date} · 冻结批次：
-        {batch.batch_id}
+        数据状态：{statusLabel(status.status)} · 数据日期：{sourceBatchDate} · 冻结批次：
+        {sourceBatchId}
       </p>
     </main>
   );

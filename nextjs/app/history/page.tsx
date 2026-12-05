@@ -141,7 +141,7 @@ function FormalSettlementBatchSection({ batch }: { batch: FormalSettlementBatch 
     return [m.label, `${m.hits}/${m.n}`, hit, rps, ll, brier] as const;
   });
   return (
-    <section>
+    <section id={batch.batchId}>
       <h3>{batch.batchId}</h3>
       <p>
         结算轮次 {batch.settlementRun} · 结算完成 {batch.settledAtBeijing} · 已结算{" "}
