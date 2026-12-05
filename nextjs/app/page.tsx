@@ -23,9 +23,11 @@
 // placeholder before; r2 §2.2 maps it to the site-wide top clock).
 import Link from "next/link";
 import { getFrozenData, statusLabel } from "@/lib/contracts";
+import { splitByLifecycle } from "@/lib/lifecycle";
 import { groupFixturesByMatchday } from "@/lib/matchday";
 import { LiveClock } from "./components/LiveClock";
 import { LiveTicker } from "./components/LiveTicker";
+import { FinishedMatchList } from "./components/FinishedMatchList";
 import { PortalMatchday } from "./components/PortalMatchday";
 
 /** Contract shortcut page number → new Next.js route (r2 §4.2).
@@ -105,7 +107,11 @@ const zh = (s: string): string => MODEL_STATE_ZH[s] ?? s;
 export default function HomePage() {
   const { status, fixtures, batch, homepage, dataReady } = getFrozenData();
   const banner = bannerFor(status.status);
-  const groups = groupFixturesByMatchday(fixtures);
+  // M10（2026-12-05）：首页按生命周期分区——"在售场次"只含未开赛场次，
+  // 已完赛场次进下方"已完赛 / 已结算"区。状态只读 match_lifecycle.json，
+  // 绝不以渲染时系统时间为准；无生命周期行的场次按未开赛处理（旧行为）。
+  const { unplayed, finished } = splitByLifecycle(fixtures);
+  const groups = groupFixturesByMatchday(unplayed);
   const shortcuts = homepage.shortcuts.map((s) => {
     const href = SHORTCUT_ROUTES[s.page];
     if (!href) {
@@ -189,10 +195,12 @@ export default function HomePage() {
         {fixtures.length > 0 && (
           <p className="coverage-note">
             官方清单在售 {homepage.listUsable.verifiedOnSaleMatches} 场，本批已出预测{" "}
-            {fixtures.length} 场。比赛按开球日期归属，见下方各比赛日分组。
+            {fixtures.length} 场{finished.length > 0 ? `，其中 ${finished.length} 场已完赛，见下方“已完赛 / 已结算”区` : ""}
+            。比赛按开球日期归属，见下方各比赛日分组。
           </p>
         )}
-        {fixtures.length > 0 && <LiveTicker fixtures={fixtures} />}
+        {unplayed.length > 0 && <LiveTicker fixtures={unplayed} />}
+        {unplayed.length === 0 && fixtures.length > 0 && <p>本批预测场次均已完赛，见下方“已完赛 / 已结算”区。</p>}
         {fixtures.length === 0 && <p>当前没有在售比赛。</p>}
         {groups.map((g, i) => (
           <PortalMatchday
@@ -244,6 +252,21 @@ export default function HomePage() {
           </section>
         )}
       </section>
+
+      {/* M10（2026-12-05）：已完赛 / 已结算区。终场比分与方向对错来自
+          match_lifecycle.json（ESPN 终场比分 + 正式结算账本）；按开球时间
+          倒序；每行链向历史页对应批次（M3 接线包未推，暂链历史页本身带
+          批次参数，锚点待 M3 推送后复核）。赛前预测内容不在此重复，单场
+          页原样保留。无已完赛场次时整区省略。 */}
+      {finished.length > 0 && (
+        <section aria-label="已完赛 / 已结算">
+          <h2>已完赛 / 已结算（{finished.length} 场）</h2>
+          <p className="coverage-note">
+            以下场次已经完赛，不再在售。终场比分与方向对错以正式结算账本为准，赛前预测见单场页。
+          </p>
+          <FinishedMatchList fixtures={finished} />
+        </section>
+      )}
 
       {/* UI fix 2026-12-03 (round 5, issue 6): the "数据状态" section is
           the most important of the three folded sections (it carries the

@@ -27,7 +27,9 @@
 // the generator's fail-closed checks make a missing field in a new batch
 // impossible.
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import { getFrozenData, statusLabel } from "@/lib/contracts";
+import { historyHref, lifecycleFor } from "@/lib/lifecycle";
 import { countOverPredicted } from "@/lib/calibration";
 import { buildFivePlayMarkets } from "@/lib/five-plays";
 import { Kickoff } from "@/app/components/Kickoff";
@@ -218,6 +220,13 @@ export default async function MatchDetailPage({
   // batch predates the amendment — the rows/section are omitted then,
   // never a placeholder.
   const delta = wdl ? modelMarketDelta(wdl.pure_model, wdl.market_implied) : null;
+  // M10（2026-12-05）：生命周期状态只读 match_lifecycle.json（M9 派生
+  // 文件），绝不以渲染时系统时间为准。已完赛态在结论卡之上显示终场
+  // 比分横条；已结算态追加方向对错行与历史页结算链接。赛前预测内容
+  // （结论卡及以下）原样保留，不得改写或隐藏。
+  const lc = lifecycleFor(fixture.match_id);
+  const isFinished = lc !== null && lc.state !== "UNPLAYED";
+  const isSettled = lc !== null && lc.state === "SETTLED" && lc.settlement !== null;
   const amps = wdl
     ? computableAmplifiers(mi, wdl.pure_model, wdl.market_implied)
     : null;
@@ -246,6 +255,31 @@ export default async function MatchDetailPage({
         {fixture.on_sale ? "在售" : "未在售"} | 销售截止：
         {fixture.sale_cutoff ? <Kickoff iso={fixture.sale_cutoff} /> : "无数据"}
       </p>
+
+      {/* M10（2026-12-05）：终场比分横条，置于结论卡之上、不遮挡结论卡。
+          比分与对错来自 match_lifecycle.json（ESPN 终场比分 + 正式结算账本）；
+          赛前预测（下方结论卡）是冻结记录，原样保留。历史页链接指向真实存在
+          的历史页（带批次参数）；M3 接线包未推，逐行锚点待 M3 推送后复核。 */}
+      {isFinished && lc && lc.finalScore !== null && (
+        <section className="final-score-strip" aria-label="终场比分">
+          <p>
+            <b>{lc.stateZh}</b> · 终场比分：{fixture.home.name}{" "}
+            <span className="num">{lc.finalScore}</span> {fixture.away.name}
+            {lc.finalWdlZh ? `（${lc.finalWdlZh}）` : ""}
+          </p>
+          {isSettled && lc.settlement ? (
+            <p>
+              方向对错：纯模型方向 {lc.settlement.m0DirectionZh}，
+              {lc.settlement.m0Hit ? "命中" : "未命中"} ·{" "}
+              <Link href={historyHref(lc)}>
+                查看历史页结算（{lc.settlement.batchId}）→
+              </Link>
+            </p>
+          ) : (
+            <p>结算尚未完成，结算后见历史页。</p>
+          )}
+        </section>
+      )}
 
       {/* Round 11: verdict card — every row is one frozen fact, numbers
           ride in .num spans (white-space: nowrap) so they never break

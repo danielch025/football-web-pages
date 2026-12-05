@@ -11,6 +11,7 @@
 // itself, and its legs come from frozen fixtures only.
 import Link from "next/link";
 import { getFrozenData, statusLabel } from "@/lib/contracts";
+import { lifecycleFor } from "@/lib/lifecycle";
 import { fixtureToParlayFixture } from "@/lib/parlay-calculator";
 import { ParlayBuilder } from "@/app/components/ParlayBuilder";
 
@@ -36,7 +37,17 @@ export default function PicksPage() {
   const gatesMet =
     picks.hardGates.length === 5 && picks.hardGates.every((g) => g.status === "MET");
   const showBuilder = dataReady && fixtures.length > 0 && gatesMet;
-  const parlayFixtures = showBuilder ? fixtures.map((f) => fixtureToParlayFixture(f)) : [];
+  // M10（2026-12-05）推荐口径（写死）：推荐只准用未开赛场次；已完赛 /
+  // 已结算场次不得进入推荐。状态只读 match_lifecycle.json；无生命周期
+  // 行的场次按未开赛处理。门禁未闭合、页面仍是诚实空状态，不加推荐内容。
+  const parlayFixtures = showBuilder
+    ? fixtures
+        .filter((f) => {
+          const e = lifecycleFor(f.match_id);
+          return e === null || e.state === "UNPLAYED";
+        })
+        .map((f) => fixtureToParlayFixture(f))
+    : [];
   const unmetGates = picks.hardGates.filter((g) => g.status !== "MET");
   const unmetNames = unmetGates.map((g) => GATE_NAMES_ZH[g.id] ?? g.id);
   const emptyHeadline =
@@ -78,6 +89,7 @@ export default function PicksPage() {
           </p>
           <p className="empty-state-sub">No recommendations.</p>
           <p>当前没有可发布的推荐。</p>
+          <p>口径：推荐只准用待赛果确认场次；已完赛场次不进入推荐。</p>
           <p>
             <Link href="/matches/">查看在售比赛 →</Link>
           </p>
@@ -126,6 +138,7 @@ export default function PicksPage() {
           <p>
             五硬门槛已全部通过，当前唯一可用轨道为纯模型 M0。下方为串关计算器（只作计算器，不直接给推荐）：
             腿只能从 A 档选，每腿期望须大于 0，二串期望须大于 +10%，联合校准命中率须 ≥ 30%。
+            口径：推荐只准用待赛果确认场次；已完赛场次不进入推荐。
           </p>
           <ParlayBuilder fixtures={parlayFixtures} />
         </>

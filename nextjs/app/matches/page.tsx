@@ -10,13 +10,20 @@
 // homepage (Step 6) reuses the same components.
 import Link from "next/link";
 import { getFrozenData, statusLabel } from "@/lib/contracts";
+import { splitByLifecycle } from "@/lib/lifecycle";
 import { groupFixturesByMatchday } from "@/lib/matchday";
 import { LiveTicker } from "@/app/components/LiveTicker";
+import { FinishedMatchList } from "@/app/components/FinishedMatchList";
+import { MatchStateFilter } from "@/app/components/MatchStateFilter";
 import { PortalMatchday } from "@/app/components/PortalMatchday";
 
 export default function MatchesPage() {
   const { status, fixtures, batch, homepage } = getFrozenData();
-  const groups = groupFixturesByMatchday(fixtures);
+  // M10（2026-12-05）：同首页分区逻辑——未开赛场次按比赛日分组，已完赛 /
+  // 已结算场次各成一区（开球时间倒序），并加状态筛选。状态只读
+  // match_lifecycle.json，绝不以渲染时系统时间为准。
+  const { unplayed, finishedOnly, settled } = splitByLifecycle(fixtures);
+  const groups = groupFixturesByMatchday(unplayed);
   // UI fix 2026-12-03 (round 4, issue 7): the page listed only the matches
   // this batch predicted. The on-sale matches it did NOT predict must be
   // accounted for by number, teams and reason. verified = on-sale matches
@@ -45,7 +52,6 @@ export default function MatchesPage() {
       <p>
         数据日期：{status.date} · 冻结批次：{batch.batch_id} · 已出预测 {fixtures.length} 场
       </p>
-      {fixtures.length > 0 && <LiveTicker fixtures={fixtures} />}
       {status.status === "DATA_NOT_READY" && (
         <p>
           官方在售清单暂未接通，当前没有可展示的在售比赛，也无法展示任何预测。
@@ -55,17 +61,53 @@ export default function MatchesPage() {
       {status.status !== "DATA_NOT_READY" && fixtures.length === 0 && (
         <p>当前没有在售比赛。</p>
       )}
-      {groups.map((g, i) => (
-        <PortalMatchday
-          key={g.key}
-          id={g.key}
-          fixtures={g.fixtures}
-          title={g.title}
-          description={`${g.fixtures.length} 场 · 按体彩编号排序`}
-          showAllLink={false}
-          showGuide={i === 0}
+      {fixtures.length > 0 && (
+        <MatchStateFilter
+          counts={{
+            unplayed: unplayed.length,
+            finished: finishedOnly.length,
+            settled: settled.length,
+          }}
+          unplayed={
+            <>
+              <LiveTicker fixtures={unplayed} />
+              {groups.map((g, i) => (
+                <PortalMatchday
+                  key={g.key}
+                  id={g.key}
+                  fixtures={g.fixtures}
+                  title={g.title}
+                  description={`${g.fixtures.length} 场 · 按体彩编号排序`}
+                  showAllLink={false}
+                  showGuide={i === 0}
+                />
+              ))}
+            </>
+          }
+          finished={
+            finishedOnly.length > 0 ? (
+              <section aria-label="已完赛（未结算）">
+                <h2>已完赛（未结算）</h2>
+                <p className="coverage-note">
+                  以下场次已经完赛、结算尚未完成，按开球时间倒序。
+                </p>
+                <FinishedMatchList fixtures={finishedOnly} />
+              </section>
+            ) : null
+          }
+          settled={
+            settled.length > 0 ? (
+              <section aria-label="已结算">
+                <h2>已结算</h2>
+                <p className="coverage-note">
+                  以下场次已完赛且已结算，终场比分与方向对错以正式结算账本为准，按开球时间倒序。
+                </p>
+                <FinishedMatchList fixtures={settled} />
+              </section>
+            ) : null
+          }
         />
-      ))}
+      )}
       {status.status === "DATA_READY" && missingCount > 0 && (
         <section aria-label="在售未出预测">
           <h2>在售未出预测（{missingCount} 场）</h2>

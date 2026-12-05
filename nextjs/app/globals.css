@@ -3881,3 +3881,33 @@ a.portal-live-row:hover { background: var(--accent-dim); }
   color: var(--ink-soft); font-size: 13px; line-height: 1.5;
 }
 .portal-match-extra .num { white-space: nowrap; }
+
+/* --- M10 (2026-12-05): 比赛生命周期展示层。状态、比分、对错全读
+   match_lifecycle.json（lib/lifecycle），样式只做呈现、不产生状态。 --- */
+.lifecycle-badge {
+  display: inline-block; padding: 1px 8px; border: 1px solid var(--accent);
+  border-radius: 999px; color: var(--accent);
+}
+.finished-score { font-size: 20px; font-weight: 700; text-align: center; }
+.finished-score .num { white-space: nowrap; }
+.finished-result {
+  grid-column: 1 / -1; margin: 8px 0 0; color: var(--ink-soft);
+  font-size: 13px; line-height: 1.5;
+}
+.finished-result .num { white-space: nowrap; }
+.finished-history-link { margin: 6px 0 0; font-size: 13px; }
+.final-score-strip {
+  margin: 16px 0; padding: 14px 16px; border: 1px solid var(--rule-strong);
+  border-radius: 8px; background: var(--panel);
+}
+.final-score-strip p { margin: 6px 0; font-size: 15px; line-height: 1.6; }
+.final-score-strip .num { white-space: nowrap; font-weight: 700; }
+.match-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+.match-filter button {
+  padding: 6px 14px; border: 1px solid var(--rule-strong); border-radius: 999px;
+  background: transparent; color: var(--ink); font-size: 14px; cursor: pointer;
+}
+.match-filter button[aria-pressed="true"] {
+  background: var(--accent); border-color: var(--accent);
+  color: var(--button-ink); font-weight: 650;
+}
