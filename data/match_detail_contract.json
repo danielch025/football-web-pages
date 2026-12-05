@@ -6,7 +6,7 @@
     },
     "DATA_READY": {
       "condition": "All hard DATA_READY gates pass (see data_ready_gates).",
-      "render": "Five plays from the frozen matrix, tracks kept separate. DATA_READY batch 2026-12-04 (pred-2026-12-04, 22 fixtures); sale cutoff is not provided by the official bodies (sale_cutoff null, shown as 无数据)."
+      "render": "Five plays from the frozen matrix, tracks kept separate. DATA_READY batch 2026-12-05 (pred-2026-12-05, 29 fixtures); sale cutoff is not provided by the official bodies (sale_cutoff null, shown as 无数据)."
     },
     "SOURCE_UNAVAILABLE": {
       "condition": "Interface failure (see failure_mapping).",
@@ -18,6 +18,18 @@
     }
   },
   "changelog": [
+    {
+      "basis": "Prediction batch pred-2026-12-05 (capture v26-20261205-114634-e5e61b, 29 fixtures).",
+      "changes": [
+        "Refreshed to batch pred-2026-12-05: five_plays_layout values_now updated to the new 29-fixture frozen values.",
+        "sale cutoff remains unavailable from the official bodies.",
+        "Amendment 1a/1b: frozen status.json match entries gain probabilities.total_goals_three_band (0-1/2-3/4+ band distribution) and model_inputs {elo_home, elo_away, lambda_home, lambda_away, elo_source} (verbatim from the supplement; fail-closed per-match checks in the generator).",
+        "Amendment M6 narrative v1.5 (GPT conditional approval 2026-12-03): frozen status.json match entries may carry a narrative block (researcher manuscript merged verbatim, fail-closed; field definitions, limits and GPT conditions A/B in md.narrative).",
+        "Amendment v1.6 lifecycle (GPT approval 2026-12-05, v1.9 design draft APPROVED): frozen status.json match_detail contract gains md.lifecycle definition block (states/rules/display_priority/sources/missing_handling/changelog; field spec per v1.9 design draft section 2); lifecycle DATA stays in the derived file match_lifecycle.json (MATCH_LIFECYCLE_V1_1), never in the frozen batch (route A)."
+      ],
+      "date": "2026-12-05",
+      "version": "1.6"
+    },
     {
       "basis": "Prediction batch pred-2026-12-04 (capture v26-20261204-115834-0631a1, 22 fixtures).",
       "changes": [
@@ -123,7 +135,7 @@
       ],
       "note": "Research model with an extra first-half split assumption (unified first-half share split, alpha_home=0.4594, alpha_away=0.4397, warm-up fit), not derived directly from the full-time matrix. alpha_home/alpha_away are research parameters, not match predictions. Never a formal recommendation; never in the main settlement table.",
       "status": "RESEARCH_ONLY",
-      "values_now": "22 场有冻结 9 类最多一项（研究模型，仅供参考）"
+      "values_now": "29 场有冻结 9 类最多一项（研究模型，仅供参考）"
     },
     "handicap": {
       "fields": [
@@ -131,7 +143,7 @@
         "bet365_reference_line"
       ],
       "note": "Official line and Bet365 reference line are shown in separate rows. The reference line is the Bet365 closing AH line rounded with Python round() (half-to-even); it is a RESEARCH reference line, not the official sporttery line. Official handicap play is DATA_NOT_READY.",
-      "values_now": "官方让球线 22 场有值；让球概率仍无数据（不用胜平负概率代替）"
+      "values_now": "官方让球线 29 场有值；让球概率仍无数据（不用胜平负概率代替）"
     },
     "score_31": {
       "fields": [
@@ -141,7 +153,7 @@
         "top3_probs"
       ],
       "note": "Top1/Top3 rank all 31 class probabilities; an 'other' class can be top1.",
-      "values_now": "22 场有冻结 31 类头名/前三"
+      "values_now": "29 场有冻结 31 类头名/前三"
     },
     "total_goals_8": {
       "fields": [
@@ -149,7 +161,7 @@
         "top_p"
       ],
       "note": "8 bands: 0, 1, 2, 3, 4, 5, 6, 7+.",
-      "values_now": "22 场有冻结 8 档最多一档"
+      "values_now": "29 场有冻结 8 档最多一档"
     },
     "total_goals_three_band": {
       "fields": [
@@ -158,7 +170,7 @@
         "band_4_plus"
       ],
       "note": "Three-band total-goals distribution (0-1 / 2-3 / 4+), copied verbatim from the batch supplement (three_band.bands). A band distribution, NOT the exact-count mode in total_goals_8: the two are labelled separately and never merged into one indicator. Each band: finite number in [0,1]; the three sum to 1 within 0.001. The argmax band — on an exact tie, the set of max bands — must contain the total_goals_top exact-count mode (0/1 -> 0-1, 2/3 -> 2-3, 4/5/6/7+ -> 4+). Frozen values keep the supplement's raw numbers (never rounded to percentages first); percentages are formatted to one decimal in the UI only. Missing handling: absent on batches predating v1.4; the generator's fail-closed checks make a missing field in a v1.4 batch impossible; the site omits the three-band text when absent.",
-      "values_now": "22 场有冻结三档总进球分布（0-1/2-3/4+）"
+      "values_now": "29 场有冻结三档总进球分布（0-1/2-3/4+）"
     },
     "win_draw_lose": {
       "fields": [
@@ -168,7 +180,7 @@
         "M3_fusion_22_78"
       ],
       "note": "Four tracks shown separately with their labels on every probability. M1 is market-implied, NOT a pure model probability. M2/M3 are experiment parameters, not match predictions and not recommended weights: M2 = pure model 50% / market 50% (experimental baseline); M3 = pure model 22% / market 78% (per code 0.22*M0 + 0.78*M1, experimental).",
-      "values_now": "22 场有冻结四轨概率（M0/M1/M2/M3 分开）"
+      "values_now": "28 场四轨 + 1 场仅 M0（无市场赔率，无法校准）"
     }
   },
   "identity_rules": [
@@ -179,6 +191,118 @@
     "Both team ids must belong to the stated league's registry for the stated season (team-league membership hard check); a syntactically valid id with a team from another league or another season is IDENTITY_MISMATCH."
   ],
   "interface": "PLAY_LAYER_INTERFACE_STEP7 v1.0",
+  "lifecycle": {
+    "changelog": "Revision basis: GPT verdict on the v1.7 design draft (conversation 6b1376d5); M9 record, B07-revised edition; derived file version MATCH_LIFECYCLE_V1_1.",
+    "display_priority": {
+      "note": "on_sale keeps only the pre-match sale fact from the batch; it is not a live sale state and must never be reused as a lifecycle state. FINISHED and SETTLED are unconditionally removed from the on-sale zone; lifecycle decides whether a match has finished or settled. UNPLAYED must never be presented as a live 'not started yet' or 'currently on sale' fact."
+    },
+    "field_spec": {
+      "espn_event_id": {
+        "required": "Required when FINISHED / SETTLED",
+        "type": "string or null"
+      },
+      "espn_mapping_gap": {
+        "note": "Always boolean, never null",
+        "required": true,
+        "type": "boolean"
+      },
+      "espn_result_file": {
+        "required": "Required when FINISHED / SETTLED, no null exception",
+        "type": "string or null"
+      },
+      "final_score": {
+        "required": "Required when FINISHED / SETTLED; must be null when UNPLAYED",
+        "type": "string or null"
+      },
+      "final_wdl": {
+        "required": "Same presence as final_score",
+        "type": "string or null",
+        "values": [
+          "home",
+          "draw",
+          "away"
+        ]
+      },
+      "settlement": {
+        "required": "Required when SETTLED",
+        "type": "object or null"
+      },
+      "state": {
+        "required": true,
+        "type": "string",
+        "values": [
+          "UNPLAYED",
+          "FINISHED",
+          "SETTLED"
+        ]
+      },
+      "state_zh": {
+        "required": true,
+        "type": "string",
+        "values": [
+          "待赛果确认",
+          "已完赛",
+          "已结算"
+        ]
+      }
+    },
+    "fields": [
+      "state",
+      "state_zh",
+      "final_score",
+      "final_wdl",
+      "espn_event_id",
+      "espn_result_file",
+      "settlement",
+      "espn_mapping_gap"
+    ],
+    "missing_handling": "UNPLAYED: final_score, final_wdl, espn_event_id, espn_result_file and settlement are null; keys are never omitted. espn_mapping_gap is always boolean, never null. espn_mapping_gap=true only blocks the ESPN key-matched FINISHED judgement; it never blocks a ledger SETTLED judgement (SETTLED takes the section 4.7 event_id route). A valid SETTLED ledger record always wins over a mapping gap. Never invent a mapping.",
+    "note": "Lifecycle field spec and rules (v1.9 design draft sections 2-4). The contract is the authoritative DEFINITION of the lifecycle object; the authoritative live DATA is the derived file match_lifecycle.json (MATCH_LIFECYCLE_V1_1). Frozen batches never carry lifecycle data (route A).",
+    "rules": {
+      "espn_evidence_required": "FINISHED / SETTLED rows must carry espn_event_id and espn_result_file, verifiable against a frozen ESPN file; no null exception. Missing or inconsistent evidence fails the whole batch (fail-closed).",
+      "event_id_route": "A SETTLED row with no TEAM_MAP key match (gap) but with espn_event_id in the ledger: look the event up by event_id across all frozen ESPN result files; the event must be post + completed and its ESPN score must equal the ledger actual.full_time, or the whole batch fails. No TEAM_MAP is needed for this route.",
+      "final_state_reading": "Identical to settle.py settle_fixtures(): read ev.status.type; state == 'post' and completed is True (strict identity, not truthiness). The copy at competitions[0].status.type never takes part in the final-whistle judgement.",
+      "finished_multi_file": "Same ESPN event key in several frozen files with several post + completed finals: consistency gate first (any difference in home_goals, away_goals or event_id fails the whole batch); then a top-level file beats amendment- copies; then the smallest result_file lexicographically. The choice is order-independent.",
+      "hard_rules": [
+        "No live in-progress state: no live match data source, no guessing.",
+        "State is judged only from frozen match data, ESPN final files and the formal settlement ledger, never from the render-time system clock.",
+        "A match past kickoff with no final evidence on file stays UNPLAYED (待赛果确认); never guess a score, never claim it has not started."
+      ],
+      "priority": "1. Ledger has a SETTLED row -> SETTLED. 2. Else a frozen ESPN file has a post + completed final -> FINISHED. 3. Else UNPLAYED. Judgement inputs are only the frozen batch kickoff time and the frozen files (ESPN result files, settlement ledger); never the render-time system clock; never kickoff + 90 minutes.",
+      "settled_score_source": "SETTLED: find the ESPN evidence first (key match or the section 4.7 event_id route), check the ledger actual for consistency, then assign final_score from the ESPN record (home_goals-away_goals) and derive final_wdl from the ESPN final score. The ledger actual is a consistency check only, never the assignment source. settlement is copied from the formal ledger.",
+      "stickiness": "Final-whistle state is sticky: any file showing post + completed makes the event final; a pre state in another file never overrides it. Two final records with different scores or event_ids fail the whole batch."
+    },
+    "settlement_fields": [
+      "batch_id",
+      "ledger_file",
+      "settled_at_utc",
+      "settlement_run",
+      "m0_direction",
+      "m0_hit",
+      "score_top1_predicted",
+      "score_top1_hit"
+    ],
+    "sources": {
+      "final_score": "Frozen ESPN result files under settlement/results/ (only source).",
+      "settlement": "Formal settlement ledger under settlement/ledger/ (only source).",
+      "team_map": "settle.py TEAM_MAP (frozen mapping, NOT copied into this contract). Version ids: settle.py full file SHA-256 f7dd5fb2e6600133e23c466e02b92ef44205499482099cd47424cfbd28b4be61; TEAM_MAP literal block (lines 136-161) SHA-256 3d91c831d55987dd21f5a17ab45660709c4a3f04b581dc97581fbd1ffc85dba4; 38 entries."
+    },
+    "states": {
+      "FINISHED": {
+        "definition": "A frozen ESPN result file carries a post + completed event with a final score for this match, and the settlement ledger has no row for it yet.",
+        "zh": "已完赛"
+      },
+      "SETTLED": {
+        "definition": "The formal settlement ledger has a SETTLED row for this match. Final score plus pure-model direction hit/miss, with a link to the history-page settlement row of the same batch.",
+        "zh": "已结算"
+      },
+      "UNPLAYED": {
+        "definition": "No valid final-whistle evidence and no settlement ledger row. Means 'no valid final result or settlement record yet', NOT 'the match has not started'. A match past kickoff with no final result on file stays in this state.",
+        "zh": "待赛果确认"
+      }
+    },
+    "values_now": "生命周期状态不在冻结批次内，见派生文件 match_lifecycle.json（MATCH_LIFECYCLE_V1_1），按 match_id 关联"
+  },
   "model_inputs": {
     "fields": [
       "elo_home",
@@ -188,7 +312,86 @@
       "elo_source"
     ],
     "note": "V1 model inputs, copied verbatim from the batch supplement (NOT recomputed, NOT a new prediction): Elo ratings and V1 expected goals λ. Elo source per match: theopenmodel elo-ratings.csv (ClubElo base + base Elo step, results through 2026-11-29) for teams in the 96-team table; teams outside it use the ClubElo 2026-08-31 snapshot supplement (about 3 months stale, reference only) — the per-match elo_source string records which source applies. If home and away sources ever differ, a single elo_source cannot express it and per-side source fields must be added (no mixed writing). Elo: finite numbers, shown to one decimal. λ: finite POSITIVE numbers, shown to two decimals; this is the site V1 λ, never the daily report λ v5. elo_source: non-empty, verbatim. Missing handling: absent/null on batches predating v1.4; the generator's fail-closed checks make a missing field in a v1.4 batch impossible; the site omits the Elo row when absent.",
-    "values_now": "22 场有冻结 Elo 与 V1 λ"
+    "values_now": "29 场有冻结 Elo 与 V1 λ"
+  },
+  "narrative": {
+    "amendments": {
+      "note": "Append-only array inside the frozen entry (scheme (a); no seventh frozen file). Each record: {amendment_id, amended_at (ISO-8601), reason, source, changes [{path, before, after}]} with a non-empty changes array — a record with only a description is rejected. Amendable paths: five_elements.tactics/squad/environment/home_away/motivation, outside_voices.consensus/dissent, upset_script, odds_change.text, rankings.home/away.rank/points, amplifiers.summary. League names and amplifier items are NOT amendable. before must equal the current frozen value exactly; after passes the same length and forbidden-phrase checks. Amendment ids are unique; the morning original is permanently retained (recoverable from the first record's before values plus the pre-amendment frozen batch). Every amend is a NEW frozen revision: status SHA recomputed, manifest updated with previous_status_sha256 and a revision number, re-verified and re-bound; the old SHA, content and version stay traceable. The page shows the current text; revision history is folded by default and shows time, reason, field and before/after when expanded; no history section when there are no records."
+    },
+    "amplifiers": {
+      "fields": [
+        "triggered_count",
+        "items",
+        "summary",
+        "caliber"
+      ],
+      "note": "Exactly 10 items, ids 1-10, with frozen names (1 总进球期望低, 2 实力差小, 3 强队 3 天内第二场, 4 强队轮换, 5 动机不对称, 6 风格错配, 7 弱队主场, 8 场地/天气劣化, 9 强队核心缺阵, 10 模型–市场差). Each item: name at most 20 code points, triggered is boolean and must equal (count > 0); count is 0 or 1, except id 10 which is 0, 1 or 2; triggered_count equals the sum of item counts. summary is at most 200 code points and must name every triggered item and contain the triggered count. caliber is the fixed generator string stating the site caliber (体彩 market M1 and site V1 expected goals; not the daily report's European-market caliber). Three items are cross-checked by the generator against the frozen fixture (GPT condition B; direction = argmax of pure-model M0): id 1 counts 1 iff lambda_home + lambda_away < 2.3; id 2 counts 1 iff |lambda_home - lambda_away| < 0.4; id 10 counts 0 iff |M0-M1| < 10.0, 1 iff in [10.0, 20.0), 2 iff >= 20.0 (percentage points, 体彩 market M1). The other 7 items are researcher-supplied. Any mismatch aborts the whole batch."
+    },
+    "fail_closed": "Tier-2 failures abort the whole batch: wrong types, over-limit lengths, forbidden tier-label phrases, rankings type/consistency violations, amplifier cross-check mismatches, odds_change number mismatches, duplicate match_id in the source, invalid source JSON, missing source file. Non-zero exit, no output files, no manifest update.",
+    "fields": [
+      "source",
+      "five_elements",
+      "outside_voices",
+      "upset_script",
+      "rankings",
+      "odds_change",
+      "amplifiers",
+      "amendments"
+    ],
+    "five_elements": {
+      "fields": [
+        "tactics",
+        "squad",
+        "environment",
+        "home_away",
+        "motivation"
+      ],
+      "limit_code_points": 400,
+      "note": "Five independent text segments (tactics / squad / environment / home_away / motivation), each at most 400 code points. A missing, null or empty segment is omitted. Forbidden tier-label phrases ([ABC]档, 禁胆, 结构性冷门风险) are rejected anywhere in these segments."
+    },
+    "missing_handling": "A match with no manuscript entry carries no narrative block; a missing, null or empty sub-block is omitted. The page omits the whole narrative section when the block is absent, and never writes '无数据' for narrative. Manuscript entries for matches outside the batch are skipped with a WARNING (listed in the supplement), not a batch failure.",
+    "note": "Narrative text for a match, from the researcher's daily manuscript (same source as the daily report's per-match cards). All text is copied verbatim from the manuscript by the generator; the generator never rewrites it. Numbers (probabilities, Elo, expected goals) stay on the conclusion card (site V1) and are never taken from the narrative. Length counting: Unicode code points — Python len(text), JavaScript Array.from(text).length; punctuation, spaces and newlines count; UTF-8 bytes do not. No truncation, no silent compression; each segment is checked separately; any over-limit segment aborts the WHOLE batch (no output files, no manifest update).",
+    "odds_change": {
+      "fields": [
+        "text",
+        "had_prev",
+        "had_now",
+        "prev_batch"
+      ],
+      "limit_code_points_text": 200,
+      "note": "'上一版' is the same match's frozen official odds in the previous batch (live base first, then archive, excluding this batch). had_now must equal this batch's frozen official odds; had_prev must equal the previous-batch frozen odds (per side, exact). A match with no previous frozen record must omit odds_change. Unchanged odds: text is exactly '赔率无变化'. Changed odds: text contains '→' and both the previous and current odds (two decimals) for each changed side. text is at most 200 code points."
+    },
+    "outside_voices": {
+      "fields": [
+        "consensus",
+        "dissent"
+      ],
+      "limit_code_points": 300,
+      "note": "Two text segments (consensus / dissent), each at most 300 code points. Same forbidden phrases as five_elements; a missing, null or empty segment is omitted."
+    },
+    "rankings": {
+      "fields": [
+        "home",
+        "away",
+        "note"
+      ],
+      "note": "Home and away sides, each {league_name, rank, points, verification_status, verified_via?}; note at most 100 code points. GPT condition A: rank/points are integers or null ONLY, never strings; UNVERIFIED requires rank and points null (the page shows 未核实); VERIFIED requires integer rank >= 1 and points >= 0. Cup matches use the team's league ranking and league_name must name the league, never presented as a cup ranking. Home and away must both be present when rankings is present."
+    },
+    "rendering": "Narrative section titled '本场分析', after the risk notes and before the five-play fold; block order: rankings, odds_change, five_elements, outside_voices, upset_script, amplifiers. Full text shown, never summarised. Source line in small print: analysis text is from the day's manuscript, same source as the daily report's per-match cards; numbers are on the conclusion card (site V1). An amended entry shows '已修订 · <latest amended_at>'.",
+    "source": {
+      "fields": [
+        "manuscript_id",
+        "manuscript_file",
+        "sha256",
+        "batch_id"
+      ],
+      "note": "Traceability (GPT condition B): manuscript_id is a non-empty string (at most 100 code points); manuscript_file is the researcher manuscript file name (string or null); sha256 is the SHA-256 of the manuscript file itself, computed by the generator at merge time; batch_id is the manuscript's batch (string or null). The generator verifies the frozen block equals the manuscript field-for-field."
+    },
+    "upset_script": {
+      "limit_code_points": 200,
+      "note": "One text segment, at most 200 code points. Upset script only, no tier label (decision 3): forbidden phrases are [ABC]档, 禁胆, 结构性冷门风险, 最危险, 条放大器, 干净胆. A missing, null or empty script is omitted."
+    },
+    "values_now": "本批无研究员源稿，未冻结叙事"
   },
   "page_states": {
     "IDENTITY_MISMATCH": {
@@ -285,5 +488,5 @@
   },
   "state": "REAL_PREDICTION",
   "updated_at_rule": "Updated time is split into official_last_update_time / last_successful_fetch_at / server_generated_at. Display only the official value when present. Never build/system time. All three are null here, so the page shows '无数据'. Freshness is a dual check (see freshness_thresholds): official_last_update_time missing means UNCONFIRMED, do not publish.",
-  "version": "1.4"
+  "version": "1.6"
 }

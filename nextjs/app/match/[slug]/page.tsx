@@ -180,6 +180,23 @@ export default async function MatchDetailPage({
       ? fixture.official_odds[headline.direction]
       : null;
   const mi = fixture.model_inputs ?? null;
+  // M4 P0 (M0-only, 2026-12-04, 用户拍板 D1): Elo 在、无胜平负赔率 →
+  // 只出纯模型 M0。冻结层的标记就是 market_implied 为 null（设计文档 §2：
+  // null 本身就是标记）；supplement 的 model_only 标记不进冻结合同，
+  // 渲染层只认冻结字段。全轨场（market_implied 非 null）此分支永不触发。
+  const isModelOnly = wdl !== null && wdl.market_implied === null;
+  const m0Direction: WdlKey | null =
+    isModelOnly && wdl
+      ? (Object.keys(wdl.pure_model) as WdlKey[]).reduce((a, b) =>
+          wdl.pure_model[a] >= wdl.pure_model[b] ? a : b,
+        )
+      : null;
+  const m0DirectionPct: number | null =
+    wdl && m0Direction !== null ? wdl.pure_model[m0Direction] : null;
+  // 极端值提示：方向侧进球期望 ≥ 4 才写（拜仁主队 4.85 为直播至今最极端
+  // 的单场 λ；低于此值不写极端提示，避免把普通场说成极端）。
+  const m0DirSide =
+    m0Direction === "home" ? "主队" : m0Direction === "away" ? "客队" : null;
   // Round 13: the frozen narrative block (phase 2, contract v1.5), or
   // null when the batch predates the amendment or the match had no
   // manuscript entry — the whole "本场分析" section is omitted then.
@@ -188,6 +205,13 @@ export default async function MatchDetailPage({
   const eloAwayD = mi !== null ? parseFloat(mi.elo_away.toFixed(1)) : null;
   const lamHomeD = mi !== null ? parseFloat(mi.lambda_home.toFixed(2)) : null;
   const lamAwayD = mi !== null ? parseFloat(mi.lambda_away.toFixed(2)) : null;
+  const m0DirLambda: number | null =
+    m0Direction === "home" ? lamHomeD : m0Direction === "away" ? lamAwayD : null;
+  const eloGapAbs: number | null =
+    eloHomeD !== null && eloAwayD !== null
+      ? Math.abs(eloHomeD - eloAwayD)
+      : null;
+  const m0Extreme = m0DirLambda !== null && m0DirLambda >= 4;
   // Round 14 (M1 1c–1g): displayed |Δ| (from the displayed M0/M1),
   // expected value (from the displayed p_cal × official odds), the three
   // computable amplifiers and the computable stars. All null when the
@@ -239,6 +263,14 @@ export default async function MatchDetailPage({
                 {DIRECTION_LABEL[headline.direction]}{" "}
                 <span className="num">{(headline.pCal * 100).toFixed(1)}%</span>
                 （校准概率，由冻结纯模型与市场概率按冻结公式派生）
+              </>
+            ) : isModelOnly &&
+              m0Direction !== null &&
+              m0DirectionPct !== null ? (
+              <>
+                {DIRECTION_LABEL[m0Direction]}{" "}
+                <span className="num">{(m0DirectionPct * 100).toFixed(1)}%</span>
+                （仅模型概率，无市场赔率，无法校准）
               </>
             ) : (
               "无数据"
@@ -339,6 +371,19 @@ export default async function MatchDetailPage({
                   {fixture.official_handicap_line ?? "无数据"}
                 </span>
               </>
+            ) : isModelOnly ? (
+              <>
+                无胜平负赔率
+                {fixture.official_handicap_line ? (
+                  <>
+                    ，让球线{" "}
+                    <span className="num">{fixture.official_handicap_line}</span>{" "}
+                    见下方
+                  </>
+                ) : (
+                  "，无让球线"
+                )}
+              </>
             ) : (
               "无数据"
             )}
@@ -416,6 +461,43 @@ export default async function MatchDetailPage({
                   <>
                     ；{gapClause(eloHomeD, eloAwayD, "Elo ", 1)}，
                     {gapClause(lamHomeD, lamAwayD, "进球期望", 2)}。
+                  </>
+                ) : (
+                  "。"
+                )}
+              </>
+            ) : isModelOnly &&
+              m0Direction !== null &&
+              m0DirectionPct !== null ? (
+              <>
+                纯模型{DIRECTION_LABEL[m0Direction]}{" "}
+                <span className="num">{(m0DirectionPct * 100).toFixed(1)}%</span>
+                （仅模型概率，无市场赔率，无法校准）
+                {mi !== null &&
+                eloHomeD !== null &&
+                eloAwayD !== null &&
+                lamHomeD !== null &&
+                lamAwayD !== null ? (
+                  <>
+                    ；{gapClause(eloHomeD, eloAwayD, "Elo ", 1)}，
+                    {gapClause(lamHomeD, lamAwayD, "进球期望", 2)}。
+                    {m0Extreme &&
+                    m0DirLambda !== null &&
+                    m0DirSide !== null &&
+                    eloGapAbs !== null ? (
+                      <>
+                        {m0DirSide}进球期望{" "}
+                        <span className="num">{m0DirLambda.toFixed(2)}</span> 是 V1
+                        在约{" "}
+                        <span className="num">{Math.round(eloGapAbs)}</span> 分
+                        Elo 差下的极端值，
+                        {DIRECTION_LABEL[m0Direction]}{" "}
+                        <span className="num">
+                          {(m0DirectionPct * 100).toFixed(1)}%
+                        </span>{" "}
+                        宜按偏高理解。
+                      </>
+                    ) : null}
                   </>
                 ) : (
                   "。"

@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-04",
-  "detail": "来源批次 v26-20261204-115834-0631a1（北京日期 2026-12-04；批次抓取 11:58:34-11:58:41 北京时间；官方清单最后更新 2026-12-04 11:00:03）。单日批次数据，未经三日验证，用户自行验证。官方清单共 60 场：在售 41 场（22 场联赛已出 V1 预测，19 场未覆盖）；未开售 19 场（13 场五大联赛、2 场新增联赛、4 场其他联赛）。销售截止时间官方体未提供，sale_cutoff 为空。模型 V1（INTERNAL_ELO_V1），Elo 取 theopenmodel elo-ratings.csv（截至 2026-11-29 赛果）；补充评分（ClubElo 快照 2026-08-31）用于 Bielefeld、Dresden、Groningen、Molde、Sheffield United、Telstar、Viking、West Ham，约 3 个月未更新，仅供参考。",
+  "date": "2026-12-05",
+  "detail": "来源批次 v26-20261205-114634-e5e61b（北京日期 2026-12-05；批次抓取 11:46:34-11:46:40 北京时间；官方清单最后更新 2026-12-05 11:00:04）。单日批次数据，未经三日验证，用户自行验证。官方清单共 50 场：在售 50 场（29 场五大联赛（其中 1 场仅模型概率，无市场赔率）已出 V1 预测，21 场未覆盖）；未开售 0 场（0 场五大联赛、0 场其他联赛）。销售截止时间官方体未提供，sale_cutoff 为空。模型 V1（INTERNAL_ELO_V1），Elo 取 theopenmodel elo-ratings.csv（截至 2026-11-29 赛果）。",
   "fields_checked": [
     "sporttery_number",
     "league",
@@ -17,645 +17,93 @@
   "matches": [
     {
       "availability_status": null,
-      "kickoff_time": "2026-12-05T01:30:00+08:00",
+      "kickoff_time": "2026-12-05T20:30:00+08:00",
       "league": {
-        "id": "GER2",
-        "name": "德乙"
+        "id": "ENG1",
+        "name": "英超"
       },
-      "match_id": "GER2:2026-27:T125:T126",
+      "match_id": "ENG1:2026-27:T030:T039",
       "model_inputs": {
-        "elo_away": 1414.36071777,
-        "elo_home": 1404.89758301,
-        "elo_source": "theopenmodel elo-ratings.csv (ClubElo base + base Elo step, results through 2026-11-29); ClubElo snapshot 2026-08-31 supplement for 主队、客队（评分截至 2026-08-31，约 3 个月未更新，仅供参考）",
-        "lambda_away": 0.9934413815190705,
-        "lambda_home": 1.6206290878865441
-      },
-      "official": {
-        "official_handicap_line": "-1",
-        "official_odds": {
-          "away": 3.91,
-          "draw": 3.55,
-          "home": 1.66
-        },
-        "sale_cutoff": null,
-        "sporttery_number": "周五002"
-      },
-      "on_sale": true,
-      "probabilities": {
-        "half_full_top": {
-          "half_full": "胜胜",
-          "p": 0.31892544020958863
-        },
-        "score_top1": {
-          "p": 0.1332447535012504,
-          "score": "1-1"
-        },
-        "score_top3": [
-          {
-            "p": 0.1332447535012504,
-            "score": "1-1"
-          },
-          {
-            "p": 0.10336513847336185,
-            "score": "1-0"
-          },
-          {
-            "p": 0.09617962107407,
-            "score": "2-0"
-          }
-        ],
-        "total_goals_three_band": {
-          "0-1": 0.24936393224003073,
-          "2-3": 0.48361053028529366,
-          "4+": 0.2670255374746756
-        },
-        "total_goals_top": {
-          "band": "2",
-          "p": 0.2655653854262512
-        },
-        "wdl": {
-          "fusion_22_78": {
-            "away": 0.22264362521790687,
-            "draw": 0.2540688541443459,
-            "home": 0.5232875206377473
-          },
-          "fusion_50_50": {
-            "away": 0.2204404177258923,
-            "draw": 0.2629024022189738,
-            "home": 0.516657180055134
-          },
-          "market_implied": {
-            "away": 0.22437471681877547,
-            "draw": 0.24712820922856676,
-            "home": 0.5284970739526579
-          },
-          "pure_model": {
-            "away": 0.2165061186330091,
-            "draw": 0.2786765952093809,
-            "home": 0.50481728615761
-          }
-        }
-      },
-      "teams": {
-        "away": {
-          "name": "德累斯顿",
-          "team_id": "T126"
-        },
-        "home": {
-          "name": "比勒费尔德",
-          "team_id": "T125"
-        }
-      }
-    },
-    {
-      "availability_status": null,
-      "kickoff_time": "2026-12-05T02:00:00+08:00",
-      "league": {
-        "id": "NOR1",
-        "name": "挪超"
-      },
-      "match_id": "NOR1:2026-27:T127:T128",
-      "model_inputs": {
-        "elo_away": 1631.9107666,
-        "elo_home": 1467.12402344,
-        "elo_source": "theopenmodel elo-ratings.csv (ClubElo base + base Elo step, results through 2026-11-29); ClubElo snapshot 2026-08-31 supplement for 主队、客队（评分截至 2026-08-31，约 3 个月未更新，仅供参考）",
-        "lambda_away": 1.464814773896422,
-        "lambda_home": 1.09911507495066
-      },
-      "official": {
-        "official_handicap_line": "+1",
-        "official_odds": {
-          "away": 1.65,
-          "draw": 4.45,
-          "home": 3.24
-        },
-        "sale_cutoff": null,
-        "sporttery_number": "周五003"
-      },
-      "on_sale": true,
-      "probabilities": {
-        "half_full_top": {
-          "half_full": "负负",
-          "p": 0.26028948839125354
-        },
-        "score_top1": {
-          "p": 0.14009247835034783,
-          "score": "1-1"
-        },
-        "score_top3": [
-          {
-            "p": 0.14009247835034783,
-            "score": "1-1"
-          },
-          {
-            "p": 0.09667903934514722,
-            "score": "0-1"
-          },
-          {
-            "p": 0.09312033972905824,
-            "score": "0-0"
-          }
-        ],
-        "total_goals_three_band": {
-          "0-1": 0.2583182594805917,
-          "2-3": 0.4855277348113247,
-          "4+": 0.2561540057080836
-        },
-        "total_goals_top": {
-          "band": "2",
-          "p": 0.2692172037312626
-        },
-        "wdl": {
-          "fusion_22_78": {
-            "away": 0.5115076594365828,
-            "draw": 0.21829285367054868,
-            "home": 0.2701994868928685
-          },
-          "fusion_50_50": {
-            "away": 0.4855512993795293,
-            "draw": 0.24511021660526977,
-            "home": 0.26933848401520094
-          },
-          "market_implied": {
-            "away": 0.5319019423385535,
-            "draw": 0.19722206850755353,
-            "home": 0.27087598915389294
-          },
-          "pure_model": {
-            "away": 0.4392006564205051,
-            "draw": 0.292998364702986,
-            "home": 0.26780097887650894
-          }
-        }
-      },
-      "teams": {
-        "away": {
-          "name": "维京",
-          "team_id": "T128"
-        },
-        "home": {
-          "name": "莫尔德",
-          "team_id": "T127"
-        }
-      }
-    },
-    {
-      "availability_status": null,
-      "kickoff_time": "2026-12-05T03:00:00+08:00",
-      "league": {
-        "id": "NED1",
-        "name": "荷甲"
-      },
-      "match_id": "NED1:2026-27:T124:T123",
-      "model_inputs": {
-        "elo_away": 1438.96704102,
-        "elo_home": 1394.69750977,
-        "elo_source": "theopenmodel elo-ratings.csv (ClubElo base + base Elo step, results through 2026-11-29); ClubElo snapshot 2026-08-31 supplement for 主队、客队（评分截至 2026-08-31，约 3 个月未更新，仅供参考）",
-        "lambda_away": 1.0837592350930987,
-        "lambda_home": 1.4855698091114262
-      },
-      "official": {
-        "official_handicap_line": "+1",
-        "official_odds": {
-          "away": 1.99,
-          "draw": 3.7,
-          "home": 2.73
-        },
-        "sale_cutoff": null,
-        "sporttery_number": "周五004"
-      },
-      "on_sale": true,
-      "probabilities": {
-        "half_full_top": {
-          "half_full": "胜胜",
-          "p": 0.2776141349426353
-        },
-        "score_top1": {
-          "p": 0.13933846214198242,
-          "score": "1-1"
-        },
-        "score_top3": [
-          {
-            "p": 0.13933846214198242,
-            "score": "1-1"
-          },
-          {
-            "p": 0.09774829466268763,
-            "score": "1-0"
-          },
-          {
-            "p": 0.09261914047617181,
-            "score": "0-0"
-          }
-        ],
-        "total_goals_three_band": {
-          "0-1": 0.2573414388896024,
-          "2-3": 0.48533788931125127,
-          "4+": 0.2573206717991464
-        },
-        "total_goals_top": {
-          "band": "2",
-          "p": 0.2688295534671258
-        },
-        "wdl": {
-          "fusion_22_78": {
-            "away": 0.4013724834352954,
-            "draw": 0.2491833004342748,
-            "home": 0.34944421613042975
-          },
-          "fusion_50_50": {
-            "away": 0.35073983879702875,
-            "draw": 0.2643456833054406,
-            "home": 0.3849144778975306
-          },
-          "market_implied": {
-            "away": 0.4411552756510764,
-            "draw": 0.23726999960693024,
-            "home": 0.3215747247419934
-          },
-          "pure_model": {
-            "away": 0.2603244019429812,
-            "draw": 0.291421367003951,
-            "home": 0.4482542310530678
-          }
-        }
-      },
-      "teams": {
-        "away": {
-          "name": "格罗宁根",
-          "team_id": "T123"
-        },
-        "home": {
-          "name": "特尔斯达",
-          "team_id": "T124"
-        }
-      }
-    },
-    {
-      "availability_status": null,
-      "kickoff_time": "2026-12-05T03:45:00+08:00",
-      "league": {
-        "id": "ITA1",
-        "name": "意甲"
-      },
-      "match_id": "ITA1:2026-27:T104:T102",
-      "model_inputs": {
-        "elo_away": 1865.6,
-        "elo_home": 1712.3,
+        "elo_away": 1937.3,
+        "elo_home": 1808.1,
         "elo_source": "theopenmodel elo-ratings.csv (ClubElo base + base Elo step, results through 2026-11-29)",
-        "lambda_away": 1.4233481414895899,
-        "lambda_home": 1.1311357728089428
-      },
-      "official": {
-        "official_handicap_line": "+1",
-        "official_odds": {
-          "away": 1.53,
-          "draw": 3.8,
-          "home": 4.5
-        },
-        "sale_cutoff": null,
-        "sporttery_number": "周五007"
-      },
-      "on_sale": true,
-      "probabilities": {
-        "half_full_top": {
-          "half_full": "负负",
-          "p": 0.2477666273569238
-        },
-        "score_top1": {
-          "p": 0.1414214907149027,
-          "score": "1-1"
-        },
-        "score_top3": [
-          {
-            "p": 0.1414214907149027,
-            "score": "1-1"
-          },
-          {
-            "p": 0.09437283458974054,
-            "score": "0-1"
-          },
-          {
-            "p": 0.09400374249520797,
-            "score": "0-0"
-          }
-        ],
-        "total_goals_three_band": {
-          "0-1": 0.2600345714701324,
-          "2-3": 0.48585006131166547,
-          "4+": 0.25411536721820194
-        },
-        "total_goals_top": {
-          "band": "2",
-          "p": 0.26989203103969484
-        },
-        "wdl": {
-          "fusion_22_78": {
-            "away": 0.5401840770029067,
-            "draw": 0.24528860510804076,
-            "home": 0.2145273178890526
-          },
-          "fusion_50_50": {
-            "away": 0.4973432078722605,
-            "draw": 0.26341298393284296,
-            "home": 0.23924380819489655
-          },
-          "market_implied": {
-            "away": 0.5738447598912716,
-            "draw": 0.23104802174569616,
-            "home": 0.19510721836303233
-          },
-          "pure_model": {
-            "away": 0.4208416558532494,
-            "draw": 0.29577794611998975,
-            "home": 0.2833803980267608
-          }
-        }
-      },
-      "teams": {
-        "away": {
-          "name": "罗马",
-          "team_id": "T102"
-        },
-        "home": {
-          "name": "博洛尼亚",
-          "team_id": "T104"
-        }
-      }
-    },
-    {
-      "availability_status": null,
-      "kickoff_time": "2026-12-05T03:45:00+08:00",
-      "league": {
-        "id": "FRA1",
-        "name": "法甲"
-      },
-      "match_id": "FRA1:2026-27:T097:T091",
-      "model_inputs": {
-        "elo_away": 1976.7,
-        "elo_home": 1670.4,
-        "elo_source": "theopenmodel elo-ratings.csv (ClubElo base + base Elo step, results through 2026-11-29)",
-        "lambda_away": 2.086549912443032,
-        "lambda_home": 0.7716086686442765
-      },
-      "official": {
-        "official_handicap_line": "+1",
-        "official_odds": {
-          "away": 1.38,
-          "draw": 4.55,
-          "home": 5.12
-        },
-        "sale_cutoff": null,
-        "sporttery_number": "周五008"
-      },
-      "on_sale": true,
-      "probabilities": {
-        "half_full_top": {
-          "half_full": "负负",
-          "p": 0.4339075247373675
-        },
-        "score_top1": {
-          "p": 0.1249352661373798,
-          "score": "0-2"
-        },
-        "score_top3": [
-          {
-            "p": 0.1249352661373798,
-            "score": "0-2"
-          },
-          {
-            "p": 0.10774064689163866,
-            "score": "0-1"
-          },
-          {
-            "p": 0.10441473859752087,
-            "score": "1-1"
-          }
-        ],
-        "total_goals_three_band": {
-          "0-1": 0.20941824598667202,
-          "2-3": 0.4697745937228625,
-          "4+": 0.32080716029046535
-        },
-        "total_goals_top": {
-          "band": "2",
-          "p": 0.24643526844706726
-        },
-        "wdl": {
-          "fusion_22_78": {
-            "away": 0.6425739682557385,
-            "draw": 0.19845503572321851,
-            "home": 0.15897099602104287
-          },
-          "fusion_50_50": {
-            "away": 0.6511986294681071,
-            "draw": 0.20560746461576407,
-            "home": 0.1431939059161287
-          },
-          "market_implied": {
-            "away": 0.6357974487317347,
-            "draw": 0.19283527016478985,
-            "home": 0.17136728110347535
-          },
-          "pure_model": {
-            "away": 0.6665998102044794,
-            "draw": 0.21837965906673829,
-            "home": 0.11502053072878209
-          }
-        }
-      },
-      "teams": {
-        "away": {
-          "name": "巴黎圣日尔曼",
-          "team_id": "T091"
-        },
-        "home": {
-          "name": "图卢兹",
-          "team_id": "T097"
-        }
-      }
-    },
-    {
-      "availability_status": null,
-      "kickoff_time": "2026-12-05T04:00:00+08:00",
-      "league": {
-        "id": "ENG2",
-        "name": "英冠"
-      },
-      "match_id": "ENG2:2026-27:T129:T047",
-      "model_inputs": {
-        "elo_away": 1768.80187988,
-        "elo_home": 1546.58056641,
-        "elo_source": "theopenmodel elo-ratings.csv (ClubElo base + base Elo step, results through 2026-11-29); ClubElo snapshot 2026-08-31 supplement for 主队、客队（评分截至 2026-08-31，约 3 个月未更新，仅供参考）",
-        "lambda_away": 1.69099180904195,
-        "lambda_home": 0.9521039613504474
+        "lambda_away": 1.3401237257841485,
+        "lambda_home": 1.2013816105359512
       },
       "official": {
         "official_handicap_line": "+1",
         "official_odds": {
           "away": 1.92,
-          "draw": 3.3,
-          "home": 3.17
+          "draw": 3.65,
+          "home": 2.9
         },
         "sale_cutoff": null,
-        "sporttery_number": "周五009"
+        "sporttery_number": "周六005"
       },
       "on_sale": true,
       "probabilities": {
         "half_full_top": {
           "half_full": "负负",
-          "p": 0.32698786555425413
+          "p": 0.2224800689050958
         },
         "score_top1": {
-          "p": 0.12943527519172177,
+          "p": 0.1432681786253273,
           "score": "1-1"
         },
         "score_top3": [
           {
-            "p": 0.12943527519172177,
+            "p": 0.1432681786253273,
             "score": "1-1"
           },
           {
-            "p": 0.10541592208688227,
+            "p": 0.09523124740922793,
+            "score": "0-0"
+          },
+          {
+            "p": 0.08905131398856789,
             "score": "0-1"
-          },
-          {
-            "p": 0.10171882717431778,
-            "score": "0-2"
           }
         ],
         "total_goals_three_band": {
-          "0-1": 0.2442996210041831,
-          "2-3": 0.48234631380369763,
-          "4+": 0.2733540651921193
+          "0-1": 0.2624080631782427,
+          "2-3": 0.4862724062843127,
+          "4+": 0.2513195305374449
         },
         "total_goals_top": {
           "band": "2",
-          "p": 0.26340093625180944
+          "p": 0.2708121125570825
         },
         "wdl": {
           "fusion_22_78": {
-            "away": 0.4737427728223054,
-            "draw": 0.2670161061578424,
-            "home": 0.2592411210198521
+            "away": 0.44072956466687385,
+            "draw": 0.2534360695486898,
+            "home": 0.3058343657844363
           },
           "fusion_50_50": {
-            "away": 0.49486898478233377,
-            "draw": 0.26834183529350486,
-            "home": 0.23678917992416137
+            "away": 0.41999849347546087,
+            "draw": 0.27002217744731594,
+            "home": 0.3099793290772232
           },
           "market_implied": {
-            "away": 0.4571436062822832,
-            "draw": 0.26597446183696477,
-            "home": 0.27688193188075194
+            "away": 0.4570182634601269,
+            "draw": 0.2404041276283407,
+            "home": 0.3025776089115323
           },
           "pure_model": {
-            "away": 0.5325943632823843,
-            "draw": 0.2707092087500449,
-            "home": 0.1966964279675708
+            "away": 0.3829787234907948,
+            "draw": 0.2996402272662912,
+            "home": 0.3173810492429141
           }
         }
       },
       "teams": {
         "away": {
-          "name": "西汉姆联",
-          "team_id": "T047"
+          "name": "利物浦",
+          "team_id": "T039"
         },
         "home": {
-          "name": "谢菲尔德联",
-          "team_id": "T129"
-        }
-      }
-    },
-    {
-      "availability_status": null,
-      "kickoff_time": "2026-12-05T04:00:00+08:00",
-      "league": {
-        "id": "ESP1",
-        "name": "西甲"
-      },
-      "match_id": "ESP1:2026-27:T053:T062",
-      "model_inputs": {
-        "elo_away": 1631.3,
-        "elo_home": 1666.9,
-        "elo_source": "theopenmodel elo-ratings.csv (ClubElo base + base Elo step, results through 2026-11-29)",
-        "lambda_away": 0.8875964765002586,
-        "lambda_home": 1.8138873267592683
-      },
-      "official": {
-        "official_handicap_line": "-1",
-        "official_odds": {
-          "away": 3.85,
-          "draw": 3.25,
-          "home": 1.75
-        },
-        "sale_cutoff": null,
-        "sporttery_number": "周五010"
-      },
-      "on_sale": true,
-      "probabilities": {
-        "half_full_top": {
-          "half_full": "胜胜",
-          "p": 0.37557295338249674
-        },
-        "score_top1": {
-          "p": 0.12209994005429291,
-          "score": "1-1"
-        },
-        "score_top3": [
-          {
-            "p": 0.12209994005429291,
-            "score": "1-1"
-          },
-          {
-            "p": 0.11040830650814037,
-            "score": "2-0"
-          },
-          {
-            "p": 0.1076897798104682,
-            "score": "1-0"
-          }
-        ],
-        "total_goals_three_band": {
-          "0-1": 0.23437334856074366,
-          "2-3": 0.4794749012610747,
-          "4+": 0.2861517501781817
-        },
-        "total_goals_top": {
-          "band": "2",
-          "p": 0.2589452528685139
-        },
-        "wdl": {
-          "fusion_22_78": {
-            "away": 0.21450093458966873,
-            "draw": 0.2669177184895759,
-            "home": 0.5185813469207554
-          },
-          "fusion_50_50": {
-            "away": 0.19723099169103342,
-            "draw": 0.26277152926259273,
-            "home": 0.5399974790463739
-          },
-          "market_implied": {
-            "away": 0.22807017543859645,
-            "draw": 0.27017543859649124,
-            "home": 0.5017543859649122
-          },
-          "pure_model": {
-            "away": 0.16639180794347036,
-            "draw": 0.25536761992869417,
-            "home": 0.5782405721278355
-          }
-        }
-      },
-      "teams": {
-        "away": {
-          "name": "西班牙人",
-          "team_id": "T062"
-        },
-        "home": {
-          "name": "阿拉维斯",
-          "team_id": "T053"
+          "name": "切尔西",
+          "team_id": "T030"
         }
       }
     },
@@ -1213,6 +661,374 @@
     },
     {
       "availability_status": null,
+      "kickoff_time": "2026-12-05T23:00:00+08:00",
+      "league": {
+        "id": "ENG1",
+        "name": "英超"
+      },
+      "match_id": "ENG1:2026-27:T037:T036",
+      "model_inputs": {
+        "elo_away": 1653.2,
+        "elo_home": 1846.8,
+        "elo_source": "theopenmodel elo-ratings.csv (ClubElo base + base Elo step, results through 2026-11-29)",
+        "lambda_away": 0.5979560291258512,
+        "lambda_home": 2.6925056719532545
+      },
+      "official": {
+        "official_handicap_line": "-1",
+        "official_odds": {
+          "away": 6.05,
+          "draw": 4.2,
+          "home": 1.36
+        },
+        "sale_cutoff": null,
+        "sporttery_number": "周六012"
+      },
+      "on_sale": true,
+      "probabilities": {
+        "half_full_top": {
+          "half_full": "胜胜",
+          "p": 0.5864368392732109
+        },
+        "score_top1": {
+          "p": 0.13522921929846443,
+          "score": "2-0"
+        },
+        "score_top3": [
+          {
+            "p": 0.13522921929846443,
+            "score": "2-0"
+          },
+          {
+            "p": 0.12136847999164199,
+            "score": "3-0"
+          },
+          {
+            "p": 0.09264030459689583,
+            "score": "1-0"
+          }
+        ],
+        "total_goals_three_band": {
+          "0-1": 0.15225483227885891,
+          "2-3": 0.43128764802389474,
+          "4+": 0.4164575196972463
+        },
+        "total_goals_top": {
+          "band": "3",
+          "p": 0.22151674088308954
+        },
+        "wdl": {
+          "fusion_22_78": {
+            "away": 0.12450861475976402,
+            "draw": 0.19432578852630364,
+            "home": 0.6811655967139323
+          },
+          "fusion_50_50": {
+            "away": 0.0982265213582485,
+            "draw": 0.17552499587097425,
+            "home": 0.7262484827707771
+          },
+          "market_implied": {
+            "away": 0.14515883100381194,
+            "draw": 0.20909783989834815,
+            "home": 0.6457433290978398
+          },
+          "pure_model": {
+            "away": 0.05129421171268505,
+            "draw": 0.14195215184360035,
+            "home": 0.8067536364437146
+          }
+        }
+      },
+      "teams": {
+        "away": {
+          "name": "伊普斯维奇",
+          "team_id": "T036"
+        },
+        "home": {
+          "name": "利兹联",
+          "team_id": "T037"
+        }
+      }
+    },
+    {
+      "availability_status": null,
+      "kickoff_time": "2026-12-05T23:00:00+08:00",
+      "league": {
+        "id": "ENG1",
+        "name": "英超"
+      },
+      "match_id": "ENG1:2026-27:T041:T031",
+      "model_inputs": {
+        "elo_away": 1664.2,
+        "elo_home": 1811.5,
+        "elo_source": "theopenmodel elo-ratings.csv (ClubElo base + base Elo step, results through 2026-11-29)",
+        "lambda_away": 0.6713342978701103,
+        "lambda_home": 2.3982090667911957
+      },
+      "official": {
+        "official_handicap_line": "-1",
+        "official_odds": {
+          "away": 5.35,
+          "draw": 4.4,
+          "home": 1.38
+        },
+        "sale_cutoff": null,
+        "sporttery_number": "周六013"
+      },
+      "on_sale": true,
+      "probabilities": {
+        "half_full_top": {
+          "half_full": "胜胜",
+          "p": 0.5245518694687905
+        },
+        "score_top1": {
+          "p": 0.13366907670995296,
+          "score": "2-0"
+        },
+        "score_top3": [
+          {
+            "p": 0.13366907670995296,
+            "score": "2-0"
+          },
+          {
+            "p": 0.106855463905139,
+            "score": "3-0"
+          },
+          {
+            "p": 0.10174535302244563,
+            "score": "1-0"
+          }
+        ],
+        "total_goals_three_band": {
+          "0-1": 0.17943268171746496,
+          "2-3": 0.4527648920338777,
+          "4+": 0.36780242624865733
+        },
+        "total_goals_top": {
+          "band": "2",
+          "p": 0.22870870957284045
+        },
+        "wdl": {
+          "fusion_22_78": {
+            "away": 0.14468539325586308,
+            "draw": 0.1945729268307143,
+            "home": 0.6607416799134227
+          },
+          "fusion_50_50": {
+            "away": 0.11993734555656504,
+            "draw": 0.18821618573162685,
+            "home": 0.6918464687118081
+          },
+          "market_implied": {
+            "away": 0.16413028787674008,
+            "draw": 0.1995675091228544,
+            "home": 0.6363022030004055
+          },
+          "pure_model": {
+            "away": 0.07574440323639002,
+            "draw": 0.17686486234039933,
+            "home": 0.7473907344232107
+          }
+        }
+      },
+      "teams": {
+        "away": {
+          "name": "考文垂",
+          "team_id": "T031"
+        },
+        "home": {
+          "name": "曼彻斯特联",
+          "team_id": "T041"
+        }
+      }
+    },
+    {
+      "availability_status": null,
+      "kickoff_time": "2026-12-05T23:00:00+08:00",
+      "league": {
+        "id": "ENG1",
+        "name": "英超"
+      },
+      "match_id": "ENG1:2026-27:T024:T035",
+      "model_inputs": {
+        "elo_away": 1629.0,
+        "elo_home": 1899.9,
+        "elo_source": "theopenmodel elo-ratings.csv (ClubElo base + base Elo step, results through 2026-11-29)",
+        "lambda_away": 0.4928807317553183,
+        "lambda_home": 3.2665103264764164
+      },
+      "official": {
+        "official_handicap_line": "-1",
+        "official_odds": {
+          "away": 8.75,
+          "draw": 5.25,
+          "home": 1.2
+        },
+        "sale_cutoff": null,
+        "sporttery_number": "周六014"
+      },
+      "on_sale": true,
+      "probabilities": {
+        "half_full_top": {
+          "half_full": "胜胜",
+          "p": 0.6844949010465399
+        },
+        "score_top1": {
+          "p": 0.13622170645227136,
+          "score": "3-0"
+        },
+        "score_top3": [
+          {
+            "p": 0.13622170645227136,
+            "score": "3-0"
+          },
+          {
+            "p": 0.12510755470277082,
+            "score": "2-0"
+          },
+          {
+            "p": 0.11124240270414588,
+            "score": "4-0"
+          }
+        ],
+        "total_goals_three_band": {
+          "0-1": 0.10670027737029933,
+          "2-3": 0.37827585460536484,
+          "4+": 0.5150238680243358
+        },
+        "total_goals_top": {
+          "band": "3",
+          "p": 0.20765707019530583
+        },
+        "wdl": {
+          "fusion_22_78": {
+            "away": 0.08367474954625545,
+            "draw": 0.15017404782509802,
+            "home": 0.7661512026286467
+          },
+          "fusion_50_50": {
+            "away": 0.06236463618823746,
+            "draw": 0.12829590557434795,
+            "home": 0.8093394582374146
+          },
+          "market_implied": {
+            "away": 0.100418410041841,
+            "draw": 0.16736401673640167,
+            "home": 0.7322175732217574
+          },
+          "pure_model": {
+            "away": 0.024310862334633917,
+            "draw": 0.08922779441229425,
+            "home": 0.8864613432530718
+          }
+        }
+      },
+      "teams": {
+        "away": {
+          "name": "赫尔城",
+          "team_id": "T035"
+        },
+        "home": {
+          "name": "伯恩茅斯",
+          "team_id": "T024"
+        }
+      }
+    },
+    {
+      "availability_status": null,
+      "kickoff_time": "2026-12-05T23:00:00+08:00",
+      "league": {
+        "id": "ENG1",
+        "name": "英超"
+      },
+      "match_id": "ENG1:2026-27:T026:T032",
+      "model_inputs": {
+        "elo_away": 1717.6,
+        "elo_home": 1886.6,
+        "elo_source": "theopenmodel elo-ratings.csv (ClubElo base + base Elo step, results through 2026-11-29)",
+        "lambda_away": 0.6358846769556931,
+        "lambda_home": 2.5319056400413635
+      },
+      "official": {
+        "official_handicap_line": "-1",
+        "official_odds": {
+          "away": 4.45,
+          "draw": 3.9,
+          "home": 1.52
+        },
+        "sale_cutoff": null,
+        "sporttery_number": "周六015"
+      },
+      "on_sale": true,
+      "probabilities": {
+        "half_full_top": {
+          "half_full": "胜胜",
+          "p": 0.5537199907874727
+        },
+        "score_top1": {
+          "p": 0.13509874545151482,
+          "score": "2-0"
+        },
+        "score_top3": [
+          {
+            "p": 0.13509874545151482,
+            "score": "2-0"
+          },
+          {
+            "p": 0.11401909185706761,
+            "score": "3-0"
+          },
+          {
+            "p": 0.09789528062773925,
+            "score": "1-0"
+          }
+        ],
+        "total_goals_three_band": {
+          "0-1": 0.16684602575825747,
+          "2-3": 0.4436096999228334,
+          "4+": 0.3895442743189091
+        },
+        "total_goals_top": {
+          "band": "3",
+          "p": 0.22330801436484415
+        },
+        "wdl": {
+          "fusion_22_78": {
+            "away": 0.16783834558138222,
+            "draw": 0.21087176065967922,
+            "home": 0.6212898937589386
+          },
+          "fusion_50_50": {
+            "away": 0.13035326244064543,
+            "draw": 0.19274528939066532,
+            "home": 0.6769014481686892
+          },
+          "market_implied": {
+            "away": 0.19729091090624684,
+            "draw": 0.22511398808533298,
+            "home": 0.5775951010084202
+          },
+          "pure_model": {
+            "away": 0.06341561397504404,
+            "draw": 0.16037659069599766,
+            "home": 0.7762077953289583
+          }
+        }
+      },
+      "teams": {
+        "away": {
+          "name": "水晶宫",
+          "team_id": "T032"
+        },
+        "home": {
+          "name": "阿斯顿维拉",
+          "team_id": "T026"
+        }
+      }
+    },
+    {
+      "availability_status": null,
       "kickoff_time": "2026-12-06T03:45:00+08:00",
       "league": {
         "id": "FRA1",
@@ -1397,6 +1213,98 @@
     },
     {
       "availability_status": null,
+      "kickoff_time": "2026-12-06T04:00:00+08:00",
+      "league": {
+        "id": "ENG1",
+        "name": "英超"
+      },
+      "match_id": "ENG1:2026-27:T027:T040",
+      "model_inputs": {
+        "elo_away": 1971.8,
+        "elo_home": 1881.3,
+        "elo_source": "theopenmodel elo-ratings.csv (ClubElo base + base Elo step, results through 2026-11-29)",
+        "lambda_away": 1.2165414336417613,
+        "lambda_home": 1.3234238929128832
+      },
+      "official": {
+        "official_handicap_line": "+1",
+        "official_odds": {
+          "away": 1.77,
+          "draw": 3.7,
+          "home": 3.3
+        },
+        "sale_cutoff": null,
+        "sporttery_number": "周六023"
+      },
+      "on_sale": true,
+      "probabilities": {
+        "half_full_top": {
+          "half_full": "胜胜",
+          "p": 0.2267909460693165
+        },
+        "score_top1": {
+          "p": 0.1434889012049554,
+          "score": "1-1"
+        },
+        "score_top3": [
+          {
+            "p": 0.1434889012049554,
+            "score": "1-1"
+          },
+          {
+            "p": 0.09537796307764118,
+            "score": "0-0"
+          },
+          {
+            "p": 0.0878713863575315,
+            "score": "1-0"
+          }
+        ],
+        "total_goals_three_band": {
+          "0-1": 0.2626908745060023,
+          "2-3": 0.48632093281346356,
+          "4+": 0.2509881926805342
+        },
+        "total_goals_top": {
+          "band": "2",
+          "p": 0.27092073185773446
+        },
+        "wdl": {
+          "fusion_22_78": {
+            "away": 0.45857301488709795,
+            "draw": 0.2512248483517978,
+            "home": 0.29020213676110423
+          },
+          "fusion_50_50": {
+            "away": 0.4105040803975064,
+            "draw": 0.2687704424846847,
+            "home": 0.32072547711780885
+          },
+          "market_implied": {
+            "away": 0.49634146341463414,
+            "draw": 0.23743902439024386,
+            "home": 0.26621951219512197
+          },
+          "pure_model": {
+            "away": 0.3246666973803786,
+            "draw": 0.3001018605791255,
+            "home": 0.3752314420404958
+          }
+        }
+      },
+      "teams": {
+        "away": {
+          "name": "曼彻斯特城",
+          "team_id": "T040"
+        },
+        "home": {
+          "name": "布伦特福德",
+          "team_id": "T027"
+        }
+      }
+    },
+    {
+      "availability_status": null,
       "kickoff_time": "2026-12-06T19:30:00+08:00",
       "league": {
         "id": "ITA1",
@@ -1576,6 +1484,190 @@
         "home": {
           "name": "奥萨苏纳",
           "team_id": "T050"
+        }
+      }
+    },
+    {
+      "availability_status": null,
+      "kickoff_time": "2026-12-06T22:00:00+08:00",
+      "league": {
+        "id": "ENG1",
+        "name": "英超"
+      },
+      "match_id": "ENG1:2026-27:T033:T034",
+      "model_inputs": {
+        "elo_away": 1786.3,
+        "elo_home": 1805.7,
+        "elo_source": "theopenmodel elo-ratings.csv (ClubElo base + base Elo step, results through 2026-11-29)",
+        "lambda_away": 0.9242820013613543,
+        "lambda_home": 1.741892623278033
+      },
+      "official": {
+        "official_handicap_line": "-1",
+        "official_odds": {
+          "away": 2.9,
+          "draw": 3.0,
+          "home": 2.17
+        },
+        "sale_cutoff": null,
+        "sporttery_number": "周日010"
+      },
+      "on_sale": true,
+      "probabilities": {
+        "half_full_top": {
+          "half_full": "胜胜",
+          "p": 0.3548519447466314
+        },
+        "score_top1": {
+          "p": 0.12648440846382195,
+          "score": "1-1"
+        },
+        "score_top3": [
+          {
+            "p": 0.12648440846382195,
+            "score": "1-1"
+          },
+          {
+            "p": 0.10655146010627117,
+            "score": "1-0"
+          },
+          {
+            "p": 0.10547400540416099,
+            "score": "2-0"
+          }
+        ],
+        "total_goals_three_band": {
+          "0-1": 0.2403346023366732,
+          "2-3": 0.4812628660502012,
+          "4+": 0.2784025316131257
+        },
+        "total_goals_top": {
+          "band": "2",
+          "p": 0.26165535177710947
+        },
+        "wdl": {
+          "fusion_22_78": {
+            "away": 0.2765176792930293,
+            "draw": 0.28647060112965084,
+            "home": 0.43701171957732
+          },
+          "fusion_50_50": {
+            "away": 0.2431330573152592,
+            "draw": 0.2785972080101806,
+            "home": 0.4782697346745603
+          },
+          "market_implied": {
+            "away": 0.30274845370413433,
+            "draw": 0.29265683858066316,
+            "home": 0.40459470771520256
+          },
+          "pure_model": {
+            "away": 0.18351766092638405,
+            "draw": 0.264537577439698,
+            "home": 0.551944761633918
+          }
+        }
+      },
+      "teams": {
+        "away": {
+          "name": "富勒姆",
+          "team_id": "T034"
+        },
+        "home": {
+          "name": "埃弗顿",
+          "team_id": "T033"
+        }
+      }
+    },
+    {
+      "availability_status": null,
+      "kickoff_time": "2026-12-06T22:00:00+08:00",
+      "league": {
+        "id": "ENG1",
+        "name": "英超"
+      },
+      "match_id": "ENG1:2026-27:T042:T045",
+      "model_inputs": {
+        "elo_away": 1702.6,
+        "elo_home": 1829.0,
+        "elo_source": "theopenmodel elo-ratings.csv (ClubElo base + base Elo step, results through 2026-11-29)",
+        "lambda_away": 0.7073440784105577,
+        "lambda_home": 2.2761199946958786
+      },
+      "official": {
+        "official_handicap_line": "-1",
+        "official_odds": {
+          "away": 4.25,
+          "draw": 3.35,
+          "home": 1.65
+        },
+        "sale_cutoff": null,
+        "sporttery_number": "周日011"
+      },
+      "on_sale": true,
+      "probabilities": {
+        "half_full_top": {
+          "half_full": "胜胜",
+          "p": 0.49633317833205426
+        },
+        "score_top1": {
+          "p": 0.13119505346189458,
+          "score": "2-0"
+        },
+        "score_top3": [
+          {
+            "p": 0.13119505346189458,
+            "score": "2-0"
+          },
+          {
+            "p": 0.10467905733943395,
+            "score": "1-0"
+          },
+          {
+            "p": 0.099538561463271,
+            "score": "3-0"
+          }
+        ],
+        "total_goals_three_band": {
+          "0-1": 0.1911515944451048,
+          "2-3": 0.460173490311362,
+          "4+": 0.34867491524353333
+        },
+        "total_goals_top": {
+          "band": "2",
+          "p": 0.2360082163997754
+        },
+        "wdl": {
+          "fusion_22_78": {
+            "away": 0.1806251487685113,
+            "draw": 0.2466635831995598,
+            "home": 0.572711268031929
+          },
+          "fusion_50_50": {
+            "away": 0.14779113410587338,
+            "draw": 0.2272968400477175,
+            "home": 0.6249120258464091
+          },
+          "market_implied": {
+            "away": 0.2064233031462982,
+            "draw": 0.26188030996172157,
+            "home": 0.5316963868919803
+          },
+          "pure_model": {
+            "away": 0.08915896506544856,
+            "draw": 0.19271337013371345,
+            "home": 0.718127664800838
+          }
+        }
+      },
+      "teams": {
+        "away": {
+          "name": "桑德兰",
+          "team_id": "T045"
+        },
+        "home": {
+          "name": "纽卡斯尔联",
+          "team_id": "T042"
         }
       }
     },
@@ -1857,6 +1949,266 @@
     },
     {
       "availability_status": null,
+      "kickoff_time": "2026-12-07T00:30:00+08:00",
+      "league": {
+        "id": "ENG1",
+        "name": "英超"
+      },
+      "match_id": "ENG1:2026-27:T046:T025",
+      "model_inputs": {
+        "elo_away": 2067.5,
+        "elo_home": 1807.8,
+        "elo_source": "theopenmodel elo-ratings.csv (ClubElo base + base Elo step, results through 2026-11-29)",
+        "lambda_away": 1.8570922209183505,
+        "lambda_home": 0.8669467147968769
+      },
+      "official": {
+        "official_handicap_line": "+1",
+        "official_odds": {
+          "away": 1.74,
+          "draw": 3.3,
+          "home": 3.82
+        },
+        "sale_cutoff": null,
+        "sporttery_number": "周日016"
+      },
+      "on_sale": true,
+      "probabilities": {
+        "half_full_top": {
+          "half_full": "负负",
+          "p": 0.3735907489886676
+        },
+        "score_top1": {
+          "p": 0.11937940807474273,
+          "score": "1-1"
+        },
+        "score_top3": [
+          {
+            "p": 0.11937940807474273,
+            "score": "1-1"
+          },
+          {
+            "p": 0.11315195126480268,
+            "score": "0-2"
+          },
+          {
+            "p": 0.10812535588599922,
+            "score": "0-1"
+          }
+        ],
+        "total_goals_three_band": {
+          "0-1": 0.23063126129991485,
+          "2-3": 0.47825245397007593,
+          "4+": 0.2911162847300091
+        },
+        "total_goals_top": {
+          "band": "2",
+          "p": 0.2571906123409011
+        },
+        "wdl": {
+          "fusion_22_78": {
+            "away": 0.523940933995788,
+            "draw": 0.26235240364300977,
+            "home": 0.2137066623612024
+          },
+          "fusion_50_50": {
+            "away": 0.5488813361395461,
+            "draw": 0.25780251915819397,
+            "home": 0.19331614470226
+          },
+          "market_implied": {
+            "away": 0.504344903739978,
+            "draw": 0.2659273128810793,
+            "home": 0.22972778337894284
+          },
+          "pure_model": {
+            "away": 0.5934177685391142,
+            "draw": 0.24967772543530864,
+            "home": 0.15690450602557712
+          }
+        }
+      },
+      "teams": {
+        "away": {
+          "name": "阿森纳",
+          "team_id": "T025"
+        },
+        "home": {
+          "name": "托特纳姆热刺",
+          "team_id": "T046"
+        }
+      }
+    },
+    {
+      "availability_status": null,
+      "kickoff_time": "2026-12-07T01:00:00+08:00",
+      "league": {
+        "id": "ITA1",
+        "name": "意甲"
+      },
+      "match_id": "ITA1:2026-27:T112:T120",
+      "model_inputs": {
+        "elo_away": 1584.9,
+        "elo_home": 1752.4,
+        "elo_source": "theopenmodel elo-ratings.csv (ClubElo base + base Elo step, results through 2026-11-29)",
+        "lambda_away": 0.6382737211524855,
+        "lambda_home": 2.522428774120509
+      },
+      "official": {
+        "official_handicap_line": "-1",
+        "official_odds": {
+          "away": 7.05,
+          "draw": 4.5,
+          "home": 1.29
+        },
+        "sale_cutoff": null,
+        "sporttery_number": "周日018"
+      },
+      "on_sale": true,
+      "probabilities": {
+        "half_full_top": {
+          "half_full": "胜胜",
+          "p": 0.5517111125924389
+        },
+        "score_top1": {
+          "p": 0.13503884864448024,
+          "score": "2-0"
+        },
+        "score_top3": [
+          {
+            "p": 0.13503884864448024,
+            "score": "2-0"
+          },
+          {
+            "p": 0.11354195914831373,
+            "score": "3-0"
+          },
+          {
+            "p": 0.09818625811741892,
+            "score": "1-0"
+          }
+        ],
+        "total_goals_three_band": {
+          "0-1": 0.1677266867575073,
+          "2-3": 0.4442929577932304,
+          "4+": 0.3879803554492623
+        },
+        "total_goals_top": {
+          "band": "3",
+          "p": 0.22338319889660058
+        },
+        "wdl": {
+          "fusion_22_78": {
+            "away": 0.11124196601466296,
+            "draw": 0.1876782513229023,
+            "home": 0.7010797826624348
+          },
+          "fusion_50_50": {
+            "away": 0.09436128705502339,
+            "draw": 0.17828534494665105,
+            "home": 0.7273533679983256
+          },
+          "market_implied": {
+            "away": 0.12450535662580833,
+            "draw": 0.1950583920470997,
+            "home": 0.680436251327092
+          },
+          "pure_model": {
+            "away": 0.06421721748423843,
+            "draw": 0.16151229784620236,
+            "home": 0.7742704846695593
+          }
+        }
+      },
+      "teams": {
+        "away": {
+          "name": "乌迪内斯",
+          "team_id": "T120"
+        },
+        "home": {
+          "name": "尤文图斯",
+          "team_id": "T112"
+        }
+      }
+    },
+    {
+      "availability_status": null,
+      "kickoff_time": "2026-12-07T03:45:00+08:00",
+      "league": {
+        "id": "ITA1",
+        "name": "意甲"
+      },
+      "match_id": "ITA1:2026-27:T098:T113",
+      "model_inputs": {
+        "elo_away": 1557.3,
+        "elo_home": 1808.1,
+        "elo_source": "theopenmodel elo-ratings.csv (ClubElo base + base Elo step, results through 2026-11-29)",
+        "lambda_away": 0.518280821265421,
+        "lambda_home": 3.106424034887237
+      },
+      "official": {
+        "official_handicap_line": "-2",
+        "official_odds": null,
+        "sale_cutoff": null,
+        "sporttery_number": "周日020"
+      },
+      "on_sale": true,
+      "probabilities": {
+        "half_full_top": {
+          "half_full": "胜胜",
+          "p": 0.6599070464592354
+        },
+        "score_top1": {
+          "p": 0.1338157320728941,
+          "score": "3-0"
+        },
+        "score_top3": [
+          {
+            "p": 0.1338157320728941,
+            "score": "3-0"
+          },
+          {
+            "p": 0.12923129350988774,
+            "score": "2-0"
+          },
+          {
+            "p": 0.1039221015893173,
+            "score": "4-0"
+          }
+        ],
+        "total_goals_three_band": {
+          "0-1": 0.1182624147488277,
+          "2-3": 0.3941468485421894,
+          "4+": 0.48759073670898273
+        },
+        "total_goals_top": {
+          "band": "3",
+          "p": 0.21259003822888717
+        },
+        "wdl": {
+          "fusion_22_78": null,
+          "fusion_50_50": null,
+          "market_implied": null,
+          "pure_model": {
+            "away": 0.029884294889555765,
+            "draw": 0.10191331046240562,
+            "home": 0.8682023946480386
+          }
+        }
+      },
+      "teams": {
+        "away": {
+          "name": "帕尔马",
+          "team_id": "T113"
+        },
+        "home": {
+          "name": "AC米兰",
+          "team_id": "T098"
+        }
+      }
+    },
+    {
+      "availability_status": null,
       "kickoff_time": "2026-12-07T03:45:00+08:00",
       "league": {
         "id": "FRA1",
@@ -2038,39 +2390,308 @@
           "team_id": "T052"
         }
       }
+    },
+    {
+      "availability_status": null,
+      "kickoff_time": "2026-12-08T01:30:00+08:00",
+      "league": {
+        "id": "ITA1",
+        "name": "意甲"
+      },
+      "match_id": "ITA1:2026-27:T121:T119",
+      "model_inputs": {
+        "elo_away": 1564.8,
+        "elo_home": 1541.9,
+        "elo_source": "theopenmodel elo-ratings.csv (ClubElo base + base Elo step, results through 2026-11-29)",
+        "lambda_away": 1.0273800720484776,
+        "lambda_home": 1.5670928839313043
+      },
+      "official": {
+        "official_handicap_line": "-1",
+        "official_odds": {
+          "away": 2.9,
+          "draw": 3.35,
+          "home": 2.02
+        },
+        "sale_cutoff": null,
+        "sporttery_number": "周一001"
+      },
+      "on_sale": true,
+      "probabilities": {
+        "half_full_top": {
+          "half_full": "胜胜",
+          "p": 0.30269578052709595
+        },
+        "score_top1": {
+          "p": 0.13588029090554488,
+          "score": "1-1"
+        },
+        "score_top3": [
+          {
+            "p": 0.13588029090554488,
+            "score": "1-1"
+          },
+          {
+            "p": 0.10141114277912625,
+            "score": "1-0"
+          },
+          {
+            "p": 0.09421992785159068,
+            "score": "2-1"
+          }
+        ],
+        "total_goals_three_band": {
+          "0-1": 0.2528325652856132,
+          "2-3": 0.4844006945902658,
+          "4+": 0.26276674012412116
+        },
+        "total_goals_top": {
+          "band": "2",
+          "p": 0.26700629972476475
+        },
+        "wdl": {
+          "fusion_22_78": {
+            "away": 0.2875107524165873,
+            "draw": 0.26705330141299033,
+            "home": 0.4454359461704224
+          },
+          "fusion_50_50": {
+            "away": 0.26791224556305027,
+            "draw": 0.2732044796905474,
+            "home": 0.45888327474640234
+          },
+          "market_implied": {
+            "away": 0.3029095792300806,
+            "draw": 0.2622202327663384,
+            "home": 0.434870188003581
+          },
+          "pure_model": {
+            "away": 0.23291491189601998,
+            "draw": 0.28418872661475636,
+            "home": 0.48289636148922366
+          }
+        }
+      },
+      "teams": {
+        "away": {
+          "name": "萨索洛",
+          "team_id": "T119"
+        },
+        "home": {
+          "name": "威尼斯",
+          "team_id": "T121"
+        }
+      }
+    },
+    {
+      "availability_status": null,
+      "kickoff_time": "2026-12-08T03:45:00+08:00",
+      "league": {
+        "id": "ITA1",
+        "name": "意甲"
+      },
+      "match_id": "ITA1:2026-27:T101:T105",
+      "model_inputs": {
+        "elo_away": 1592.5,
+        "elo_home": 1607.4,
+        "elo_source": "theopenmodel elo-ratings.csv (ClubElo base + base Elo step, results through 2026-11-29)",
+        "lambda_away": 0.9347388835517939,
+        "lambda_home": 1.7224061482093995
+      },
+      "official": {
+        "official_handicap_line": "-1",
+        "official_odds": {
+          "away": 4.75,
+          "draw": 3.75,
+          "home": 1.51
+        },
+        "sale_cutoff": null,
+        "sporttery_number": "周一002"
+      },
+      "on_sale": true,
+      "probabilities": {
+        "half_full_top": {
+          "half_full": "胜胜",
+          "p": 0.3491627233168666
+        },
+        "score_top1": {
+          "p": 0.12763080587816067,
+          "score": "1-1"
+        },
+        "score_top3": [
+          {
+            "p": 0.12763080587816067,
+            "score": "1-1"
+          },
+          {
+            "p": 0.10615014405274847,
+            "score": "1-0"
+          },
+          {
+            "p": 0.10406203878944581,
+            "score": "2-0"
+          }
+        ],
+        "total_goals_three_band": {
+          "0-1": 0.2418794261236155,
+          "2-3": 0.481694903626539,
+          "4+": 0.2764256702498454
+        },
+        "total_goals_top": {
+          "band": "2",
+          "p": 0.26234082174968765
+        },
+        "wdl": {
+          "fusion_22_78": {
+            "away": 0.18557436373968683,
+            "draw": 0.24127081870968523,
+            "home": 0.573154817550628
+          },
+          "fusion_50_50": {
+            "away": 0.18660800693457513,
+            "draw": 0.25048368296428436,
+            "home": 0.5629083101011405
+          },
+          "market_implied": {
+            "away": 0.18476221551513172,
+            "draw": 0.2340321396525002,
+            "home": 0.5812056448323681
+          },
+          "pure_model": {
+            "away": 0.18845379835401857,
+            "draw": 0.2669352262760685,
+            "home": 0.5446109753699129
+          }
+        }
+      },
+      "teams": {
+        "away": {
+          "name": "卡利亚里",
+          "team_id": "T105"
+        },
+        "home": {
+          "name": "佛罗伦萨",
+          "team_id": "T101"
+        }
+      }
+    },
+    {
+      "availability_status": null,
+      "kickoff_time": "2026-12-08T04:00:00+08:00",
+      "league": {
+        "id": "ESP1",
+        "name": "西甲"
+      },
+      "match_id": "ESP1:2026-27:T071:T059",
+      "model_inputs": {
+        "elo_away": 1511.4,
+        "elo_home": 1672.3,
+        "elo_source": "theopenmodel elo-ratings.csv (ClubElo base + base Elo step, results through 2026-11-29)",
+        "lambda_away": 0.6488926024070768,
+        "lambda_home": 2.481150184217975
+      },
+      "official": {
+        "official_handicap_line": "-1",
+        "official_odds": {
+          "away": 6.7,
+          "draw": 4.2,
+          "home": 1.33
+        },
+        "sale_cutoff": null,
+        "sporttery_number": "周一004"
+      },
+      "on_sale": true,
+      "probabilities": {
+        "half_full_top": {
+          "half_full": "胜胜",
+          "p": 0.542857287890165
+        },
+        "score_top1": {
+          "p": 0.13470582167054074,
+          "score": "2-0"
+        },
+        "score_top3": [
+          {
+            "p": 0.13470582167054074,
+            "score": "2-0"
+          },
+          {
+            "p": 0.11140845808436531,
+            "score": "3-0"
+          },
+          {
+            "p": 0.09942370518421735,
+            "score": "1-0"
+          }
+        ],
+        "total_goals_three_band": {
+          "0-1": 0.17158471875853004,
+          "2-3": 0.44720903169059645,
+          "4+": 0.3812062495508734
+        },
+        "total_goals_top": {
+          "band": "3",
+          "p": 0.22367107623535415
+        },
+        "wdl": {
+          "fusion_22_78": {
+            "away": 0.11711325874871581,
+            "draw": 0.1996518446284511,
+            "home": 0.6832348966228331
+          },
+          "fusion_50_50": {
+            "away": 0.09942271721258937,
+            "draw": 0.18775816242738746,
+            "home": 0.7128191203600232
+          },
+          "market_implied": {
+            "away": 0.1310129699556723,
+            "draw": 0.20899688064357247,
+            "home": 0.6599901494007552
+          },
+          "pure_model": {
+            "away": 0.06783246446950644,
+            "draw": 0.16651944421120243,
+            "home": 0.7656480913192911
+          }
+        }
+      },
+      "teams": {
+        "away": {
+          "name": "马拉加",
+          "team_id": "T059"
+        },
+        "home": {
+          "name": "塞维利亚",
+          "team_id": "T071"
+        }
+      }
     }
   ],
   "official_fields": {
-    "official_handicap_line": "22 场有值（见 matches[].official.official_handicap_line）",
-    "official_odds": "22 场有值（见 matches[].official.official_odds）",
+    "official_handicap_line": "29 场有值（见 matches[].official.official_handicap_line）",
+    "official_odds": "28 场有值（见 matches[].official.official_odds）；1 场仅模型概率，无胜平负赔率",
     "on_sale": true,
     "sale_cutoff": null,
-    "sporttery_number": "22 场有值（见 matches[].official.sporttery_number）"
+    "sporttery_number": "29 场有值（见 matches[].official.sporttery_number）"
   },
-  "reason": "单日批次数据，未经三日验证，用户自行验证。官方清单 60 场，在售 41 场，其中 22 场联赛已出预测（其余 19 场暂未覆盖）；另 19 场未开售。",
+  "reason": "单日批次数据，未经三日验证，用户自行验证。官方清单 50 场，在售 50 场，其中 29 场五大联赛（其中 1 场仅模型概率，无市场赔率）已出预测（其余 21 场暂未覆盖）；另 0 场未开售。",
   "state": "REAL_PREDICTION",
   "status": "DATA_READY",
   "uncovered_on_sale": [
     {
       "already_predicted": false,
-      "league": "日本职业联赛",
-      "match": "东京FC vs 川崎前锋",
+      "league": "法国乙级联赛",
+      "match": "罗德兹 vs 兰斯",
       "reason": "球队无 Elo/注册映射",
-      "sporttery_number": "周五001"
+      "sporttery_number": "周一003"
     },
     {
       "already_predicted": false,
-      "league": "荷兰乙级联赛",
-      "match": "奥斯 vs 阿尔梅勒城",
+      "league": "葡萄牙超级联赛",
+      "match": "阿尔维卡 vs 摩雷伦斯",
       "reason": "球队无 Elo/注册映射",
-      "sporttery_number": "周五005"
-    },
-    {
-      "already_predicted": false,
-      "league": "德国甲级联赛",
-      "match": "拜仁慕尼黑 vs 帕德博恩",
-      "reason": "无胜平负赔率",
-      "sporttery_number": "周五006"
+      "sporttery_number": "周一005"
     },
     {
       "already_predicted": false,
@@ -2099,6 +2720,13 @@
       "match": "西悉尼漫步者 vs 珀斯光荣",
       "reason": "球队无 Elo/注册映射",
       "sporttery_number": "周六004"
+    },
+    {
+      "already_predicted": false,
+      "league": "挪威超级联赛",
+      "match": "奥勒松 vs 博德闪耀",
+      "reason": "无胜平负赔率；球队无 Elo/注册映射",
+      "sporttery_number": "周六016"
     },
     {
       "already_predicted": false,
@@ -2151,10 +2779,24 @@
     },
     {
       "already_predicted": false,
+      "league": "日本职业联赛",
+      "match": "町田泽维亚 vs 冈山绿雉",
+      "reason": "球队无 Elo/注册映射",
+      "sporttery_number": "周日004"
+    },
+    {
+      "already_predicted": false,
       "league": "荷兰甲级联赛",
       "match": "海伦芬 vs 坎布尔",
       "reason": "球队无 Elo/注册映射",
       "sporttery_number": "周日005"
+    },
+    {
+      "already_predicted": false,
+      "league": "英格兰冠军联赛",
+      "match": "伯恩利 vs 普雷斯顿",
+      "reason": "球队无 Elo/注册映射",
+      "sporttery_number": "周日007"
     },
     {
       "already_predicted": false,
@@ -2179,10 +2821,10 @@
     },
     {
       "already_predicted": false,
-      "league": "意大利甲级联赛",
-      "match": "AC米兰 vs 帕尔马",
-      "reason": "无胜平负赔率",
-      "sporttery_number": "周日020"
+      "league": "巴西杯",
+      "match": "格雷米奥 vs 帕尔梅拉斯",
+      "reason": "球队无 Elo/注册映射",
+      "sporttery_number": "周日019"
     }
   ]
 }

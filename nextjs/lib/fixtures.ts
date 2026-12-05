@@ -249,8 +249,11 @@ function parseProbabilities(raw: unknown, where: string): FrozenProbabilities | 
   // Amendment 1a/1b: the three-band distribution is optional (absent on
   // batches predating contract v1.4) but, when present, is validated the
   // same way the generator checks it: exact band keys, probabilities in
-  // [0,1], sum 1±0.001, and the argmax band contains the frozen
-  // exact-count mode in total_goals_top.
+  // [0,1], sum 1±0.001, and — ONLY on an exact tie for the max band — the
+  // mode's band must be IN the set of max bands (GPT condition 3, mirrored
+  // from daily_build.py). With no tie there is no assertion: the 4+ band
+  // aggregates 4/5/6/7+ goals, so P(4+) can exceed P(2-3) while the
+  // exact-count mode is still 3 goals (band 2-3).
   const tbRaw = raw.total_goals_three_band;
   let tb: FrozenProbabilities["total_goals_three_band"] = null;
   if (tbRaw !== null && tbRaw !== undefined) {
@@ -269,9 +272,10 @@ function parseProbabilities(raw: unknown, where: string): FrozenProbabilities | 
       fail(`${where}.probabilities.total_goals_three_band must sum to 1`);
     }
     if (tg !== null) {
-      // GPT condition 3: on an exact tie for the max band, the mode's
-      // band must be IN the set of max bands — not just equal to the
-      // first max the program happens to pick.
+      // GPT condition 3 (mirrors daily_build.py): ONLY on an exact tie
+      // for the max band, the mode's band must be IN the set of max bands
+      // — not just equal to the first max the program happens to pick.
+      // With no tie there is no assertion.
       const maxV = Math.max(tbOut["0-1"], tbOut["2-3"], tbOut["4+"]);
       const maxBands = (Object.keys(tbOut) as Array<keyof typeof tbOut>).filter(
         (k) => tbOut[k] === maxV,
@@ -282,7 +286,7 @@ function parseProbabilities(raw: unknown, where: string): FrozenProbabilities | 
           : tg.band === "2" || tg.band === "3"
             ? "2-3"
             : "4+";
-      if (!maxBands.includes(modeBand as keyof typeof tbOut)) {
+      if (maxBands.length > 1 && !maxBands.includes(modeBand as keyof typeof tbOut)) {
         fail(
           `${where}.probabilities.total_goals_three_band max bands (${maxBands.join(",")}) ` +
             `do not contain total_goals_top mode (${tg.band} -> ${modeBand})`,

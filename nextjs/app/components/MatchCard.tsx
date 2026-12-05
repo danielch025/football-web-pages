@@ -9,6 +9,10 @@ import { Kickoff } from "./Kickoff";
 // shows "暂无冻结概率" instead of a probability bar (no invented numbers).
 export function MatchCard({ f }: { f: Fixture }) {
   const p = f.probabilities?.wdl.pure_model ?? null;
+  // M4 P0 (M0-only): 仅模型概率场逐场标记；全轨场不加。只认冻结字段
+  // market_implied 为 null（M0-only 的冻结层标记）；无冻结概率的场
+  // （probabilities 为空）market_implied 为 undefined，不触发。
+  const isModelOnly = f.probabilities?.wdl.market_implied === null;
   const homeLogo = logoFor(f.home.team_id);
   const awayLogo = logoFor(f.away.team_id);
   return (
@@ -30,6 +34,9 @@ export function MatchCard({ f }: { f: Fixture }) {
             <img src={awayLogo} width={24} height={24} alt="" style={{ objectFit: "contain" }} />}
         </span>
       </div>
+      {isModelOnly && (
+        <div className="mc-model-only">仅模型概率（无市场赔率，无法校准）</div>
+      )}
       {p ? (
         <>
           <div className="probbar" style={{ height: 8 }} aria-hidden>

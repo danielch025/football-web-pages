@@ -1,0 +1,914 @@
+{
+  "batches": [
+    {
+      "aggregate": {
+        "M0": {
+          "brier": 0.37773748060246976,
+          "brier_ci95": [
+            0.1573693069887098,
+            0.5981056542162297
+          ],
+          "hit_ci95": [
+            0.35419734749908977,
+            0.879418401317257
+          ],
+          "hit_rate": 0.6666666666666666,
+          "hits": 6,
+          "label": "M0 纯模型",
+          "logloss": 0.6749699043459638,
+          "logloss_ci95": [
+            0.3721735814320624,
+            0.9777662272598653
+          ],
+          "n": 9,
+          "rps": 0.08830859997642579,
+          "rps_ci95": [
+            0.052827010815983066,
+            0.12379018913686851
+          ]
+        },
+        "M1": {
+          "brier": 0.4656002313699818,
+          "brier_ci95": [
+            0.24190381379429785,
+            0.6892966489456658
+          ],
+          "hit_ci95": [
+            0.35419734749908977,
+            0.879418401317257
+          ],
+          "hit_rate": 0.6666666666666666,
+          "hits": 6,
+          "label": "M1 市场隐含",
+          "logloss": 0.8089869403361915,
+          "logloss_ci95": [
+            0.5026542139108925,
+            1.1153196667614904
+          ],
+          "n": 9,
+          "rps": 0.12470009782217176,
+          "rps_ci95": [
+            0.08195118007034521,
+            0.1674490155739983
+          ]
+        },
+        "M2": {
+          "brier": 0.4181566498312817,
+          "brier_ci95": [
+            0.19673225918090417,
+            0.6395810404816592
+          ],
+          "hit_ci95": [
+            0.35419734749908977,
+            0.879418401317257
+          ],
+          "hit_rate": 0.6666666666666666,
+          "hits": 6,
+          "label": "M2 融合 50/50（实验基线）",
+          "logloss": 0.7388037945340512,
+          "logloss_ci95": [
+            0.43571554969474563,
+            1.0418920393733568
+          ],
+          "n": 9,
+          "rps": 0.1048660393969882,
+          "rps_ci95": [
+            0.0678393321418154,
+            0.141892746652161
+          ]
+        },
+        "M3": {
+          "brier": 0.44385964789637555,
+          "brier_ci95": [
+            0.22140902145567287,
+            0.6663102743370782
+          ],
+          "hit_ci95": [
+            0.35419734749908977,
+            0.879418401317257
+          ],
+          "hit_rate": 0.6666666666666666,
+          "hits": 6,
+          "label": "M3 融合（实验参数）",
+          "logloss": 0.7772271066694714,
+          "logloss_ci95": [
+            0.47277554532373856,
+            1.0816786680152042
+          ],
+          "n": 9,
+          "rps": 0.1155694326537217,
+          "rps_ci95": [
+            0.07592061544780294,
+            0.15521824985964044
+          ]
+        },
+        "p_cal": {
+          "brier": null,
+          "brier_ci95": null,
+          "hit_ci95": [
+            0.35419734749908977,
+            0.879418401317257
+          ],
+          "hit_rate": 0.6666666666666666,
+          "hits": 6,
+          "label": "校准概率",
+          "logloss": null,
+          "logloss_ci95": null,
+          "n": 9,
+          "rps": null,
+          "rps_ci95": null
+        }
+      },
+      "batch_id": "pred-2026-12-02",
+      "n_pending": 0,
+      "n_settled": 9,
+      "note": "主跑账本一次结算 9 场。",
+      "rows": [
+        {
+          "actual_score": "2-1",
+          "actual_wdl": "home",
+          "actual_wdl_zh": "主胜",
+          "away": "桑德兰",
+          "home": "利物浦",
+          "kickoff_beijing": "2026-12-03T03:30:00+08:00",
+          "match_id": "ENG1:2026-27:T039:T045",
+          "sporttery_number": "周三003",
+          "tracks": {
+            "M0": {
+              "direction": "home",
+              "direction_zh": "主胜",
+              "hit": true
+            },
+            "M1": {
+              "direction": "home",
+              "direction_zh": "主胜",
+              "hit": true
+            },
+            "M2": {
+              "direction": "home",
+              "direction_zh": "主胜",
+              "hit": true
+            },
+            "M3": {
+              "direction": "home",
+              "direction_zh": "主胜",
+              "hit": true
+            },
+            "p_cal": {
+              "direction": "home",
+              "direction_zh": "主胜",
+              "hit": true
+            }
+          }
+        },
+        {
+          "actual_score": "1-1",
+          "actual_wdl": "draw",
+          "actual_wdl_zh": "平局",
+          "away": "诺丁汉森林",
+          "home": "赫尔城",
+          "kickoff_beijing": "2026-12-03T03:30:00+08:00",
+          "match_id": "ENG1:2026-27:T035:T043",
+          "sporttery_number": "周三004",
+          "tracks": {
+            "M0": {
+              "direction": "away",
+              "direction_zh": "客胜",
+              "hit": false
+            },
+            "M1": {
+              "direction": "away",
+              "direction_zh": "客胜",
+              "hit": false
+            },
+            "M2": {
+              "direction": "away",
+              "direction_zh": "客胜",
+              "hit": false
+            },
+            "M3": {
+              "direction": "away",
+              "direction_zh": "客胜",
+              "hit": false
+            },
+            "p_cal": {
+              "direction": "away",
+              "direction_zh": "客胜",
+              "hit": false
+            }
+          }
+        },
+        {
+          "actual_score": "2-1",
+          "actual_wdl": "home",
+          "actual_wdl_zh": "主胜",
+          "away": "水晶宫",
+          "home": "切尔西",
+          "kickoff_beijing": "2026-12-03T03:30:00+08:00",
+          "match_id": "ENG1:2026-27:T030:T032",
+          "sporttery_number": "周三005",
+          "tracks": {
+            "M0": {
+              "direction": "home",
+              "direction_zh": "主胜",
+              "hit": true
+            },
+            "M1": {
+              "direction": "home",
+              "direction_zh": "主胜",
+              "hit": true
+            },
+            "M2": {
+              "direction": "home",
+              "direction_zh": "主胜",
+              "hit": true
+            },
+            "M3": {
+              "direction": "home",
+              "direction_zh": "主胜",
+              "hit": true
+            },
+            "p_cal": {
+              "direction": "home",
+              "direction_zh": "主胜",
+              "hit": true
+            }
+          }
+        },
+        {
+          "actual_score": "2-0",
+          "actual_wdl": "home",
+          "actual_wdl_zh": "主胜",
+          "away": "利兹联",
+          "home": "曼彻斯特城",
+          "kickoff_beijing": "2026-12-03T03:30:00+08:00",
+          "match_id": "ENG1:2026-27:T040:T037",
+          "sporttery_number": "周三006",
+          "tracks": {
+            "M0": {
+              "direction": "home",
+              "direction_zh": "主胜",
+              "hit": true
+            },
+            "M1": {
+              "direction": "home",
+              "direction_zh": "主胜",
+              "hit": true
+            },
+            "M2": {
+              "direction": "home",
+              "direction_zh": "主胜",
+              "hit": true
+            },
+            "M3": {
+              "direction": "home",
+              "direction_zh": "主胜",
+              "hit": true
+            },
+            "p_cal": {
+              "direction": "home",
+              "direction_zh": "主胜",
+              "hit": true
+            }
+          }
+        },
+        {
+          "actual_score": "2-1",
+          "actual_wdl": "home",
+          "actual_wdl_zh": "主胜",
+          "away": "埃弗顿",
+          "home": "阿斯顿维拉",
+          "kickoff_beijing": "2026-12-03T04:15:00+08:00",
+          "match_id": "ENG1:2026-27:T026:T033",
+          "sporttery_number": "周三008",
+          "tracks": {
+            "M0": {
+              "direction": "home",
+              "direction_zh": "主胜",
+              "hit": true
+            },
+            "M1": {
+              "direction": "home",
+              "direction_zh": "主胜",
+              "hit": true
+            },
+            "M2": {
+              "direction": "home",
+              "direction_zh": "主胜",
+              "hit": true
+            },
+            "M3": {
+              "direction": "home",
+              "direction_zh": "主胜",
+              "hit": true
+            },
+            "p_cal": {
+              "direction": "home",
+              "direction_zh": "主胜",
+              "hit": true
+            }
+          }
+        },
+        {
+          "actual_score": "1-1",
+          "actual_wdl": "draw",
+          "actual_wdl_zh": "平局",
+          "away": "阿森纳",
+          "home": "布伦特福德",
+          "kickoff_beijing": "2026-12-03T04:15:00+08:00",
+          "match_id": "ENG1:2026-27:T027:T025",
+          "sporttery_number": "周三009",
+          "tracks": {
+            "M0": {
+              "direction": "away",
+              "direction_zh": "客胜",
+              "hit": false
+            },
+            "M1": {
+              "direction": "away",
+              "direction_zh": "客胜",
+              "hit": false
+            },
+            "M2": {
+              "direction": "away",
+              "direction_zh": "客胜",
+              "hit": false
+            },
+            "M3": {
+              "direction": "away",
+              "direction_zh": "客胜",
+              "hit": false
+            },
+            "p_cal": {
+              "direction": "away",
+              "direction_zh": "客胜",
+              "hit": false
+            }
+          }
+        },
+        {
+          "actual_score": "2-1",
+          "actual_wdl": "home",
+          "actual_wdl_zh": "主胜",
+          "away": "曼彻斯特联",
+          "home": "纽卡斯尔联",
+          "kickoff_beijing": "2026-12-03T04:15:00+08:00",
+          "match_id": "ENG1:2026-27:T042:T041",
+          "sporttery_number": "周三010",
+          "tracks": {
+            "M0": {
+              "direction": "home",
+              "direction_zh": "主胜",
+              "hit": true
+            },
+            "M1": {
+              "direction": "home",
+              "direction_zh": "主胜",
+              "hit": true
+            },
+            "M2": {
+              "direction": "home",
+              "direction_zh": "主胜",
+              "hit": true
+            },
+            "M3": {
+              "direction": "home",
+              "direction_zh": "主胜",
+              "hit": true
+            },
+            "p_cal": {
+              "direction": "home",
+              "direction_zh": "主胜",
+              "hit": true
+            }
+          }
+        },
+        {
+          "actual_score": "2-1",
+          "actual_wdl": "home",
+          "actual_wdl_zh": "主胜",
+          "away": "马德里竞技",
+          "home": "巴塞罗那",
+          "kickoff_beijing": "2026-12-03T04:30:00+08:00",
+          "match_id": "ESP1:2026-27:T055:T052",
+          "sporttery_number": "周三011",
+          "tracks": {
+            "M0": {
+              "direction": "home",
+              "direction_zh": "主胜",
+              "hit": true
+            },
+            "M1": {
+              "direction": "home",
+              "direction_zh": "主胜",
+              "hit": true
+            },
+            "M2": {
+              "direction": "home",
+              "direction_zh": "主胜",
+              "hit": true
+            },
+            "M3": {
+              "direction": "home",
+              "direction_zh": "主胜",
+              "hit": true
+            },
+            "p_cal": {
+              "direction": "home",
+              "direction_zh": "主胜",
+              "hit": true
+            }
+          }
+        },
+        {
+          "actual_score": "1-1",
+          "actual_wdl": "draw",
+          "actual_wdl_zh": "平局",
+          "away": "富勒姆",
+          "home": "托特纳姆热刺",
+          "kickoff_beijing": "2026-12-04T04:00:00+08:00",
+          "match_id": "ENG1:2026-27:T046:T034",
+          "sporttery_number": "周四002",
+          "tracks": {
+            "M0": {
+              "direction": "home",
+              "direction_zh": "主胜",
+              "hit": false
+            },
+            "M1": {
+              "direction": "home",
+              "direction_zh": "主胜",
+              "hit": false
+            },
+            "M2": {
+              "direction": "home",
+              "direction_zh": "主胜",
+              "hit": false
+            },
+            "M3": {
+              "direction": "home",
+              "direction_zh": "主胜",
+              "hit": false
+            },
+            "p_cal": {
+              "direction": "home",
+              "direction_zh": "主胜",
+              "hit": false
+            }
+          }
+        }
+      ],
+      "settled_at_beijing": "2026-12-04 06:56（北京时间）",
+      "settled_at_utc": "2026-12-03T22:56:40Z",
+      "settlement_run": "07:00",
+      "sources": [
+        {
+          "file": "settlement/ledger/settlement_pred-2026-12-02.json",
+          "role": "主跑账本（全部 9 场）",
+          "sha256": "8145e5bbfcee21a1c4c5e2082a335990b5e9c1cd9c22b9a3de3670cd22c82367"
+        }
+      ]
+    },
+    {
+      "aggregate": {
+        "M0": {
+          "brier": 0.6062957909117384,
+          "brier_ci95": [
+            0.3778299868934374,
+            0.8347615949300393
+          ],
+          "hit_ci95": [
+            0.13684175946152105,
+            0.6942621454161981
+          ],
+          "hit_rate": 0.375,
+          "hits": 3,
+          "label": "M0 纯模型",
+          "logloss": 0.9869401637936379,
+          "logloss_ci95": [
+            0.675623299715493,
+            1.2982570278717829
+          ],
+          "n": 8,
+          "rps": 0.15619854550576404,
+          "rps_ci95": [
+            0.08929790421411984,
+            0.22309918679740823
+          ]
+        },
+        "M1": {
+          "brier": 0.63852581361184,
+          "brier_ci95": [
+            0.38746333671863026,
+            0.8895882905050498
+          ],
+          "hit_ci95": [
+            0.13684175946152105,
+            0.6942621454161981
+          ],
+          "hit_rate": 0.375,
+          "hits": 3,
+          "label": "M1 市场隐含",
+          "logloss": 1.0626167766210566,
+          "logloss_ci95": [
+            0.7083945398976441,
+            1.416839013344469
+          ],
+          "n": 8,
+          "rps": 0.1707706698294676,
+          "rps_ci95": [
+            0.077086268316434,
+            0.2644550713425012
+          ]
+        },
+        "M2": {
+          "brier": 0.6180069165764173,
+          "brier_ci95": [
+            0.3828105593395784,
+            0.8532032738132561
+          ],
+          "hit_ci95": [
+            0.13684175946152105,
+            0.6942621454161981
+          ],
+          "hit_rate": 0.375,
+          "hits": 3,
+          "label": "M2 融合 50/50（实验基线）",
+          "logloss": 1.0209433566859265,
+          "logloss_ci95": [
+            0.6942016425600686,
+            1.3476850708117845
+          ],
+          "n": 8,
+          "rps": 0.16157084406279865,
+          "rps_ci95": [
+            0.08324978845775452,
+            0.23989189966784277
+          ]
+        },
+        "M3": {
+          "brier": 0.6284123814833784,
+          "brier_ci95": [
+            0.38546411358015203,
+            0.8713606493866048
+          ],
+          "hit_ci95": [
+            0.13684175946152105,
+            0.6942621454161981
+          ],
+          "hit_rate": 0.375,
+          "hits": 3,
+          "label": "M3 融合（实验参数）",
+          "logloss": 1.0432146251052952,
+          "logloss_ci95": [
+            0.7027036133227087,
+            1.3837256368878816
+          ],
+          "n": 8,
+          "rps": 0.1662511951399063,
+          "rps_ci95": [
+            0.07974472974414015,
+            0.25275766053567245
+          ]
+        },
+        "p_cal": {
+          "brier": null,
+          "brier_ci95": null,
+          "hit_ci95": [
+            0.13684175946152105,
+            0.6942621454161981
+          ],
+          "hit_rate": 0.375,
+          "hits": 3,
+          "label": "校准概率",
+          "logloss": null,
+          "logloss_ci95": null,
+          "n": 8,
+          "rps": null,
+          "rps_ci95": null
+        }
+      },
+      "batch_id": "pred-2026-12-03",
+      "n_pending": 0,
+      "n_settled": 8,
+      "note": "主跑 07:00 结算 1 场，09:00 修订 1 补记 7 场；逐场为两份账本合并（按比赛编号去重，共 8 场），聚合指标取修订 1 的合并口径。",
+      "rows": [
+        {
+          "actual_score": "2-1",
+          "actual_wdl": "home",
+          "actual_wdl_zh": "主胜",
+          "away": "萨索洛",
+          "home": "尤文图斯",
+          "kickoff_beijing": "2026-12-04T04:00:00+08:00",
+          "match_id": "ITA1:2026-27:T112:T119",
+          "sporttery_number": "周四003",
+          "tracks": {
+            "M0": {
+              "direction": "home",
+              "direction_zh": "主胜",
+              "hit": true
+            },
+            "M1": {
+              "direction": "home",
+              "direction_zh": "主胜",
+              "hit": true
+            },
+            "M2": {
+              "direction": "home",
+              "direction_zh": "主胜",
+              "hit": true
+            },
+            "M3": {
+              "direction": "home",
+              "direction_zh": "主胜",
+              "hit": true
+            },
+            "p_cal": {
+              "direction": "home",
+              "direction_zh": "主胜",
+              "hit": true
+            }
+          }
+        },
+        {
+          "actual_score": "0-0",
+          "actual_wdl": "draw",
+          "actual_wdl_zh": "平局",
+          "away": "德累斯顿",
+          "home": "比勒费尔德",
+          "kickoff_beijing": "2026-12-05T01:30:00+08:00",
+          "match_id": "GER2:2026-27:T125:T126",
+          "sporttery_number": "周五002",
+          "tracks": {
+            "M0": {
+              "direction": "home",
+              "direction_zh": "主胜",
+              "hit": false
+            },
+            "M1": {
+              "direction": "home",
+              "direction_zh": "主胜",
+              "hit": false
+            },
+            "M2": {
+              "direction": "home",
+              "direction_zh": "主胜",
+              "hit": false
+            },
+            "M3": {
+              "direction": "home",
+              "direction_zh": "主胜",
+              "hit": false
+            },
+            "p_cal": {
+              "direction": "home",
+              "direction_zh": "主胜",
+              "hit": false
+            }
+          }
+        },
+        {
+          "actual_score": "3-5",
+          "actual_wdl": "away",
+          "actual_wdl_zh": "客胜",
+          "away": "维京",
+          "home": "莫尔德",
+          "kickoff_beijing": "2026-12-05T02:00:00+08:00",
+          "match_id": "NOR1:2026-27:T127:T128",
+          "sporttery_number": "周五003",
+          "tracks": {
+            "M0": {
+              "direction": "away",
+              "direction_zh": "客胜",
+              "hit": true
+            },
+            "M1": {
+              "direction": "away",
+              "direction_zh": "客胜",
+              "hit": true
+            },
+            "M2": {
+              "direction": "away",
+              "direction_zh": "客胜",
+              "hit": true
+            },
+            "M3": {
+              "direction": "away",
+              "direction_zh": "客胜",
+              "hit": true
+            },
+            "p_cal": {
+              "direction": "away",
+              "direction_zh": "客胜",
+              "hit": true
+            }
+          }
+        },
+        {
+          "actual_score": "1-1",
+          "actual_wdl": "draw",
+          "actual_wdl_zh": "平局",
+          "away": "格罗宁根",
+          "home": "特尔斯达",
+          "kickoff_beijing": "2026-12-05T03:00:00+08:00",
+          "match_id": "NED1:2026-27:T124:T123",
+          "sporttery_number": "周五004",
+          "tracks": {
+            "M0": {
+              "direction": "home",
+              "direction_zh": "主胜",
+              "hit": false
+            },
+            "M1": {
+              "direction": "away",
+              "direction_zh": "客胜",
+              "hit": false
+            },
+            "M2": {
+              "direction": "home",
+              "direction_zh": "主胜",
+              "hit": false
+            },
+            "M3": {
+              "direction": "away",
+              "direction_zh": "客胜",
+              "hit": false
+            },
+            "p_cal": {
+              "direction": "home",
+              "direction_zh": "主胜",
+              "hit": false
+            }
+          }
+        },
+        {
+          "actual_score": "1-0",
+          "actual_wdl": "home",
+          "actual_wdl_zh": "主胜",
+          "away": "罗马",
+          "home": "博洛尼亚",
+          "kickoff_beijing": "2026-12-05T03:45:00+08:00",
+          "match_id": "ITA1:2026-27:T104:T102",
+          "sporttery_number": "周五007",
+          "tracks": {
+            "M0": {
+              "direction": "away",
+              "direction_zh": "客胜",
+              "hit": false
+            },
+            "M1": {
+              "direction": "away",
+              "direction_zh": "客胜",
+              "hit": false
+            },
+            "M2": {
+              "direction": "away",
+              "direction_zh": "客胜",
+              "hit": false
+            },
+            "M3": {
+              "direction": "away",
+              "direction_zh": "客胜",
+              "hit": false
+            },
+            "p_cal": {
+              "direction": "away",
+              "direction_zh": "客胜",
+              "hit": false
+            }
+          }
+        },
+        {
+          "actual_score": "0-2",
+          "actual_wdl": "away",
+          "actual_wdl_zh": "客胜",
+          "away": "巴黎圣日尔曼",
+          "home": "图卢兹",
+          "kickoff_beijing": "2026-12-05T03:45:00+08:00",
+          "match_id": "FRA1:2026-27:T097:T091",
+          "sporttery_number": "周五008",
+          "tracks": {
+            "M0": {
+              "direction": "away",
+              "direction_zh": "客胜",
+              "hit": true
+            },
+            "M1": {
+              "direction": "away",
+              "direction_zh": "客胜",
+              "hit": true
+            },
+            "M2": {
+              "direction": "away",
+              "direction_zh": "客胜",
+              "hit": true
+            },
+            "M3": {
+              "direction": "away",
+              "direction_zh": "客胜",
+              "hit": true
+            },
+            "p_cal": {
+              "direction": "away",
+              "direction_zh": "客胜",
+              "hit": true
+            }
+          }
+        },
+        {
+          "actual_score": "1-1",
+          "actual_wdl": "draw",
+          "actual_wdl_zh": "平局",
+          "away": "西汉姆联",
+          "home": "谢菲尔德联",
+          "kickoff_beijing": "2026-12-05T04:00:00+08:00",
+          "match_id": "ENG2:2026-27:T129:T047",
+          "sporttery_number": "周五009",
+          "tracks": {
+            "M0": {
+              "direction": "away",
+              "direction_zh": "客胜",
+              "hit": false
+            },
+            "M1": {
+              "direction": "away",
+              "direction_zh": "客胜",
+              "hit": false
+            },
+            "M2": {
+              "direction": "away",
+              "direction_zh": "客胜",
+              "hit": false
+            },
+            "M3": {
+              "direction": "away",
+              "direction_zh": "客胜",
+              "hit": false
+            },
+            "p_cal": {
+              "direction": "away",
+              "direction_zh": "客胜",
+              "hit": false
+            }
+          }
+        },
+        {
+          "actual_score": "2-2",
+          "actual_wdl": "draw",
+          "actual_wdl_zh": "平局",
+          "away": "西班牙人",
+          "home": "阿拉维斯",
+          "kickoff_beijing": "2026-12-05T04:00:00+08:00",
+          "match_id": "ESP1:2026-27:T053:T062",
+          "sporttery_number": "周五010",
+          "tracks": {
+            "M0": {
+              "direction": "home",
+              "direction_zh": "主胜",
+              "hit": false
+            },
+            "M1": {
+              "direction": "home",
+              "direction_zh": "主胜",
+              "hit": false
+            },
+            "M2": {
+              "direction": "home",
+              "direction_zh": "主胜",
+              "hit": false
+            },
+            "M3": {
+              "direction": "home",
+              "direction_zh": "主胜",
+              "hit": false
+            },
+            "p_cal": {
+              "direction": "home",
+              "direction_zh": "主胜",
+              "hit": false
+            }
+          }
+        }
+      ],
+      "settled_at_beijing": "2026-12-05 07:00（北京时间）",
+      "settled_at_main_utc": "2026-12-03T23:24:53Z",
+      "settled_at_utc": "2026-12-04T23:00:53Z",
+      "settlement_run": "07:00",
+      "sources": [
+        {
+          "file": "settlement/ledger/settlement_pred-2026-12-03.json",
+          "role": "主跑账本（1 场已结算）",
+          "sha256": "1bc2444ff7d427a31435058570216361fc195d6f5a29c753fadb569bf403f916"
+        },
+        {
+          "file": "settlement/ledger/settlement_pred-2026-12-03_amendment_1.json",
+          "role": "修订 1（补记 7 场；聚合指标为合并口径）",
+          "sha256": "7674981259b82c7c26a83204ba04285a84e0be44f139129336915f1c07ea9bc9"
+        }
+      ]
+    }
+  ],
+  "generated_by": "nextjs/scripts/generate-settlement-history.py",
+  "note": "派生文件：只读三份正式结算账本生成，不改写账本、不重算聚合指标。12-03 为主跑 + 修订 1 的合并口径（8 场）。p_cal 只给方向命中率，不给对数损失 / Brier / RPS（账本设计：校准概率非归一化分布）。",
+  "version": "SETTLEMENT_HISTORY_V1"
+}

@@ -83,6 +83,9 @@ export function PortalMatchday({
         <ol className="portal-match-list">
           {fixtures.map((fixture) => {
             const p = fixture.probabilities?.wdl.pure_model ?? null;
+            // M4 P0 (M0-only): 仅模型概率场逐场标记；全轨场不加。
+            const isModelOnly =
+              fixture.probabilities?.wdl.market_implied === null;
             const leader = p ? Math.max(p.home, p.draw, p.away) : 0;
             // Round 14 (1g): the upset index is the three computable
             // amplifiers (needs model_inputs, contract v1.4); without
@@ -106,6 +109,9 @@ export function PortalMatchday({
                       <span>{fixture.league.name}</span>
                       <span>体彩 {fixture.sporttery_number}</span>
                       <span>在售</span>
+                      {isModelOnly && (
+                        <span>仅模型概率（无市场赔率，无法校准）</span>
+                      )}
                       <Kickoff iso={fixture.kickoff_time} style="time" />
                       {fixture.sale_cutoff && (
                         <span>
