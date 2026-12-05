@@ -7,16 +7,30 @@
 // the derived file validated against that contract on every build
 // (see lib/contracts.ts). Nothing is recomputed, re-fetched or invented.
 //
-// Honest state, stated up front: there is NO formal/production
-// settlement (no OFFICIAL_FINAL). What is shown below is REPLAY_ONLY
-// rehearsal data, n=100 (2026-09-12 to 2026-09-20), labelled as such
-// on every section. Hit rates are a freeze-engineering
-// settlement-linkage demonstration, NOT model promotion evidence; every
-// rate is shown with its 95% interval. The official on-sale list is
+// Since 2026-12-05 the page ALSO carries a separate formal-settlement
+// section ("正式结算（实盘）") for real on-sale frozen batches, from the
+// derived file data/settlement_history.json (validated on every build by
+// getFormalSettlement() in lib/contracts.ts; aggregates copied verbatim
+// from the settlement ledgers). The two are kept strictly apart: the
+// replay rehearsal below stays labelled REPLAY_ONLY on every section,
+// and the formal section never borrows replay numbers.
+//
+// Honest state, stated up front: the replay rehearsal is NOT a formal /
+// production settlement (no OFFICIAL_FINAL) — its hit rates are a
+// freeze-engineering settlement-linkage demonstration, NOT model
+// promotion evidence; every rate is shown with its 95% interval. The
+// formal section is real settlement, but n=9 / n=8 — small samples,
+// recorded here, no conclusions drawn. The official on-sale list is
 // still DATA_NOT_READY, but history remains viewable (contract rule).
 import Link from "next/link";
-import { getFrozenData, statusLabel } from "@/lib/contracts";
-import type { HistorySnapshot, HistoryTriple, HistoryWdlTrack } from "@/lib/contracts";
+import { getFormalSettlement, getFrozenData, statusLabel } from "@/lib/contracts";
+import type {
+  FormalSettlementBatch,
+  FormalSettlementMetric,
+  HistorySnapshot,
+  HistoryTriple,
+  HistoryWdlTrack,
+} from "@/lib/contracts";
 
 const NO_DATA = "无数据（合同无此项）";
 
@@ -104,8 +118,106 @@ function AggregateTable({ snap }: { snap: HistorySnapshot }) {
   );
 }
 
+// Formal settlement (real on-sale frozen batches), 2026-12-05.
+// One section per batch from data/settlement_history.json (derived,
+// build-validated). Per-match cells show each track's direction +
+// hit/miss; the aggregate table copies the ledger metrics verbatim.
+// p_cal rows show direction hit rate only — its RPS / logloss / Brier
+// cells are "—（不适用）" because p_cal is not a normalised
+// distribution and the ledgers carry no distribution scores for it.
+const SETTLEMENT_TRACK_ORDER = ["M0", "M1", "M2", "M3", "p_cal"] as const;
+
+function settlementMetricCells(m: FormalSettlementMetric): [string, string, string, string] {
+  const hit = `${pct(m.hitRate)}${pctCI(m.hitCi95)}`;
+  const dist = (v: number | null, ci: [number, number] | null): string =>
+    v === null || ci === null ? "—（不适用）" : triple([v, ci[0], ci[1]]);
+  return [hit, dist(m.rps, m.rpsCi95), dist(m.logloss, m.loglossCi95), dist(m.brier, m.brierCi95)];
+}
+
+function FormalSettlementBatchSection({ batch }: { batch: FormalSettlementBatch }) {
+  const aggRows = SETTLEMENT_TRACK_ORDER.map((name) => {
+    const m = batch.aggregate[name];
+    const [hit, rps, ll, brier] = settlementMetricCells(m);
+    return [m.label, `${m.hits}/${m.n}`, hit, rps, ll, brier] as const;
+  });
+  return (
+    <section>
+      <h3>{batch.batchId}</h3>
+      <p>
+        结算轮次 {batch.settlementRun} · 结算完成 {batch.settledAtBeijing} · 已结算{" "}
+        {batch.nSettled} 场。{batch.note}
+      </p>
+      <p>账本 SHA-256（前 8 位）：{batch.ledgerShas.map((s) => sha8(s)).join("、")}</p>
+      <div className="table-scroll">
+        <table className="data">
+          <thead>
+            <tr>
+              <th>竞彩编号</th>
+              <th>对阵</th>
+              <th>终场比分</th>
+              <th>实际结果</th>
+              <th>M0 纯模型</th>
+              <th>M1 市场隐含</th>
+              <th>M2 融合 50/50</th>
+              <th>M3 融合</th>
+              <th>校准概率</th>
+            </tr>
+          </thead>
+          <tbody>
+            {batch.rows.map((r) => (
+              <tr key={r.matchId}>
+                <td className="num">{r.sportteryNumber}</td>
+                <td>
+                  {r.home} vs {r.away}
+                </td>
+                <td className="num">{r.actualScore}</td>
+                <td>{r.actualWdlZh}</td>
+                {SETTLEMENT_TRACK_ORDER.map((name) => {
+                  const t = r.tracks[name];
+                  return (
+                    <td key={name}>
+                      {t.directionZh}（{t.hit ? "命中" : "未命中"}）
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div className="table-scroll">
+        <table className="data">
+          <thead>
+            <tr>
+              <th>轨道</th>
+              <th>方向命中（场次）</th>
+              <th>方向命中率（95% 区间）</th>
+              <th>RPS（均值 [区间]）</th>
+              <th>对数损失（均值 [区间]）</th>
+              <th>Brier（均值 [区间]）</th>
+            </tr>
+          </thead>
+          <tbody>
+            {aggRows.map(([label, hits, hit, rps, ll, brier]) => (
+              <tr key={label}>
+                <td>{label}</td>
+                <td className="num">{hits}</td>
+                <td className="num">{hit}</td>
+                <td className="num">{rps}</td>
+                <td className="num">{ll}</td>
+                <td className="num">{brier}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
 export default function HistoryPage() {
   const { status, batch, history } = getFrozenData();
+  const settlement = getFormalSettlement();
   const { sample, snapshots, perMatch, supplementary, halfFull, crossChecks } = history;
   const maxBrierDev = Math.max(
     ...supplementary.map((s) => Math.abs(s.score31BrierRecomputed - s.score31BrierFrozen)),
@@ -124,7 +236,7 @@ export default function HistoryPage() {
 
   return (
     <main>
-      <h1>历史冻结与结算（重放演练）</h1>
+      <h1>历史冻结与结算</h1>
       <p>
         {/* UI fix 2026-12-03 (round 5, issue 3): the top row said
             "REPLAY_ONLY · 数据状态：DATA_READY". Both are internal codes;
@@ -142,13 +254,31 @@ export default function HistoryPage() {
         命中率是冻结工程的结算关联演示，不是模型表现或推广证据。
       </p>
       <p>
-        正式结算：无——当前没有正式竞彩冻结的结算记录。官方在售清单当前状态：
+        正式结算：已有两批实盘结算，见下方“正式结算（实盘）”（pred-2026-12-02：9 场；
+        pred-2026-12-03：8 场）。官方在售清单当前状态：
         {statusLabel(status.status)}
         {status.reason ? `（${status.reason}）` : ""}；历史冻结记录仍可查看。
       </p>
       <p>
         更新时间：无数据（官方未提供更新时间，不用构建/系统时间冒充）。
       </p>
+
+      <section>
+        <h2>正式结算（实盘）</h2>
+        <p>
+          两批真实竞彩冻结批次的结算：赛前冻结预测对照 ESPN 记分牌的实际赛果逐场核对，
+          数字全部取自正式结算账本（派生文件 data/settlement_history.json，构建时逐项校验），
+          不是重放演练。样本很小（9 场、8 场），只作记录，不下结论；不要把两批的命中率
+          当成模型表现。
+        </p>
+        <p>
+          校准概率一行只列方向命中率与区间：校准概率不是归一化分布，账本不为它算对数损失 /
+          Brier / RPS，相应格写“—（不适用）”，不是缺失。
+        </p>
+        {settlement.batches.map((b) => (
+          <FormalSettlementBatchSection key={b.batchId} batch={b} />
+        ))}
+      </section>
 
       <h2>最新快照摘要</h2>
       <p>
@@ -440,7 +570,8 @@ export default function HistoryPage() {
           SOURCE_UNAVAILABLE / STALE_LIST / DATA_READY；STALE_LIST 时历史可查看、发布禁止、预测拒绝。
         </p>
         <p>
-          本页是六页中唯一展示重放比赛数据的页面——仅限 REPLAY_ONLY
+          本页是六页中唯一展示比赛结算数据的页面：上方“正式结算（实盘）”为真实竞彩冻结
+          批次的结算（账本 SHA-256 见各批），下方重放演练为仅限 REPLAY_ONLY
           标注下的历史冻结/结算内容，数据来源为冻结/结算文件且附 SHA-256；其余五页仍不展示任何比赛数据。
         </p>
         <p>

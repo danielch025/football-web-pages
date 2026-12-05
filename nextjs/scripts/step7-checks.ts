@@ -4,16 +4,18 @@
 // six snapshots, aggregate metrics, supplementary RPS, half-full
 // research, settlement linkage, cross-checks, RFC 3161); the derived
 // per-match rows (reproducible extraction, provenance SHA, credit sums
-// recomputed from the rows); the real history page (REPLAY_ONLY labels,
-// no formal settlement, no v9-only copy, no runtime fetch, no fabricated
-// data); safety stubs; frozen SHAs; B5 for the new/changed code; and the
+// recomputed from the rows); the formal settlement derived file
+// (reproducible generation, ledger SHAs, hit counts recomputed from the
+// rows, p_cal direction-only); the real history page (REPLAY_ONLY labels,
+// formal settlement section present, no v9-only copy, no runtime fetch,
+// no fabricated data); safety stubs; frozen SHAs; B5 for the new/changed code; and the
 // post-build out/ checks (/history/ renders 100 row anchors, six
-// snapshot sections, ten single-row theads inside .table-scroll).
+// snapshot sections, fourteen single-row theads inside .table-scroll).
 import { createHash } from "node:crypto";
 import { execSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
-import { getFrozenData } from "../lib/contracts.ts";
+import { getFormalSettlement, getFrozenData } from "../lib/contracts.ts";
 import { logoFor } from "../lib/data.ts";
 import { matchProb } from "../lib/model.ts";
 
@@ -201,10 +203,56 @@ execSync("python3 scripts/extract-history-rows.py", { cwd: root, stdio: "pipe" }
 const afterSha = sha256(readFileSync(derivedPath));
 check("rows: extraction is reproducible (byte-identical re-run)", beforeSha === afterSha);
 
+// --- 2b. formal settlement derived file (build-validated) ---
+const settlement = getFormalSettlement();
+check("settlement: version SETTLEMENT_HISTORY_V1", settlement.version === "SETTLEMENT_HISTORY_V1");
+check(
+  "settlement: two batches, pred-2026-12-02 then pred-2026-12-03",
+  settlement.batches.map((b) => b.batchId).join(",") === "pred-2026-12-02,pred-2026-12-03",
+);
+check(
+  "settlement: 12-02 has 9 settled rows, 12-03 has 8 (merged 1 + 7)",
+  settlement.batches[0].rows.length === 9 && settlement.batches[1].rows.length === 8,
+);
+check(
+  "settlement: 12-02 M0 6/9 (66.7%), 12-03 M0 3/8 (37.5%)",
+  settlement.batches[0].aggregate.M0.hits === 6 &&
+    settlement.batches[1].aggregate.M0.hits === 3 &&
+    Math.abs(settlement.batches[0].aggregate.M0.hitRate - 2 / 3) < 1e-12 &&
+    Math.abs(settlement.batches[1].aggregate.M0.hitRate - 0.375) < 1e-12,
+);
+check(
+  "settlement: p_cal carries hit rate only, no distribution scores",
+  settlement.batches.every(
+    (b) =>
+      b.aggregate.p_cal.rps === null &&
+      b.aggregate.p_cal.logloss === null &&
+      b.aggregate.p_cal.brier === null,
+  ),
+);
+check(
+  "settlement: ledger SHAs recorded (12-02 one, 12-03 two)",
+  settlement.batches[0].ledgerShas.length === 1 &&
+    settlement.batches[0].ledgerShas[0].startsWith("8145e5bb") &&
+    settlement.batches[1].ledgerShas.length === 2 &&
+    settlement.batches[1].ledgerShas[0].startsWith("1bc2444f") &&
+    settlement.batches[1].ledgerShas[1].startsWith("76749812"),
+);
+const beforeSettleSha = sha256(readFileSync(path.join(root, "data", "settlement_history.json")));
+execSync("python3 scripts/generate-settlement-history.py", { cwd: root, stdio: "pipe" });
+const afterSettleSha = sha256(readFileSync(path.join(root, "data", "settlement_history.json")));
+check("settlement: generation is reproducible (byte-identical re-run)", beforeSettleSha === afterSettleSha);
+
 // --- 3. history page source ---
 const pageSrc = stripComments(read("app/history/page.tsx"));
 check("page: REPLAY_ONLY label present", pageSrc.includes("REPLAY_ONLY"));
-check("page: states formal settlement is absent", pageSrc.includes("正式结算：无"));
+check(
+  "page: formal settlement section present, both batches named",
+  pageSrc.includes("正式结算（实盘）") &&
+    pageSrc.includes("pred-2026-12-02") &&
+    pageSrc.includes("pred-2026-12-03"),
+);
+check("page: no longer claims formal settlement is absent", !pageSrc.includes("正式结算：无"));
 check("page: sample warning rendered (not a formal freeze)", pageSrc.includes("这不是正式竞彩冻结"));
 check("page: renders all four r2 sections", 
   pageSrc.includes("快照清单") &&
@@ -217,7 +265,7 @@ check("page: sporttery column renders null text", pageSrc.includes("无数据（
 check("page: no v9-only M1/M2/M3 reason (not in any contract)", !pageSrc.includes("收盘赔率不得冒充"));
 check("page: no runtime status fetch", !pageSrc.includes('fetch('));
 check("page: no matchProb call", !pageSrc.includes("matchProb("));
-check("page: tables wrapped in .table-scroll (5 in source; aggregate renders 6×)", (pageSrc.match(/className="table-scroll"/g) ?? []).length === 5);
+check("page: tables wrapped in .table-scroll (7 in source; aggregate renders 6×, formal batches 2× each)", (pageSrc.match(/className="table-scroll"/g) ?? []).length === 7);
 check("page: row anchors use the contract anchor id", pageSrc.includes('id={r.anchorId}'));
 check("page: RPS values formatted to 4 decimals (display rounding)", pageSrc.includes("toFixed(4)"));
 
@@ -260,7 +308,20 @@ if (!existsSync(path.join(outDir, "history", "index.html"))) {
   const strip = (s: string) => s.replace(/<!-- -->/g, "");
   const hist = strip(read("out/history/index.html"));
   check("out/: /history/ contains REPLAY_ONLY", hist.includes("REPLAY_ONLY"));
-  check("out/: /history/ states formal settlement is absent", hist.includes("正式结算：无"));
+  check(
+    "out/: /history/ shows formal settlement, both batches",
+    hist.includes("正式结算（实盘）") &&
+      hist.includes("pred-2026-12-02") &&
+      hist.includes("pred-2026-12-03") &&
+      !hist.includes("正式结算：无"),
+  );
+  check(
+    "out/: /history/ formal aggregates 66.7% (12-02) and 37.5% (12-03) with Wilson intervals",
+    hist.includes("66.7%") &&
+      hist.includes("35.42%") &&
+      hist.includes("37.5%") &&
+      hist.includes("13.68%"),
+  );
   check(
     "out/: /history/ has 100 row anchors",
     (hist.match(/id="row-FINAL_REPLAY_V1-/g) ?? []).length === 100,
@@ -285,9 +346,9 @@ if (!existsSync(path.join(outDir, "history", "index.html"))) {
     (hist.match(/<td>无数据（未接通官方清单）<\/td>/g) ?? []).length === 100,
   );
   const theadCount = (hist.match(/<thead>/g) ?? []).length;
-  check("out/: /history/ has 10 single-row theads (one per table)", theadCount === 10, `got ${theadCount}`);
+  check("out/: /history/ has 14 single-row theads (one per table)", theadCount === 14, `got ${theadCount}`);
   const scrollCount = (hist.match(/class="table-scroll"/g) ?? []).length;
-  check("out/: /history/ wraps all tables in .table-scroll", scrollCount === 10, `got ${scrollCount}`);
+  check("out/: /history/ wraps all tables in .table-scroll", scrollCount === 14, `got ${scrollCount}`);
   const perMatchThead = /逐场清单[\s\S]*?<thead>([\s\S]*?)<\/thead>/.exec(hist);
   check(
     "out/: per-match thead has exactly 9 th cells",
@@ -298,8 +359,10 @@ if (!existsSync(path.join(outDir, "history", "index.html"))) {
     readdirSync(path.join(outDir, "_next", "static", "media")).filter((f) => f.endsWith(".woff2")).length === 5,
   );
   check(
-    "out/: GSC file present",
-    existsSync(path.join(outDir, "googlee6ec037890b1d70e.html")),
+    "out/: our GSC file present with the verified SHA",
+    existsSync(path.join(outDir, "google28d7bd3d09dc688c.html")) &&
+      sha256(readFileSync(path.join(outDir, "google28d7bd3d09dc688c.html"))) ===
+        "3cb123075aaa70bf2397da28e6cc2a65a6c551605faf5d0fecffa6a8db9ee425",
   );
   const outFiles: string[] = [];
   const walk = (d: string) => {

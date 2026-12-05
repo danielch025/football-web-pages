@@ -2260,3 +2260,290 @@ export function getFrozenData(): FrozenData {
   };
   return cached;
 }
+
+// ---------------------------------------------------------------------------
+// Formal (production) settlement — DERIVED file, not a frozen contract.
+// ---------------------------------------------------------------------------
+
+/**
+ * Formal settlement of real on-sale frozen batches, derived by
+ * scripts/generate-settlement-history.py from the settlement ledgers
+ * (football-web/settlement/ledger/, read-only) into
+ * data/settlement_history.json (SETTLEMENT_HISTORY_V1).
+ *
+ * This is deliberately NOT part of the frozen history contract: the
+ * contract (HISTORY_CONTRACT v1.3) is REPLAY_ONLY_NON_PRODUCTION and its
+ * manifest SHAs are pinned; formal settlement arrives per batch from the
+ * settlement pipeline and must not rewrite frozen history. The derived
+ * file is re-validated here on every build, like
+ * history_per_match_rows.json above: structure, ledger SHAs (64 hex),
+ * per-row fields, per-track hit counts recomputed from the rows against
+ * the copied aggregates, and the p_cal rule — direction hit rate only,
+ * never logloss / Brier / RPS (p_cal is not a normalised distribution,
+ * so no distribution scores exist for it; a non-null value fails the
+ * build rather than rendering a fabricated number). Aggregate metrics
+ * are copied verbatim from the ledgers, never recomputed here.
+ */
+export type SettlementDirection = "home" | "draw" | "away";
+
+export interface FormalSettlementTrackRow {
+  direction: SettlementDirection;
+  directionZh: string;
+  hit: boolean;
+}
+
+export interface FormalSettlementRow {
+  matchId: string;
+  sportteryNumber: string;
+  kickoffBeijing: string;
+  home: string;
+  away: string;
+  actualScore: string;
+  actualWdl: SettlementDirection;
+  actualWdlZh: string;
+  tracks: Record<string, FormalSettlementTrackRow>;
+}
+
+export interface FormalSettlementMetric {
+  label: string;
+  n: number;
+  hits: number;
+  hitRate: number;
+  hitCi95: [number, number];
+  rps: number | null;
+  rpsCi95: [number, number] | null;
+  logloss: number | null;
+  loglossCi95: [number, number] | null;
+  brier: number | null;
+  brierCi95: [number, number] | null;
+}
+
+export interface FormalSettlementBatch {
+  batchId: string;
+  settlementRun: string;
+  settledAtUtc: string;
+  settledAtBeijing: string;
+  settledAtMainUtc: string | null;
+  nSettled: number;
+  note: string;
+  ledgerShas: string[];
+  rows: FormalSettlementRow[];
+  aggregate: Record<string, FormalSettlementMetric>;
+}
+
+export interface FormalSettlement {
+  version: string;
+  batches: FormalSettlementBatch[];
+}
+
+const SETTLEMENT_TRACKS = ["M0", "M1", "M2", "M3", "p_cal"] as const;
+const SETTLEMENT_WDL_ZH: Record<SettlementDirection, string> = {
+  home: "主胜",
+  draw: "平局",
+  away: "客胜",
+};
+
+let settlementCached: FormalSettlement | null = null;
+
+export function getFormalSettlement(): FormalSettlement {
+  if (settlementCached) return settlementCached;
+  const label = "settlement_history.json";
+  const filePath = path.join(process.cwd(), "data", label);
+  const { json } = readJsonFile(filePath, label);
+  if (!isRecord(json)) throw new Error(`${label} must be a JSON object`);
+  if (json.version !== "SETTLEMENT_HISTORY_V1") {
+    throw new Error(`${label} version must be SETTLEMENT_HISTORY_V1`);
+  }
+  const batchesRaw = json.batches;
+  if (!Array.isArray(batchesRaw) || batchesRaw.length !== 2) {
+    throw new Error(`${label} must carry exactly 2 batches`);
+  }
+  const sStr = (obj: Record<string, unknown>, key: string, where: string): string => {
+    const v = obj[key];
+    if (typeof v !== "string" || v === "") {
+      throw new Error(`${label} ${where}.${key} must be a non-empty string`);
+    }
+    return v;
+  };
+  const sNum = (obj: Record<string, unknown>, key: string, where: string): number => {
+    const v = obj[key];
+    if (typeof v !== "number" || !Number.isFinite(v)) {
+      throw new Error(`${label} ${where}.${key} must be a finite number`);
+    }
+    return v;
+  };
+  const sPair = (v: unknown, where: string): [number, number] => {
+    if (
+      !Array.isArray(v) ||
+      v.length !== 2 ||
+      typeof v[0] !== "number" ||
+      typeof v[1] !== "number" ||
+      !Number.isFinite(v[0]) ||
+      !Number.isFinite(v[1])
+    ) {
+      throw new Error(`${label} ${where} must be a [number, number] pair`);
+    }
+    return [v[0], v[1]];
+  };
+  const sDir = (v: unknown, where: string): SettlementDirection => {
+    if (v !== "home" && v !== "draw" && v !== "away") {
+      throw new Error(`${label} ${where} must be home/draw/away`);
+    }
+    return v;
+  };
+
+  const batches: FormalSettlementBatch[] = batchesRaw.map((bRaw, bi) => {
+    const where = `batches[${bi}]`;
+    if (!isRecord(bRaw)) throw new Error(`${label} ${where} must be an object`);
+    const batchId = sStr(bRaw, "batch_id", where);
+    if (bi === 0 && batchId !== "pred-2026-12-02") {
+      throw new Error(`${label} batches[0] must be pred-2026-12-02`);
+    }
+    if (bi === 1 && batchId !== "pred-2026-12-03") {
+      throw new Error(`${label} batches[1] must be pred-2026-12-03`);
+    }
+    const sources = bRaw.sources;
+    if (!Array.isArray(sources) || sources.length < 1) {
+      throw new Error(`${label} ${where}.sources must be a non-empty array`);
+    }
+    const ledgerShas = sources.map((s, si) => {
+      if (!isRecord(s)) throw new Error(`${label} ${where}.sources[${si}] must be an object`);
+      const sha = sStr(s, "sha256", `${where}.sources[${si}]`);
+      if (!/^[0-9a-f]{64}$/.test(sha)) {
+        throw new Error(`${label} ${where}.sources[${si}].sha256 must be 64 hex chars`);
+      }
+      sStr(s, "file", `${where}.sources[${si}]`);
+      return sha;
+    });
+    const rowsRaw = bRaw.rows;
+    if (!Array.isArray(rowsRaw) || rowsRaw.length < 1) {
+      throw new Error(`${label} ${where}.rows must be a non-empty array`);
+    }
+    const rows: FormalSettlementRow[] = rowsRaw.map((rRaw, ri) => {
+      const rw = `${where}.rows[${ri}]`;
+      if (!isRecord(rRaw)) throw new Error(`${label} ${rw} must be an object`);
+      const matchId = sStr(rRaw, "match_id", rw);
+      const idCheck = validateMatchId(matchId);
+      if (!idCheck.ok) throw new Error(`${label} ${rw} bad match_id: ${idCheck.reason}`);
+      const actualScore = sStr(rRaw, "actual_score", rw);
+      if (!/^\d+-\d+$/.test(actualScore)) {
+        throw new Error(`${label} ${rw} bad actual_score ${actualScore}`);
+      }
+      const actualWdl = sDir(rRaw.actual_wdl, `${rw}.actual_wdl`);
+      if (sStr(rRaw, "actual_wdl_zh", rw) !== SETTLEMENT_WDL_ZH[actualWdl]) {
+        throw new Error(`${label} ${rw} actual_wdl_zh does not match actual_wdl`);
+      }
+      const tracksRaw = rRaw.tracks;
+      if (!isRecord(tracksRaw)) throw new Error(`${label} ${rw}.tracks must be an object`);
+      const tracks: Record<string, FormalSettlementTrackRow> = {};
+      for (const name of SETTLEMENT_TRACKS) {
+        const t = tracksRaw[name];
+        if (!isRecord(t)) throw new Error(`${label} ${rw}.tracks.${name} must be an object`);
+        const direction = sDir(t.direction, `${rw}.tracks.${name}.direction`);
+        if (sStr(t, "direction_zh", `${rw}.tracks.${name}`) !== SETTLEMENT_WDL_ZH[direction]) {
+          throw new Error(`${label} ${rw}.tracks.${name}.direction_zh does not match direction`);
+        }
+        if (typeof t.hit !== "boolean") {
+          throw new Error(`${label} ${rw}.tracks.${name}.hit must be a boolean`);
+        }
+        tracks[name] = { direction, directionZh: SETTLEMENT_WDL_ZH[direction], hit: t.hit };
+      }
+      return {
+        matchId,
+        sportteryNumber: sStr(rRaw, "sporttery_number", rw),
+        kickoffBeijing: sStr(rRaw, "kickoff_beijing", rw),
+        home: sStr(rRaw, "home", rw),
+        away: sStr(rRaw, "away", rw),
+        actualScore,
+        actualWdl,
+        actualWdlZh: SETTLEMENT_WDL_ZH[actualWdl],
+        tracks,
+      };
+    });
+    const ids = rows.map((r) => r.matchId);
+    if (new Set(ids).size !== ids.length) {
+      throw new Error(`${label} ${where}.rows contain duplicate match_id`);
+    }
+    const kickoffs = rows.map((r) => r.kickoffBeijing);
+    if (kickoffs.join(",") !== [...kickoffs].sort().join(",")) {
+      throw new Error(`${label} ${where}.rows must be sorted by kickoff_beijing`);
+    }
+    const nSettled = sNum(bRaw, "n_settled", where);
+    if (nSettled !== rows.length) {
+      throw new Error(`${label} ${where}.n_settled must equal rows.length`);
+    }
+    const aggRaw = bRaw.aggregate;
+    if (!isRecord(aggRaw)) throw new Error(`${label} ${where}.aggregate must be an object`);
+    const aggregate: Record<string, FormalSettlementMetric> = {};
+    for (const name of SETTLEMENT_TRACKS) {
+      const a = aggRaw[name];
+      const aw = `${where}.aggregate.${name}`;
+      if (!isRecord(a)) throw new Error(`${label} ${aw} must be an object`);
+      const hitRate = sNum(a, "hit_rate", aw);
+      if (hitRate < 0 || hitRate > 1) throw new Error(`${label} ${aw}.hit_rate out of [0,1]`);
+      const hitCi95 = sPair(a.hit_ci95, `${aw}.hit_ci95`);
+      if (hitCi95[0] > hitRate || hitRate > hitCi95[1]) {
+        throw new Error(`${label} ${aw}.hit_rate outside its hit_ci95`);
+      }
+      const hits = sNum(a, "hits", aw);
+      if (hits !== Math.round(hitRate * nSettled)) {
+        throw new Error(`${label} ${aw}.hits does not match hit_rate * n`);
+      }
+      const recomputed = rows.filter((r) => r.tracks[name].hit).length;
+      if (recomputed !== hits) {
+        throw new Error(
+          `${label} ${aw}.hits ${hits} does not match hits recomputed from rows ${recomputed}`,
+        );
+      }
+      const metric = (key: string): { value: number | null; ci: [number, number] | null } => {
+        const v = a[key];
+        const ci = a[`${key}_ci95`];
+        if (name === "p_cal") {
+          if (v !== null || ci !== null) {
+            throw new Error(`${label} ${aw}.${key} must be null for p_cal (not a normalised distribution)`);
+          }
+          return { value: null, ci: null };
+        }
+        if (typeof v !== "number" || !Number.isFinite(v)) {
+          throw new Error(`${label} ${aw}.${key} must be a finite number`);
+        }
+        const pair = sPair(ci, `${aw}.${key}_ci95`);
+        if (pair[0] > v || v > pair[1]) {
+          throw new Error(`${label} ${aw}.${key} outside its ci95`);
+        }
+        return { value: v, ci: pair };
+      };
+      const rps = metric("rps");
+      const logloss = metric("logloss");
+      const brier = metric("brier");
+      aggregate[name] = {
+        label: sStr(a, "label", aw),
+        n: nSettled,
+        hits,
+        hitRate,
+        hitCi95,
+        rps: rps.value,
+        rpsCi95: rps.ci,
+        logloss: logloss.value,
+        loglossCi95: logloss.ci,
+        brier: brier.value,
+        brierCi95: brier.ci,
+      };
+    }
+    return {
+      batchId,
+      settlementRun: sStr(bRaw, "settlement_run", where),
+      settledAtUtc: sStr(bRaw, "settled_at_utc", where),
+      settledAtBeijing: sStr(bRaw, "settled_at_beijing", where),
+      settledAtMainUtc:
+        typeof bRaw.settled_at_main_utc === "string" ? bRaw.settled_at_main_utc : null,
+      nSettled,
+      note: sStr(bRaw, "note", where),
+      ledgerShas,
+      rows,
+      aggregate,
+    };
+  });
+  settlementCached = { version: "SETTLEMENT_HISTORY_V1", batches };
+  return settlementCached;
+}
