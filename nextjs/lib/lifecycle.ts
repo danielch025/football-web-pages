@@ -221,13 +221,18 @@ export function splitByLifecycle(fixtures: Fixture[]): {
 /**
  * M10 修复（2026-12-05）：按派生文件全量行枚举比赛。首页 / 列表页的
  * 枚举源从当期批次改成 match_lifecycle.json 全量行（当前 46 行）：
- * 待赛果确认场的 Fixture 取当期批次（保持当期批次顺序，与修复前
- * 首页在售区顺序一致）；完赛 / 结算场的 Fixture 取其结算批次的归档
+ * 待赛果确认场 = 派生文件全部 UNPLAYED 行（当期批次优先、归档冻结
+ * 文件兜底，按开球时间升序；当期批次相对顺序与修复前首页在售区
+ * 顺序一致）；完赛 / 结算场的 Fixture 取其结算批次的归档
  * 冻结文件（当期批次兜底）；同一 match_id 只出现一次，已结算态优先
  * 于待赛果确认态（结算态是终态，不得回退）。任一派生行找不到
  * Fixture 即构建失败，不静默漏行。没有生命周期行的当期场次仍按
  * 未开赛处理（旧行为——场次永不因缺行而消失）。完赛 / 结算按开球
  * 时间倒序（与 splitByLifecycle 同规则）。
+ * 2026-12-06 修正：M10 修复版的 unplayed 只遍历当期批次，派生文件
+ * 里已滚出当期批次的 UNPLAYED 行（12-06 为 14 场已开球场）只走
+ * fail-closed 校验、不进渲染集，致首页与列表页双双丢场；本轮改
+ * 为枚举全部 UNPLAYED 行。
  */
 export function splitLifecycleFixtures(): {
   unplayed: Fixture[];
@@ -238,22 +243,46 @@ export function splitLifecycleFixtures(): {
   const { fixtures } = getFrozenData();
   const currentById = new Map(fixtures.map((f) => [f.match_id, f]));
   const map = getLifecycleMap();
-  // Unplayed: current batch order (identical to the pre-fix homepage).
+  // Unplayed: every UNPLAYED lifecycle row, not just the current batch.
+  // Current-batch fixtures first (their relative order is identical to
+  // the pre-fix homepage), then UNPLAYED rows that have rolled out of
+  // the current batch, fixture from the archived frozen file. A row's
+  // fixture must come from somewhere, or the build fails instead of
+  // silently dropping a row. Merged list is kickoff-ascending, so the
+  // ticker stays chronological (both sources are kickoff-ordered, so
+  // the current batch's relative order is preserved).
   const unplayed: Fixture[] = [];
+  const seenUnplayed = new Set<string>();
   for (const f of fixtures) {
     const e = map.get(f.match_id);
-    if (e === undefined || e.state === "UNPLAYED") unplayed.push(f);
+    if (e === undefined || e.state === "UNPLAYED") {
+      unplayed.push(f);
+      seenUnplayed.add(f.match_id);
+    }
   }
-  // Every UNPLAYED lifecycle row must resolve to a fixture, or the
-  // build fails instead of silently dropping a row.
   for (const e of map.values()) {
     if (e.state !== "UNPLAYED") continue;
-    if (!currentById.has(e.matchId) && !getArchivedFixture(e.matchId)) {
+    if (seenUnplayed.has(e.matchId)) continue;
+    const fixture = getArchivedFixture(e.matchId)?.fixture;
+    if (!fixture) {
       throw new Error(
         `splitLifecycleFixtures: UNPLAYED lifecycle row ${e.matchId} has no fixture in the current batch or archived batches`,
       );
     }
+    unplayed.push(fixture);
+    seenUnplayed.add(e.matchId);
   }
+  const byKickoffAsc = (a: Fixture, b: Fixture): number => {
+    const ka = lifecycleFor(a.match_id)?.kickoffBeijing ?? a.kickoff_time;
+    const kb = lifecycleFor(b.match_id)?.kickoffBeijing ?? b.kickoff_time;
+    if (ka !== kb) return ka < kb ? -1 : 1;
+    return a.sporttery_number < b.sporttery_number
+      ? -1
+      : a.sporttery_number > b.sporttery_number
+        ? 1
+        : 0;
+  };
+  unplayed.sort(byKickoffAsc);
   // Finished / settled: every lifecycle row in that state, fixture from
   // its settlement batch's archived file first, current batch as fallback.
   const finishedOnly: Fixture[] = [];
