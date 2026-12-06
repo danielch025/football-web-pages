@@ -1,5 +1,5 @@
 {
-  "batch_id": "pred-2026-12-05",
+  "batch_id": "pred-2026-12-06",
   "contracts": [
     {
       "contract_id": "HISTORY_CONTRACT",
@@ -13,7 +13,7 @@
       "contract_id": "HOMEPAGE_CONTRACT",
       "file": "data/homepage_contract.json",
       "interface": "PLAY_LAYER_INTERFACE_STEP7 v1.0",
-      "sha256": "767de7f37af3c6a6fbc0f4fa141358a041759771b542db4bed11fb804d7f3645",
+      "sha256": "712ad723658620464b795aeac28cee68af79e79ddefd5df42cd25e3c5e32e49f",
       "state": "REAL_PREDICTION",
       "version": "1.2"
     },
@@ -21,7 +21,7 @@
       "contract_id": "MATCH_DETAIL_CONTRACT",
       "file": "data/match_detail_contract.json",
       "interface": "PLAY_LAYER_INTERFACE_STEP7 v1.0",
-      "sha256": "c11ea1dbf68e1bff8b0170bb37866c1ee781d599a76658de912d2ed3d9013a01",
+      "sha256": "e10cdfce8415bc6572d621e3449e43d3c3f4ecb5e7f242aa89255b92b2a623e3",
       "state": "REAL_PREDICTION",
       "version": "1.6"
     },
@@ -37,29 +37,29 @@
       "contract_id": "PICKS_CONTRACT",
       "file": "data/picks_contract.json",
       "interface": "PLAY_LAYER_INTERFACE_STEP7 v1.0",
-      "sha256": "973bc976a10d7990e92e67c8ccf5f117e426bd2e8826fe2633de84f4d5991cec",
+      "sha256": "e8ee712a5727d6ff2484442e578ecb3fb08b6f4eab872bd05a295921f5f609ab",
       "state": "REAL_PREDICTION",
       "version": "1.2"
     }
   ],
-  "created_at_utc": "2026-12-05T04:26:45.059Z",
-  "freeze_timestamp_beijing": "2026-12-05T12:26:45.059+08:00",
-  "freeze_timestamp_utc": "2026-12-05T04:26:45.059Z",
-  "last_successful_fetch_at_utc": "2026-12-05T03:46:40.138664Z",
+  "created_at_utc": "2026-12-06T03:55:54.819Z",
+  "freeze_timestamp_beijing": "2026-12-06T11:55:54.819+08:00",
+  "freeze_timestamp_utc": "2026-12-06T03:55:54.819Z",
+  "last_successful_fetch_at_utc": "2026-12-06T03:46:36.324966Z",
   "notes": [
-    "Prediction batch (pred-2026-12-05). Source: v2.6 capture v26-20261205-114634-e5e61b (Beijing date 2026-12-05; batch抓取 11:46:34-11:46:40 Beijing; official list lastUpdateTime 2026-12-05 11:00:04). All 6 bodies SHA-verified against the capture manifest before use.",
+    "Prediction batch (pred-2026-12-06). Source: v2.6 capture v26-20261206-114633-c01d6c (Beijing date 2026-12-06; batch抓取 11:46:33-11:46:36 Beijing; official list lastUpdateTime 2026-12-06 08:56:30). All 6 bodies SHA-verified against the capture manifest before use.",
     "Single-day batch, NOT three-day verified; the user verifies the data and the predictions himself (P15 three-day gate revoked 2026-12-02 23:01). Never present this batch as three-day verified.",
-    "Coverage: official list 50 matches; 50 on sale; 29 five-league on-sale matches (including 1 model-only, no market odds) predicted with frozen V1; 21 on-sale matches and 0 not-on-sale matches uncovered (see staging note for reasons).",
-    "Carried forward: 周六006 桑坦德竞技 vs 拉科鲁尼亚, 周六007 蒙扎 vs 科莫, 周六008 莱比锡红牛 vs 美因茨, 周六009 奥格斯堡 vs 科隆, 周六010 柏林联合 vs 汉堡, 周六011 弗赖堡 vs 霍芬海姆, 周六021 斯特拉斯堡 vs 洛里昂, 周六022 巴黎FC vs 勒芒, 周日006 热那亚 vs 都灵, 周日008 奥萨苏纳 vs 埃尔切, 周日012 拉齐奥 vs 亚特兰大, 周日013 特鲁瓦 vs 里昂, 周日014 沙尔克04 vs 多特蒙德, 周日021 马赛 vs 尼斯, 周日022 马德里竞技 vs 皇家贝蒂斯 from pred-2026-12-04 (frozen values verbatim, not recomputed).",
+    "Coverage: official list 27 matches; 27 on sale; 15 five-league on-sale matches (including 1 model-only, no market odds) predicted with frozen V1; 12 on-sale matches and 0 not-on-sale matches uncovered (see staging note for reasons).",
+    "Carried forward: 周日006 热那亚 vs 都灵, 周日008 奥萨苏纳 vs 埃尔切, 周日010 埃弗顿 vs 富勒姆, 周日011 纽卡斯尔联 vs 桑德兰, 周日012 拉齐奥 vs 亚特兰大, 周日013 特鲁瓦 vs 里昂, 周日014 沙尔克04 vs 多特蒙德, 周日016 托特纳姆热刺 vs 阿森纳, 周日018 尤文图斯 vs 乌迪内斯, 周日020 AC米兰 vs 帕尔马, 周日021 马赛 vs 尼斯, 周日022 马德里竞技 vs 皇家贝蒂斯, 周一001 威尼斯 vs 萨索洛, 周一002 佛罗伦萨 vs 卡利亚里, 周一004 塞维利亚 vs 马拉加 from pred-2026-12-05 (frozen values verbatim, not recomputed).",
     "Model: INTERNAL_ELO_V1 (src/model.py, frozen). Elo: theopenmodel elo-ratings.csv (ClubElo base + base Elo step, results through 2026-11-29). Market M1 from official had odds (de-vigged); M2/M3 linear fusions per contract. p_cal (template-v2 logit 0.35/0.65) is recorded only in the staging supplement, not in the frozen contracts (no slot). 1 match(es) model-only (no HAD odds): M0 only, market tracks null, no p_cal; excluded from p_cal and market-track settlement.",
-    "Known gaps: sale_cutoff is null for all 29 fixtures (no official body carries a sale cutoff); 6 of 7 data_ready_gates verified (cutoff gate partial). Recommendations stay NOT_OPEN (GATE_FORMAL_FREEZE: no RFC 3161 timestamp; GATE_ADMITTED_MODEL unmet). History contract is byte-identical v9 (frozen, parser-locked); model contract is byte-identical v1.1 (frozen, parser-locked)."
+    "Known gaps: sale_cutoff is null for all 15 fixtures (no official body carries a sale cutoff); 6 of 7 data_ready_gates verified (cutoff gate partial). Recommendations stay NOT_OPEN (GATE_FORMAL_FREEZE: no RFC 3161 timestamp; GATE_ADMITTED_MODEL unmet). History contract is byte-identical v9 (frozen, parser-locked); model contract is byte-identical v1.1 (frozen, parser-locked)."
   ],
-  "official_last_update_time_utc": "2026-12-05T03:00:04Z",
+  "official_last_update_time_utc": "2026-12-06T00:56:30Z",
   "status": {
-    "date": "2026-12-05",
-    "matches": 29,
+    "date": "2026-12-06",
+    "matches": 15,
     "state": "REAL_PREDICTION",
     "status": "DATA_READY"
   },
-  "status_sha256": "3cab1f15cdce405260933b6ca05cc44d67b6ec7645cc7f7e8b82056e9c0528ef"
+  "status_sha256": "9f9ba63e9e194948c123f8c8406955406407ef72f8cd06fd54da1b3be63aa740"
 }

@@ -3,7 +3,8 @@
     "pred-2026-12-02",
     "pred-2026-12-03",
     "pred-2026-12-04",
-    "pred-2026-12-05"
+    "pred-2026-12-05",
+    "pred-2026-12-06"
   ],
   "changelog": [
     {
@@ -828,7 +829,8 @@
       "away": "都灵",
       "batches": [
         "pred-2026-12-04",
-        "pred-2026-12-05"
+        "pred-2026-12-05",
+        "pred-2026-12-06"
       ],
       "espn_event_id": null,
       "espn_mapping_gap": true,
@@ -849,7 +851,8 @@
       "away": "埃尔切",
       "batches": [
         "pred-2026-12-04",
-        "pred-2026-12-05"
+        "pred-2026-12-05",
+        "pred-2026-12-06"
       ],
       "espn_event_id": null,
       "espn_mapping_gap": true,
@@ -869,7 +872,8 @@
     {
       "away": "富勒姆",
       "batches": [
-        "pred-2026-12-05"
+        "pred-2026-12-05",
+        "pred-2026-12-06"
       ],
       "espn_event_id": null,
       "espn_mapping_gap": false,
@@ -889,7 +893,8 @@
     {
       "away": "桑德兰",
       "batches": [
-        "pred-2026-12-05"
+        "pred-2026-12-05",
+        "pred-2026-12-06"
       ],
       "espn_event_id": null,
       "espn_mapping_gap": false,
@@ -910,7 +915,8 @@
       "away": "里昂",
       "batches": [
         "pred-2026-12-04",
-        "pred-2026-12-05"
+        "pred-2026-12-05",
+        "pred-2026-12-06"
       ],
       "espn_event_id": null,
       "espn_mapping_gap": true,
@@ -931,7 +937,8 @@
       "away": "亚特兰大",
       "batches": [
         "pred-2026-12-04",
-        "pred-2026-12-05"
+        "pred-2026-12-05",
+        "pred-2026-12-06"
       ],
       "espn_event_id": null,
       "espn_mapping_gap": true,
@@ -952,7 +959,8 @@
       "away": "多特蒙德",
       "batches": [
         "pred-2026-12-04",
-        "pred-2026-12-05"
+        "pred-2026-12-05",
+        "pred-2026-12-06"
       ],
       "espn_event_id": null,
       "espn_mapping_gap": true,
@@ -972,7 +980,8 @@
     {
       "away": "阿森纳",
       "batches": [
-        "pred-2026-12-05"
+        "pred-2026-12-05",
+        "pred-2026-12-06"
       ],
       "espn_event_id": null,
       "espn_mapping_gap": false,
@@ -992,7 +1001,8 @@
     {
       "away": "乌迪内斯",
       "batches": [
-        "pred-2026-12-05"
+        "pred-2026-12-05",
+        "pred-2026-12-06"
       ],
       "espn_event_id": null,
       "espn_mapping_gap": true,
@@ -1013,7 +1023,8 @@
       "away": "尼斯",
       "batches": [
         "pred-2026-12-04",
-        "pred-2026-12-05"
+        "pred-2026-12-05",
+        "pred-2026-12-06"
       ],
       "espn_event_id": null,
       "espn_mapping_gap": true,
@@ -1033,7 +1044,8 @@
     {
       "away": "帕尔马",
       "batches": [
-        "pred-2026-12-05"
+        "pred-2026-12-05",
+        "pred-2026-12-06"
       ],
       "espn_event_id": null,
       "espn_mapping_gap": true,
@@ -1054,7 +1066,8 @@
       "away": "皇家贝蒂斯",
       "batches": [
         "pred-2026-12-04",
-        "pred-2026-12-05"
+        "pred-2026-12-05",
+        "pred-2026-12-06"
       ],
       "espn_event_id": null,
       "espn_mapping_gap": true,
@@ -1074,7 +1087,8 @@
     {
       "away": "萨索洛",
       "batches": [
-        "pred-2026-12-05"
+        "pred-2026-12-05",
+        "pred-2026-12-06"
       ],
       "espn_event_id": null,
       "espn_mapping_gap": true,
@@ -1094,7 +1108,8 @@
     {
       "away": "卡利亚里",
       "batches": [
-        "pred-2026-12-05"
+        "pred-2026-12-05",
+        "pred-2026-12-06"
       ],
       "espn_event_id": null,
       "espn_mapping_gap": true,
@@ -1114,7 +1129,8 @@
     {
       "away": "马拉加",
       "batches": [
-        "pred-2026-12-05"
+        "pred-2026-12-05",
+        "pred-2026-12-06"
       ],
       "espn_event_id": null,
       "espn_mapping_gap": true,
@@ -1306,6 +1322,11 @@
         "file": "daily-refresh/archive/pred-2026-12-05/status.json",
         "role": "冻结批次 pred-2026-12-05（29 场）",
         "sha256": "3cab1f15cdce405260933b6ca05cc44d67b6ec7645cc7f7e8b82056e9c0528ef"
+      },
+      {
+        "file": "daily-refresh/archive/pred-2026-12-06/status.json",
+        "role": "冻结批次 pred-2026-12-06（15 场）",
+        "sha256": "9f9ba63e9e194948c123f8c8406955406407ef72f8cd06fd54da1b3be63aa740"
       }
     ],
     "ledgers": [
@@ -1355,6 +1376,12 @@
       "n_settled": 0,
       "n_total": 29,
       "n_unplayed": 29
+    },
+    "pred-2026-12-06": {
+      "n_finished": 0,
+      "n_settled": 0,
+      "n_total": 15,
+      "n_unplayed": 15
     }
   },
   "totals": {

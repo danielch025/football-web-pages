@@ -32,8 +32,13 @@ interface ArchivedBatchSpec {
 // 冻结文件 SHA（daily-refresh/archive/ 原件实测值；拷入时逐字节核对）：
 //   pred-2026-12-02: 9 场，a5bb1a97c9779de284f61c3f7bfd7c5b25b20a1f9b59724f2ec48aae3190bcc6
 //   pred-2026-12-03: 8 场，3d0b62dc1c3ef28b68363ba9e9208ca9fcb39595e6ed20abcf4fc6cce23efb0b
+//   pred-2026-12-05: 29 场，3cab1f15cdce405260933b6ca05cc44d67b6ec7645cc7f7e8b82056e9c0528ef
 // 新批次结算后须由 M11 流程（或后续归档轮）追加新行并更新本表，
 // 不得事后改数；旧行永不改动。
+// 2026-12-06 追加 pred-2026-12-05 的原因：该批 29 场中有 14 场已开球、
+// 不再进入当日新批；M10 修复的 splitLifecycleFixtures 要求派生文件每行
+// UNPLAYED 都有赛前预测来源，上一批滚动出当期后须先归档、构建才能过。
+// 不归档则次日首批构建必败（2026-12-06 11:45 首跑已验证）。
 const ARCHIVED_BATCHES: readonly ArchivedBatchSpec[] = [
   {
     batchId: "pred-2026-12-02",
@@ -50,6 +55,14 @@ const ARCHIVED_BATCHES: readonly ArchivedBatchSpec[] = [
     matches: 8,
     sha256:
       "3d0b62dc1c3ef28b68363ba9e9208ca9fcb39595e6ed20abcf4fc6cce23efb0b",
+  },
+  {
+    batchId: "pred-2026-12-05",
+    file: "pred-2026-12-05.json",
+    date: "2026-12-05",
+    matches: 29,
+    sha256:
+      "3cab1f15cdce405260933b6ca05cc44d67b6ec7645cc7f7e8b82056e9c0528ef",
   },
 ];
 
