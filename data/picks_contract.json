@@ -2,6 +2,15 @@
   "basis": "GPT verification of Page 5 (2026-12-02 03:07): next page is Page 4 picks; contract first (12 record fields, four-track boundaries), then the DATA_NOT_READY refuse-recommendation empty state.",
   "changelog": [
     {
+      "basis": "Prediction batch pred-2026-12-08 (capture v26-20261208-114414-7ffd79, 6 fixtures).",
+      "changes": [
+        "Refreshed to batch pred-2026-12-08: current_state stays DATA_READY with 17 verified on-sale matches; recommendations stay NOT_OPEN with 0 publishable.",
+        "Hard gates unchanged: GATE_OFFICIAL_LIST / GATE_IDENTITY / GATE_OFFICIAL_ODDS MET; GATE_FORMAL_FREEZE and GATE_ADMITTED_MODEL remain UNMET."
+      ],
+      "date": "2026-12-08",
+      "version": "1.2"
+    },
+    {
       "basis": "Prediction batch pred-2026-12-06 (capture v26-20261206-114633-c01d6c, 15 fixtures).",
       "changes": [
         "Refreshed to batch pred-2026-12-06: current_state stays DATA_READY with 27 verified on-sale matches; recommendations stay NOT_OPEN with 0 publishable.",
@@ -68,7 +77,7 @@
   ],
   "contract_id": "PICKS_CONTRACT",
   "current_state": {
-    "abstention_reason": "正式冻结未完成（GATE_FORMAL_FREEZE：无 RFC 3161 可信时间戳；GATE_ADMITTED_MODEL：模型准入流程未完成）。官方清单与赔率已接通，15 场预测见在售列表与单场页；推荐仍不开。",
+    "abstention_reason": "正式冻结未完成（GATE_FORMAL_FREEZE：无 RFC 3161 可信时间戳；GATE_ADMITTED_MODEL：模型准入流程未完成）。官方清单与赔率已接通，6 场预测见在售列表与单场页；推荐仍不开。",
     "blockers": [
       {
         "id": "B2",
@@ -96,7 +105,7 @@
     "recommendation_status": "NOT_OPEN",
     "recommendations_open": false,
     "status": "DATA_READY",
-    "verified_on_sale_matches": 27
+    "verified_on_sale_matches": 17
   },
   "explanation_risk_structure": {
     "fields": [
@@ -222,7 +231,7 @@
       "type": "string | null"
     },
     {
-      "current_state": "Null (no recommendation record; official list connected, 15 fixtures ON_SALE).",
+      "current_state": "Null (no recommendation record; official list connected, 6 fixtures ON_SALE).",
       "field": "sale_status",
       "null_rule": "ON_SALE only when the official list confirms the match is on sale; NOT_OPEN when the official list confirms it is not on sale; null when there is no official list to confirm either way.",
       "type": "enum: ON_SALE | NOT_OPEN | null"
@@ -234,7 +243,7 @@
       "type": "string (ISO-8601 UTC) | null"
     },
     {
-      "current_state": "Null (no recommendation record; list lastUpdateTime 2026-12-06 08:56:30, see status.json detail).",
+      "current_state": "Null (no recommendation record; list lastUpdateTime 2026-12-08 11:00:03, see status.json detail).",
       "field": "official_last_update_time",
       "null_rule": "Official lastUpdateTime from the sporttery interface. Null when the official interface gives no lastUpdateTime (then freshness is UNCONFIRMED, do not publish). Never build/system time.",
       "type": "string (ISO-8601 UTC) | null"
@@ -264,7 +273,7 @@
       "type": "enum: NOT_OPEN | EMPTY | PUBLISHED | ABSTAINED"
     },
     {
-      "current_state": "正式冻结未完成（GATE_FORMAL_FREEZE：无 RFC 3161 可信时间戳；GATE_ADMITTED_MODEL：模型准入流程未完成）。官方清单与赔率已接通，15 场预测见在售列表与单场页；推荐仍不开。",
+      "current_state": "正式冻结未完成（GATE_FORMAL_FREEZE：无 RFC 3161 可信时间戳；GATE_ADMITTED_MODEL：模型准入流程未完成）。官方清单与赔率已接通，6 场预测见在售列表与单场页；推荐仍不开。",
       "field": "abstention_reason",
       "null_rule": "Why no recommendation is published for this match (or why the page is empty). Null only when a recommendation is PUBLISHED.",
       "type": "string | null"
