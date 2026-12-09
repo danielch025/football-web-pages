@@ -6,7 +6,8 @@
     "pred-2026-12-05",
     "pred-2026-12-06",
     "pred-2026-12-07",
-    "pred-2026-12-08"
+    "pred-2026-12-08",
+    "pred-2026-12-09"
   ],
   "changelog": [
     {
@@ -1215,7 +1216,8 @@
     {
       "away": "科莫",
       "batches": [
-        "pred-2026-12-08"
+        "pred-2026-12-08",
+        "pred-2026-12-09"
       ],
       "espn_event_id": null,
       "espn_mapping_gap": true,
@@ -1235,7 +1237,8 @@
     {
       "away": "国际米兰",
       "batches": [
-        "pred-2026-12-08"
+        "pred-2026-12-08",
+        "pred-2026-12-09"
       ],
       "espn_event_id": null,
       "espn_mapping_gap": true,
@@ -1255,7 +1258,8 @@
     {
       "away": "里尔",
       "batches": [
-        "pred-2026-12-08"
+        "pred-2026-12-08",
+        "pred-2026-12-09"
       ],
       "espn_event_id": null,
       "espn_mapping_gap": true,
@@ -1269,6 +1273,46 @@
       "match_id": "GER1:2026-27:T021:T085",
       "settlement": null,
       "sporttery_number": "周三007",
+      "state": "UNPLAYED",
+      "state_zh": "待赛果确认"
+    },
+    {
+      "away": "维戈塞尔塔",
+      "batches": [
+        "pred-2026-12-09"
+      ],
+      "espn_event_id": null,
+      "espn_mapping_gap": true,
+      "espn_result_file": null,
+      "final_score": null,
+      "final_wdl": null,
+      "final_wdl_zh": null,
+      "home": "马赛",
+      "kickoff_beijing": "2026-12-11T01:45:00+08:00",
+      "league": "FRA1",
+      "match_id": "FRA1:2026-27:T089:T060",
+      "settlement": null,
+      "sporttery_number": "周四001",
+      "state": "UNPLAYED",
+      "state_zh": "待赛果确认"
+    },
+    {
+      "away": "桑德兰",
+      "batches": [
+        "pred-2026-12-09"
+      ],
+      "espn_event_id": null,
+      "espn_mapping_gap": true,
+      "espn_result_file": null,
+      "final_score": null,
+      "final_wdl": null,
+      "final_wdl_zh": null,
+      "home": "AC米兰",
+      "kickoff_beijing": "2026-12-11T04:00:00+08:00",
+      "league": "ITA1",
+      "match_id": "ITA1:2026-27:T098:T045",
+      "settlement": null,
+      "sporttery_number": "周四006",
       "state": "UNPLAYED",
       "state_zh": "待赛果确认"
     }
@@ -1462,6 +1506,11 @@
         "file": "daily-refresh/archive/pred-2026-12-08/status.json",
         "role": "冻结批次 pred-2026-12-08（6 场）",
         "sha256": "e488163f4274b4b6680f9727bae7e33eda3eef1d0a1c578ae027bb51ea9bf38d"
+      },
+      {
+        "file": "daily-refresh/archive/pred-2026-12-09/status.json",
+        "role": "冻结批次 pred-2026-12-09（5 场）",
+        "sha256": "b105af6a7ad5d70aa0e8470404a37076404faf8487ac0cb154e7b9fb134abaf3"
       }
     ],
     "ledgers": [
@@ -1529,13 +1578,19 @@
       "n_settled": 0,
       "n_total": 6,
       "n_unplayed": 6
+    },
+    "pred-2026-12-09": {
+      "n_finished": 0,
+      "n_settled": 0,
+      "n_total": 5,
+      "n_unplayed": 5
     }
   },
   "totals": {
     "n_finished": 0,
-    "n_matches": 52,
+    "n_matches": 54,
     "n_settled": 17,
-    "n_unplayed": 35
+    "n_unplayed": 37
   },
   "version": "MATCH_LIFECYCLE_V1_1"
 }

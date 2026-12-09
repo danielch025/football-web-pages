@@ -33,12 +33,18 @@ interface ArchivedBatchSpec {
 //   pred-2026-12-02: 9 场，a5bb1a97c9779de284f61c3f7bfd7c5b25b20a1f9b59724f2ec48aae3190bcc6
 //   pred-2026-12-03: 8 场，3d0b62dc1c3ef28b68363ba9e9208ca9fcb39595e6ed20abcf4fc6cce23efb0b
 //   pred-2026-12-05: 29 场，3cab1f15cdce405260933b6ca05cc44d67b6ec7645cc7f7e8b82056e9c0528ef
+//   pred-2026-12-08: 6 场，e488163f4274b4b6680f9727bae7e33eda3eef1d0a1c578ae027bb51ea9bf38d
 // 新批次结算后须由 M11 流程（或后续归档轮）追加新行并更新本表，
 // 不得事后改数；旧行永不改动。
 // 2026-12-06 追加 pred-2026-12-05 的原因：该批 29 场中有 14 场已开球、
 // 不再进入当日新批；M10 修复的 splitLifecycleFixtures 要求派生文件每行
 // UNPLAYED 都有赛前预测来源，上一批滚动出当期后须先归档、构建才能过。
 // 不归档则次日首批构建必败（2026-12-06 11:45 首跑已验证）。
+// 2026-12-09 追加 pred-2026-12-08 的原因：该批 6 场中有 3 场已开球、
+// 不再进入当日新批；其中阿斯顿维拉 vs 巴黎圣日尔曼（ENG1:2026-27:
+// T026:T091）是 12-08 首预测、不在任何已归档批次里，派生文件 UNPLAYED
+// 行无赛前预测来源致 2026-12-09 11:45 首跑构建失败；归档后重跑。
+// 本批 6 个 match_id 与已归档 12-02/12-03/12-05 无重叠，无重复行风险。
 const ARCHIVED_BATCHES: readonly ArchivedBatchSpec[] = [
   {
     batchId: "pred-2026-12-02",
@@ -63,6 +69,14 @@ const ARCHIVED_BATCHES: readonly ArchivedBatchSpec[] = [
     matches: 29,
     sha256:
       "3cab1f15cdce405260933b6ca05cc44d67b6ec7645cc7f7e8b82056e9c0528ef",
+  },
+  {
+    batchId: "pred-2026-12-08",
+    file: "pred-2026-12-08.json",
+    date: "2026-12-08",
+    matches: 6,
+    sha256:
+      "e488163f4274b4b6680f9727bae7e33eda3eef1d0a1c578ae027bb51ea9bf38d",
   },
 ];
 

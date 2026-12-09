@@ -6,7 +6,7 @@
     },
     "DATA_READY": {
       "condition": "All hard DATA_READY gates pass (see data_ready_gates).",
-      "render": "Five plays from the frozen matrix, tracks kept separate. DATA_READY batch 2026-12-08 (pred-2026-12-08, 6 fixtures); sale cutoff is not provided by the official bodies (sale_cutoff null, shown as 无数据)."
+      "render": "Five plays from the frozen matrix, tracks kept separate. DATA_READY batch 2026-12-09 (pred-2026-12-09, 5 fixtures); sale cutoff is not provided by the official bodies (sale_cutoff null, shown as 无数据)."
     },
     "SOURCE_UNAVAILABLE": {
       "condition": "Interface failure (see failure_mapping).",
@@ -18,6 +18,18 @@
     }
   },
   "changelog": [
+    {
+      "basis": "Prediction batch pred-2026-12-09 (capture v26-20261209-114407-4aa249, 5 fixtures).",
+      "changes": [
+        "Refreshed to batch pred-2026-12-09: five_plays_layout values_now updated to the new 5-fixture frozen values.",
+        "sale cutoff remains unavailable from the official bodies.",
+        "Amendment 1a/1b: frozen status.json match entries gain probabilities.total_goals_three_band (0-1/2-3/4+ band distribution) and model_inputs {elo_home, elo_away, lambda_home, lambda_away, elo_source} (verbatim from the supplement; fail-closed per-match checks in the generator).",
+        "Amendment M6 narrative v1.5 (GPT conditional approval 2026-12-03): frozen status.json match entries may carry a narrative block (researcher manuscript merged verbatim, fail-closed; field definitions, limits and GPT conditions A/B in md.narrative).",
+        "Amendment v1.6 lifecycle (GPT approval 2026-12-05, v1.9 design draft APPROVED): frozen status.json match_detail contract gains md.lifecycle definition block (states/rules/display_priority/sources/missing_handling/changelog; field spec per v1.9 design draft section 2); lifecycle DATA stays in the derived file match_lifecycle.json (MATCH_LIFECYCLE_V1_1), never in the frozen batch (route A)."
+      ],
+      "date": "2026-12-09",
+      "version": "1.6"
+    },
     {
       "basis": "Prediction batch pred-2026-12-08 (capture v26-20261208-114414-7ffd79, 6 fixtures).",
       "changes": [
@@ -159,7 +171,7 @@
       ],
       "note": "Research model with an extra first-half split assumption (unified first-half share split, alpha_home=0.4594, alpha_away=0.4397, warm-up fit), not derived directly from the full-time matrix. alpha_home/alpha_away are research parameters, not match predictions. Never a formal recommendation; never in the main settlement table.",
       "status": "RESEARCH_ONLY",
-      "values_now": "6 场有冻结 9 类最多一项（研究模型，仅供参考）"
+      "values_now": "5 场有冻结 9 类最多一项（研究模型，仅供参考）"
     },
     "handicap": {
       "fields": [
@@ -167,7 +179,7 @@
         "bet365_reference_line"
       ],
       "note": "Official line and Bet365 reference line are shown in separate rows. The reference line is the Bet365 closing AH line rounded with Python round() (half-to-even); it is a RESEARCH reference line, not the official sporttery line. Official handicap play is DATA_NOT_READY.",
-      "values_now": "官方让球线 6 场有值；让球概率仍无数据（不用胜平负概率代替）"
+      "values_now": "官方让球线 5 场有值；让球概率仍无数据（不用胜平负概率代替）"
     },
     "score_31": {
       "fields": [
@@ -177,7 +189,7 @@
         "top3_probs"
       ],
       "note": "Top1/Top3 rank all 31 class probabilities; an 'other' class can be top1.",
-      "values_now": "6 场有冻结 31 类头名/前三"
+      "values_now": "5 场有冻结 31 类头名/前三"
     },
     "total_goals_8": {
       "fields": [
@@ -185,7 +197,7 @@
         "top_p"
       ],
       "note": "8 bands: 0, 1, 2, 3, 4, 5, 6, 7+.",
-      "values_now": "6 场有冻结 8 档最多一档"
+      "values_now": "5 场有冻结 8 档最多一档"
     },
     "total_goals_three_band": {
       "fields": [
@@ -194,7 +206,7 @@
         "band_4_plus"
       ],
       "note": "Three-band total-goals distribution (0-1 / 2-3 / 4+), copied verbatim from the batch supplement (three_band.bands). A band distribution, NOT the exact-count mode in total_goals_8: the two are labelled separately and never merged into one indicator. Each band: finite number in [0,1]; the three sum to 1 within 0.001. The argmax band — on an exact tie, the set of max bands — must contain the total_goals_top exact-count mode (0/1 -> 0-1, 2/3 -> 2-3, 4/5/6/7+ -> 4+). Frozen values keep the supplement's raw numbers (never rounded to percentages first); percentages are formatted to one decimal in the UI only. Missing handling: absent on batches predating v1.4; the generator's fail-closed checks make a missing field in a v1.4 batch impossible; the site omits the three-band text when absent.",
-      "values_now": "6 场有冻结三档总进球分布（0-1/2-3/4+）"
+      "values_now": "5 场有冻结三档总进球分布（0-1/2-3/4+）"
     },
     "win_draw_lose": {
       "fields": [
@@ -204,7 +216,7 @@
         "M3_fusion_22_78"
       ],
       "note": "Four tracks shown separately with their labels on every probability. M1 is market-implied, NOT a pure model probability. M2/M3 are experiment parameters, not match predictions and not recommended weights: M2 = pure model 50% / market 50% (experimental baseline); M3 = pure model 22% / market 78% (per code 0.22*M0 + 0.78*M1, experimental).",
-      "values_now": "6 场有冻结四轨概率（M0/M1/M2/M3 分开）"
+      "values_now": "5 场有冻结四轨概率（M0/M1/M2/M3 分开）"
     }
   },
   "identity_rules": [
@@ -336,7 +348,7 @@
       "elo_source"
     ],
     "note": "V1 model inputs, copied verbatim from the batch supplement (NOT recomputed, NOT a new prediction): Elo ratings and V1 expected goals λ. Elo source per match: theopenmodel elo-ratings.csv (ClubElo base + base Elo step, results through 2026-11-29) for teams in the 96-team table; teams outside it use the ClubElo 2026-08-31 snapshot supplement (about 3 months stale, reference only) — the per-match elo_source string records which source applies. If home and away sources ever differ, a single elo_source cannot express it and per-side source fields must be added (no mixed writing). Elo: finite numbers, shown to one decimal. λ: finite POSITIVE numbers, shown to two decimals; this is the site V1 λ, never the daily report λ v5. elo_source: non-empty, verbatim. Missing handling: absent/null on batches predating v1.4; the generator's fail-closed checks make a missing field in a v1.4 batch impossible; the site omits the Elo row when absent.",
-    "values_now": "6 场有冻结 Elo 与 V1 λ"
+    "values_now": "5 场有冻结 Elo 与 V1 λ"
   },
   "narrative": {
     "amendments": {
