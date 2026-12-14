@@ -8,7 +8,11 @@
     "pred-2026-12-07",
     "pred-2026-12-08",
     "pred-2026-12-09",
-    "pred-2026-12-10"
+    "pred-2026-12-10",
+    "pred-2026-12-11",
+    "pred-2026-12-12",
+    "pred-2026-12-13",
+    "pred-2026-12-14"
   ],
   "changelog": [
     {
@@ -1318,6 +1322,599 @@
       "sporttery_number": "周四006",
       "state": "UNPLAYED",
       "state_zh": "待赛果确认"
+    },
+    {
+      "away": "沙尔克04",
+      "batches": [
+        "pred-2026-12-11"
+      ],
+      "espn_event_id": null,
+      "espn_mapping_gap": true,
+      "espn_result_file": null,
+      "final_score": null,
+      "final_wdl": null,
+      "final_wdl_zh": null,
+      "home": "汉堡",
+      "kickoff_beijing": "2026-12-12T03:30:00+08:00",
+      "league": "GER1",
+      "match_id": "GER1:2026-27:T013:T011",
+      "settlement": null,
+      "sporttery_number": "周五004",
+      "state": "UNPLAYED",
+      "state_zh": "待赛果确认"
+    },
+    {
+      "away": "图卢兹",
+      "batches": [
+        "pred-2026-12-11"
+      ],
+      "espn_event_id": null,
+      "espn_mapping_gap": true,
+      "espn_result_file": null,
+      "final_score": null,
+      "final_wdl": null,
+      "final_wdl_zh": null,
+      "home": "欧塞尔",
+      "kickoff_beijing": "2026-12-12T03:45:00+08:00",
+      "league": "FRA1",
+      "match_id": "FRA1:2026-27:T075:T097",
+      "settlement": null,
+      "sporttery_number": "周五006",
+      "state": "UNPLAYED",
+      "state_zh": "待赛果确认"
+    },
+    {
+      "away": "塞维利亚",
+      "batches": [
+        "pred-2026-12-11"
+      ],
+      "espn_event_id": null,
+      "espn_mapping_gap": true,
+      "espn_result_file": null,
+      "final_score": null,
+      "final_wdl": null,
+      "final_wdl_zh": null,
+      "home": "埃尔切",
+      "kickoff_beijing": "2026-12-12T04:00:00+08:00",
+      "league": "ESP1",
+      "match_id": "ESP1:2026-27:T054:T071",
+      "settlement": null,
+      "sporttery_number": "周五008",
+      "state": "UNPLAYED",
+      "state_zh": "待赛果确认"
+    },
+    {
+      "away": "阿拉维斯",
+      "batches": [
+        "pred-2026-12-11"
+      ],
+      "espn_event_id": null,
+      "espn_mapping_gap": true,
+      "espn_result_file": null,
+      "final_score": null,
+      "final_wdl": null,
+      "final_wdl_zh": null,
+      "home": "莱万特",
+      "kickoff_beijing": "2026-12-12T21:00:00+08:00",
+      "league": "ESP1",
+      "match_id": "ESP1:2026-27:T058:T053",
+      "settlement": null,
+      "sporttery_number": "周六006",
+      "state": "UNPLAYED",
+      "state_zh": "待赛果确认"
+    },
+    {
+      "away": "威尼斯",
+      "batches": [
+        "pred-2026-12-11"
+      ],
+      "espn_event_id": null,
+      "espn_mapping_gap": true,
+      "espn_result_file": null,
+      "final_score": null,
+      "final_wdl": null,
+      "final_wdl_zh": null,
+      "home": "卡利亚里",
+      "kickoff_beijing": "2026-12-12T22:00:00+08:00",
+      "league": "ITA1",
+      "match_id": "ITA1:2026-27:T105:T121",
+      "settlement": null,
+      "sporttery_number": "周六007",
+      "state": "UNPLAYED",
+      "state_zh": "待赛果确认"
+    },
+    {
+      "away": "奥格斯堡",
+      "batches": [
+        "pred-2026-12-11"
+      ],
+      "espn_event_id": null,
+      "espn_mapping_gap": true,
+      "espn_result_file": null,
+      "final_score": null,
+      "final_wdl": null,
+      "final_wdl_zh": null,
+      "home": "多特蒙德",
+      "kickoff_beijing": "2026-12-12T22:30:00+08:00",
+      "league": "GER1",
+      "match_id": "GER1:2026-27:T006:T009",
+      "settlement": null,
+      "sporttery_number": "周六008",
+      "state": "UNPLAYED",
+      "state_zh": "待赛果确认"
+    },
+    {
+      "away": "布伦特福德",
+      "batches": [
+        "pred-2026-12-11"
+      ],
+      "espn_event_id": null,
+      "espn_mapping_gap": false,
+      "espn_result_file": null,
+      "final_score": null,
+      "final_wdl": null,
+      "final_wdl_zh": null,
+      "home": "富勒姆",
+      "kickoff_beijing": "2026-12-12T23:00:00+08:00",
+      "league": "ENG1",
+      "match_id": "ENG1:2026-27:T034:T027",
+      "settlement": null,
+      "sporttery_number": "周六011",
+      "state": "UNPLAYED",
+      "state_zh": "待赛果确认"
+    },
+    {
+      "away": "纽卡斯尔联",
+      "batches": [
+        "pred-2026-12-11"
+      ],
+      "espn_event_id": null,
+      "espn_mapping_gap": true,
+      "espn_result_file": null,
+      "final_score": null,
+      "final_wdl": null,
+      "final_wdl_zh": null,
+      "home": "伊普斯维奇",
+      "kickoff_beijing": "2026-12-12T23:00:00+08:00",
+      "league": "ENG1",
+      "match_id": "ENG1:2026-27:T036:T042",
+      "settlement": null,
+      "sporttery_number": "周六010",
+      "state": "UNPLAYED",
+      "state_zh": "待赛果确认"
+    },
+    {
+      "away": "利兹联",
+      "batches": [
+        "pred-2026-12-11"
+      ],
+      "espn_event_id": null,
+      "espn_mapping_gap": false,
+      "espn_result_file": null,
+      "final_score": null,
+      "final_wdl": null,
+      "final_wdl_zh": null,
+      "home": "利物浦",
+      "kickoff_beijing": "2026-12-12T23:00:00+08:00",
+      "league": "ENG1",
+      "match_id": "ENG1:2026-27:T039:T037",
+      "settlement": null,
+      "sporttery_number": "周六012",
+      "state": "UNPLAYED",
+      "state_zh": "待赛果确认"
+    },
+    {
+      "away": "巴黎FC",
+      "batches": [
+        "pred-2026-12-11"
+      ],
+      "espn_event_id": null,
+      "espn_mapping_gap": true,
+      "espn_result_file": null,
+      "final_score": null,
+      "final_wdl": null,
+      "final_wdl_zh": null,
+      "home": "巴黎圣日尔曼",
+      "kickoff_beijing": "2026-12-13T00:15:00+08:00",
+      "league": "FRA1",
+      "match_id": "FRA1:2026-27:T091:T090",
+      "settlement": null,
+      "sporttery_number": "周六013",
+      "state": "UNPLAYED",
+      "state_zh": "待赛果确认"
+    },
+    {
+      "away": "切尔西",
+      "batches": [
+        "pred-2026-12-11"
+      ],
+      "espn_event_id": null,
+      "espn_mapping_gap": false,
+      "espn_result_file": null,
+      "final_score": null,
+      "final_wdl": null,
+      "final_wdl_zh": null,
+      "home": "曼彻斯特城",
+      "kickoff_beijing": "2026-12-13T01:30:00+08:00",
+      "league": "ENG1",
+      "match_id": "ENG1:2026-27:T040:T030",
+      "settlement": null,
+      "sporttery_number": "周六015",
+      "state": "UNPLAYED",
+      "state_zh": "待赛果确认"
+    },
+    {
+      "away": "法兰克福",
+      "batches": [
+        "pred-2026-12-11"
+      ],
+      "espn_event_id": null,
+      "espn_mapping_gap": true,
+      "espn_result_file": null,
+      "final_score": null,
+      "final_wdl": null,
+      "final_wdl_zh": null,
+      "home": "门兴格拉德巴赫",
+      "kickoff_beijing": "2026-12-13T01:30:00+08:00",
+      "league": "GER1",
+      "match_id": "GER1:2026-27:T007:T008",
+      "settlement": null,
+      "sporttery_number": "周六016",
+      "state": "UNPLAYED",
+      "state_zh": "待赛果确认"
+    },
+    {
+      "away": "博洛尼亚",
+      "batches": [
+        "pred-2026-12-11"
+      ],
+      "espn_event_id": null,
+      "espn_mapping_gap": true,
+      "espn_result_file": null,
+      "final_score": null,
+      "final_wdl": null,
+      "final_wdl_zh": null,
+      "home": "科莫",
+      "kickoff_beijing": "2026-12-13T03:45:00+08:00",
+      "league": "ITA1",
+      "match_id": "ITA1:2026-27:T106:T104",
+      "settlement": null,
+      "sporttery_number": "周六018",
+      "state": "UNPLAYED",
+      "state_zh": "待赛果确认"
+    },
+    {
+      "away": "罗马",
+      "batches": [
+        "pred-2026-12-11"
+      ],
+      "espn_event_id": null,
+      "espn_mapping_gap": true,
+      "espn_result_file": null,
+      "final_score": null,
+      "final_wdl": null,
+      "final_wdl_zh": null,
+      "home": "拉齐奥",
+      "kickoff_beijing": "2026-12-13T19:30:00+08:00",
+      "league": "ITA1",
+      "match_id": "ITA1:2026-27:T114:T102",
+      "settlement": null,
+      "sporttery_number": "周日005",
+      "state": "UNPLAYED",
+      "state_zh": "待赛果确认"
+    },
+    {
+      "away": "巴伦西亚",
+      "batches": [
+        "pred-2026-12-11"
+      ],
+      "espn_event_id": null,
+      "espn_mapping_gap": true,
+      "espn_result_file": null,
+      "final_score": null,
+      "final_wdl": null,
+      "final_wdl_zh": null,
+      "home": "马德里竞技",
+      "kickoff_beijing": "2026-12-13T21:00:00+08:00",
+      "league": "ESP1",
+      "match_id": "ESP1:2026-27:T052:T073",
+      "settlement": null,
+      "sporttery_number": "周日006",
+      "state": "UNPLAYED",
+      "state_zh": "待赛果确认"
+    },
+    {
+      "away": "伯恩茅斯",
+      "batches": [
+        "pred-2026-12-12",
+        "pred-2026-12-13"
+      ],
+      "espn_event_id": null,
+      "espn_mapping_gap": true,
+      "espn_result_file": null,
+      "final_score": null,
+      "final_wdl": null,
+      "final_wdl_zh": null,
+      "home": "阿森纳",
+      "kickoff_beijing": "2026-12-13T22:00:00+08:00",
+      "league": "ENG1",
+      "match_id": "ENG1:2026-27:T025:T024",
+      "settlement": null,
+      "sporttery_number": "周日008",
+      "state": "UNPLAYED",
+      "state_zh": "待赛果确认"
+    },
+    {
+      "away": "诺丁汉森林",
+      "batches": [
+        "pred-2026-12-12",
+        "pred-2026-12-13"
+      ],
+      "espn_event_id": null,
+      "espn_mapping_gap": false,
+      "espn_result_file": null,
+      "final_score": null,
+      "final_wdl": null,
+      "final_wdl_zh": null,
+      "home": "桑德兰",
+      "kickoff_beijing": "2026-12-13T22:00:00+08:00",
+      "league": "ENG1",
+      "match_id": "ENG1:2026-27:T045:T043",
+      "settlement": null,
+      "sporttery_number": "周日009",
+      "state": "UNPLAYED",
+      "state_zh": "待赛果确认"
+    },
+    {
+      "away": "里尔",
+      "batches": [
+        "pred-2026-12-11"
+      ],
+      "espn_event_id": null,
+      "espn_mapping_gap": true,
+      "espn_result_file": null,
+      "final_score": null,
+      "final_wdl": null,
+      "final_wdl_zh": null,
+      "home": "洛里昂",
+      "kickoff_beijing": "2026-12-13T22:00:00+08:00",
+      "league": "FRA1",
+      "match_id": "FRA1:2026-27:T080:T085",
+      "settlement": null,
+      "sporttery_number": "周日010",
+      "state": "UNPLAYED",
+      "state_zh": "待赛果确认"
+    },
+    {
+      "away": "弗赖堡",
+      "batches": [
+        "pred-2026-12-12",
+        "pred-2026-12-13"
+      ],
+      "espn_event_id": null,
+      "espn_mapping_gap": true,
+      "espn_result_file": null,
+      "final_score": null,
+      "final_wdl": null,
+      "final_wdl_zh": null,
+      "home": "美因茨",
+      "kickoff_beijing": "2026-12-13T22:30:00+08:00",
+      "league": "GER1",
+      "match_id": "GER1:2026-27:T004:T016",
+      "settlement": null,
+      "sporttery_number": "周日011",
+      "state": "UNPLAYED",
+      "state_zh": "待赛果确认"
+    },
+    {
+      "away": "毕尔巴鄂竞技",
+      "batches": [
+        "pred-2026-12-11"
+      ],
+      "espn_event_id": null,
+      "espn_mapping_gap": true,
+      "espn_result_file": null,
+      "final_score": null,
+      "final_wdl": null,
+      "final_wdl_zh": null,
+      "home": "拉科鲁尼亚",
+      "kickoff_beijing": "2026-12-13T23:15:00+08:00",
+      "league": "ESP1",
+      "match_id": "ESP1:2026-27:T061:T049",
+      "settlement": null,
+      "sporttery_number": "周日012",
+      "state": "UNPLAYED",
+      "state_zh": "待赛果确认"
+    },
+    {
+      "away": "阿斯顿维拉",
+      "batches": [
+        "pred-2026-12-11"
+      ],
+      "espn_event_id": null,
+      "espn_mapping_gap": true,
+      "espn_result_file": null,
+      "final_score": null,
+      "final_wdl": null,
+      "final_wdl_zh": null,
+      "home": "考文垂",
+      "kickoff_beijing": "2026-12-14T00:30:00+08:00",
+      "league": "ENG1",
+      "match_id": "ENG1:2026-27:T031:T026",
+      "settlement": null,
+      "sporttery_number": "周日015",
+      "state": "UNPLAYED",
+      "state_zh": "待赛果确认"
+    },
+    {
+      "away": "拜仁慕尼黑",
+      "batches": [
+        "pred-2026-12-12",
+        "pred-2026-12-13"
+      ],
+      "espn_event_id": null,
+      "espn_mapping_gap": true,
+      "espn_result_file": null,
+      "final_score": null,
+      "final_wdl": null,
+      "final_wdl_zh": null,
+      "home": "霍芬海姆",
+      "kickoff_beijing": "2026-12-14T00:30:00+08:00",
+      "league": "GER1",
+      "match_id": "GER1:2026-27:T020:T010",
+      "settlement": null,
+      "sporttery_number": "周日016",
+      "state": "UNPLAYED",
+      "state_zh": "待赛果确认"
+    },
+    {
+      "away": "佛罗伦萨",
+      "batches": [
+        "pred-2026-12-11"
+      ],
+      "espn_event_id": null,
+      "espn_mapping_gap": true,
+      "espn_result_file": null,
+      "final_score": null,
+      "final_wdl": null,
+      "final_wdl_zh": null,
+      "home": "帕尔马",
+      "kickoff_beijing": "2026-12-14T01:00:00+08:00",
+      "league": "ITA1",
+      "match_id": "ITA1:2026-27:T113:T101",
+      "settlement": null,
+      "sporttery_number": "周日017",
+      "state": "UNPLAYED",
+      "state_zh": "待赛果确认"
+    },
+    {
+      "away": "曼彻斯特联",
+      "batches": [
+        "pred-2026-12-12",
+        "pred-2026-12-13"
+      ],
+      "espn_event_id": null,
+      "espn_mapping_gap": false,
+      "espn_result_file": null,
+      "final_score": null,
+      "final_wdl": null,
+      "final_wdl_zh": null,
+      "home": "水晶宫",
+      "kickoff_beijing": "2026-12-14T03:00:00+08:00",
+      "league": "ENG1",
+      "match_id": "ENG1:2026-27:T032:T041",
+      "settlement": null,
+      "sporttery_number": "周日018",
+      "state": "UNPLAYED",
+      "state_zh": "待赛果确认"
+    },
+    {
+      "away": "马赛",
+      "batches": [
+        "pred-2026-12-12",
+        "pred-2026-12-13"
+      ],
+      "espn_event_id": null,
+      "espn_mapping_gap": true,
+      "espn_result_file": null,
+      "final_score": null,
+      "final_wdl": null,
+      "final_wdl_zh": null,
+      "home": "里昂",
+      "kickoff_beijing": "2026-12-14T03:45:00+08:00",
+      "league": "FRA1",
+      "match_id": "FRA1:2026-27:T088:T089",
+      "settlement": null,
+      "sporttery_number": "周日020",
+      "state": "UNPLAYED",
+      "state_zh": "待赛果确认"
+    },
+    {
+      "away": "AC米兰",
+      "batches": [
+        "pred-2026-12-12",
+        "pred-2026-12-13"
+      ],
+      "espn_event_id": null,
+      "espn_mapping_gap": true,
+      "espn_result_file": null,
+      "final_score": null,
+      "final_wdl": null,
+      "final_wdl_zh": null,
+      "home": "那不勒斯",
+      "kickoff_beijing": "2026-12-14T03:45:00+08:00",
+      "league": "ITA1",
+      "match_id": "ITA1:2026-27:T115:T098",
+      "settlement": null,
+      "sporttery_number": "周日019",
+      "state": "UNPLAYED",
+      "state_zh": "待赛果确认"
+    },
+    {
+      "away": "蒙扎",
+      "batches": [
+        "pred-2026-12-12",
+        "pred-2026-12-13",
+        "pred-2026-12-14"
+      ],
+      "espn_event_id": null,
+      "espn_mapping_gap": true,
+      "espn_result_file": null,
+      "final_score": null,
+      "final_wdl": null,
+      "final_wdl_zh": null,
+      "home": "尤文图斯",
+      "kickoff_beijing": "2026-12-15T03:45:00+08:00",
+      "league": "ITA1",
+      "match_id": "ITA1:2026-27:T112:T099",
+      "settlement": null,
+      "sporttery_number": "周一002",
+      "state": "UNPLAYED",
+      "state_zh": "待赛果确认"
+    },
+    {
+      "away": "托特纳姆热刺",
+      "batches": [
+        "pred-2026-12-12",
+        "pred-2026-12-13",
+        "pred-2026-12-14"
+      ],
+      "espn_event_id": null,
+      "espn_mapping_gap": false,
+      "espn_result_file": null,
+      "final_score": null,
+      "final_wdl": null,
+      "final_wdl_zh": null,
+      "home": "赫尔城",
+      "kickoff_beijing": "2026-12-15T04:00:00+08:00",
+      "league": "ENG1",
+      "match_id": "ENG1:2026-27:T035:T046",
+      "settlement": null,
+      "sporttery_number": "周一004",
+      "state": "UNPLAYED",
+      "state_zh": "待赛果确认"
+    },
+    {
+      "away": "维戈塞尔塔",
+      "batches": [
+        "pred-2026-12-12",
+        "pred-2026-12-13",
+        "pred-2026-12-14"
+      ],
+      "espn_event_id": null,
+      "espn_mapping_gap": true,
+      "espn_result_file": null,
+      "final_score": null,
+      "final_wdl": null,
+      "final_wdl_zh": null,
+      "home": "西班牙人",
+      "kickoff_beijing": "2026-12-15T04:00:00+08:00",
+      "league": "ESP1",
+      "match_id": "ESP1:2026-27:T062:T060",
+      "settlement": null,
+      "sporttery_number": "周一005",
+      "state": "UNPLAYED",
+      "state_zh": "待赛果确认"
     }
   ],
   "note": "派生文件：只读冻结批次 status.json、正式结算账本与冻结 ESPN 赛果文件生成，不改写任何输入。状态机三态（待赛果确认 / 已完赛 /已结算），不做实时进行中态；终场比分只认 ESPN 终场；状态判定以冻结批次开球时间与 ESPN 冻结文件为准，不以渲染时系统时间为准。开球后、终场比分入库前仍保持待赛果确认状态，不推测比赛是否正在进行或已经结束。",
@@ -1519,6 +2116,26 @@
         "file": "daily-refresh/archive/pred-2026-12-10/status.json",
         "role": "冻结批次 pred-2026-12-10（2 场）",
         "sha256": "1ade9e31c8f6fac188b10a3f5a507d46fea8556b9fcddce11e5c32f40b7ac171"
+      },
+      {
+        "file": "daily-refresh/archive/pred-2026-12-11/status.json",
+        "role": "冻结批次 pred-2026-12-11（19 场）",
+        "sha256": "1045521190778f2eb94853123d0d322153bf4d47c30353bbb2a9603664c12924"
+      },
+      {
+        "file": "daily-refresh/archive/pred-2026-12-12/status.json",
+        "role": "冻结批次 pred-2026-12-12（10 场）",
+        "sha256": "255e8fe43fb5ab9bfb438ad7a9ef13b022f095fb4b72c4a469f4542cbad6ad46"
+      },
+      {
+        "file": "daily-refresh/archive/pred-2026-12-13/status.json",
+        "role": "冻结批次 pred-2026-12-13（10 场）",
+        "sha256": "f289d79e7d8670c581e80da170671ab610e4ac8a5ac556a7cb799f56d9c074e9"
+      },
+      {
+        "file": "daily-refresh/archive/pred-2026-12-14/status.json",
+        "role": "冻结批次 pred-2026-12-14（3 场）",
+        "sha256": "df14f3493b16e972268bd1645ccbe1cb8247d71bda437f43a70d033a114a6d01"
       }
     ],
     "ledgers": [
@@ -1598,13 +2215,37 @@
       "n_settled": 0,
       "n_total": 2,
       "n_unplayed": 2
+    },
+    "pred-2026-12-11": {
+      "n_finished": 0,
+      "n_settled": 0,
+      "n_total": 19,
+      "n_unplayed": 19
+    },
+    "pred-2026-12-12": {
+      "n_finished": 0,
+      "n_settled": 0,
+      "n_total": 10,
+      "n_unplayed": 10
+    },
+    "pred-2026-12-13": {
+      "n_finished": 0,
+      "n_settled": 0,
+      "n_total": 10,
+      "n_unplayed": 10
+    },
+    "pred-2026-12-14": {
+      "n_finished": 0,
+      "n_settled": 0,
+      "n_total": 3,
+      "n_unplayed": 3
     }
   },
   "totals": {
     "n_finished": 0,
-    "n_matches": 54,
+    "n_matches": 83,
     "n_settled": 17,
-    "n_unplayed": 37
+    "n_unplayed": 66
   },
   "version": "MATCH_LIFECYCLE_V1_1"
 }
