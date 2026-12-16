@@ -2,6 +2,15 @@
   "basis": "GPT verification of Page 5 (2026-12-02 03:07): next page is Page 4 picks; contract first (12 record fields, four-track boundaries), then the DATA_NOT_READY refuse-recommendation empty state.",
   "changelog": [
     {
+      "basis": "Prediction batch pred-2026-12-15 (capture v26-20261215-113014-45ef6e, 3 fixtures).",
+      "changes": [
+        "Refreshed to batch pred-2026-12-15: current_state stays DATA_READY with 6 verified on-sale matches; recommendations stay NOT_OPEN with 0 publishable.",
+        "Hard gates unchanged: GATE_OFFICIAL_LIST / GATE_IDENTITY / GATE_OFFICIAL_ODDS MET; GATE_FORMAL_FREEZE and GATE_ADMITTED_MODEL remain UNMET."
+      ],
+      "date": "2026-12-15",
+      "version": "1.2"
+    },
+    {
       "basis": "Prediction batch pred-2026-12-14 (capture v26-20261214-113016-7770f5, 3 fixtures).",
       "changes": [
         "Refreshed to batch pred-2026-12-14: current_state stays DATA_READY with 6 verified on-sale matches; recommendations stay NOT_OPEN with 0 publishable.",
@@ -279,7 +288,7 @@
       "type": "string (ISO-8601 UTC) | null"
     },
     {
-      "current_state": "Null (no recommendation record; list lastUpdateTime 2026-12-14 11:00:02, see status.json detail).",
+      "current_state": "Null (no recommendation record; list lastUpdateTime 2026-12-15 11:00:02, see status.json detail).",
       "field": "official_last_update_time",
       "null_rule": "Official lastUpdateTime from the sporttery interface. Null when the official interface gives no lastUpdateTime (then freshness is UNCONFIRMED, do not publish). Never build/system time.",
       "type": "string (ISO-8601 UTC) | null"

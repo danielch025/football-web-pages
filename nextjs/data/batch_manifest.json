@@ -1,5 +1,5 @@
 {
-  "batch_id": "pred-2026-12-14",
+  "batch_id": "pred-2026-12-15",
   "contracts": [
     {
       "contract_id": "HISTORY_CONTRACT",
@@ -13,7 +13,7 @@
       "contract_id": "HOMEPAGE_CONTRACT",
       "file": "data/homepage_contract.json",
       "interface": "PLAY_LAYER_INTERFACE_STEP7 v1.0",
-      "sha256": "d890fdccd127bdb99df462dfcc936c513c932fea3da6dde009734fe37fb4c356",
+      "sha256": "766048167e8f098b1cfe1dc46df70991fb445be6f34ae2ba9f8709634332cca6",
       "state": "REAL_PREDICTION",
       "version": "1.2"
     },
@@ -21,7 +21,7 @@
       "contract_id": "MATCH_DETAIL_CONTRACT",
       "file": "data/match_detail_contract.json",
       "interface": "PLAY_LAYER_INTERFACE_STEP7 v1.0",
-      "sha256": "8c5ab97fb8e95bef55f87717b190713124b28bee57f1016715f1dcbe6377434a",
+      "sha256": "2e0db6ca772ce4c58835447dab5f09b99d8bca035128239eb52d347cf9049c8f",
       "state": "REAL_PREDICTION",
       "version": "1.6"
     },
@@ -37,29 +37,28 @@
       "contract_id": "PICKS_CONTRACT",
       "file": "data/picks_contract.json",
       "interface": "PLAY_LAYER_INTERFACE_STEP7 v1.0",
-      "sha256": "190a45d0af5b74370506764bc150b41364ede4dbf7b3caf99c25f8f56c867ced",
+      "sha256": "695608e0bf0863636b9d304b76fd17bbd34466014bff3b2ce2f689a161607a6d",
       "state": "REAL_PREDICTION",
       "version": "1.2"
     }
   ],
-  "created_at_utc": "2026-12-14T03:46:55.646Z",
-  "freeze_timestamp_beijing": "2026-12-14T11:46:55.646+08:00",
-  "freeze_timestamp_utc": "2026-12-14T03:46:55.646Z",
-  "last_successful_fetch_at_utc": "2026-12-14T03:30:21.187721Z",
+  "created_at_utc": "2026-12-15T03:42:31.369Z",
+  "freeze_timestamp_beijing": "2026-12-15T11:42:31.369+08:00",
+  "freeze_timestamp_utc": "2026-12-15T03:42:31.369Z",
+  "last_successful_fetch_at_utc": "2026-12-15T03:30:19.649548Z",
   "notes": [
-    "Prediction batch (pred-2026-12-14). Source: v2.6 capture v26-20261214-113016-7770f5 (Beijing date 2026-12-14; batch抓取 11:30:16-11:30:21 Beijing; official list lastUpdateTime 2026-12-14 11:00:02). All 6 bodies SHA-verified against the capture manifest before use.",
+    "Prediction batch (pred-2026-12-15). Source: v2.6 capture v26-20261215-113014-45ef6e (Beijing date 2026-12-15; batch抓取 11:30:14-11:30:19 Beijing; official list lastUpdateTime 2026-12-15 11:00:02). All 6 bodies SHA-verified against the capture manifest before use.",
     "Single-day batch, NOT three-day verified; the user verifies the data and the predictions himself (P15 three-day gate revoked 2026-12-02 23:01). Never present this batch as three-day verified.",
-    "Coverage: official list 22 matches; 6 on sale; 3 five-league on-sale matches predicted with frozen V1; 3 on-sale cup matches and 16 not-on-sale matches uncovered (see staging note for reasons).",
-    "Carried forward: 周一002 尤文图斯 vs 蒙扎, 周一004 赫尔城 vs 托特纳姆热刺, 周一005 西班牙人 vs 维戈塞尔塔 from pred-2026-12-12 (frozen values verbatim, not recomputed).",
+    "Coverage: official list 16 matches; 6 on sale; 3 cup on-sale matches predicted with frozen V1; 3 on-sale cup matches and 10 not-on-sale matches uncovered (see staging note for reasons).",
     "Model: INTERNAL_ELO_V1 (src/model.py, frozen). Elo: theopenmodel elo-ratings.csv (ClubElo base + base Elo step, results through 2026-11-29). Market M1 from official had odds (de-vigged); M2/M3 linear fusions per contract. p_cal (template-v2 logit 0.35/0.65) is recorded only in the staging supplement, not in the frozen contracts (no slot).",
     "Known gaps: sale_cutoff is null for all 3 fixtures (no official body carries a sale cutoff); 6 of 7 data_ready_gates verified (cutoff gate partial). Recommendations stay NOT_OPEN (GATE_FORMAL_FREEZE: no RFC 3161 timestamp; GATE_ADMITTED_MODEL unmet). History contract is byte-identical v9 (frozen, parser-locked); model contract is byte-identical v1.1 (frozen, parser-locked)."
   ],
-  "official_last_update_time_utc": "2026-12-14T03:00:02Z",
+  "official_last_update_time_utc": "2026-12-15T03:00:02Z",
   "status": {
-    "date": "2026-12-14",
+    "date": "2026-12-15",
     "matches": 3,
     "state": "REAL_PREDICTION",
     "status": "DATA_READY"
   },
-  "status_sha256": "df14f3493b16e972268bd1645ccbe1cb8247d71bda437f43a70d033a114a6d01"
+  "status_sha256": "4ffca240bb0d4fc3300048c3cc4adba15bf706bec8f98fa3db52f070d7993ef3"
 }
