@@ -37,6 +37,7 @@ interface ArchivedBatchSpec {
 //   pred-2026-12-10: 2 场，1ade9e31c8f6fac188b10a3f5a507d46fea8556b9fcddce11e5c32f40b7ac171
 //   pred-2026-12-11: 19 场，1045521190778f2eb94853123d0d322153bf4d47c30353bbb2a9603664c12924
 //   pred-2026-12-12: 10 场，255e8fe43fb5ab9bfb438ad7a9ef13b022f095fb4b72c4a469f4542cbad6ad46
+//   pred-2026-12-15: 3 场，4ffca240bb0d4fc3300048c3cc4adba15bf706bec8f98fa3db52f070d7993ef3
 // 新批次结算后须由 M11 流程（或后续归档轮）追加新行并更新本表，
 // 不得事后改数；旧行永不改动。
 // 2026-12-06 追加 pred-2026-12-05 的原因：该批 29 场中有 14 场已开球、
@@ -73,6 +74,16 @@ interface ArchivedBatchSpec {
 // 本批 10 个 match_id 与已归档 12-02/12-03/12-05/12-08/12-10/12-11 均无
 // 重叠，无重复行风险（与当期 pred-2026-12-14 重叠 3 场为承接场，归档
 // 与当期重叠不触发重复检查，12-09 归档 pred-2026-12-08 已验证）。
+// 2026-12-17 追加 pred-2026-12-15 的原因：该批 3 场（周三004 水晶宫
+// vs 桑德兰 ENG1:2026-27:T032:T045、周三005 利物浦 vs 伯恩茅斯、
+// 周三006 那不勒斯 vs 佛罗伦萨）已于 12-17 凌晨开球、不再进入当日
+// 新批 pred-2026-12-17（本批仅预测周四008 阿贾克斯 vs 赫塔费 1 场）；
+// 派生文件 86 行仍留这 3 行为 UNPLAYED，其赛前预测只存在于
+// pred-2026-12-15 冻结文件（pred-2026-12-16 为 NO_NEW_MATCHES 未
+// 推送，线上当期仍为 pred-2026-12-15），2026-12-17 11:45 首跑构建
+// 失败（首个缺口周三004）；归档后重跑。本批 3 个 match_id 与已归档
+// 12-02/12-03/12-05/12-08/12-10/12-11/12-12 及当期 pred-2026-12-17
+// 均无重叠，无重复行风险。
 const ARCHIVED_BATCHES: readonly ArchivedBatchSpec[] = [
   {
     batchId: "pred-2026-12-02",
@@ -129,6 +140,14 @@ const ARCHIVED_BATCHES: readonly ArchivedBatchSpec[] = [
     matches: 10,
     sha256:
       "255e8fe43fb5ab9bfb438ad7a9ef13b022f095fb4b72c4a469f4542cbad6ad46",
+  },
+  {
+    batchId: "pred-2026-12-15",
+    file: "pred-2026-12-15.json",
+    date: "2026-12-15",
+    matches: 3,
+    sha256:
+      "4ffca240bb0d4fc3300048c3cc4adba15bf706bec8f98fa3db52f070d7993ef3",
   },
 ];
 

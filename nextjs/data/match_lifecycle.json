@@ -13,7 +13,8 @@
     "pred-2026-12-12",
     "pred-2026-12-13",
     "pred-2026-12-14",
-    "pred-2026-12-15"
+    "pred-2026-12-15",
+    "pred-2026-12-17"
   ],
   "changelog": [
     {
@@ -1976,6 +1977,26 @@
       "sporttery_number": "周三006",
       "state": "UNPLAYED",
       "state_zh": "待赛果确认"
+    },
+    {
+      "away": "赫塔费",
+      "batches": [
+        "pred-2026-12-17"
+      ],
+      "espn_event_id": null,
+      "espn_mapping_gap": true,
+      "espn_result_file": null,
+      "final_score": null,
+      "final_wdl": null,
+      "final_wdl_zh": null,
+      "home": "阿贾克斯",
+      "kickoff_beijing": "2026-12-18T04:00:00+08:00",
+      "league": "NED1",
+      "match_id": "NED1:2026-27:T122:T056",
+      "settlement": null,
+      "sporttery_number": "周四008",
+      "state": "UNPLAYED",
+      "state_zh": "待赛果确认"
     }
   ],
   "note": "派生文件：只读冻结批次 status.json、正式结算账本与冻结 ESPN 赛果文件生成，不改写任何输入。状态机三态（待赛果确认 / 已完赛 /已结算），不做实时进行中态；终场比分只认 ESPN 终场；状态判定以冻结批次开球时间与 ESPN 冻结文件为准，不以渲染时系统时间为准。开球后、终场比分入库前仍保持待赛果确认状态，不推测比赛是否正在进行或已经结束。",
@@ -2202,6 +2223,11 @@
         "file": "daily-refresh/archive/pred-2026-12-15/status.json",
         "role": "冻结批次 pred-2026-12-15（3 场）",
         "sha256": "4ffca240bb0d4fc3300048c3cc4adba15bf706bec8f98fa3db52f070d7993ef3"
+      },
+      {
+        "file": "daily-refresh/archive/pred-2026-12-17/status.json",
+        "role": "冻结批次 pred-2026-12-17（1 场）",
+        "sha256": "5eb19ab49c521db86d4743a8e54dedb8e5bad5ab642e448a56082fe37c724316"
       }
     ],
     "ledgers": [
@@ -2311,13 +2337,19 @@
       "n_settled": 0,
       "n_total": 3,
       "n_unplayed": 3
+    },
+    "pred-2026-12-17": {
+      "n_finished": 0,
+      "n_settled": 0,
+      "n_total": 1,
+      "n_unplayed": 1
     }
   },
   "totals": {
     "n_finished": 0,
-    "n_matches": 86,
+    "n_matches": 87,
     "n_settled": 17,
-    "n_unplayed": 69
+    "n_unplayed": 70
   },
   "version": "MATCH_LIFECYCLE_V1_1"
 }
