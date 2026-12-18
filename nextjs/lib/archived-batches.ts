@@ -38,6 +38,7 @@ interface ArchivedBatchSpec {
 //   pred-2026-12-11: 19 场，1045521190778f2eb94853123d0d322153bf4d47c30353bbb2a9603664c12924
 //   pred-2026-12-12: 10 场，255e8fe43fb5ab9bfb438ad7a9ef13b022f095fb4b72c4a469f4542cbad6ad46
 //   pred-2026-12-15: 3 场，4ffca240bb0d4fc3300048c3cc4adba15bf706bec8f98fa3db52f070d7993ef3
+//   pred-2026-12-17: 1 场，5eb19ab49c521db86d4743a8e54dedb8e5bad5ab642e448a56082fe37c724316
 // 新批次结算后须由 M11 流程（或后续归档轮）追加新行并更新本表，
 // 不得事后改数；旧行永不改动。
 // 2026-12-06 追加 pred-2026-12-05 的原因：该批 29 场中有 14 场已开球、
@@ -84,6 +85,13 @@ interface ArchivedBatchSpec {
 // 失败（首个缺口周三004）；归档后重跑。本批 3 个 match_id 与已归档
 // 12-02/12-03/12-05/12-08/12-10/12-11/12-12 及当期 pred-2026-12-17
 // 均无重叠，无重复行风险。
+// 2026-12-18 追加 pred-2026-12-17 的原因：该批仅预测 1 场（周四008
+// 阿贾克斯 vs 赫塔费 NED1:2026-27:T122:T056），已于 12-18 04:00 开球、
+// 不再进入当日新批 pred-2026-12-18（承接 0 场）；派生文件 87 行仍留
+// 该行为 UNPLAYED，其赛前预测只存在于 pred-2026-12-17 冻结文件，
+// 2026-12-18 恢复首跑构建在 / 预渲染失败（缺口即该行）；归档后重跑。
+// 本批 1 个 match_id 与已归档 12-02/12-03/12-05/12-08/12-10/12-11/
+// 12-12/12-15 及当期 pred-2026-12-18 均无重叠，无重复行风险。
 const ARCHIVED_BATCHES: readonly ArchivedBatchSpec[] = [
   {
     batchId: "pred-2026-12-02",
@@ -148,6 +156,14 @@ const ARCHIVED_BATCHES: readonly ArchivedBatchSpec[] = [
     matches: 3,
     sha256:
       "4ffca240bb0d4fc3300048c3cc4adba15bf706bec8f98fa3db52f070d7993ef3",
+  },
+  {
+    batchId: "pred-2026-12-17",
+    file: "pred-2026-12-17.json",
+    date: "2026-12-17",
+    matches: 1,
+    sha256:
+      "5eb19ab49c521db86d4743a8e54dedb8e5bad5ab642e448a56082fe37c724316",
   },
 ];
 

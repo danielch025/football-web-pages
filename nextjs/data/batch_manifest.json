@@ -1,5 +1,5 @@
 {
-  "batch_id": "pred-2026-12-17",
+  "batch_id": "pred-2026-12-18",
   "contracts": [
     {
       "contract_id": "HISTORY_CONTRACT",
@@ -13,7 +13,7 @@
       "contract_id": "HOMEPAGE_CONTRACT",
       "file": "data/homepage_contract.json",
       "interface": "PLAY_LAYER_INTERFACE_STEP7 v1.0",
-      "sha256": "3aa0fd007c2efbed4bacb54ebfbb36f66668172987372a10af2d4880ab137f18",
+      "sha256": "128f177d586606a87e33a4c8e3b4341cc20c8b4a9dc3166fca2867f56f872f4a",
       "state": "REAL_PREDICTION",
       "version": "1.2"
     },
@@ -21,7 +21,7 @@
       "contract_id": "MATCH_DETAIL_CONTRACT",
       "file": "data/match_detail_contract.json",
       "interface": "PLAY_LAYER_INTERFACE_STEP7 v1.0",
-      "sha256": "87dc0ebf2884beba1a562872d93d6ff94cff8f33501ca66ba4f4970b7548d400",
+      "sha256": "fe4c4867fbaaf82c343a0226b642075fbd6b2e9656357eb34fddda6a903a9a68",
       "state": "REAL_PREDICTION",
       "version": "1.6"
     },
@@ -37,28 +37,28 @@
       "contract_id": "PICKS_CONTRACT",
       "file": "data/picks_contract.json",
       "interface": "PLAY_LAYER_INTERFACE_STEP7 v1.0",
-      "sha256": "5295122cfb43cd03b665acb2fdef63c51b039f84fec568ff8dfad7e70bb5e628",
+      "sha256": "b4015723be5c7d98bd48513fd0e9bbbb76c23092a961155978dc5b3c8e782bda",
       "state": "REAL_PREDICTION",
       "version": "1.2"
     }
   ],
-  "created_at_utc": "2026-12-17T03:46:21.307Z",
-  "freeze_timestamp_beijing": "2026-12-17T11:46:21.307+08:00",
-  "freeze_timestamp_utc": "2026-12-17T03:46:21.307Z",
-  "last_successful_fetch_at_utc": "2026-12-17T03:26:37.202607Z",
+  "created_at_utc": "2026-12-18T03:39:19.920Z",
+  "freeze_timestamp_beijing": "2026-12-18T11:39:19.920+08:00",
+  "freeze_timestamp_utc": "2026-12-18T03:39:19.920Z",
+  "last_successful_fetch_at_utc": "2026-12-18T03:33:58.060139Z",
   "notes": [
-    "Prediction batch (pred-2026-12-17). Source: v2.6 capture v26-20261217-112631-b888a6 (Beijing date 2026-12-17; batch抓取 11:26:31-11:26:37 Beijing; official list lastUpdateTime 2026-12-17 11:00:02). All 6 bodies SHA-verified against the capture manifest before use.",
+    "Prediction batch (pred-2026-12-18). Source: v2.6 capture v26-20261218-113352-6a2dd0 (Beijing date 2026-12-18; batch抓取 11:33:52-11:33:58 Beijing; official list lastUpdateTime 2026-12-18 11:00:11). All 6 bodies SHA-verified against the capture manifest before use.",
     "Single-day batch, NOT three-day verified; the user verifies the data and the predictions himself (P15 three-day gate revoked 2026-12-02 23:01). Never present this batch as three-day verified.",
-    "Coverage: official list 16 matches; 8 on sale; 1 cup on-sale match predicted with frozen V1; 7 on-sale cup matches and 8 not-on-sale matches uncovered (see staging note for reasons).",
-    "Model: INTERNAL_ELO_V1 (src/model.py, frozen). Elo: theopenmodel elo-ratings.csv (ClubElo base + base Elo step, results through 2026-11-29). Supplement Elo (ClubElo snapshot 2026-08-31) used for Ajax （评分截至 2026-08-31，约 3 个月未更新，仅供参考）. Market M1 from official had odds (de-vigged); M2/M3 linear fusions per contract. p_cal (template-v2 logit 0.35/0.65) is recorded only in the staging supplement, not in the frozen contracts (no slot).",
-    "Known gaps: sale_cutoff is null for all 1 fixtures (no official body carries a sale cutoff); 6 of 7 data_ready_gates verified (cutoff gate partial). Recommendations stay NOT_OPEN (GATE_FORMAL_FREEZE: no RFC 3161 timestamp; GATE_ADMITTED_MODEL unmet). History contract is byte-identical v9 (frozen, parser-locked); model contract is byte-identical v1.1 (frozen, parser-locked)."
+    "Coverage: official list 47 matches; 38 on sale; 21 on-sale matches (20 five-league, 1 cup) predicted with frozen V1; 17 on-sale matches and 9 not-on-sale matches uncovered (see staging note for reasons).",
+    "Model: INTERNAL_ELO_V1 (src/model.py, frozen). Elo: theopenmodel elo-ratings.csv (ClubElo base + base Elo step, results through 2026-11-29). Market M1 from official had odds (de-vigged); M2/M3 linear fusions per contract. p_cal (template-v2 logit 0.35/0.65) is recorded only in the staging supplement, not in the frozen contracts (no slot).",
+    "Known gaps: sale_cutoff is null for all 21 fixtures (no official body carries a sale cutoff); 6 of 7 data_ready_gates verified (cutoff gate partial). Recommendations stay NOT_OPEN (GATE_FORMAL_FREEZE: no RFC 3161 timestamp; GATE_ADMITTED_MODEL unmet). History contract is byte-identical v9 (frozen, parser-locked); model contract is byte-identical v1.1 (frozen, parser-locked)."
   ],
-  "official_last_update_time_utc": "2026-12-17T03:00:02Z",
+  "official_last_update_time_utc": "2026-12-18T03:00:11Z",
   "status": {
-    "date": "2026-12-17",
-    "matches": 1,
+    "date": "2026-12-18",
+    "matches": 21,
     "state": "REAL_PREDICTION",
     "status": "DATA_READY"
   },
-  "status_sha256": "5eb19ab49c521db86d4743a8e54dedb8e5bad5ab642e448a56082fe37c724316"
+  "status_sha256": "83d32fa817689d729117fc4bc1e4b93d606692de9de0c92067088d23eb9bd69a"
 }

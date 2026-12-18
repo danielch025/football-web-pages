@@ -1,0 +1,173 @@
+{
+  "date": "2026-12-17",
+  "detail": "来源批次 v26-20261217-112631-b888a6（北京日期 2026-12-17；批次抓取 11:26:31-11:26:37 北京时间；官方清单最后更新 2026-12-17 11:00:02）。单日批次数据，未经三日验证，用户自行验证。官方清单共 16 场：在售 8 场（1 场杯赛已出 V1 预测，7 场杯赛未覆盖）；未开售 8 场（2 场五大联赛、2 场新增联赛、4 场其他联赛）。销售截止时间官方体未提供，sale_cutoff 为空。模型 V1（INTERNAL_ELO_V1），Elo 取 theopenmodel elo-ratings.csv（截至 2026-11-29 赛果）；补充评分（ClubElo 快照 2026-08-31）用于 Ajax，约 3 个月未更新，仅供参考。",
+  "fields_checked": [
+    "sporttery_number",
+    "league",
+    "teams",
+    "kickoff_time",
+    "on_sale",
+    "official_odds",
+    "official_handicap_line",
+    "sale_cutoff",
+    "updated_at",
+    "availability_status"
+  ],
+  "interface": "PLAY_LAYER_INTERFACE_STEP7 v1.0",
+  "matches": [
+    {
+      "availability_status": null,
+      "cup": true,
+      "kickoff_time": "2026-12-18T04:00:00+08:00",
+      "league": {
+        "id": "NED1",
+        "name": "欧洲协会联赛"
+      },
+      "match_id": "NED1:2026-27:T122:T056",
+      "model_inputs": {
+        "elo_away": 1624.1,
+        "elo_home": 1578.02783203,
+        "elo_source": "theopenmodel elo-ratings.csv (ClubElo base + base Elo step, results through 2026-11-29); ClubElo snapshot 2026-08-31 supplement for 主队（评分截至 2026-08-31，约 3 个月未更新，仅供参考）",
+        "lambda_away": 1.0886543173592773,
+        "lambda_home": 1.478890015248677
+      },
+      "official": {
+        "official_handicap_line": "-1",
+        "official_odds": {
+          "away": 6.85,
+          "draw": 4.45,
+          "home": 1.3
+        },
+        "sale_cutoff": null,
+        "sporttery_number": "周四008"
+      },
+      "on_sale": true,
+      "probabilities": {
+        "half_full_top": {
+          "half_full": "胜胜",
+          "p": 0.27554173316606184
+        },
+        "score_top1": {
+          "p": 0.13958725185610424,
+          "score": "1-1"
+        },
+        "score_top3": [
+          {
+            "p": 0.13958725185610424,
+            "score": "1-1"
+          },
+          {
+            "p": 0.09741031232480203,
+            "score": "1-0"
+          },
+          {
+            "p": 0.0927845125430588,
+            "score": "0-0"
+          }
+        ],
+        "total_goals_three_band": {
+          "0-1": 0.2576639902435449,
+          "2-3": 0.48540109254124764,
+          "4+": 0.2569349172152072
+        },
+        "total_goals_top": {
+          "band": "2",
+          "p": 0.26895784550933227
+        },
+        "wdl": {
+          "fusion_22_78": {
+            "away": 0.1576861327704242,
+            "draw": 0.21799107940825127,
+            "home": 0.6243227878213246
+          },
+          "fusion_50_50": {
+            "away": 0.19538621308076548,
+            "draw": 0.2445374566469558,
+            "home": 0.5600763302722788
+          },
+          "market_implied": {
+            "away": 0.12806464109801322,
+            "draw": 0.19713321157784053,
+            "home": 0.6748021473241463
+          },
+          "pure_model": {
+            "away": 0.2627077850635177,
+            "draw": 0.2919417017160711,
+            "home": 0.44535051322041125
+          }
+        }
+      },
+      "teams": {
+        "away": {
+          "name": "赫塔费",
+          "team_id": "T056"
+        },
+        "home": {
+          "name": "阿贾克斯",
+          "team_id": "T122"
+        }
+      }
+    }
+  ],
+  "official_fields": {
+    "official_handicap_line": "1 场有值（见 matches[].official.official_handicap_line）",
+    "official_odds": "1 场有值（见 matches[].official.official_odds）",
+    "on_sale": true,
+    "sale_cutoff": null,
+    "sporttery_number": "1 场有值（见 matches[].official.sporttery_number）"
+  },
+  "reason": "单日批次数据，未经三日验证，用户自行验证。官方清单 16 场，在售 8 场，其中 1 场杯赛已出预测（其余 7 场杯赛暂未覆盖）；另 8 场未开售。",
+  "state": "REAL_PREDICTION",
+  "status": "DATA_READY",
+  "uncovered_on_sale": [
+    {
+      "already_predicted": false,
+      "league": "欧洲协会联赛",
+      "match": "贝尔格莱德红星 vs 特拉布宗体育",
+      "reason": "球队无 Elo/注册映射",
+      "sporttery_number": "周四001"
+    },
+    {
+      "already_predicted": false,
+      "league": "欧洲协会联赛",
+      "match": "特温特 vs 阿拉木图凯拉特",
+      "reason": "无胜平负赔率；球队无 Elo/注册映射",
+      "sporttery_number": "周四002"
+    },
+    {
+      "already_predicted": false,
+      "league": "欧洲协会联赛",
+      "match": "中日德兰 vs 斯普利特海杜克",
+      "reason": "球队无 Elo/注册映射",
+      "sporttery_number": "周四003"
+    },
+    {
+      "already_predicted": false,
+      "league": "欧洲协会联赛",
+      "match": "亚特兰大 vs 米亚尔比",
+      "reason": "无胜平负赔率；球队无 Elo/注册映射",
+      "sporttery_number": "周四004"
+    },
+    {
+      "already_predicted": false,
+      "league": "欧洲协会联赛",
+      "match": "北西兰 vs 库奥皮奥",
+      "reason": "无胜平负赔率；球队无 Elo/注册映射",
+      "sporttery_number": "周四005"
+    },
+    {
+      "already_predicted": false,
+      "league": "欧洲协会联赛",
+      "match": "摩纳哥 vs 林肯红色小鬼",
+      "reason": "无胜平负赔率；球队无 Elo/注册映射",
+      "sporttery_number": "周四006"
+    },
+    {
+      "already_predicted": false,
+      "league": "欧洲协会联赛",
+      "match": "根特 vs 布兰",
+      "reason": "球队无 Elo/注册映射",
+      "sporttery_number": "周四007"
+    }
+  ]
+}
