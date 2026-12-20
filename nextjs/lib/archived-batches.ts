@@ -92,6 +92,7 @@ interface ArchivedBatchSpec {
 // 2026-12-18 恢复首跑构建在 / 预渲染失败（缺口即该行）；归档后重跑。
 // 本批 1 个 match_id 与已归档 12-02/12-03/12-05/12-08/12-10/12-11/
 // 12-12/12-15 及当期 pred-2026-12-18 均无重叠，无重复行风险。
+// 2026-12-19 自动归档 pred-2026-12-18：21 场中已开球场次滚出当期批次，派生文件 UNPLAYED 行须有赛前预测来源（archive_rolled_batches.py）。
 const ARCHIVED_BATCHES: readonly ArchivedBatchSpec[] = [
   {
     batchId: "pred-2026-12-02",
@@ -164,6 +165,14 @@ const ARCHIVED_BATCHES: readonly ArchivedBatchSpec[] = [
     matches: 1,
     sha256:
       "5eb19ab49c521db86d4743a8e54dedb8e5bad5ab642e448a56082fe37c724316",
+  },
+  {
+    batchId: "pred-2026-12-18",
+    file: "pred-2026-12-18.json",
+    date: "2026-12-18",
+    matches: 21,
+    sha256:
+      "83d32fa817689d729117fc4bc1e4b93d606692de9de0c92067088d23eb9bd69a",
   },
 ];
 
