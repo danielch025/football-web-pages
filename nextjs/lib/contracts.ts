@@ -2287,9 +2287,12 @@ export function getFrozenData(): FrozenData {
 export type SettlementDirection = "home" | "draw" | "away";
 
 export interface FormalSettlementTrackRow {
-  direction: SettlementDirection;
+  // null only for a 不适用 track of a model-only match (no market
+  // odds): directionZh is then "—（不适用）" and hit is null. The
+  // ledger records nulls; nothing is invented at render time.
+  direction: SettlementDirection | null;
   directionZh: string;
-  hit: boolean;
+  hit: boolean | null;
 }
 
 export interface FormalSettlementRow {
@@ -2355,8 +2358,12 @@ export function getFormalSettlement(): FormalSettlement {
     throw new Error(`${label} version must be SETTLEMENT_HISTORY_V1`);
   }
   const batchesRaw = json.batches;
-  if (!Array.isArray(batchesRaw) || batchesRaw.length !== 2) {
-    throw new Error(`${label} must carry exactly 2 batches`);
+  // Extended 2026-12-19: every settled batch gets a section (the
+  // 2026-12-18 catch-up settlement added pred-2026-12-04..17). The
+  // first two sections stay pinned to the original batches; the rest
+  // must follow in ascending batch_id order with no duplicates.
+  if (!Array.isArray(batchesRaw) || batchesRaw.length < 2) {
+    throw new Error(`${label} must carry at least 2 batches`);
   }
   const sStr = (obj: Record<string, unknown>, key: string, where: string): string => {
     const v = obj[key];
@@ -2402,6 +2409,12 @@ export function getFormalSettlement(): FormalSettlement {
     if (bi === 1 && batchId !== "pred-2026-12-03") {
       throw new Error(`${label} batches[1] must be pred-2026-12-03`);
     }
+    if (bi > 0) {
+      const prevId = (batchesRaw[bi - 1] as Record<string, unknown>).batch_id;
+      if (typeof prevId !== "string" || batchId <= prevId) {
+        throw new Error(`${label} batches must be in ascending batch_id order`);
+      }
+    }
     const sources = bRaw.sources;
     if (!Array.isArray(sources) || sources.length < 1) {
       throw new Error(`${label} ${where}.sources must be a non-empty array`);
@@ -2439,6 +2452,16 @@ export function getFormalSettlement(): FormalSettlement {
       for (const name of SETTLEMENT_TRACKS) {
         const t = tracksRaw[name];
         if (!isRecord(t)) throw new Error(`${label} ${rw}.tracks.${name} must be an object`);
+        if (t.direction === null) {
+          // 不适用 track (model-only match, no market odds).
+          if (t.direction_zh !== "—（不适用）" || t.hit !== null) {
+            throw new Error(
+              `${label} ${rw}.tracks.${name} null direction must carry —（不适用） and null hit`,
+            );
+          }
+          tracks[name] = { direction: null, directionZh: "—（不适用）", hit: null };
+          continue;
+        }
         const direction = sDir(t.direction, `${rw}.tracks.${name}.direction`);
         if (sStr(t, "direction_zh", `${rw}.tracks.${name}`) !== SETTLEMENT_WDL_ZH[direction]) {
           throw new Error(`${label} ${rw}.tracks.${name}.direction_zh does not match direction`);
@@ -2485,11 +2508,21 @@ export function getFormalSettlement(): FormalSettlement {
       if (hitCi95[0] > hitRate || hitRate > hitCi95[1]) {
         throw new Error(`${label} ${aw}.hit_rate outside its hit_ci95`);
       }
+      // Per-track denominator: a model-only match drops out of the
+      // market-derived tracks (e.g. pred-2026-12-05 M1 n=12 of 13
+      // settled), so n is the track's own, checked against the rows.
+      const trackN = sNum(a, "n", aw);
+      const rowTrackN = rows.filter((r) => r.tracks[name].hit !== null).length;
+      if (trackN !== rowTrackN) {
+        throw new Error(
+          `${label} ${aw}.n ${trackN} does not match applicable rows ${rowTrackN}`,
+        );
+      }
       const hits = sNum(a, "hits", aw);
-      if (hits !== Math.round(hitRate * nSettled)) {
+      if (hits !== Math.round(hitRate * trackN)) {
         throw new Error(`${label} ${aw}.hits does not match hit_rate * n`);
       }
-      const recomputed = rows.filter((r) => r.tracks[name].hit).length;
+      const recomputed = rows.filter((r) => r.tracks[name].hit === true).length;
       if (recomputed !== hits) {
         throw new Error(
           `${label} ${aw}.hits ${hits} does not match hits recomputed from rows ${recomputed}`,
@@ -2518,7 +2551,7 @@ export function getFormalSettlement(): FormalSettlement {
       const brier = metric("brier");
       aggregate[name] = {
         label: sStr(a, "label", aw),
-        n: nSettled,
+        n: trackN,
         hits,
         hitRate,
         hitCi95,

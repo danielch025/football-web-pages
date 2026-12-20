@@ -456,16 +456,19 @@ def run_probes() -> None:
                   for c in gen.CHANGELOG))
 
     # --- B03a: espn_mapping_gap=true, no ledger row -> UNPLAYED ---
-    # 莱比锡红牛 / 美因茨 are real pred-2026-12-04 teams with no TEAM_MAP
-    # entry (M9 section 1.5 gap list); no mapping is invented for the probe.
+    # 奥萨苏纳 / 比利亚雷亚尔 are real pred-2026-12-18 teams with no
+    # TEAM_MAP entry; no mapping is invented for the probe. (Fixture
+    # updated 2026-12-19: the original 莱比锡红牛 / 美因茨 pair gained
+    # TEAM_MAP entries in the 2026-12-18 catch-up settlement, so the
+    # gap premise no longer held. Check logic unchanged.)
     gap_match = {
-        "match_id": "GER1:2026-27:T015:T004",
-        "sporttery_number": "周六001",
-        "league": "GER1",
-        "home": "莱比锡红牛",
-        "away": "美因茨",
-        "kickoff_beijing": "2026-12-05T22:30:00+08:00",
-        "batches": ["pred-2026-12-04"],
+        "match_id": "ESP1:2026-27:T050:T074",
+        "sporttery_number": "周六018",
+        "league": "ESP1",
+        "home": "奥萨苏纳",
+        "away": "比利亚雷亚尔",
+        "kickoff_beijing": "2026-12-20T01:30:00+08:00",
+        "batches": ["pred-2026-12-18"],
     }
     r = gen.derive_state(gap_match, {}, {}, {})
     check("B03a gap + no ledger -> UNPLAYED",

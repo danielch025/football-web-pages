@@ -144,7 +144,8 @@ function FormalSettlementBatchSection({ batch }: { batch: FormalSettlementBatch 
     <section id={batch.batchId}>
       <h3>{batch.batchId}</h3>
       <p>
-        结算轮次 {batch.settlementRun} · 结算完成 {batch.settledAtBeijing} · 已结算{" "}
+        结算轮次 {batch.settlementRun === "manual-catch-up" ? "补结算" : batch.settlementRun} ·
+        结算完成 {batch.settledAtBeijing} · 已结算{" "}
         {batch.nSettled} 场。{batch.note}
       </p>
       <p>账本 SHA-256（前 8 位）：{batch.ledgerShas.map((s) => sha8(s)).join("、")}</p>
@@ -176,7 +177,9 @@ function FormalSettlementBatchSection({ batch }: { batch: FormalSettlementBatch 
                   const t = r.tracks[name];
                   return (
                     <td key={name}>
-                      {t.directionZh}（{t.hit ? "命中" : "未命中"}）
+                      {t.hit === null
+                        ? t.directionZh
+                        : `${t.directionZh}（${t.hit ? "命中" : "未命中"}）`}
                     </td>
                   );
                 })}
@@ -233,6 +236,7 @@ export default function HistoryPage() {
   // list (FINAL_REPLAY_V1.1).
   const latest = snapshots[snapshots.length - 1];
   const earlier = snapshots.slice(0, -1);
+  const settlementTotal = settlement.batches.reduce((sum, b) => sum + b.nSettled, 0);
 
   return (
     <main>
@@ -254,8 +258,10 @@ export default function HistoryPage() {
         命中率是冻结工程的结算关联演示，不是模型表现或推广证据。
       </p>
       <p>
-        正式结算：已有两批实盘结算，见下方“正式结算（实盘）”（pred-2026-12-02：9 场；
-        pred-2026-12-03：8 场）。官方在售清单当前状态：
+        正式结算：已有 {settlement.batches.length} 批实盘结算、合计 {settlementTotal} 场，
+        见下方“正式结算（实盘）”（
+        {settlement.batches.map((b) => `${b.batchId}：${b.nSettled} 场`).join("；")}）。
+        官方在售清单当前状态：
         {statusLabel(status.status)}
         {status.reason ? `（${status.reason}）` : ""}；历史冻结记录仍可查看。
       </p>
@@ -266,10 +272,12 @@ export default function HistoryPage() {
       <section>
         <h2>正式结算（实盘）</h2>
         <p>
-          两批真实竞彩冻结批次的结算：赛前冻结预测对照 ESPN 记分牌的实际赛果逐场核对，
+          {settlement.batches.length} 批真实竞彩冻结批次的结算（合计 {settlementTotal} 场）：
+          赛前冻结预测对照 ESPN 记分牌的实际赛果逐场核对，
           数字全部取自正式结算账本（派生文件 data/settlement_history.json，构建时逐项校验），
-          不是重放演练。样本很小（9 场、8 场），只作记录，不下结论；不要把两批的命中率
-          当成模型表现。
+          不是重放演练。样本仍不大，只作记录，不下结论；不要把命中率当成模型表现。
+          pred-2026-12-11 一批赛前生成冻结但未推送上线，在其小节内单独标注。
+          仅模型概率场（无市场赔率）的市场类轨道记为“—（不适用）”，不计入该轨道分母。
         </p>
         <p>
           校准概率一行只列方向命中率与区间：校准概率不是归一化分布，账本不为它算对数损失 /
