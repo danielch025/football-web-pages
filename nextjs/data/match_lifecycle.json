@@ -17,7 +17,8 @@
     "pred-2026-12-17",
     "pred-2026-12-18",
     "pred-2026-12-19",
-    "pred-2026-12-20"
+    "pred-2026-12-20",
+    "pred-2026-12-21"
   ],
   "changelog": [
     {
@@ -3207,7 +3208,8 @@
       "away": "阿斯顿维拉",
       "batches": [
         "pred-2026-12-19",
-        "pred-2026-12-20"
+        "pred-2026-12-20",
+        "pred-2026-12-21"
       ],
       "espn_event_id": null,
       "espn_mapping_gap": false,
@@ -3228,7 +3230,8 @@
       "away": "皇家贝蒂斯",
       "batches": [
         "pred-2026-12-19",
-        "pred-2026-12-20"
+        "pred-2026-12-20",
+        "pred-2026-12-21"
       ],
       "espn_event_id": null,
       "espn_mapping_gap": false,
@@ -3810,6 +3813,11 @@
         "file": "daily-refresh/archive/pred-2026-12-20/status.json",
         "role": "冻结批次 pred-2026-12-20（14 场）",
         "sha256": "3cd331293e0852d39f3a6eeb810bced4147114440c03ed88fad936b8dcf9eba7"
+      },
+      {
+        "file": "daily-refresh/archive/pred-2026-12-21/status.json",
+        "role": "冻结批次 pred-2026-12-21（2 场）",
+        "sha256": "54a3a7d7cf6f839edb684d54f73a0f437518751c522cce8544548093b829c8d2"
       }
     ],
     "ledgers": [
@@ -3998,6 +4006,12 @@
       "n_settled": 0,
       "n_total": 14,
       "n_unplayed": 14
+    },
+    "pred-2026-12-21": {
+      "n_finished": 0,
+      "n_settled": 0,
+      "n_total": 2,
+      "n_unplayed": 2
     }
   },
   "totals": {

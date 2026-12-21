@@ -11,12 +11,18 @@ the first build of the day failed whenever a batch rolled off overnight.
 This script runs BEFORE daily_refresh.py. It finds UNPLAYED lifecycle
 rows whose kickoff is already past and whose match_id is not covered by
 any registered archived batch, then archives the frozen batch that
-contains them (earliest such batch, no overlap with already-archived
-match_ids), byte-for-byte, and registers it in archived-batches.ts.
+contains them (earliest such batch), byte-for-byte, and registers it in
+archived-batches.ts. A candidate may overlap already-archived match_ids
+only where the overlapping frozen entries are canonically identical
+(carried-forward records copied verbatim, e.g. pred-2026-12-19 carries
+20 entries identical to archived pred-2026-12-18 plus 5 new ones);
+archived-batches.ts likewise de-duplicates exact repeats and rejects
+conflicting ones.
 
-Fail-closed: any ambiguity (no candidate, overlap, SHA/date/count
-mismatch, duplicate match_id) exits 1 without writing. Idempotent:
-a second run finds no gap and exits 0. --dry-run reports only.
+Fail-closed: any ambiguity (no candidate, conflicting overlap,
+SHA/date/count mismatch, duplicate match_id within a batch) exits 1
+without writing. Idempotent: a second run finds no gap and exits 0.
+--dry-run reports only.
 
 It never edits frozen data, the ledger, or the model. The caller stages
 the two changed paths (nextjs/data/archived_batches/<batch>.json and
@@ -46,6 +52,23 @@ def load_json(path):
 
 def match_ids(status):
     return [m["match_id"] for m in status["matches"]]
+
+
+def canonical_entry(entry):
+    return json.dumps(entry, ensure_ascii=False, sort_keys=True,
+                      separators=(",", ":"))
+
+
+def entries_by_id(status):
+    return {m["match_id"]: canonical_entry(m) for m in status["matches"]}
+
+
+def conflicting_overlap(entries, covered_entries):
+    return sorted(
+        match_id
+        for match_id, entry in entries.items()
+        if match_id in covered_entries and covered_entries[match_id] != entry
+    )
 
 
 def main():
@@ -91,21 +114,29 @@ def main():
         print("FAIL: no registered archived batches parsed", file=sys.stderr)
         return 1
 
-    covered = set()
+    covered_entries = {}
     for batch_id, spec in registered.items():
         path = archived_dir / spec["file"]
         raw = path.read_bytes()
         if hashlib.sha256(raw).hexdigest() != spec["sha256"]:
             print(f"FAIL: SHA mismatch for registered {batch_id}", file=sys.stderr)
             return 1
-        ids = match_ids(json.loads(raw))
+        status = json.loads(raw)
+        ids = match_ids(status)
         if len(ids) != spec["matches"] or len(set(ids)) != len(ids):
             print(f"FAIL: count/duplicate mismatch in {batch_id}", file=sys.stderr)
             return 1
-        if covered & set(ids):
-            print(f"FAIL: {batch_id} overlaps earlier archived batch", file=sys.stderr)
+        entries = entries_by_id(status)
+        conflicts = conflicting_overlap(entries, covered_entries)
+        if conflicts:
+            print(
+                f"FAIL: {batch_id} has conflicting overlap with earlier "
+                f"archived batch: {conflicts}",
+                file=sys.stderr,
+            )
             return 1
-        covered |= set(ids)
+        covered_entries.update(entries)
+    covered = set(covered_entries)
 
     lifecycle = load_json(lifecycle_path)
     gap_rows = []
@@ -125,17 +156,24 @@ def main():
           f"{sorted(gap_ids)}")
 
     # Candidate frozen batches: contain at least one gap id, are not
-    # registered, and share no match_id with the archived set (the
-    # duplicate check in archived-batches.ts would fail the build).
+    # registered, and overlap the archived set only with canonically
+    # identical carried-forward entries. Conflicting overlap remains
+    # fail-closed; archived-batches.ts applies the same rule at build.
     candidates = []
     for status_path in sorted(archive_dir.glob("pred-*/status.json")):
         batch_id = status_path.parent.name
         if batch_id in registered:
             continue
         status = load_json(status_path)
-        ids = set(match_ids(status))
-        if ids & gap_ids and not (ids & covered):
-            candidates.append((batch_id, status_path, status, ids))
+        ids_list = match_ids(status)
+        ids = set(ids_list)
+        if len(ids) != len(ids_list):
+            print(f"FAIL: duplicate match_id in candidate {batch_id}",
+                  file=sys.stderr)
+            return 1
+        entries = entries_by_id(status)
+        if ids & gap_ids and not conflicting_overlap(entries, covered_entries):
+            candidates.append((batch_id, status_path, status, ids, entries))
 
     # Archive earliest candidates first until the gap is covered.
     # Earliest matters: pred-2026-12-13 carried the same 10 matches as
@@ -143,16 +181,27 @@ def main():
     # pred-2026-12-12. Earliest reproduces every manual choice so far.
     chosen = []
     remaining = set(gap_ids)
-    for batch_id, status_path, status, ids in candidates:
+    for batch_id, status_path, status, ids, entries in candidates:
         if not remaining:
             break
         if ids & remaining:
+            conflicts = conflicting_overlap(entries, covered_entries)
+            if conflicts:
+                print(
+                    f"FAIL: {batch_id} has conflicting overlap with "
+                    f"archived/chosen batch: {conflicts}",
+                    file=sys.stderr,
+                )
+                return 1
             chosen.append((batch_id, status_path, status, ids))
             remaining -= ids
-            covered |= ids
+            covered_entries.update(entries)
     if remaining:
-        print(f"FAIL: no non-overlapping frozen batch covers {sorted(remaining)}",
-              file=sys.stderr)
+        print(
+            "FAIL: no frozen batch with only exact-duplicate overlap "
+            f"covers {sorted(remaining)}",
+            file=sys.stderr,
+        )
         return 1
 
     for batch_id, status_path, status, ids in chosen:

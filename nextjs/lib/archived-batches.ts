@@ -93,6 +93,7 @@ interface ArchivedBatchSpec {
 // 本批 1 个 match_id 与已归档 12-02/12-03/12-05/12-08/12-10/12-11/
 // 12-12/12-15 及当期 pred-2026-12-18 均无重叠，无重复行风险。
 // 2026-12-19 自动归档 pred-2026-12-18：21 场中已开球场次滚出当期批次，派生文件 UNPLAYED 行须有赛前预测来源（archive_rolled_batches.py）。
+// 2026-12-21 自动归档 pred-2026-12-19：25 场中已开球场次滚出当期批次，派生文件 UNPLAYED 行须有赛前预测来源（archive_rolled_batches.py）。
 const ARCHIVED_BATCHES: readonly ArchivedBatchSpec[] = [
   {
     batchId: "pred-2026-12-02",
@@ -174,6 +175,14 @@ const ARCHIVED_BATCHES: readonly ArchivedBatchSpec[] = [
     sha256:
       "83d32fa817689d729117fc4bc1e4b93d606692de9de0c92067088d23eb9bd69a",
   },
+  {
+    batchId: "pred-2026-12-19",
+    file: "pred-2026-12-19.json",
+    date: "2026-12-19",
+    matches: 25,
+    sha256:
+      "ab2c1b1b2729f790740b40a549ae91dcc8aa96d8909fa3d55609bf1ee9ad943d",
+  },
 ];
 
 function archivedDir(): string {
@@ -191,14 +200,32 @@ function sha256Hex(buf: Buffer): string {
   return createHash("sha256").update(buf).digest("hex");
 }
 
+function canonicalJson(value: unknown): string {
+  if (Array.isArray(value)) {
+    return `[${value.map(canonicalJson).join(",")}]`;
+  }
+  if (typeof value === "object" && value !== null) {
+    const rec = value as Record<string, unknown>;
+    return `{${Object.keys(rec)
+      .sort()
+      .map((key) => `${JSON.stringify(key)}:${canonicalJson(rec[key])}`)
+      .join(",")}}`;
+  }
+  return JSON.stringify(value) ?? "undefined";
+}
+
 let cached: ArchivedFixture[] | null = null;
 
-/** 全量归档赛前预测（按批次、按文件内顺序）。任一文件校验失败即抛错。 */
+/**
+ * 全量归档赛前预测（按批次、按文件内顺序）。任一文件校验失败即抛错。
+ * 后续批次原样承接的冻结条目可与已归档条目完全相同：只保留最早
+ * 来源一份；同 match_id 但条目内容不同仍是冲突，构建失败。
+ */
 export function getArchivedFixtures(): ArchivedFixture[] {
   if (cached) return cached;
   const dir = archivedDir();
   const out: ArchivedFixture[] = [];
-  const seen = new Set<string>();
+  const seen = new Map<string, string>();
   for (const spec of ARCHIVED_BATCHES) {
     const filePath = path.join(dir, spec.file);
     let raw: Buffer;
@@ -245,12 +272,18 @@ export function getArchivedFixtures(): ArchivedFixture[] {
     }
     for (const entry of rec.matches as unknown[]) {
       const fixture = statusEntryToFixture(entry, validateMatchId);
-      if (seen.has(fixture.match_id)) {
-        throw new Error(
-          `archived batch duplicate match_id: ${fixture.match_id} appears in more than one archived batch`,
-        );
+      const canonical = canonicalJson(entry);
+      const previous = seen.get(fixture.match_id);
+      if (previous !== undefined) {
+        if (previous !== canonical) {
+          throw new Error(
+            `archived batch conflicting duplicate match_id: ${fixture.match_id} ` +
+              `appears with different frozen entries in archived batches`,
+          );
+        }
+        continue;
       }
-      seen.add(fixture.match_id);
+      seen.set(fixture.match_id, canonical);
       out.push({ fixture, batchId: spec.batchId, batchDate: spec.date });
     }
   }
