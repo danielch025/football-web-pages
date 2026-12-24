@@ -1,0 +1,138 @@
+{
+  "date": "2026-12-22",
+  "detail": "来源批次 v26-20261222-112636-eab8c3（北京日期 2026-12-22；批次抓取 11:26:36-11:26:41 北京时间；官方清单最后更新 2026-12-22 11:00:04）。单日批次数据，未经三日验证，用户自行验证。官方清单共 3 场：在售 3 场（1 场杯赛已出 V1 预测，2 场杯赛未覆盖）；未开售 0 场（0 场五大联赛、0 场其他联赛）。销售截止时间官方体未提供，sale_cutoff 为空。模型 V1（INTERNAL_ELO_V1），Elo 取 theopenmodel elo-ratings.csv（截至 2026-11-29 赛果）。",
+  "fields_checked": [
+    "sporttery_number",
+    "league",
+    "teams",
+    "kickoff_time",
+    "on_sale",
+    "official_odds",
+    "official_handicap_line",
+    "sale_cutoff",
+    "updated_at",
+    "availability_status"
+  ],
+  "interface": "PLAY_LAYER_INTERFACE_STEP7 v1.0",
+  "matches": [
+    {
+      "availability_status": null,
+      "cup": true,
+      "kickoff_time": "2026-12-23T04:00:00+08:00",
+      "league": {
+        "id": "ITA1",
+        "name": "意大利超级杯"
+      },
+      "match_id": "ITA1:2026-27:T108:T114",
+      "model_inputs": {
+        "elo_away": 1801.9,
+        "elo_home": 1913.5,
+        "elo_source": "theopenmodel elo-ratings.csv (ClubElo base + base Elo step, results through 2026-11-29)",
+        "lambda_away": 0.7340060134978342,
+        "lambda_home": 2.1934425200792314
+      },
+      "official": {
+        "official_handicap_line": "-1",
+        "official_odds": {
+          "away": 4.15,
+          "draw": 3.95,
+          "home": 1.55
+        },
+        "sale_cutoff": null,
+        "sporttery_number": "周二002"
+      },
+      "on_sale": true,
+      "probabilities": {
+        "half_full_top": {
+          "half_full": "胜胜",
+          "p": 0.47635032690777096
+        },
+        "score_top1": {
+          "p": 0.128839049699158,
+          "score": "2-0"
+        },
+        "score_top3": [
+          {
+            "p": 0.128839049699158,
+            "score": "2-0"
+          },
+          {
+            "p": 0.10626686205765672,
+            "score": "1-0"
+          },
+          {
+            "p": 0.09743821332641703,
+            "score": "1-1"
+          }
+        ],
+        "total_goals_three_band": {
+          "0-1": 0.19913689330730877,
+          "2-3": 0.4646499591925852,
+          "4+": 0.33621314750010606
+        },
+        "total_goals_top": {
+          "band": "2",
+          "p": 0.2407048676616753
+        },
+        "wdl": {
+          "fusion_22_78": {
+            "away": 0.18688734315207453,
+            "draw": 0.21815932030899232,
+            "home": 0.594953336538933
+          },
+          "fusion_50_50": {
+            "away": 0.15555758197792852,
+            "draw": 0.2130005672215811,
+            "home": 0.6314418508004903
+          },
+          "market_implied": {
+            "away": 0.2115035840746178,
+            "draw": 0.22221262630624403,
+            "home": 0.5662837896191381
+          },
+          "pure_model": {
+            "away": 0.09961157988123924,
+            "draw": 0.20378850813691815,
+            "home": 0.6965999119818426
+          }
+        }
+      },
+      "teams": {
+        "away": {
+          "name": "拉齐奥",
+          "team_id": "T114"
+        },
+        "home": {
+          "name": "国际米兰",
+          "team_id": "T108"
+        }
+      }
+    }
+  ],
+  "official_fields": {
+    "official_handicap_line": "1 场有值（见 matches[].official.official_handicap_line）",
+    "official_odds": "1 场有值（见 matches[].official.official_odds）",
+    "on_sale": true,
+    "sale_cutoff": null,
+    "sporttery_number": "1 场有值（见 matches[].official.sporttery_number）"
+  },
+  "reason": "单日批次数据，未经三日验证，用户自行验证。官方清单 3 场，在售 3 场，其中 1 场杯赛已出预测（其余 2 场杯赛暂未覆盖）；另 0 场未开售。",
+  "state": "REAL_PREDICTION",
+  "status": "DATA_READY",
+  "uncovered_on_sale": [
+    {
+      "already_predicted": false,
+      "league": "葡萄牙超级联赛",
+      "match": "布拉加 vs 维塞乌",
+      "reason": "球队无 Elo/注册映射",
+      "sporttery_number": "周二001"
+    },
+    {
+      "already_predicted": false,
+      "league": "葡萄牙超级联赛",
+      "match": "里斯本竞技 vs 埃斯托里尔",
+      "reason": "无胜平负赔率；球队无 Elo/注册映射",
+      "sporttery_number": "周二003"
+    }
+  ]
+}

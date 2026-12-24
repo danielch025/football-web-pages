@@ -94,6 +94,7 @@ interface ArchivedBatchSpec {
 // 12-12/12-15 及当期 pred-2026-12-18 均无重叠，无重复行风险。
 // 2026-12-19 自动归档 pred-2026-12-18：21 场中已开球场次滚出当期批次，派生文件 UNPLAYED 行须有赛前预测来源（archive_rolled_batches.py）。
 // 2026-12-21 自动归档 pred-2026-12-19：25 场中已开球场次滚出当期批次，派生文件 UNPLAYED 行须有赛前预测来源（archive_rolled_batches.py）。
+// 2026-12-23 自动归档 pred-2026-12-22：1 场中已开球场次滚出当期批次，派生文件 UNPLAYED 行须有赛前预测来源（archive_rolled_batches.py）。
 const ARCHIVED_BATCHES: readonly ArchivedBatchSpec[] = [
   {
     batchId: "pred-2026-12-02",
@@ -182,6 +183,14 @@ const ARCHIVED_BATCHES: readonly ArchivedBatchSpec[] = [
     matches: 25,
     sha256:
       "ab2c1b1b2729f790740b40a549ae91dcc8aa96d8909fa3d55609bf1ee9ad943d",
+  },
+  {
+    batchId: "pred-2026-12-22",
+    file: "pred-2026-12-22.json",
+    date: "2026-12-22",
+    matches: 1,
+    sha256:
+      "f0bbd6155f102b115349803c17a3d7c3abfbe3824b0f9a8b0c2001f7766ad8a6",
   },
 ];
 
