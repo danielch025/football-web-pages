@@ -3911,3 +3911,46 @@ a.portal-live-row:hover { background: var(--accent-dim); }
   background: var(--accent); border-color: var(--accent);
   color: var(--button-ink); font-weight: 650;
 }
+
+/* --- Fastlane 2026-12-25 (phone density re-check, 390px screenshots):
+   1. The schedule strip now carries every unplayed fixture (34), so the
+      2026-12-03 phone wrap rule turned it into a full-screen wall on
+      home/matches. Phones go back to one swipeable row (label on top);
+      every item stays reachable by swiping, nothing is hidden.
+   2. Wide data tables (history per-batch 9-col / aggregate 6-col) were
+      squeezed until team names stacked one character per line. They now
+      keep a readable min-width and scroll inside .table-scroll.
+   3. The new settlement-summary table is the exception: fixed layout,
+      three columns that fit a phone without scrolling. --- */
+@media (max-width: 720px) {
+  .ticker-strip { grid-template-columns: minmax(0, 1fr); }
+  .ticker-strip-label {
+    padding: 8px 14px 0; border-right: none;
+  }
+  .ticker-strip-list { overflow-x: auto; flex-wrap: nowrap; }
+  .ticker-strip-item { flex: none; min-width: auto; white-space: nowrap; flex-wrap: nowrap; }
+  .table-scroll { -webkit-overflow-scrolling: touch; }
+  .table-scroll table.data { min-width: 680px; }
+  .table-scroll table.data.settlement-summary { min-width: 0; }
+}
+table.data.settlement-summary { table-layout: fixed; }
+table.data.settlement-summary th:nth-child(1),
+table.data.settlement-summary td:nth-child(1) { width: 36%; }
+table.data.settlement-summary th:nth-child(2),
+table.data.settlement-summary td:nth-child(2) { width: 32%; }
+table.data.settlement-summary th:nth-child(3),
+table.data.settlement-summary td:nth-child(3) { width: 32%; }
+@media (max-width: 720px) {
+  table.data.settlement-summary { font-size: 12.5px; }
+  table.data.settlement-summary th,
+  table.data.settlement-summary td { padding: 8px 6px; }
+  table.data.settlement-summary .num { font-size: 11.5px; }
+}
+@media (max-width: 720px) {
+  /* overflow-wrap: break-word lets auto-layout crush text columns to
+     one character; floor the column widths so the table scrolls
+     instead (summary table exempt — it is fixed-layout to fit). */
+  .table-scroll table.data:not(.settlement-summary) td { min-width: 76px; }
+  .table-scroll table.data:not(.settlement-summary) td:nth-child(2) { min-width: 132px; }
+  table.data.settlement-summary th { white-space: normal; }
+}

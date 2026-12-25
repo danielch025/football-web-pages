@@ -377,11 +377,11 @@ def main():
 
     # ---- 3b. supplementary Elo (Stage 1, ClubElo snapshot 2026-08-31) ---
     # Only clubs NOT in the 96-team Elo; an existing rating is never
-    # overridden. SHA-verified, fail-closed. The supplement's 9 mapped clubs
+    # overridden. SHA-verified, fail-closed. # The supplement's 68 mapped clubs
     # (SUPPLEMENT_TEAM_MAP) now HAVE registry team_ids (T122-T129; West Ham
     # reuses T047) and league codes (registry + parser extended 2026-12-03),
     # so they are merged into the working Elo and CAN be covered. The
-    # remaining 489 supplement clubs have no registry id and stay uncovered.
+    # remaining 431 supplement clubs have no registry id and stay uncovered.
     supp_raw = open(args.supplement_json, "rb").read()
     assert sha256(supp_raw) == SUPPLEMENT_SHA256, \
         "elo_supplement_clubelo_20260831.json SHA mismatch (file changed?)"
@@ -392,7 +392,7 @@ def main():
     assert not (set(elo_supplement) & set(elo)), \
         "supplement overlaps the 96-team Elo (an existing rating would be overridden)"
     SUPP_MAPPED = set(SUPPLEMENT_TEAM_MAP.values())
-    assert len(SUPP_MAPPED) == 9, len(SUPP_MAPPED)
+    assert len(SUPP_MAPPED) == 68, len(SUPP_MAPPED)
     assert SUPP_MAPPED <= set(elo_supplement), \
         "a mapped supplement club is missing from the supplement file"
     assert set(SUPPLEMENT_LEAGUE) == SUPP_MAPPED, \
@@ -403,8 +403,8 @@ def main():
     print(f"Elo supplement: {len(elo_supplement)} teams from the ClubElo snapshot "
           f"{SUPPLEMENT_SNAPSHOT_DATE} (SHA {SUPPLEMENT_SHA256[:12]}...); "
           "existing 96-team ratings never overridden; "
-          f"working Elo now {len(elo)} teams (96 + 9 mapped supplement), "
-          "9 league codes")
+          f"working Elo now {len(elo)} teams (96 + 68 mapped supplement), "
+          f"{len(set(elo_league.values()))} league codes")
 
     # ---- 4. coverage ------------------------------------------------------
     # Already-predicted skip: a match already predicted in the live base
@@ -533,7 +533,7 @@ def main():
     # team_id before it can be covered). Records every team in this batch
     # that resolves via the supplement but is NOT in TEAM_MAP, with the
     # staleness disclosure and why the match still cannot be predicted.
-    # The 9 mapped supplement teams are in TEAM_MAP now, so they no longer
+    # The 68 mapped supplement teams are in TEAM_MAP now, so they no longer
     # appear here. Empty when no unmapped team in the batch resolves via
     # the supplement (so a 96-team-only batch is byte-identical to before
     # this change).
@@ -617,12 +617,16 @@ def main():
     else:
         nosale_detail = (f"（{nosale_five} 场五大联赛、{nosale_new} 场新增联赛、"
                          f"{nosale_other} 场其他联赛）")
-    # "杯赛" label only when every on-sale uncovered match is a non-league
-    # (cup/other) match; otherwise plain "未覆盖" (never mislabel).
-    # Chinese strings use 杯赛, English strings use cup.
-    cup_only = all(u["league"] not in LEAGUE_MAP for u in unc_sale)
-    unc_label = "杯赛" if cup_only else ""
-    unc_label_en = "cup " if cup_only else ""
+    # Neutral "其他赛事" label only when every on-sale uncovered match is
+    # outside LEAGUE_MAP; otherwise plain "未覆盖" (never mislabel). A
+    # non-LEAGUE_MAP competition is NOT necessarily a cup — it can be
+    # another league (e.g. 澳大利亚超级联赛 / 日本职业联赛) — so the old
+    # "杯赛"/"cup" wording mislabelled those. "其他赛事" /
+    # "other-competition" covers both cups and other leagues.
+    # (2026-12-25 follow-up; wording only — coverage is unchanged.)
+    other_only = all(u["league"] not in LEAGUE_MAP for u in unc_sale)
+    unc_label = "其他赛事" if other_only else ""
+    unc_label_en = "other-competition " if other_only else ""
     batch_window = f"{bj_hhmmss(batch_started)}-{bj_hhmmss(batch_finished)}"
 
     # Predicted-set phrasing (cup-aware, league-aware). When no cup match
@@ -764,7 +768,7 @@ def main():
         mid = m["matchId"]
         # Cup matches (user decision 2026-12-03: every on-sale match is
         # predicted): league.id / match_id use the home team's league code
-        # (the site parser accepts the nine codes; a league not in
+        # (the site parser accepts the registered codes; a league not in
         # LEAGUE_MAP is a cup/other competition), league.name is the
         # competition name so the page shows it is a cup match. Elo is
         # league-based; cup context may differ (noted in the supplement).
@@ -1272,9 +1276,9 @@ def main():
         else:
             nosale_detail = (f"（{nosale_five} 场五大联赛、{nosale_new} 场新增联赛、"
                              f"{nosale_other} 场其他联赛）")
-        cup_only = all(u["league"] not in LEAGUE_MAP for u in unc_sale)
-        unc_label = "杯赛" if cup_only else ""
-        unc_label_en = "cup " if cup_only else ""
+        other_only = all(u["league"] not in LEAGUE_MAP for u in unc_sale)
+        unc_label = "其他赛事" if other_only else ""
+        unc_label_en = "other-competition " if other_only else ""
         assert len(fixtures) == n_pred
         assert len({f["match_id"] for f in fixtures}) == n_pred
         assert len({f["official"]["sporttery_number"] for f in fixtures}) == n_pred

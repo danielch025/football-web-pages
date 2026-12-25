@@ -1,10 +1,11 @@
 // GENERATED — do not hand-edit. Regenerate with scripts/generate-teams.mjs.
 // Source: football-web/data/processed/team_registry.csv
-// (SHA-256 07731cfc2b9d89c44add5f6cf524301b9cd22ac92af01181cfd3c9f8dc609da4).
-// 129-team crest map (r2 §2.2, Step 1; extended 2026-12-03 to 129 teams /
-// 9 leagues for the Stage-1 supplementary Elo: every team has logo: undefined —
+// (SHA-256 09b031122212deff16a54d6aa60f0f3a24af962c0635bb288145cf7c764d1b4b).
+// 184-team crest map (r2 §2.2, Step 1; extended 2026-12-03 to 129 teams, 2026-12-25 fast lane to 183 teams,
+// 2026-12-25 follow-up to 184 teams (T184 Lincoln Red Imps) /
+// 21 leagues for the supplementary Elo (Stage-1 + 2026-12-25 fast lane + follow-up): every team has logo: undefined —
 // no team has a confirmed logo source (API-Sports media.api-sports.io must
-// NOT be inherited). Crest renders the team-name text fallback for all 129.
+// NOT be inherited). Crest renders the team-name text fallback for all 184.
 // This map carries ONLY team_id + display name for crest fallback. It does
 // NOT embed league membership or season validity — the match_id validation
 // registry stays server-side only (match_detail_contract.json routing note).
@@ -144,9 +145,64 @@ export const TEAMS: TeamEntry[] = [
   { team_id: "T127", name: "Molde FK", logo: undefined },
   { team_id: "T128", name: "Viking FK", logo: undefined },
   { team_id: "T129", name: "Sheffield United FC", logo: undefined },
+  { team_id: "T130", name: "1. FC Magdeburg", logo: undefined },
+  { team_id: "T131", name: "1. FC Nürnberg", logo: undefined },
+  { team_id: "T132", name: "VfL Osnabrück", logo: undefined },
+  { team_id: "T133", name: "Bolton Wanderers FC", logo: undefined },
+  { team_id: "T134", name: "Wrexham AFC", logo: undefined },
+  { team_id: "T135", name: "Stoke City FC", logo: undefined },
+  { team_id: "T136", name: "West Bromwich Albion FC", logo: undefined },
+  { team_id: "T137", name: "Birmingham City FC", logo: undefined },
+  { team_id: "T138", name: "Middlesbrough FC", logo: undefined },
+  { team_id: "T139", name: "Preston North End FC", logo: undefined },
+  { team_id: "T140", name: "Derby County FC", logo: undefined },
+  { team_id: "T141", name: "Norwich City FC", logo: undefined },
+  { team_id: "T142", name: "Swansea City AFC", logo: undefined },
+  { team_id: "T143", name: "Cardiff City FC", logo: undefined },
+  { team_id: "T144", name: "Millwall FC", logo: undefined },
+  { team_id: "T145", name: "Blackburn Rovers FC", logo: undefined },
+  { team_id: "T146", name: "Charlton Athletic FC", logo: undefined },
+  { team_id: "T147", name: "SC Heerenveen", logo: undefined },
+  { team_id: "T148", name: "Go Ahead Eagles", logo: undefined },
+  { team_id: "T149", name: "Feyenoord Rotterdam", logo: undefined },
+  { team_id: "T150", name: "NEC Nijmegen", logo: undefined },
+  { team_id: "T151", name: "ADO Den Haag", logo: undefined },
+  { team_id: "T152", name: "AZ Alkmaar", logo: undefined },
+  { team_id: "T153", name: "SBV Excelsior", logo: undefined },
+  { team_id: "T154", name: "PSV Eindhoven", logo: undefined },
+  { team_id: "T155", name: "FC Twente", logo: undefined },
+  { team_id: "T156", name: "Lillestrøm SK", logo: undefined },
+  { team_id: "T157", name: "Tromsø IL", logo: undefined },
+  { team_id: "T158", name: "SK Brann", logo: undefined },
+  { team_id: "T159", name: "FC Sochaux-Montbéliard", logo: undefined },
+  { team_id: "T160", name: "AS Nancy Lorraine", logo: undefined },
+  { team_id: "T161", name: "SL Benfica", logo: undefined },
+  { team_id: "T162", name: "SC Braga", logo: undefined },
+  { team_id: "T163", name: "Sporting CP", logo: undefined },
+  { team_id: "T164", name: "FC Porto", logo: undefined },
+  { team_id: "T165", name: "Gil Vicente FC", logo: undefined },
+  { team_id: "T166", name: "Casa Pia AC", logo: undefined },
+  { team_id: "T167", name: "CD Nacional", logo: undefined },
+  { team_id: "T168", name: "CD Santa Clara", logo: undefined },
+  { team_id: "T169", name: "GD Estoril Praia", logo: undefined },
+  { team_id: "T170", name: "FC Famalicão", logo: undefined },
+  { team_id: "T171", name: "Rio Ave FC", logo: undefined },
+  { team_id: "T172", name: "FC Arouca", logo: undefined },
+  { team_id: "T173", name: "CF Estrela da Amadora", logo: undefined },
+  { team_id: "T174", name: "CS Marítimo", logo: undefined },
+  { team_id: "T175", name: "FC Midtjylland", logo: undefined },
+  { team_id: "T176", name: "FC Nordsjælland", logo: undefined },
+  { team_id: "T177", name: "FK Crvena Zvezda", logo: undefined },
+  { team_id: "T178", name: "Trabzonspor", logo: undefined },
+  { team_id: "T179", name: "HNK Hajduk Split", logo: undefined },
+  { team_id: "T180", name: "Mjällby AIF", logo: undefined },
+  { team_id: "T181", name: "Kuopion Palloseura", logo: undefined },
+  { team_id: "T182", name: "KAA Gent", logo: undefined },
+  { team_id: "T183", name: "FC Kairat", logo: undefined },
+  { team_id: "T184", name: "Lincoln Red Imps FC", logo: undefined },
 ];
 
-export const TEAM_COUNT = 129;
+export const TEAM_COUNT = 184;
 
 export function teamById(teamId: string): TeamEntry | undefined {
   return TEAMS.find((t) => t.team_id === teamId);

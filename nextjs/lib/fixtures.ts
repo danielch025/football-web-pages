@@ -46,7 +46,19 @@ export type LeagueCode =
   | "NED1"
   | "GER2"
   | "NOR1"
-  | "ENG2";
+  | "ENG2"
+  | "POR1"
+  | "NED2"
+  | "FRA2"
+  | "DEN1"
+  | "SRB1"
+  | "TUR1"
+  | "CRO1"
+  | "SWE1"
+  | "FIN1"
+  | "BEL1"
+  | "KAZ1"
+  | "GIB1";
 
 export const LEAGUE_CODES: readonly LeagueCode[] = [
   "ENG1",
@@ -58,12 +70,25 @@ export const LEAGUE_CODES: readonly LeagueCode[] = [
   "GER2",
   "NOR1",
   "ENG2",
+  "POR1",
+  "NED2",
+  "FRA2",
+  "DEN1",
+  "SRB1",
+  "TUR1",
+  "CRO1",
+  "SWE1",
+  "FIN1",
+  "BEL1",
+  "KAZ1",
+  "GIB1",
 ];
 
-/** Display names for the nine leagues (standard Chinese names, not data).
+/** Display names for the twenty-one leagues (standard Chinese names, not data).
  * Extended 2026-12-03 for the Stage-1 supplementary Elo: NED1 Eredivisie
  * （荷甲）, GER2 2. Bundesliga （德乙）, NOR1 Eliteserien （挪超）, ENG2
- * Championship （英冠）. */
+ * Championship （英冠）. Extended 2026-12-25 fast lane: POR1/NED2/FRA2 plus
+ * cup domestic codes DEN1/SRB1/TUR1/CRO1/SWE1/FIN1/BEL1/KAZ1/GIB1. */
 export const LEAGUE_NAMES: Record<LeagueCode, string> = {
   ENG1: "英超",
   ESP1: "西甲",
@@ -74,6 +99,18 @@ export const LEAGUE_NAMES: Record<LeagueCode, string> = {
   GER2: "德乙",
   NOR1: "挪超",
   ENG2: "英冠",
+  POR1: "葡超",
+  NED2: "荷乙",
+  FRA2: "法乙",
+  DEN1: "丹超",
+  SRB1: "塞超",
+  TUR1: "土超",
+  CRO1: "克甲",
+  SWE1: "瑞超",
+  FIN1: "芬超",
+  BEL1: "比甲",
+  KAZ1: "哈超",
+  GIB1: "直布罗陀超",
 };
 
 /** One win/draw/lose probability triple (pure numbers, sum ≈ 1). */

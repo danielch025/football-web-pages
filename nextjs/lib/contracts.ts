@@ -743,15 +743,19 @@ function parseUncoveredOnSale(v: unknown): UncoveredOnSale[] {
  * match_id format validation — TS mirror of src/match_detail.py
  * validate_match_id() and web/match.html validateMatchId(), MINUS the
  * team-league membership check: the static site does not embed the
- * 129-team registry (match_detail_contract.json routing note: the
+ * 184-team registry (match_detail_contract.json routing note: the
  * membership check is server-side only). Membership is enforced by
  * frozen-list membership itself — a slug only exists if it is in the
  * official on-sale list (generateStaticParams enumerates exactly that).
- * League codes (extended 2026-12-03 for the Stage-1 supplementary Elo):
- * the original five (ENG1/ESP1/ITA1/GER1/FRA1) plus NED1 (Eredivisie),
- * GER2 (2. Bundesliga), NOR1 (Eliteserien), ENG2 (Championship).
- * Team ids T001-T129 (121 original + T122-T129 for the supplementary teams;
- * West Ham reuses existing T047).
+ * League codes (extended 2026-12-03 for the Stage-1 supplementary Elo,
+ * extended again 2026-12-25 fast lane): the original five
+ * (ENG1/ESP1/ITA1/GER1/FRA1) plus NED1 (Eredivisie), GER2 (2. Bundesliga),
+ * NOR1 (Eliteserien), ENG2 (Championship), POR1 (Primeira Liga),
+ * NED2 (Eerste Divisie), FRA2 (Ligue 2), and the cup domestic codes
+ * DEN1/SRB1/TUR1/CRO1/SWE1/FIN1/BEL1/KAZ1/GIB1.
+ * Team ids T001-T184 (121 original + T122-T129 Stage-1 supplementary +
+ * T130-T183 fast-lane supplementary + T184 Lincoln Red Imps follow-up;
+ * West Ham/Burnley/Wolves/Southampton/Montpellier reuse existing ids).
  */
 export function validateMatchId(
   raw: unknown,
@@ -768,7 +772,7 @@ export function validateMatchId(
   if (/[\s/\\]/.test(raw) || raw.includes("..") || [...raw].some((c) => c.charCodeAt(0) < 32)) {
     return { ok: false, reason: "match_id contains whitespace, control characters or a path separator" };
   }
-  const m = /^(ENG1|ESP1|ITA1|GER1|FRA1|NED1|GER2|NOR1|ENG2):(\d{4})-(\d{2}):(T\d{3}):(T\d{3})$/.exec(raw);
+  const m = /^(ENG1|ESP1|ITA1|GER1|FRA1|NED1|GER2|NOR1|ENG2|POR1|NED2|FRA2|DEN1|SRB1|TUR1|CRO1|SWE1|FIN1|BEL1|KAZ1|GIB1):(\d{4})-(\d{2}):(T\d{3}):(T\d{3})$/.exec(raw);
   if (!m) {
     return {
       ok: false,
@@ -781,8 +785,8 @@ export function validateMatchId(
   }
   for (const team of [home, away]) {
     const n = parseInt(team.slice(1), 10);
-    if (n < 1 || n > 129) {
-      return { ok: false, reason: `team id out of registry range T001-T129: ${team}` };
+    if (n < 1 || n > 184) {
+      return { ok: false, reason: `team id out of registry range T001-T184: ${team}` };
     }
   }
   if (home === away) return { ok: false, reason: "home and away team ids are identical" };

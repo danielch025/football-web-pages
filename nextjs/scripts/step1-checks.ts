@@ -79,7 +79,7 @@ check("dataReady is false", frozen.dataReady === false);
 check("batch manifest SHA in loader matches file", frozen.batch.manifest_sha256 === manifestSha);
 
 // --- 3. validateMatchId cases ---
-const validIds = ["ENG1:2026-27:T024:T027", "FRA1:2025-26:T075:T076", "GER1:2024-25:T001:T003"];
+const validIds = ["ENG1:2026-27:T024:T027", "FRA1:2025-26:T075:T076", "GER1:2024-25:T001:T003", "GIB1:2026-27:T184:T076"];
 for (const id of validIds) {
   const r = validateMatchId(id);
   check(`validateMatchId accepts ${id}`, r.ok === true);
@@ -94,7 +94,7 @@ const invalidIds: Array<[string, string]> = [
   ["XXX1:2026-27:T024:T027", "unknown league"],
   ["ENG1:2026-28:T024:T027", "season not consecutive"],
   ["ENG1:2026-27:T000:T027", "team id below range"],
-  ["ENG1:2026-27:T024:T130", "team id above range"],
+  ["ENG1:2026-27:T024:T185", "team id above range"],
   ["ENG1:2026-27:T024:T024", "home == away"],
   ["ENG1:2026-27:T024:T027:EXTRA", "extra segment"],
 ];
@@ -211,14 +211,15 @@ delete noProb.probabilities;
 const f2 = statusEntryToFixture(noProb, validateMatchId);
 check("adapter: entry without probabilities -> null", f2.probabilities === null);
 
-// --- 5. Teams map (129; extended 2026-12-03 from 121 for the Stage-1
-// supplementary Elo: T122-T129 new, West Ham reuses T047) ---
-check("TEAM_COUNT is 129", TEAM_COUNT === 129);
-check("TEAMS has 129 entries", TEAMS.length === 129);
+// --- 5. Teams map (184; extended 2026-12-03 from 121 for the Stage-1
+// supplementary Elo, 2026-12-25 fast lane to 183: T130-T183 new,
+// 2026-12-25 follow-up to 184: T184 Lincoln Red Imps) ---
+check("TEAM_COUNT is 184", TEAM_COUNT === 184);
+check("TEAMS has 184 entries", TEAMS.length === 184);
 check(
-  "TEAMS covers T001-T129 exactly",
+  "TEAMS covers T001-T184 exactly",
   TEAMS.map((t) => t.team_id).sort().join(",") ===
-    Array.from({ length: 129 }, (_, i) => `T${String(i + 1).padStart(3, "0")}`).join(","),
+    Array.from({ length: 184 }, (_, i) => `T${String(i + 1).padStart(3, "0")}`).join(","),
 );
 check("every team has a non-empty name", TEAMS.every((t) => t.name.trim() !== ""));
 check("every team logo is undefined", TEAMS.every((t) => t.logo === undefined));

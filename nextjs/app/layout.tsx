@@ -72,7 +72,22 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   // Frozen batch disclosure (r2 §3.2/§3.3), evaluated once at build time.
-  const { status, batch } = getFrozenData();
+  const { status, batch, contracts } = getFrozenData();
+  // Fastlane 2026-12-25 (content closure): print the frozen contract
+  // versions in the footer, read from FrozenData.contracts (parsed from
+  // data/batch_manifest.json) — never hard-coded, so a contract bump
+  // shows up on every page automatically. Chinese labels for the five
+  // known contracts; unknown ids fall back to the raw id.
+  const CONTRACT_LABEL_ZH: Record<string, string> = {
+    MATCH_DETAIL_CONTRACT: "单场详情",
+    HOMEPAGE_CONTRACT: "首页",
+    PICKS_CONTRACT: "推荐",
+    HISTORY_CONTRACT: "历史结算",
+    MODEL_QUALITY_CONTRACT: "模型质量",
+  };
+  const contractVersions = contracts
+    .map((c) => `${CONTRACT_LABEL_ZH[c.contract_id] ?? c.contract_id} v${c.version}`)
+    .join(" · ");
   // UI fix 2026-12-03 (round 7, issue 3): the footer build time used to
   // be computed per page at render (new Date()), so pages rendered a
   // second apart showed different times (17:24:54 vs 17:24:55). The build
@@ -120,6 +135,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <p style={{ margin: "10px 0 0", fontSize: 12.5, color: "var(--muted)" }}>
                 冻结批次 {batch.batch_id} · 数据状态 {statusLabel(status.status)} · 数据日期 {status.date} ·
                 <span style={{ whiteSpace: "nowrap" }}> 页面构建时间 {buildTime}（北京时间）</span>
+              </p>
+              <p style={{ margin: "6px 0 0", fontSize: 12.5, color: "var(--muted)" }}>
+                数据合同版本：{contractVersions}
               </p>
             </div>
           </div>

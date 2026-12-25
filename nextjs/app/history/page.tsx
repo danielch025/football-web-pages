@@ -142,7 +142,10 @@ function FormalSettlementBatchSection({ batch }: { batch: FormalSettlementBatch 
   });
   return (
     <section id={batch.batchId}>
-      <h3>{batch.batchId}</h3>
+      <h3>
+        {batch.batchId}
+        {batch.note.includes("未推送") ? "（未推送上线批次，不进上方主口径）" : ""}
+      </h3>
       <p>
         结算轮次 {batch.settlementRun === "manual-catch-up" ? "补结算" : batch.settlementRun} ·
         结算完成 {batch.settledAtBeijing} · 已结算{" "}
@@ -237,6 +240,36 @@ export default function HistoryPage() {
   const latest = snapshots[snapshots.length - 1];
   const earlier = snapshots.slice(0, -1);
   const settlementTotal = settlement.batches.reduce((sum, b) => sum + b.nSettled, 0);
+  // Fastlane 2026-12-25 (settlement display): top-of-page three-track
+  // summary, summed live from settlement.batches[].aggregate — nothing
+  // hard-coded. Two scopes, both shown, neither hidden: the headline
+  // scope excludes batches whose ledger note says 未推送 (generated and
+  // frozen pre-match but never pushed live; currently pred-2026-12-11),
+  // and the all-batches scope includes them. Denominators differ by
+  // track because model-only matches (no market odds) count in M0 but
+  // not in M1 / p_cal — the gap is computed and stated, not smoothed.
+  const unpublishedBatches = settlement.batches.filter((b) => b.note.includes("未推送"));
+  const publishedBatches = settlement.batches.filter((b) => !b.note.includes("未推送"));
+  const sumTrack = (batches: FormalSettlementBatch[], track: string) =>
+    batches.reduce(
+      (acc, b) => ({
+        hits: acc.hits + b.aggregate[track].hits,
+        n: acc.n + b.aggregate[track].n,
+      }),
+      { hits: 0, n: 0 },
+    );
+  const SUMMARY_TRACKS = [
+    { key: "M0", label: "纯模型（M0）", desc: "模型自己的胜平负方向，不看赔率" },
+    { key: "M1", label: "市场隐含（M1）", desc: "竞彩赔率去掉抽水后概率最高的方向" },
+    { key: "p_cal", label: "校准概率", desc: "纯模型与市场按冻结公式混合后的方向" },
+  ] as const;
+  const summaryRows = SUMMARY_TRACKS.map((t) => ({
+    ...t,
+    main: sumTrack(publishedBatches, t.key),
+    all: sumTrack(settlement.batches, t.key),
+  }));
+  const modelOnlyGap = summaryRows[0].main.n - summaryRows[1].main.n;
+  const publishedTotal = publishedBatches.reduce((sum, b) => sum + b.nSettled, 0);
 
   return (
     <main>
@@ -252,6 +285,66 @@ export default function HistoryPage() {
         {status.reason ? `（${status.reason}）` : ""} · 数据日期：{status.date} ·
         冻结批次：{batch.batch_id}
       </p>
+      {/* Fastlane 2026-12-25: formal-settlement summary first, so the
+          page opens with the real numbers. Three tracks side by side,
+          both scopes (with / without the unpublished batch) shown;
+          per-batch detail stays below with its anchors unchanged. */}
+      <section aria-label="正式结算汇总">
+        <h2>正式结算汇总（实盘，先看这里）</h2>
+        <p>
+          真实竞彩冻结批次赛后逐场核对的累计方向命中（胜/平/负猜对的场次占比）。
+          主口径只算已推送上线的 {publishedBatches.length} 批、{publishedTotal} 场；
+          {unpublishedBatches.length > 0
+            ? `另有 ${unpublishedBatches
+                .map((b) => `${b.batchId}（${b.nSettled} 场）`)
+                .join("、")} 赛前生成冻结但未推送上线，不进主口径，含它的口径在右列一并列出，不藏。`
+            : "全部批次均已推送上线。"}
+        </p>
+        <div className="table-scroll">
+          <table className="data settlement-summary">
+            <thead>
+              <tr>
+                <th>口径</th>
+                <th>主口径（不含未推送批次）</th>
+                <th>含未推送批次</th>
+              </tr>
+            </thead>
+            <tbody>
+              {summaryRows.map((r) => (
+                <tr key={r.key}>
+                  <td>
+                    <b>{r.label}</b>
+                    <br />
+                    {r.desc}
+                  </td>
+                  <td className="num">
+                    {r.main.hits}/{r.main.n} = {pct(r.main.n ? r.main.hits / r.main.n : 0)}
+                  </td>
+                  <td className="num">
+                    {r.all.hits}/{r.all.n} = {pct(r.all.n ? r.all.hits / r.all.n : 0)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>
+          分母为什么不一样：主口径 {publishedTotal} 场里有 {modelOnlyGap}{" "}
+          场只有模型概率、没有市场赔率，这类场次计入纯模型分母（{summaryRows[0].main.n} 场），
+          不计入市场隐含与校准概率分母（{summaryRows[1].main.n} 场）。
+          三个口径的方向命中率目前都不到五成，样本还小（主口径 {publishedTotal} 场），
+          只作记录、不下结论；方向命中率也不等于概率质量，逐批的对数损失 / Brier / RPS
+          见下方各批小节。逐批明细：
+          {settlement.batches.map((b, i) => (
+            <span key={b.batchId}>
+              {i > 0 ? " · " : " "}
+              <a href={`#${b.batchId}`}>{b.batchId}</a>（{b.nSettled} 场
+              {b.note.includes("未推送") ? "，未推送" : ""}）
+            </span>
+          ))}
+          。
+        </p>
+      </section>
       <p>
         本页展示的是步骤 6 / 步骤 6.1 的重放演练冻结记录与结算，样本 100 场（
         {sample.dateRange[0]} 至 {sample.dateRange[1]}）。这不是正式竞彩冻结，不是今日在售场次；

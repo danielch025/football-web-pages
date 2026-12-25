@@ -281,9 +281,23 @@ export default async function MatchDetailPage({
         {/* UI fix 2026-12-03 (round 5, issue 3): the internal match id is
             not shown to users; the 体彩编号 stays as the public id. */}
         {fixture.league.name} · 体彩编号 {fixture.sporttery_number} | 开球时间：
-        <Kickoff iso={fixture.kickoff_time} /> | 在售状态：
-        {fixture.on_sale ? "在售" : "未在售"} | 销售截止：
-        {fixture.sale_cutoff ? <Kickoff iso={fixture.sale_cutoff} /> : "无数据"}
+        <Kickoff iso={fixture.kickoff_time} />
+        {/* Fastlane 2026-12-25: a finished/settled match must not claim
+            在售 in the header next to its settlement banner. Lifecycle
+            state (match_lifecycle.json via lifecycleFor) decides:
+            settled/finished show the settled wording and drop the sale
+            cutoff; only unplayed matches show 在售状态 + 销售截止. */}
+        {isSettled ? (
+          <> | 状态：已结算（终场比分与对错见下方）</>
+        ) : isFinished ? (
+          <> | 状态：已完赛，结算待完成</>
+        ) : (
+          <>
+            {" "}
+            | 在售状态：{fixture.on_sale ? "在售" : "未在售"} | 销售截止：
+            {fixture.sale_cutoff ? <Kickoff iso={fixture.sale_cutoff} /> : "无数据"}
+          </>
+        )}
       </p>
 
       {/* M10 修复（2026-12-05）：终场比分横条，置于结论卡之上、不遮挡结论卡。

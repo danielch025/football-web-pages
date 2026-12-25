@@ -940,9 +940,17 @@ def test_g077_g114():
     check("G102", "Page-5 rendering static preconditions pass; real-browser NOT_RUN",
           ok, f"static={rc102['static_preconditions_pass']} real={rc102['real_browser_render']['status']}")
 
-    # G103 — team-league membership hard check (v12: 9-league CSV registry).
-    # The CSV is the live 9-league registry (129 teams, SHA 07731cfc...,
-    # recorded in the M4 coverage-gap report). The generated
+    # G103 — team-league membership hard check (v12: 9-league CSV registry;
+    # re-bound 2026-12-25 fast lane + follow-up to the 21-league registry).
+    # The CSV is the live 21-league registry (184 teams, SHA 09b03112...;
+    # 129 -> 183 in the 2026-12-25 fast lane, +T184 Lincoln Red Imps /
+    # GIB1 in the follow-up). Registry parameters only were re-bound
+    # (team/league counts, per-league counts, both CSV SHAs, new-row
+    # count); every other G103 assertion is unchanged. NED2 is a
+    # registered league with zero registry teams (its official
+    # leagueAllName is in LEAGUE_MAP, but no covered team's domestic
+    # league is NED2 yet) — recorded explicitly in ok103d, not hidden.
+    # The generated
     # league_team_registry.py module stays FROZEN at the v9 binding
     # (121 teams / 5 leagues, SHA 1364d8f1...): regenerating it breaks
     # the v4/v5 binding-inheritance holds (G101/G109/G121/G132, verified
@@ -988,15 +996,18 @@ def test_g077_g114():
         _leagues103 = [r["league_id"] for r in _csv103.DictReader(_f)]
     _old103 = [r for r in _rows103 if r["league_id"] in _lts103]
     _new103 = [r for r in _rows103 if r["league_id"] not in _lts103]
-    ok103d = (len(_rows103) == 129
-              and len({r["team_id"] for r in _rows103}) == 129
-              and len({r["canonical"] for r in _rows103}) == 129
+    ok103d = (len(_rows103) == 184
+              and len({r["team_id"] for r in _rows103}) == 184
+              and len({r["canonical"] for r in _rows103}) == 184
               and _counts103 == {"ENG1": 25, "ESP1": 26, "ITA1": 24, "GER1": 23,
-                                 "FRA1": 23, "NED1": 3, "GER2": 2, "NOR1": 2, "ENG2": 1}
-              and sorted(_leagues103) == sorted(_counts103)
+                                 "FRA1": 23, "NED1": 12, "GER2": 5, "NOR1": 5,
+                                 "ENG2": 15, "POR1": 14, "FRA2": 2, "DEN1": 2,
+                                 "SRB1": 1, "TUR1": 1, "CRO1": 1, "SWE1": 1,
+                                 "FIN1": 1, "BEL1": 1, "KAZ1": 1, "GIB1": 1}
+              and sorted(_leagues103) == sorted(list(_counts103) + ["NED2"])
               and sha(_wd("processed/league_registry.csv"))
-              == "aa8312776511d794e8639fad0e8f58d3b096b55112747b5342d7544be0cbe0c1"
-              and _csvsha103 == "07731cfc2b9d89c44add5f6cf524301b9cd22ac92af01181cfd3c9f8dc609da4"
+              == "bfa8adba11417f5a1750342ab8e686a3526ede3102b380ce52a846fcee808ae3"
+              and _csvsha103 == "09b031122212deff16a54d6aa60f0f3a24af962c0635bb288145cf7c764d1b4b"
               and all(set(r["seasons"].split(";")) <= {"2024-25", "2025-26", "2026-27"}
                       for r in _rows103)
               and all(_in103(r["team_id"], r["league_id"], s)
@@ -1005,15 +1016,15 @@ def test_g077_g114():
                       for r in _old103
                       for s in ("2024-25", "2025-26", "2026-27")
                       if s not in r["seasons"].split(";"))
-              and len(_new103) == 8
+              and len(_new103) == 63
               and all(r["league_id"] in _leagues103 for r in _new103))
     ok103e = (_srcsha103 == "d4740f73964b19461568701f84c70da7c5f11867df69d59ab6af653437fa5f8c"
               and _srcsha103 != _csvsha103
               and not _in103("T125", "GER2", "2026-27")
               and _valid103("GER2:2026-27:T125:T126")[0] is False)
-    check("G103", "team-league membership hard check (frozen 121-team module + 9-league CSV registry cross-check)",
+    check("G103", "team-league membership hard check (frozen 121-team module + 21-league CSV registry cross-check)",
           ok103a and ok103b and ok103c and ok103d and ok103e,
-          "cases=" + str(ok103a) + " normalize=" + str(ok103b) + " module_frozen=" + str(ok103c) + " csv9=" + str(ok103d) + " divergence_recorded=" + str(ok103e) + " csv_sha=" + _csvsha103[:12] + " module_srcsha=" + str(_srcsha103)[:12])
+          "cases=" + str(ok103a) + " normalize=" + str(ok103b) + " module_frozen=" + str(ok103c) + " csv21=" + str(ok103d) + " divergence_recorded=" + str(ok103e) + " csv_sha=" + _csvsha103[:12] + " module_srcsha=" + str(_srcsha103)[:12])
 
     # G104 — dual freshness (fetch AND official time; official missing => UNCONFIRMED).
     from match_detail import check_freshness as _fresh104
