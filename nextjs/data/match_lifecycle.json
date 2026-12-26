@@ -20,7 +20,8 @@
     "pred-2026-12-20",
     "pred-2026-12-21",
     "pred-2026-12-22",
-    "pred-2026-12-24"
+    "pred-2026-12-24",
+    "pred-2026-12-25"
   ],
   "changelog": [
     {
@@ -3273,7 +3274,8 @@
     {
       "away": "利兹联",
       "batches": [
-        "pred-2026-12-24"
+        "pred-2026-12-24",
+        "pred-2026-12-25"
       ],
       "espn_event_id": null,
       "espn_mapping_gap": false,
@@ -3293,7 +3295,8 @@
     {
       "away": "桑德兰",
       "batches": [
-        "pred-2026-12-24"
+        "pred-2026-12-24",
+        "pred-2026-12-25"
       ],
       "espn_event_id": null,
       "espn_mapping_gap": false,
@@ -3313,7 +3316,8 @@
     {
       "away": "布伦特福德",
       "batches": [
-        "pred-2026-12-24"
+        "pred-2026-12-24",
+        "pred-2026-12-25"
       ],
       "espn_event_id": null,
       "espn_mapping_gap": false,
@@ -3333,7 +3337,8 @@
     {
       "away": "伯恩茅斯",
       "batches": [
-        "pred-2026-12-24"
+        "pred-2026-12-24",
+        "pred-2026-12-25"
       ],
       "espn_event_id": null,
       "espn_mapping_gap": false,
@@ -3353,7 +3358,8 @@
     {
       "away": "利物浦",
       "batches": [
-        "pred-2026-12-24"
+        "pred-2026-12-24",
+        "pred-2026-12-25"
       ],
       "espn_event_id": null,
       "espn_mapping_gap": false,
@@ -3373,7 +3379,8 @@
     {
       "away": "曼彻斯特城",
       "batches": [
-        "pred-2026-12-24"
+        "pred-2026-12-24",
+        "pred-2026-12-25"
       ],
       "espn_event_id": null,
       "espn_mapping_gap": false,
@@ -3387,6 +3394,86 @@
       "match_id": "ENG1:2026-27:T042:T040",
       "settlement": null,
       "sporttery_number": "周六017",
+      "state": "UNPLAYED",
+      "state_zh": "待赛果确认"
+    },
+    {
+      "away": "切尔西",
+      "batches": [
+        "pred-2026-12-25"
+      ],
+      "espn_event_id": null,
+      "espn_mapping_gap": false,
+      "espn_result_file": null,
+      "final_score": null,
+      "final_wdl": null,
+      "final_wdl_zh": null,
+      "home": "考文垂",
+      "kickoff_beijing": "2026-12-27T22:00:00+08:00",
+      "league": "ENG1",
+      "match_id": "ENG1:2026-27:T031:T030",
+      "settlement": null,
+      "sporttery_number": "周日003",
+      "state": "UNPLAYED",
+      "state_zh": "待赛果确认"
+    },
+    {
+      "away": "阿马多拉",
+      "batches": [
+        "pred-2026-12-25"
+      ],
+      "espn_event_id": null,
+      "espn_mapping_gap": true,
+      "espn_result_file": null,
+      "final_score": null,
+      "final_wdl": null,
+      "final_wdl_zh": null,
+      "home": "圣克拉拉",
+      "kickoff_beijing": "2026-12-27T23:30:00+08:00",
+      "league": "POR1",
+      "match_id": "POR1:2026-27:T168:T173",
+      "settlement": null,
+      "sporttery_number": "周日004",
+      "state": "UNPLAYED",
+      "state_zh": "待赛果确认"
+    },
+    {
+      "away": "诺丁汉森林",
+      "batches": [
+        "pred-2026-12-25"
+      ],
+      "espn_event_id": null,
+      "espn_mapping_gap": false,
+      "espn_result_file": null,
+      "final_score": null,
+      "final_wdl": null,
+      "final_wdl_zh": null,
+      "home": "曼彻斯特联",
+      "kickoff_beijing": "2026-12-28T00:30:00+08:00",
+      "league": "ENG1",
+      "match_id": "ENG1:2026-27:T041:T043",
+      "settlement": null,
+      "sporttery_number": "周日005",
+      "state": "UNPLAYED",
+      "state_zh": "待赛果确认"
+    },
+    {
+      "away": "阿森纳",
+      "batches": [
+        "pred-2026-12-25"
+      ],
+      "espn_event_id": null,
+      "espn_mapping_gap": false,
+      "espn_result_file": null,
+      "final_score": null,
+      "final_wdl": null,
+      "final_wdl_zh": null,
+      "home": "水晶宫",
+      "kickoff_beijing": "2026-12-28T03:00:00+08:00",
+      "league": "ENG1",
+      "match_id": "ENG1:2026-27:T032:T025",
+      "settlement": null,
+      "sporttery_number": "周日006",
       "state": "UNPLAYED",
       "state_zh": "待赛果确认"
     }
@@ -3970,6 +4057,11 @@
         "file": "daily-refresh/archive/pred-2026-12-24/status.json",
         "role": "冻结批次 pred-2026-12-24（6 场）",
         "sha256": "75731a459aecd81e4ee670fa79d280d04bfb684edd23a509d234442ad51bf9a8"
+      },
+      {
+        "file": "daily-refresh/archive/pred-2026-12-25/status.json",
+        "role": "冻结批次 pred-2026-12-25（10 场）",
+        "sha256": "a1f81811981c54c73d67a446d4e51b11d3607996d55285c7b5379f42dd988dc0"
       }
     ],
     "ledgers": [
@@ -4176,13 +4268,19 @@
       "n_settled": 0,
       "n_total": 6,
       "n_unplayed": 6
+    },
+    "pred-2026-12-25": {
+      "n_finished": 0,
+      "n_settled": 0,
+      "n_total": 10,
+      "n_unplayed": 10
     }
   },
   "totals": {
     "n_finished": 0,
-    "n_matches": 120,
+    "n_matches": 124,
     "n_settled": 86,
-    "n_unplayed": 34
+    "n_unplayed": 38
   },
   "version": "MATCH_LIFECYCLE_V1_1"
 }

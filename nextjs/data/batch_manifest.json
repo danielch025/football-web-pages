@@ -1,5 +1,5 @@
 {
-  "batch_id": "pred-2026-12-24",
+  "batch_id": "pred-2026-12-25",
   "contracts": [
     {
       "contract_id": "HISTORY_CONTRACT",
@@ -13,7 +13,7 @@
       "contract_id": "HOMEPAGE_CONTRACT",
       "file": "data/homepage_contract.json",
       "interface": "PLAY_LAYER_INTERFACE_STEP7 v1.0",
-      "sha256": "7077e69fea6dbf281309313952eeba3a4df33d488a0f1ec659615cdbc34699a2",
+      "sha256": "1eaf4179a1ebd6808bff6d9325c1fbc801299f870a9679c9b9d3cb79089cb99b",
       "state": "REAL_PREDICTION",
       "version": "1.2"
     },
@@ -21,7 +21,7 @@
       "contract_id": "MATCH_DETAIL_CONTRACT",
       "file": "data/match_detail_contract.json",
       "interface": "PLAY_LAYER_INTERFACE_STEP7 v1.0",
-      "sha256": "e9011c07db4753ba0c5eeb4c650b5fa7bae65f527569c0306c50ee637f6dfc86",
+      "sha256": "8d26f61a4ff0fae2cef87c0ec84d4a9aded8fd401eb994ff78262597ad24e57a",
       "state": "REAL_PREDICTION",
       "version": "1.6"
     },
@@ -37,28 +37,29 @@
       "contract_id": "PICKS_CONTRACT",
       "file": "data/picks_contract.json",
       "interface": "PLAY_LAYER_INTERFACE_STEP7 v1.0",
-      "sha256": "3036c9e65cf11b18753ce918fbbccea91d1d481866da2f97d441f1ab4e6bfe93",
+      "sha256": "ed180feea558aa40dee5eeaf8825e1f9a8c4fdb1e2729e9224335e41ac4227d6",
       "state": "REAL_PREDICTION",
       "version": "1.2"
     }
   ],
-  "created_at_utc": "2026-12-24T03:42:34.857Z",
-  "freeze_timestamp_beijing": "2026-12-24T11:42:34.857+08:00",
-  "freeze_timestamp_utc": "2026-12-24T03:42:34.857Z",
-  "last_successful_fetch_at_utc": "2026-12-24T03:33:01.823964Z",
+  "created_at_utc": "2026-12-25T03:42:33.555Z",
+  "freeze_timestamp_beijing": "2026-12-25T11:42:33.555+08:00",
+  "freeze_timestamp_utc": "2026-12-25T03:42:33.555Z",
+  "last_successful_fetch_at_utc": "2026-12-25T03:30:12.382887Z",
   "notes": [
-    "Prediction batch (pred-2026-12-24). Source: v2.6 capture v26-20261224-113256-75bfd9 (Beijing date 2026-12-24; batch抓取 11:32:56-11:33:01 Beijing; official list lastUpdateTime 2026-12-24 11:00:02). All 6 bodies SHA-verified against the capture manifest before use.",
+    "Prediction batch (pred-2026-12-25). Source: v2.6 capture v26-20261225-113008-b0e723 (Beijing date 2026-12-25; batch抓取 11:30:08-11:30:12 Beijing; official list lastUpdateTime 2026-12-25 11:00:02). All 6 bodies SHA-verified against the capture manifest before use.",
     "Single-day batch, NOT three-day verified; the user verifies the data and the predictions himself (P15 three-day gate revoked 2026-12-02 23:01). Never present this batch as three-day verified.",
-    "Coverage: official list 27 matches; 6 on sale; 6 five-league on-sale matches predicted with frozen V1; 0 on-sale cup matches and 21 not-on-sale matches uncovered (see staging note for reasons).",
-    "Model: INTERNAL_ELO_V1 (src/model.py, frozen). Elo: theopenmodel elo-ratings.csv (ClubElo base + base Elo step, results through 2026-11-29). Market M1 from official had odds (de-vigged); M2/M3 linear fusions per contract. p_cal (template-v2 logit 0.35/0.65) is recorded only in the staging supplement, not in the frozen contracts (no slot).",
-    "Known gaps: sale_cutoff is null for all 6 fixtures (no official body carries a sale cutoff); 6 of 7 data_ready_gates verified (cutoff gate partial). Recommendations stay NOT_OPEN (GATE_FORMAL_FREEZE: no RFC 3161 timestamp; GATE_ADMITTED_MODEL unmet). History contract is byte-identical v9 (frozen, parser-locked); model contract is byte-identical v1.1 (frozen, parser-locked)."
+    "Coverage: official list 27 matches; 13 on sale; 10 league on-sale matches predicted with frozen V1; 3 on-sale other-competition matches and 14 not-on-sale matches uncovered (see staging note for reasons).",
+    "Carried forward: 周六002 阿斯顿维拉 vs 利兹联, 周六005 埃弗顿 vs 桑德兰, 周六006 托特纳姆热刺 vs 伯恩茅斯, 周六007 伊普斯维奇 vs 布伦特福德, 周六016 赫尔城 vs 利物浦, 周六017 纽卡斯尔联 vs 曼彻斯特城 from pred-2026-12-24 (frozen values verbatim, not recomputed).",
+    "Model: INTERNAL_ELO_V1 (src/model.py, frozen). Elo: theopenmodel elo-ratings.csv (ClubElo base + base Elo step, results through 2026-11-29). Supplement Elo (ClubElo snapshot 2026-08-31) used for Estrela Amadora, Santa Clara （评分截至 2026-08-31，约 3 个月未更新，仅供参考）. Market M1 from official had odds (de-vigged); M2/M3 linear fusions per contract. p_cal (template-v2 logit 0.35/0.65) is recorded only in the staging supplement, not in the frozen contracts (no slot).",
+    "Known gaps: sale_cutoff is null for all 10 fixtures (no official body carries a sale cutoff); 6 of 7 data_ready_gates verified (cutoff gate partial). Recommendations stay NOT_OPEN (GATE_FORMAL_FREEZE: no RFC 3161 timestamp; GATE_ADMITTED_MODEL unmet). History contract is byte-identical v9 (frozen, parser-locked); model contract is byte-identical v1.1 (frozen, parser-locked)."
   ],
-  "official_last_update_time_utc": "2026-12-24T03:00:02Z",
+  "official_last_update_time_utc": "2026-12-25T03:00:02Z",
   "status": {
-    "date": "2026-12-24",
-    "matches": 6,
+    "date": "2026-12-25",
+    "matches": 10,
     "state": "REAL_PREDICTION",
     "status": "DATA_READY"
   },
-  "status_sha256": "75731a459aecd81e4ee670fa79d280d04bfb684edd23a509d234442ad51bf9a8"
+  "status_sha256": "a1f81811981c54c73d67a446d4e51b11d3607996d55285c7b5379f42dd988dc0"
 }
